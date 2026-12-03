@@ -70,8 +70,11 @@
 
   /* Direct-mail forms: compose a mailto: email to the site owner.
      No third-party form service, nothing stored server-side.
-     Without JavaScript, the forms fall back to a plain mailto: post. */
-  var TO = 'syedsinterprises@gmail.com';
+     The address is assembled here, never written literally in the HTML:
+     Cloudflare's email obfuscation rewrites literal addresses in served
+     HTML into /cdn-cgi/l/email-protection links, which broke every
+     email click on the site. Without JavaScript, the forms post to '#'. */
+  var TO = 'syedsinterprises' + '@' + 'gmail.com';
   function field(form, name) {
     var el = form.querySelector('[name="' + name + '"]');
     return el ? el.value.trim() : '';
@@ -93,6 +96,7 @@
   };
   var contactForm = document.getElementById('contact-form');
   if (contactForm) {
+    contactForm.setAttribute('action', 'mailto:' + TO);
     contactForm.addEventListener('submit', function (e) {
       e.preventDefault();
       var name = field(contactForm, 'name'), email = field(contactForm, 'email'),
@@ -105,6 +109,7 @@
   }
   var listingForm = document.getElementById('listing-form');
   if (listingForm) {
+    listingForm.setAttribute('action', 'mailto:' + TO);
     listingForm.addEventListener('submit', function (e) {
       e.preventDefault();
       var tool = field(listingForm, 'tool_name'), url = field(listingForm, 'tool_url'),
@@ -118,6 +123,31 @@
          'Suggested category: ' + (cat || '-'), '', desc]);
     });
   }
+
+  /* Email links and bare email text: assembled at runtime from parts.
+     Pages carry <a class="js-email" data-email-user data-email-domain
+     data-email-subject?> or <span class="js-email-text" ...> instead of
+     a literal address, so Cloudflare's email obfuscation has nothing to
+     rewrite (it was turning every mailto: click into a
+     /cdn-cgi/l/email-protection page). */
+  (function assembleEmails() {
+    var links = document.querySelectorAll('a.js-email');
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i];
+      var addr = (a.getAttribute('data-email-user') || 'syedsinterprises') + '@' +
+                 (a.getAttribute('data-email-domain') || 'gmail.com');
+      var subj = a.getAttribute('data-email-subject');
+      a.setAttribute('href', 'mailto:' + addr +
+        (subj ? '?subject=' + encodeURIComponent(subj) : ''));
+      a.textContent = addr;
+    }
+    var texts = document.querySelectorAll('.js-email-text');
+    for (var j = 0; j < texts.length; j++) {
+      var el = texts[j];
+      el.textContent = (el.getAttribute('data-email-user') || 'syedsinterprises') + '@' +
+                       (el.getAttribute('data-email-domain') || 'gmail.com');
+    }
+  })();
 
   /* Directory search (honest empty state until entries exist). */
   var heroSearch = document.getElementById('hero-search');
