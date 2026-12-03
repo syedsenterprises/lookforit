@@ -1,4 +1,12 @@
 # Security headers for LookForIt (Cloudflare Pages).
+# NOTE (2026-12-04): this file is currently INERT. lookforit.xyz is served
+# from GitHub Pages behind a Cloudflare proxy (responses carry
+# x-github-request-id), and _headers only takes effect on Cloudflare Pages
+# hosting — here it is served as a plain static file. It is kept in the repo
+# so the headers apply automatically if hosting ever moves to Pages. Until
+# then the same headers must be set in the Cloudflare dashboard:
+# Rules -> Transform Rules -> Modify Response Header (one rule, all paths).
+# See ~/workspace/security-fixes-2026-12-04/lookforit.md for the exact rules.
 # CSP is intentionally permissive on inline code: 233 pages carry inline
 # <script> (theme toggle) and inline style attributes, so 'unsafe-inline'
 # is required for script-src/style-src — removing it would break the site.
