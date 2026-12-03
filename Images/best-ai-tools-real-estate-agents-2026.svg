@@ -10,6 +10,8 @@
 <rect x="420" y="370" width="80" height="80" rx="10" fill="#ffffff"/>
 <rect x="700" y="370" width="80" height="80" rx="10" fill="#ffffff"/>
 <circle cx="920" cy="180" r="56" fill="#f59e0b"/>
-<path d="M920 140 v80 M880 180 h80" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
-<path d="M280 520 q60 -50 120 0 t120 0" fill="none" stroke="#5eead4" stroke-width="8" stroke-linecap="round"/>
+<circle cx="902" cy="180" r="15" fill="none" stroke="#ffffff" stroke-width="7"/>
+<line x1="917" y1="180" x2="956" y2="180" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+<line x1="940" y1="180" x2="940" y2="196" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+<line x1="952" y1="180" x2="952" y2="192" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
 </svg>
