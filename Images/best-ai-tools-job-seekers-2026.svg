@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="flat illustration of a briefcase beside a resume document">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0faf9"/><stop offset="1" stop-color="#dbeafe"/></linearGradient></defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1050" cy="110" r="140" fill="#2563eb" opacity="0.10"/>
+  <circle cx="130" cy="520" r="120" fill="#0d9488" opacity="0.08"/>
+<rect x="350" y="200" width="500" height="300" rx="24" fill="#0f172a"/>
+<rect x="350" y="200" width="500" height="90" rx="24" fill="#1e293b"/>
+<rect x="530" y="150" width="140" height="60" rx="20" fill="none" stroke="#0f172a" stroke-width="16"/>
+<rect x="570" y="270" width="60" height="40" rx="8" fill="#f59e0b"/>
+<rect x="700" y="120" width="260" height="330" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+<rect x="730" y="150" width="180" height="10" rx="5" fill="#0f172a"/>
+<rect x="730" y="186" width="180" height="10" rx="5" fill="#94a3b8"/>
+<rect x="730" y="222" width="120" height="10" rx="5" fill="#94a3b8"/>
+<circle cx="760" cy="330" r="30" fill="#ccfbf1"/>
+<circle cx="760" cy="322" r="12" fill="#0d9488"/><path d="M740 352 q20 -26 40 0z" fill="#0d9488"/>
+<rect x="810" y="320" width="110" height="10" rx="5" fill="#0d9488"/>
+<rect x="810" y="344" width="80" height="10" rx="5" fill="#94a3b8"/>
+<circle cx="300" cy="160" r="10" fill="#f59e0b"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="flat illustration of a cloud with credit coins and a check mark">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0faf9"/><stop offset="1" stop-color="#dbeafe"/></linearGradient></defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1050" cy="110" r="140" fill="#2563eb" opacity="0.10"/>
+  <circle cx="130" cy="520" r="120" fill="#0d9488" opacity="0.08"/>
+<circle cx="480" cy="280" r="110" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+<circle cx="620" cy="230" r="130" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+<circle cx="740" cy="300" r="90" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+<rect x="380" y="280" width="460" height="130" rx="40" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+<circle cx="480" cy="480" r="46" fill="#f59e0b"/>
+<circle cx="480" cy="480" r="30" fill="none" stroke="#ffffff" stroke-width="4"/>
+<circle cx="600" cy="480" r="46" fill="#0d9488"/>
+<circle cx="600" cy="480" r="30" fill="none" stroke="#ffffff" stroke-width="4"/>
+<circle cx="720" cy="480" r="46" fill="#7c3aed"/>
+<path d="M706 480 l10 10 l20 -22" stroke="#ffffff" stroke-width="5" fill="none" stroke-linecap="round"/>
+</svg>

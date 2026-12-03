@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="flat illustration of a heart with a check mark and documents">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0faf9"/><stop offset="1" stop-color="#ede9fe"/></linearGradient></defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1050" cy="110" r="140" fill="#7c3aed" opacity="0.10"/>
+  <circle cx="130" cy="520" r="120" fill="#0d9488" opacity="0.08"/>
+<path d="M600 500 C380 380 340 220 460 150 C540 105 600 160 600 210 C600 160 660 105 740 150 C860 220 820 380 600 500z" fill="#0d9488"/>
+<circle cx="600" cy="300" r="60" fill="#ffffff"/>
+<path d="M575 300 l18 18 l36 -38" stroke="#0d9488" stroke-width="9" fill="none" stroke-linecap="round"/>
+<rect x="180" y="420" width="240" height="110" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+<rect x="205" y="445" width="170" height="10" rx="5" fill="#0f172a"/>
+<rect x="205" y="463" width="120" height="10" rx="5" fill="#94a3b8"/>
+<rect x="780" y="420" width="240" height="110" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+<rect x="805" y="445" width="170" height="10" rx="5" fill="#7c3aed"/>
+<rect x="805" y="463" width="120" height="10" rx="5" fill="#94a3b8"/>
+<circle cx="980" cy="180" r="14" fill="#f59e0b"/><circle cx="220" cy="180" r="14" fill="#7c3aed"/>
+</svg>

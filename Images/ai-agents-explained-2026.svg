@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="flat illustration of an AI agent chat window turning a request into checked plan steps">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0faf9"/><stop offset="1" stop-color="#d9f2ef"/></linearGradient></defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1050" cy="110" r="140" fill="#0d9488" opacity="0.10"/>
+  <circle cx="130" cy="520" r="120" fill="#7c3aed" opacity="0.08"/>
+<rect x="330" y="90" width="540" height="450" rx="24" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+<rect x="330" y="90" width="540" height="62" rx="24" fill="#0f172a"/>
+<rect x="330" y="130" width="540" height="22" fill="#0f172a"/>
+<circle cx="370" cy="121" r="7" fill="#f87171"/>
+<circle cx="398" cy="121" r="7" fill="#fbbf24"/>
+<circle cx="426" cy="121" r="7" fill="#34d399"/>
+<rect x="380" y="190" width="300" height="58" rx="16" fill="#ccfbf1"/>
+<path d="M410 248 l-14 30 l44 -30z" fill="#ccfbf1"/>
+<rect x="400" y="210" width="220" height="10" rx="5" fill="#0f766e"/>
+<rect x="400" y="228" width="150" height="10" rx="5" fill="#5eead4"/>
+<rect x="380" y="280" width="440" height="120" rx="16" fill="#ede9fe"/>
+<path d="M410 400 l-14 30 l44 -30z" fill="#ede9fe"/>
+<circle cx="425" cy="320" r="22" fill="#7c3aed"/>
+<rect x="460" y="300" width="300" height="10" rx="5" fill="#0f172a"/>
+<rect x="460" y="324" width="220" height="10" rx="5" fill="#475569"/>
+<rect x="460" y="348" width="160" height="10" rx="5" fill="#94a3b8"/>
+<rect x="380" y="430" width="440" height="60" rx="30" fill="#0d9488"/>
+<rect x="410" y="452" width="260" height="10" rx="5" fill="#ffffff"/>
+<rect x="410" y="472" width="180" height="10" rx="5" fill="#ccfbf1"/>
+</svg>

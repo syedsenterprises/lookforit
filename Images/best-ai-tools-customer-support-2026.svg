@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="flat illustration of a support headset with customer chat bubbles">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0faf9"/><stop offset="1" stop-color="#e0e7ff"/></linearGradient></defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1050" cy="110" r="140" fill="#2563eb" opacity="0.10"/>
+  <circle cx="130" cy="520" r="120" fill="#0d9488" opacity="0.08"/>
+<path d="M380 380 a220 220 0 0 1 440 0" fill="none" stroke="#0f172a" stroke-width="26" stroke-linecap="round"/>
+<rect x="350" y="350" width="70" height="130" rx="30" fill="#0d9488"/>
+<rect x="780" y="350" width="70" height="130" rx="30" fill="#0d9488"/>
+<path d="M815 480 q0 60 -90 60" fill="none" stroke="#0d9488" stroke-width="10" stroke-linecap="round"/>
+<circle cx="715" cy="540" r="16" fill="#f59e0b"/>
+<rect x="180" y="120" width="220" height="90" rx="16" fill="#ccfbf1"/>
+<path d="M210 210 l-14 30 l44 -30z" fill="#ccfbf1"/>
+<rect x="200" y="145" width="160" height="10" rx="5" fill="#0f766e"/>
+<rect x="200" y="163" width="110" height="10" rx="5" fill="#5eead4"/>
+<rect x="800" y="120" width="220" height="90" rx="16" fill="#ede9fe"/>
+<path d="M990 210 l14 30 l-44 -30z" fill="#ede9fe"/>
+<rect x="820" y="145" width="160" height="10" rx="5" fill="#0f172a"/>
+<rect x="820" y="163" width="110" height="10" rx="5" fill="#94a3b8"/>
+</svg>

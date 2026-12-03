@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="flat illustration of a sales funnel with a rising chart">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0faf9"/><stop offset="1" stop-color="#fef3c7"/></linearGradient></defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1050" cy="110" r="140" fill="#f59e0b" opacity="0.10"/>
+  <circle cx="130" cy="520" r="120" fill="#7c3aed" opacity="0.08"/>
+<path d="M300 120 L900 120 L760 300 L680 300 L680 480 L520 480 L520 300 L440 300z" fill="#0d9488"/>
+<path d="M300 120 L900 120 L860 190 L340 190z" fill="#0f766e"/>
+<rect x="440" y="300" width="320" height="70" rx="12" fill="#7c3aed"/>
+<rect x="520" y="370" width="160" height="70" rx="12" fill="#f59e0b"/>
+<rect x="760" y="430" width="180" height="10" rx="5" fill="#0f172a"/>
+<rect x="760" y="456" width="140" height="10" rx="5" fill="#94a3b8"/>
+<polyline points="180,520 260,470 340,490 430,430" fill="none" stroke="#0d9488" stroke-width="7" stroke-linecap="round"/>
+<circle cx="430" cy="430" r="11" fill="#0d9488"/>
+</svg>

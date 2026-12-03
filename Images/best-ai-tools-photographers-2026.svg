@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="flat illustration of a camera with photo prints beside it">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0faf9"/><stop offset="1" stop-color="#dbeafe"/></linearGradient></defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1050" cy="110" r="140" fill="#2563eb" opacity="0.10"/>
+  <circle cx="130" cy="520" r="120" fill="#f59e0b" opacity="0.08"/>
+<rect x="280" y="180" width="640" height="330" rx="32" fill="#0f172a"/>
+<rect x="420" y="140" width="180" height="60" rx="14" fill="#0f172a"/>
+<circle cx="600" cy="345" r="120" fill="#ffffff"/>
+<circle cx="600" cy="345" r="88" fill="#0d9488"/>
+<circle cx="600" cy="345" r="52" fill="#0f172a"/>
+<circle cx="600" cy="345" r="26" fill="#dbeafe"/>
+<circle cx="572" cy="318" r="12" fill="#ffffff" opacity="0.85"/>
+<circle cx="880" cy="225" r="16" fill="#f59e0b"/>
+<rect x="300" y="225" width="70" height="46" rx="10" fill="#7c3aed"/>
+<rect x="180" y="420" width="170" height="120" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="2" transform="rotate(-8 265 480)"/>
+<rect x="195" y="435" width="140" height="70" rx="8" fill="#fef3c7" transform="rotate(-8 265 480)"/>
+<circle cx="1020" cy="440" r="34" fill="#0d9488"/>
+<path d="M1008 440 l8 8 l16 -18" stroke="#ffffff" stroke-width="5" fill="none" stroke-linecap="round"/>
+</svg>

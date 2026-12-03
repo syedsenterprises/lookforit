@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="flat illustration of a house with a key symbol">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0faf9"/><stop offset="1" stop-color="#d9f2ef"/></linearGradient></defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1050" cy="110" r="140" fill="#0d9488" opacity="0.10"/>
+  <circle cx="130" cy="520" r="120" fill="#f59e0b" opacity="0.08"/>
+<path d="M600 120 L880 330 L820 330 L820 500 L380 500 L380 330 L320 330z" fill="#0d9488"/>
+<path d="M600 120 L880 330 L820 330 L820 300 L600 150 L380 300 L380 330 L320 330z" fill="#0f766e"/>
+<rect x="540" y="380" width="120" height="120" rx="10" fill="#0f172a"/>
+<circle cx="640" cy="445" r="7" fill="#f59e0b"/>
+<rect x="420" y="370" width="80" height="80" rx="10" fill="#ffffff"/>
+<rect x="700" y="370" width="80" height="80" rx="10" fill="#ffffff"/>
+<circle cx="920" cy="180" r="56" fill="#f59e0b"/>
+<path d="M920 140 v80 M880 180 h80" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+<path d="M280 520 q60 -50 120 0 t120 0" fill="none" stroke="#5eead4" stroke-width="8" stroke-linecap="round"/>
+</svg>

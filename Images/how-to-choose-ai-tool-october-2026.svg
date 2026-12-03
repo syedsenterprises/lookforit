@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="flat illustration of a checklist clipboard with a magnifier">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0faf9"/><stop offset="1" stop-color="#d9f2ef"/></linearGradient></defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1050" cy="110" r="140" fill="#0d9488" opacity="0.10"/>
+  <circle cx="130" cy="520" r="120" fill="#f59e0b" opacity="0.08"/>
+<rect x="330" y="90" width="540" height="450" rx="20" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+<rect x="480" y="70" width="240" height="50" rx="16" fill="#0f172a"/>
+<rect x="390" y="170" width="300" height="10" rx="5" fill="#0f172a"/>
+<rect x="390" y="200" width="220" height="10" rx="5" fill="#94a3b8"/>
+<circle cx="410" cy="260" r="24" fill="#0d9488"/><path d="M400 260 l7 7 l14 -15" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round"/>
+<rect x="450" y="250" width="300" height="10" rx="5" fill="#0f172a"/>
+<rect x="450" y="278" width="200" height="10" rx="5" fill="#94a3b8"/>
+<circle cx="410" cy="340" r="24" fill="#0d9488"/><path d="M400 340 l7 7 l14 -15" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round"/>
+<rect x="450" y="330" width="260" height="10" rx="5" fill="#0f172a"/>
+<rect x="450" y="358" width="180" height="10" rx="5" fill="#94a3b8"/>
+<circle cx="410" cy="420" r="24" fill="none" stroke="#f59e0b" stroke-width="6"/>
+<rect x="450" y="410" width="300" height="10" rx="5" fill="#475569"/>
+<rect x="450" y="438" width="200" height="10" rx="5" fill="#94a3b8"/>
+<circle cx="920" cy="470" r="56" fill="none" stroke="#7c3aed" stroke-width="8"/>
+<line x1="960" y1="510" x2="990" y2="540" stroke="#7c3aed" stroke-width="10" stroke-linecap="round"/>
+</svg>

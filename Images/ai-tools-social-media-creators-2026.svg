@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="flat illustration of a megaphone beside social media post cards">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0faf9"/><stop offset="1" stop-color="#fef3c7"/></linearGradient></defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1050" cy="110" r="140" fill="#f59e0b" opacity="0.10"/>
+  <circle cx="130" cy="520" r="120" fill="#7c3aed" opacity="0.08"/>
+<path d="M300 330 L300 250 L560 170 L560 410 L300 330z" fill="#0d9488"/>
+<rect x="270" y="240" width="60" height="160" rx="16" fill="#0f766e"/>
+<rect x="330" y="400" width="40" height="70" rx="12" fill="#0f172a"/>
+<path d="M620 200 q60 60 0 180" fill="none" stroke="#f59e0b" stroke-width="10" stroke-linecap="round"/>
+<path d="M670 160 q90 100 0 260" fill="none" stroke="#f59e0b" stroke-width="10" stroke-linecap="round" opacity="0.6"/>
+<rect x="780" y="180" width="220" height="110" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+<rect x="800" y="205" width="160" height="10" rx="5" fill="#0f172a"/>
+<rect x="800" y="223" width="110" height="10" rx="5" fill="#94a3b8"/>
+<rect x="780" y="320" width="220" height="110" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+<rect x="800" y="345" width="140" height="10" rx="5" fill="#7c3aed"/>
+<rect x="800" y="363" width="170" height="10" rx="5" fill="#94a3b8"/>
+<circle cx="880" cy="480" r="18" fill="#7c3aed"/>
+</svg>

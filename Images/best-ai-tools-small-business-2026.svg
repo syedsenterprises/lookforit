@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="flat illustration of a small shop beside a grid of tool tiles">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0faf9"/><stop offset="1" stop-color="#fef3c7"/></linearGradient></defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1050" cy="110" r="140" fill="#f59e0b" opacity="0.10"/>
+  <circle cx="130" cy="520" r="120" fill="#0d9488" opacity="0.08"/>
+<rect x="180" y="150" width="300" height="240" rx="18" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+<path d="M180 210 L480 210 L460 150 L200 150z" fill="#0d9488"/>
+<rect x="300" y="280" width="70" height="110" rx="8" fill="#0f172a"/>
+<rect x="220" y="280" width="50" height="50" rx="8" fill="#dbeafe"/>
+<rect x="560" y="150" width="190" height="120" rx="14" fill="#ccfbf1"/>
+<circle cx="655" cy="200" r="22" fill="#ffffff"/>
+<path d="M645 200 l7 7 l13 -14" stroke="#0f766e" stroke-width="4" fill="none" stroke-linecap="round"/>
+<rect x="780" y="150" width="190" height="120" rx="14" fill="#fef3c7"/>
+<circle cx="875" cy="200" r="22" fill="#ffffff"/>
+<path d="M865 200 l7 7 l13 -14" stroke="#0f766e" stroke-width="4" fill="none" stroke-linecap="round"/>
+<rect x="560" y="300" width="190" height="120" rx="14" fill="#ede9fe"/>
+<circle cx="655" cy="350" r="22" fill="#ffffff"/>
+<path d="M645 350 l7 7 l13 -14" stroke="#0f766e" stroke-width="4" fill="none" stroke-linecap="round"/>
+<rect x="780" y="300" width="190" height="120" rx="14" fill="#dbeafe"/>
+<circle cx="875" cy="350" r="22" fill="#ffffff"/>
+<path d="M865 350 l7 7 l13 -14" stroke="#0f766e" stroke-width="4" fill="none" stroke-linecap="round"/>
+</svg>

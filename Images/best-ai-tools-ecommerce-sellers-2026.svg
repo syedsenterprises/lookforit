@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="flat illustration of an online storefront with a shop awning and a check mark">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0faf9"/><stop offset="1" stop-color="#fef3c7"/></linearGradient></defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1050" cy="110" r="140" fill="#f59e0b" opacity="0.10"/>
+  <circle cx="130" cy="520" r="120" fill="#0d9488" opacity="0.08"/>
+<rect x="330" y="200" width="540" height="300" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+<path d="M300 200 L900 200 L860 120 L340 120z" fill="#0d9488"/>
+<path d="M380 200 L400 120 L470 120 L450 200z" fill="#ffffff"/>
+<path d="M540 200 L560 120 L630 120 L610 200z" fill="#ffffff"/>
+<path d="M700 200 L720 120 L790 120 L770 200z" fill="#ffffff"/>
+<rect x="380" y="280" width="180" height="140" rx="12" fill="#dbeafe"/>
+<rect x="400" y="305" width="120" height="10" rx="5" fill="#1e40af"/>
+<rect x="400" y="323" width="90" height="10" rx="5" fill="#60a5fa"/>
+<rect x="640" y="280" width="180" height="220" rx="12" fill="#0f172a"/>
+<circle cx="790" cy="395" r="8" fill="#f59e0b"/>
+<circle cx="880" cy="470" r="52" fill="#f59e0b"/>
+<path d="M862 470 l12 12 l24 -26" stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round"/>
+</svg>

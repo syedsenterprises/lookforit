@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="flat illustration of an open book with a pen beside it">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0faf9"/><stop offset="1" stop-color="#fef3c7"/></linearGradient></defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1050" cy="110" r="140" fill="#f59e0b" opacity="0.10"/>
+  <circle cx="130" cy="520" r="120" fill="#7c3aed" opacity="0.08"/>
+<rect x="300" y="150" width="600" height="340" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+<line x1="600" y1="150" x2="600" y2="490" stroke="#e2e8f0" stroke-width="2"/>
+<rect x="340" y="190" width="210" height="10" rx="5" fill="#0f172a"/>
+<rect x="340" y="232" width="210" height="10" rx="5" fill="#94a3b8"/>
+<rect x="340" y="274" width="150" height="10" rx="5" fill="#94a3b8"/>
+<rect x="640" y="190" width="210" height="10" rx="5" fill="#0d9488"/>
+<rect x="640" y="232" width="210" height="10" rx="5" fill="#94a3b8"/>
+<rect x="640" y="274" width="150" height="10" rx="5" fill="#94a3b8"/>
+<rect x="340" y="380" width="220" height="70" rx="12" fill="#fef3c7"/>
+<rect x="360" y="400" width="160" height="10" rx="5" fill="#92400e"/>
+<rect x="360" y="420" width="110" height="10" rx="5" fill="#f59e0b"/>
+<rect x="930" y="120" width="30" height="220" rx="15" fill="#7c3aed" transform="rotate(28 945 230)"/>
+<path d="M955 330 L975 380 L930 355z" fill="#f59e0b" transform="rotate(28 945 230)"/>
+<circle cx="250" cy="180" r="10" fill="#f59e0b"/><circle cx="220" cy="420" r="8" fill="#0d9488"/>
+</svg>

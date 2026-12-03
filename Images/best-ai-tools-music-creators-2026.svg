@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="flat illustration of musical notes on a staff with a play button">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0faf9"/><stop offset="1" stop-color="#ede9fe"/></linearGradient></defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1050" cy="110" r="140" fill="#7c3aed" opacity="0.10"/>
+  <circle cx="130" cy="520" r="120" fill="#0d9488" opacity="0.08"/>
+<line x1="180" y1="180" x2="1020" y2="180" stroke="#475569" stroke-width="3" opacity="0.5"/>
+<line x1="180" y1="220" x2="1020" y2="220" stroke="#475569" stroke-width="3" opacity="0.5"/>
+<line x1="180" y1="260" x2="1020" y2="260" stroke="#475569" stroke-width="3" opacity="0.5"/>
+<line x1="180" y1="300" x2="1020" y2="300" stroke="#475569" stroke-width="3" opacity="0.5"/>
+<line x1="180" y1="340" x2="1020" y2="340" stroke="#475569" stroke-width="3" opacity="0.5"/>
+<ellipse cx="300" cy="380" rx="26" ry="18" fill="#0d9488" transform="rotate(-20 300 380)"/>
+<line x1="322" y1="374" x2="322" y2="260" stroke="#0d9488" stroke-width="7" stroke-linecap="round"/>
+<ellipse cx="520" cy="300" rx="26" ry="18" fill="#7c3aed" transform="rotate(-20 520 300)"/>
+<line x1="542" y1="294" x2="542" y2="180" stroke="#7c3aed" stroke-width="7" stroke-linecap="round"/>
+<ellipse cx="760" cy="380" rx="26" ry="18" fill="#f59e0b" transform="rotate(-20 760 380)"/>
+<line x1="782" y1="374" x2="782" y2="260" stroke="#f59e0b" stroke-width="7" stroke-linecap="round"/>
+<ellipse cx="950" cy="300" rx="26" ry="18" fill="#2563eb" transform="rotate(-20 950 300)"/>
+<line x1="972" y1="294" x2="972" y2="180" stroke="#2563eb" stroke-width="7" stroke-linecap="round"/>
+<circle cx="600" cy="480" r="46" fill="#0f172a"/>
+<path d="M588 458 L622 480 L588 502z" fill="#ffffff"/>
+</svg>
