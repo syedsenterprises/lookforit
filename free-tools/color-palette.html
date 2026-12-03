@@ -114,6 +114,7 @@ if (typeof document !== 'undefined') {
   function swatchRow(name, colors) {
     var html = '<h3>' + name + '</h3><div class="swatch-row">';
     colors.forEach(function (c) {
+      if (!/^#[0-9a-fA-F]{6}$/.test(c)) { return; } /* only a real #rrggbb may reach style/data-hex/title */
       html += '<button class="swatch" style="background:' + c + '" data-hex="' + c + '" title="Copy ' + c + '"><span>' + c + '</span></button>';
     });
     return html + '</div>';

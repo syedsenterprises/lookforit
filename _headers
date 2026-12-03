@@ -1,0 +1,21 @@
+# Security headers for LookForIt (Cloudflare Pages).
+# CSP is intentionally permissive on inline code: 233 pages carry inline
+# <script> (theme toggle) and inline style attributes, so 'unsafe-inline'
+# is required for script-src/style-src — removing it would break the site.
+# The CSP still confines the site: only listed external script hosts may
+# load (GA, Ezoic, Google SWG/ads), no framing, no plugins, same-origin
+# base/forms. Consent-loaded scripts the policy must allow:
+#   GA  -> https://www.googletagmanager.com/gtag/js (beacons: *.google-analytics.com)
+#   Ezoic -> https://www.ezojs.com/ezoic/sa.min.js (ads: *.ezoic.net / *.ezoic.com,
+#            Google ad serving: *.googlesyndication.com)
+#   SWG -> https://news.google.com/swg/js/v1/swg-basic.js (loads from news.google.com)
+# YouTube embeds (5 article pages) -> frame-src www.youtube.com.
+# Images include the Google favicon service (www.google.com/s2/favicons) -> img-src https:.
+# Forms are same-origin only (search GETs, mailto via JS) -> form-action 'self'.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://www.ezojs.com https://*.ezoic.net https://*.ezoic.com https://news.google.com https://*.google.com https://*.gstatic.com https://*.googlesyndication.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.ezoic.net https://*.ezoic.com https://*.googlesyndication.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=31536000
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()

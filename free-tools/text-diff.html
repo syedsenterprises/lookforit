@@ -82,7 +82,12 @@ function diffLines(aText, bText) {
 function escHtmlDiff(s) { return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 if (typeof document !== 'undefined') {
   el('td-go').addEventListener('click', function () {
-    var ops = diffLines(el('td-a').value, el('td-b').value);
+    var aText = el('td-a').value, bText = el('td-b').value;
+    if (aText.split('\n').length > 1000 || bText.split('\n').length > 1000) {
+      el('td-out').textContent = 'Each side is limited to 1,000 lines — please shorten the longer text and compare again.';
+      return;
+    }
+    var ops = diffLines(aText, bText);
     var html = '';
     var counts = { same: 0, add: 0, del: 0 };
     ops.forEach(function (op) {
