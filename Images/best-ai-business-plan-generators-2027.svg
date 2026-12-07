@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="flat illustration of a business plan document with a chart and a checklist">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3ead6"/><stop offset="1" stop-color="#eef2ff"/></linearGradient></defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1050" cy="110" r="140" fill="#0d9488" opacity="0.10"/>
+  <circle cx="130" cy="520" r="120" fill="#4f46e5" opacity="0.08"/>
+  <rect x="240" y="90" width="380" height="450" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <rect x="240" y="90" width="380" height="60" rx="16" fill="#0b1220"/>
+  <text x="270" y="128" font-family="Georgia, serif" font-size="26" font-weight="700" fill="#ffffff">Business Plan 2027</text>
+  <rect x="270" y="175" width="320" height="12" rx="6" fill="#0f172a"/>
+  <rect x="270" y="203" width="240" height="12" rx="6" fill="#94a3b8"/>
+  <rect x="270" y="245" width="140" height="90" rx="10" fill="#eef2ff"/>
+  <rect x="270" y="245" width="140" height="90" rx="10" fill="none" stroke="#4f46e5" stroke-width="2"/>
+  <polyline points="285,315 305,290 325,300 350,265 385,250" fill="none" stroke="#4f46e5" stroke-width="4" stroke-linecap="round"/>
+  <rect x="430" y="245" width="160" height="40" rx="8" fill="#0d9488"/>
+  <text x="510" y="272" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">$50 / mo</text>
+  <rect x="430" y="295" width="160" height="40" rx="8" fill="#f3ead6"/>
+  <text x="510" y="322" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#7d6229" text-anchor="middle">2 tools</text>
+  <rect x="270" y="370" width="320" height="14" rx="7" fill="#e6e1d8"/>
+  <rect x="270" y="370" width="240" height="14" rx="7" fill="#0d9488"/>
+  <text x="270" y="420" font-family="system-ui, sans-serif" font-size="18" fill="#5b6675">Evidence first · drafting second</text>
+  <rect x="270" y="450" width="320" height="48" rx="10" fill="#0b1220"/>
+  <text x="430" y="481" font-family="system-ui, sans-serif" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">Ready to submit ✓</text>
+  <g font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#0d9488">
+    <text x="700" y="180">✓ Market demand</text>
+    <text x="700" y="240">✓ Real costs</text>
+    <text x="700" y="300">✓ Cash flow</text>
+    <text x="700" y="360">✓ Downside case</text>
+  </g>
+  <rect x="680" y="400" width="260" height="70" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="810" y="430" font-family="system-ui, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle">Evidence 4 of 4</text>
+  <text x="810" y="456" font-family="system-ui, sans-serif" font-size="15" fill="#5b6675" text-anchor="middle">Drafting next →</text>
+</svg>
