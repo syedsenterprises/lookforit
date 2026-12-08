@@ -8,16 +8,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 <meta name="theme-color" content="#0b1220" />
-<meta name="description" content="Contact LookForIt: suggest a tool, report an error, or ask about partnerships. Messages go directly to the site owner by email." />
+<meta name="description" content="Contact LookForIt: suggest a tool, report an error, or ask about partnerships. Messages go directly to the site owner on WhatsApp." />
 <link rel="canonical" href="https://lookforit.xyz/contact.html" />
 <meta property="og:title" content="Contact LookForIt — Suggest a Tool or Report an Error" />
-<meta property="og:description" content="Contact LookForIt: suggest a tool, report an error, or ask about partnerships. Messages go directly to the site owner by email." />
+<meta property="og:description" content="Contact LookForIt: suggest a tool, report an error, or ask about partnerships. Messages go directly to the site owner on WhatsApp." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://lookforit.xyz/contact.html" />
 <meta property="og:site_name" content="Lookforit.xyz" />
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="Contact LookForIt — Suggest a Tool or Report an Error" />
-<meta name="twitter:description" content="Contact LookForIt: suggest a tool, report an error, or ask about partnerships. Messages go directly to the site owner by email." />
+<meta name="twitter:description" content="Contact LookForIt: suggest a tool, report an error, or ask about partnerships. Messages go directly to the site owner on WhatsApp." />
 <link rel="stylesheet" href="/assets/css/style.css?v=2" />
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -32,6 +32,60 @@
   "name": "Lookforit.xyz",
   "url": "https://lookforit.xyz/"
 }</script>
+<style>
+
+  /* ---- Self-contained: dark card, gold accent. Works on any site. ---- */
+  #se-contact { --gold:#d9a441; --gold-soft:#e8c87a; --bg:#0b1220; --panel:#111a2e;
+    --text:#f4f1e8; --muted:#aab3c5; --line:#26324a; --ok:#2f9e6e;
+    max-width:560px; margin:0 auto; background:var(--bg); color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    border:1px solid var(--line); border-radius:16px; padding:24px 20px 20px;
+    box-sizing:border-box; }
+  #se-contact * { box-sizing:border-box; }
+  #se-contact h2 { margin:0 0 4px; font-size:22px; line-height:1.25; }
+  #se-contact .se-sub { margin:0 0 18px; color:var(--muted); font-size:14px; line-height:1.5; }
+  /* Progress */
+  #se-contact .se-progress { display:flex; gap:6px; margin-bottom:6px; }
+  #se-contact .se-progress i { flex:1; height:5px; border-radius:99px; background:var(--line); }
+  #se-contact .se-progress i.on { background:var(--gold); }
+  #se-contact .se-stepof { font-size:12px; color:var(--muted); margin-bottom:16px; }
+  /* Steps */
+  #se-contact .se-step { display:none; }
+  #se-contact .se-step.on { display:block; }
+  #se-contact .se-q { font-size:18px; font-weight:700; margin:0 0 14px; }
+  /* One-tap option buttons */
+  #se-contact .se-opts { display:grid; gap:10px; }
+  #se-contact .se-opt { width:100%; text-align:left; padding:14px 16px; font-size:16px;
+    color:var(--text); background:var(--panel); border:1.5px solid var(--line);
+    border-radius:12px; cursor:pointer; }
+  #se-contact .se-opt:hover { border-color:var(--gold); }
+  #se-contact .se-opt.sel { border-color:var(--gold); background:#1a2438;
+    box-shadow:0 0 0 1px var(--gold) inset; }
+  /* Optional detail + phone input */
+  #se-contact label.se-lab { display:block; font-size:13px; color:var(--muted); margin:14px 0 6px; }
+  #se-contact input[type="text"], #se-contact input[type="tel"] {
+    width:100%; padding:13px 14px; font-size:16px; color:var(--text);
+    background:var(--panel); border:1.5px solid var(--line); border-radius:12px; outline:none; }
+  #se-contact input:focus { border-color:var(--gold); }
+  #se-contact .se-err { display:none; color:#ff9a8a; font-size:13px; margin:8px 0 0; }
+  #se-contact .se-err.show { display:block; }
+  /* Buttons */
+  #se-contact .se-row { display:flex; gap:10px; margin-top:18px; }
+  #se-contact .se-btn { flex:1; padding:14px 16px; font-size:16px; font-weight:700;
+    border:none; border-radius:12px; cursor:pointer; }
+  #se-contact .se-btn.go { background:var(--gold); color:#191204; }
+  #se-contact .se-btn.go:disabled { opacity:.55; cursor:default; }
+  #se-contact .se-btn.back { flex:0 0 auto; background:transparent; color:var(--muted);
+    border:1.5px solid var(--line); }
+  #se-contact .se-note { margin:16px 0 0; font-size:13px; color:var(--muted);
+    line-height:1.55; text-align:center; }
+  #se-contact .se-done { display:none; text-align:center; padding:8px 0 4px; }
+  #se-contact .se-done.show { display:block; }
+  #se-contact .se-done b { color:var(--gold-soft); }
+  #se-contact .se-done a { color:var(--gold-soft); }
+  @media (max-width:420px){ #se-contact{ padding:20px 16px 16px; } }
+
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -42,24 +96,116 @@
 <p class="eyebrow">Contact</p>
 <h1>Send a Message</h1>
 <p class="lede">Suggestions for new AI tools, corrections to existing listings, and collaboration enquiries are all welcome.</p>
-<form id="contact-form" method="post" action="#" enctype="text/plain">
-<div class="row">
-<input type="text" name="name" placeholder="Your Name" required />
-<input type="email" name="email" placeholder="Your Email" required />
-<select name="subject" aria-label="Subject">
-<option value="">- Subject -</option>
-<option value="suggestion">Suggest a Tool or Website</option>
-<option value="correction">Report an Error</option>
-<option value="partnership">Partnership / Collaboration</option>
-<option value="other">Other</option>
-</select>
-<textarea name="message" placeholder="Your message..." rows="6" required></textarea>
-<input type="hidden" name="submission_type" value="contact-message" />
-<label style="display:block;margin:14px 0;font-size:14px;line-height:1.5"><input type="checkbox" name="privacy_consent" value="yes" required /> I agree to my name, email and message being used to handle this enquiry — see <a href="/privacy-policy.html">Privacy Policy</a>.</label>
-<div><input type="submit" value="Send Message" class="button primary" /> <input type="reset" value="Clear Form" class="button ghost" /></div>
+<div id="se-contact"> to one of:
+    estate-path | lookforit | hub | letusassume | web3user-blog
+    | seoforge | web3user
+  That switches Step 1 options, the Step 2 question, and the site name
+  sent in the WhatsApp message. Default is estate-path.
+
+  REPLACES: the long mailto / multi-field forms on the Contact pages.
+  Step 1 = what they need (one tap). Step 2 = size/scope (one tap).
+  Step 3 = WhatsApp number, asked LAST. Then one tap to send.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Syed Enterprises</title>
+<style>
+  /* ---- Self-contained: dark card, gold accent. Works on any site. ---- */
+  #se-contact { --gold:#d9a441; --gold-soft:#e8c87a; --bg:#0b1220; --panel:#111a2e;
+    --text:#f4f1e8; --muted:#aab3c5; --line:#26324a; --ok:#2f9e6e;
+    max-width:560px; margin:0 auto; background:var(--bg); color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    border:1px solid var(--line); border-radius:16px; padding:24px 20px 20px;
+    box-sizing:border-box; }
+  #se-contact * { box-sizing:border-box; }
+  #se-contact h2 { margin:0 0 4px; font-size:22px; line-height:1.25; }
+  #se-contact .se-sub { margin:0 0 18px; color:var(--muted); font-size:14px; line-height:1.5; }
+  /* Progress */
+  #se-contact .se-progress { display:flex; gap:6px; margin-bottom:6px; }
+  #se-contact .se-progress i { flex:1; height:5px; border-radius:99px; background:var(--line); }
+  #se-contact .se-progress i.on { background:var(--gold); }
+  #se-contact .se-stepof { font-size:12px; color:var(--muted); margin-bottom:16px; }
+  /* Steps */
+  #se-contact .se-step { display:none; }
+  #se-contact .se-step.on { display:block; }
+  #se-contact .se-q { font-size:18px; font-weight:700; margin:0 0 14px; }
+  /* One-tap option buttons */
+  #se-contact .se-opts { display:grid; gap:10px; }
+  #se-contact .se-opt { width:100%; text-align:left; padding:14px 16px; font-size:16px;
+    color:var(--text); background:var(--panel); border:1.5px solid var(--line);
+    border-radius:12px; cursor:pointer; }
+  #se-contact .se-opt:hover { border-color:var(--gold); }
+  #se-contact .se-opt.sel { border-color:var(--gold); background:#1a2438;
+    box-shadow:0 0 0 1px var(--gold) inset; }
+  /* Optional detail + phone input */
+  #se-contact label.se-lab { display:block; font-size:13px; color:var(--muted); margin:14px 0 6px; }
+  #se-contact input[type="text"], #se-contact input[type="tel"] {
+    width:100%; padding:13px 14px; font-size:16px; color:var(--text);
+    background:var(--panel); border:1.5px solid var(--line); border-radius:12px; outline:none; }
+  #se-contact input:focus { border-color:var(--gold); }
+  #se-contact .se-err { display:none; color:#ff9a8a; font-size:13px; margin:8px 0 0; }
+  #se-contact .se-err.show { display:block; }
+  /* Buttons */
+  #se-contact .se-row { display:flex; gap:10px; margin-top:18px; }
+  #se-contact .se-btn { flex:1; padding:14px 16px; font-size:16px; font-weight:700;
+    border:none; border-radius:12px; cursor:pointer; }
+  #se-contact .se-btn.go { background:var(--gold); color:#191204; }
+  #se-contact .se-btn.go:disabled { opacity:.55; cursor:default; }
+  #se-contact .se-btn.back { flex:0 0 auto; background:transparent; color:var(--muted);
+    border:1.5px solid var(--line); }
+  #se-contact .se-note { margin:16px 0 0; font-size:13px; color:var(--muted);
+    line-height:1.55; text-align:center; }
+  #se-contact .se-done { display:none; text-align:center; padding:8px 0 4px; }
+  #se-contact .se-done.show { display:block; }
+  #se-contact .se-done b { color:var(--gold-soft); }
+  #se-contact .se-done a { color:var(--gold-soft); }
+  @media (max-width:420px){ #se-contact{ padding:20px 16px 16px; } }
+</style>
+</head>
+<body>
+
+<div id="se-contact" data-site="lookforit">
+  <div class="se-progress" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+  <div class="se-stepof" id="se-stepof">Step 1 of 3</div>
+  <h2>Send an enquiry</h2>
+  <p class="se-sub">Three quick taps — no long form. Your answers go straight to Syed on WhatsApp.</p>
+
+  <!-- Step 1 -->
+  <div class="se-step on" id="se-step-1">
+    <p class="se-q">What do you need?</p>
+    <div class="se-opts" id="se-opts-1"></div>
+  </div>
+
+  <!-- Step 2 -->
+  <div class="se-step" id="se-step-2">
+    <p class="se-q" id="se-q2">How big is the project?</p>
+    <div class="se-opts" id="se-opts-2"></div>
+    <label class="se-lab" for="se-detail" id="se-detail-lab">Anything to add? (optional)</label>
+    <input type="text" id="se-detail" maxlength="200" placeholder="e.g. your site, topic, or link">
+  </div>
+
+  <!-- Step 3 -->
+  <div class="se-step" id="se-step-3">
+    <p class="se-q">What&rsquo;s your WhatsApp number?</p>
+    <input type="tel" id="se-phone" inputmode="tel" autocomplete="tel"
+           placeholder="e.g. 97012 39685" maxlength="20">
+    <p class="se-err" id="se-phone-err">Please add a WhatsApp number so Syed can reply.</p>
+    <div class="se-row">
+      <button type="button" class="se-btn back" id="se-back-3">&larr; Back</button>
+      <button type="button" class="se-btn go" id="se-send">Send on WhatsApp &rarr;</button>
+    </div>
+  </div>
+
+  <div class="se-done" id="se-done">
+    <p><b>Opening WhatsApp&hellip;</b><br>
+    If it did not open, <a id="se-fallback" href="#" target="_blank" rel="noopener">tap here to send</a>.</p>
+  </div>
+
+  <p class="se-note">Replies come on WhatsApp — that is where Syed will message you back. No account, no spam, nothing stored on this site.</p>
 </div>
-</form>
-<p class="form-note">This form opens your email app and sends your message directly to us — no third-party form service, nothing stored on our servers.</p>
+<p class="form-note">Three quick taps — no long form. Your answers go straight to the site owner on WhatsApp.</p>
 <h2>Get in Touch Directly</h2>
 <p><a href="#" class="js-email" data-email-user="syedsinterprises" data-email-domain="gmail.com">syedsinterprises [at] gmail.com</a></p>
 <h3>What can you send?</h3>
@@ -75,5 +221,124 @@
 <footer class="site-footer"><div class="footer-inner"><div><div class="footer-brand">Lookforit<span>.xyz</span></div><p>Discover the best AI tools, useful websites, and practical guides — curated for real work.</p><p><a href="#" class="js-email" data-email-user="syedsinterprises" data-email-domain="gmail.com">syedsinterprises [at] gmail.com</a></p></div><div><h4>Explore</h4><ul><li><a href="/tools/">AI Tools</a></li><li><a href="/free-tools/">Free Tools</a></li><li><a href="/articles/">Articles</a></li><li><a href="/earn-online.html">Earn Online</a></li></ul></div><div><h4>Company</h4><ul><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/listing-requests/">Submit Tool</a></li><li><a href="/guest-post/">Guest Post</a></li></ul></div><div><h4>Legal</h4><ul><li><a href="/privacy-policy.html">Privacy Policy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="/refund.html">Refund Policy</a></li><li><a href="/disclaimer.html">Disclaimer</a></li><li><a href="/dmca.html">DMCA</a></li></ul></div><div><h4>Our ventures</h4><ul><li><a href="https://syedsenterprises.org">Syed Enterprises</a></li><li><a href="https://www.estatepath.online">Estate Path</a></li><li><a href="https://seoforge.syedsenterprises.org/">SEOForge</a></li><li><a href="https://www.letusassume.in">Let Us Assume</a></li><li><a href="https://github.com/syedsenterprises">GitHub</a></li></ul></div></div><div class="footer-bottom"><p>© 2026 Lookforit.xyz. All rights reserved. Last updated October 2026.</p></div></footer>
 <button id="to-top" aria-label="Back to top">↑</button>
 <script src="/assets/js/main.js" defer></script>
+<script>
+
+(function () {
+  "use strict";
+  var WA_NUMBER = "919701239685"; // Syed's WhatsApp (from +91 97012 39685)
+
+  // Per-site config. Change data-site on #se-contact to switch.
+  var SITES = {
+    "estate-path":  { name: "Estate Path",
+      s1: ["Guest post", "Advertise", "Something else"],
+      q2: "How many posts?", s2: ["1 post", "2–3 posts", "4+ posts"] },
+    "lookforit":    { name: "LookForIt",
+      s1: ["List my AI tool", "Guest post", "Something else"],
+      q2: "How many?", s2: ["Just one", "2–3", "4+"] },
+    "hub":          { name: "Syed Enterprises",
+      s1: ["SEO or content service", "Guest post", "Something else"],
+      q2: "How big is the project?", s2: ["Small", "Medium", "Large"] },
+    "letusassume":  { name: "Let Us Assume",
+      s1: ["Work", "Collaboration", "Something else"],
+      q2: "How big is it?", s2: ["Small", "Medium", "Large"] },
+    "web3user-blog":{ name: "Web3User Blog",
+      s1: ["Web3User product", "Guest post", "Something else"],
+      q2: "How big is it?", s2: ["Small", "Medium", "Large"] },
+    "seoforge":     { name: "SEOForge",
+      s1: ["SEOForge help", "RaaS (backlinks)", "Something else"],
+      q2: "How many links?", s2: ["1 link", "2–4 links", "5+ links"] },
+    "web3user":     { name: "Web3User",
+      s1: ["Web3User product", "Partnership", "Something else"],
+      q2: "How big is it?", s2: ["Small", "Medium", "Large"] }
+  };
+
+  var root = document.getElementById("se-contact");
+  var cfg = SITES[root.getAttribute("data-site")] || SITES["estate-path"];
+  var ans = { need: "", size: "", detail: "", phone: "" };
+
+  var bars = root.querySelectorAll(".se-progress i");
+  var stepof = document.getElementById("se-stepof");
+
+  function showStep(n) {
+    [1, 2, 3].forEach(function (i) {
+      document.getElementById("se-step-" + i).classList.toggle("on", i === n);
+      bars[i - 1].classList.toggle("on", i <= n);
+    });
+    stepof.textContent = "Step " + n + " of 3";
+    if (n === 3) {
+      var phone = document.getElementById("se-phone");
+      phone.focus();
+    }
+  }
+
+  function optButtons(list, onPick) {
+    var wrap = document.createElement("div");
+    list.forEach(function (label) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "se-opt";
+      b.textContent = label;
+      b.addEventListener("click", function () {
+        wrap.querySelectorAll(".se-opt").forEach(function (x) { x.classList.remove("sel"); });
+        b.classList.add("sel");
+        onPick(label);
+      });
+      wrap.appendChild(b);
+    });
+    return wrap;
+  }
+
+  // Step 1
+  var opts1 = document.getElementById("se-opts-1");
+  opts1.appendChild(optButtons(cfg.s1, function (label) {
+    ans.need = label;
+    // If "Something else", make the Step 2 detail field the place to say what.
+    document.getElementById("se-detail-lab").textContent =
+      (label === "Something else")
+        ? "What do you need? (please say)"
+        : "Anything to add? (optional)";
+    setTimeout(function () { showStep(2); }, 160);
+  }));
+
+  // Step 2
+  document.getElementById("se-q2").textContent = cfg.q2;
+  var opts2 = document.getElementById("se-opts-2");
+  opts2.appendChild(optButtons(cfg.s2, function (label) {
+    ans.size = label;
+    setTimeout(function () { showStep(3); }, 160);
+  }));
+
+  // Back from Step 3
+  document.getElementById("se-back-3").addEventListener("click", function () { showStep(2); });
+
+  // Submit -> WhatsApp
+  document.getElementById("se-send").addEventListener("click", function () {
+    var phone = document.getElementById("se-phone").value.trim();
+    var digits = phone.replace(/[^0-9]/g, "");
+    var err = document.getElementById("se-phone-err");
+    if (digits.length < 6 || digits.length > 15) {
+      err.classList.add("show");
+      document.getElementById("se-phone").focus();
+      return;
+    }
+    err.classList.remove("show");
+    ans.phone = phone;
+    ans.detail = document.getElementById("se-detail").value.trim();
+
+    var lines = ["Hi Syed! New enquiry from " + cfg.name + ":",
+      "Need: " + ans.need,
+      cfg.q2 + " " + ans.size];
+    if (ans.detail) lines.push("Details: " + ans.detail);
+    lines.push("My WhatsApp: " + ans.phone);
+    var url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
+
+    var fallback = document.getElementById("se-fallback");
+    fallback.href = url;
+    document.getElementById("se-done").classList.add("show");
+    window.open(url, "_blank", "noopener");
+  });
+})();
+
+</script>
 </body>
 </html>
