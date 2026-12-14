@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Flat illustration of a product photo with its background being removed into a transparent checkerboard">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdf2f8"/><stop offset="1" stop-color="#dbeafe"/></linearGradient></defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<circle cx="1050" cy="110" r="140" fill="#2563eb" opacity="0.10"/><circle cx="130" cy="520" r="120" fill="#f59e0b" opacity="0.10"/>
+<rect x="300" y="140" width="600" height="350" rx="18" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+<rect x="350" y="195" width="320" height="18" rx="9" fill="#0f172a"/>
+<rect x="350" y="245" width="500" height="12" rx="6" fill="#94a3b8"/><rect x="350" y="280" width="430" height="12" rx="6" fill="#94a3b8"/><rect x="350" y="315" width="470" height="12" rx="6" fill="#cbd5e1"/>
+<rect x="350" y="370" width="220" height="64" rx="12" fill="#fef3c7"/><rect x="600" y="370" width="220" height="64" rx="12" fill="#ccfbf1"/>
+<circle cx="600" cy="120" r="42" fill="#0d9488"/><text x="600" y="136" font-family="Arial,sans-serif" font-size="44" font-weight="bold" fill="#ffffff" text-anchor="middle">?</text>
+</svg>
