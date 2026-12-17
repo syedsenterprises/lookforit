@@ -1,16 +1,11 @@
 # LookForIt
 
-> LookForIt is a curated directory for discovering the best AI tools, useful websites and online resources. Every listing is manually reviewed against the tool's official site — no invented tools, ratings, prices, or review counts. It lists 153 verified AI tools in 20 categories, 20 free browser tools and 56 articles.
+> LookForIt is a curated directory for discovering the best AI tools, useful websites and online resources. Every listing is manually reviewed and verified, with no invented listings, ratings, prices or review counts. It lists 153 verified AI tools in 20 categories, 20 free browser tools and 56 articles. LookForIt is independently run by Syed Shahed and is not affiliated with any AI company listed in the directory; a listing is not an endorsement.
 
 - Site: https://lookforit.xyz/
 - Sitemap: https://lookforit.xyz/sitemap.xml
-- Contact: syedsinterprises@gmail.com
-- Author and publisher: Syed Shahed, founder of Syed Enterprises (https://lookforit.xyz/about.html#author)
-- Last updated: 2026-12-17
-
-## How listings are reviewed
-
-Tools are evaluated by use-case fit, output quality, workflow value, reliability, and accessibility. A listing is not an endorsement; descriptions come from publicly available information and the tool's official site, and prices should always be confirmed on the vendor's pricing page before paying.
+- About and editorial standards: https://lookforit.xyz/about.html
+- Contact: syedsinterprises@gmail.com (https://lookforit.xyz/contact.html)
 
 ## Main pages
 
@@ -33,11 +28,11 @@ Tools are evaluated by use-case fit, output quality, workflow value, reliability
 - [AI Search (5 tools)](https://lookforit.xyz/tools/category/ai-search.html)
 - [Audio/Video (7 tools)](https://lookforit.xyz/tools/category/audio-video.html)
 - [Automation (5 tools)](https://lookforit.xyz/tools/category/automation.html)
-- [Content (14 tools)](https://lookforit.xyz/tools/category/content.html)
+- [Content (13 tools)](https://lookforit.xyz/tools/category/content.html)
 - [Data Labeling (3 tools)](https://lookforit.xyz/tools/category/data-labeling.html)
 - [Databases (8 tools)](https://lookforit.xyz/tools/category/databases.html)
 - [Design (7 tools)](https://lookforit.xyz/tools/category/design.html)
-- [Developer (13 tools)](https://lookforit.xyz/tools/category/developer-tools.html)
+- [Developer Tools (13 tools)](https://lookforit.xyz/tools/category/developer-tools.html)
 - [Evaluation (3 tools)](https://lookforit.xyz/tools/category/evaluation.html)
 - [Image Editing (4 tools)](https://lookforit.xyz/tools/category/image-editing.html)
 - [Image Generation (9 tools)](https://lookforit.xyz/tools/category/image-generation.html)
@@ -49,34 +44,51 @@ Tools are evaluated by use-case fit, output quality, workflow value, reliability
 - [Video (15 tools)](https://lookforit.xyz/tools/category/video.html)
 - [Voice (6 tools)](https://lookforit.xyz/tools/category/voice.html)
 
+## Featured AI tools
+
+- [ChatGPT](https://lookforit.xyz/tools/chatgpt.html)
+- [Claude](https://lookforit.xyz/tools/claude.html)
+- [Google Gemini](https://lookforit.xyz/tools/google-gemini.html)
+- [Perplexity](https://lookforit.xyz/tools/perplexity.html)
+- [Cursor](https://lookforit.xyz/tools/cursor.html)
+- [GitHub Copilot](https://lookforit.xyz/tools/github-copilot.html)
+- [Midjourney](https://lookforit.xyz/tools/midjourney.html)
+- [Canva AI](https://lookforit.xyz/tools/canva-ai.html)
+- [Adobe Firefly](https://lookforit.xyz/tools/adobe-firefly.html)
+- [n8n](https://lookforit.xyz/tools/n8n.html)
+- [v0](https://lookforit.xyz/tools/v0.html)
+- [Bolt.new](https://lookforit.xyz/tools/bolt-new.html)
+- [Surfer SEO](https://lookforit.xyz/tools/surfer-seo.html)
+- [SEOForge](https://lookforit.xyz/tools/seoforge.html)
+
 ## Free tools (20 tools)
 
-Free tools that run entirely in the browser, with no sign-up and no downloads. Nothing typed into them is sent to a server.
+Free tools that run entirely in the browser, with no sign-up and no downloads.
 
 - [AI Cost Calculator](https://lookforit.xyz/free-tools/ai-cost-calculator.html)
-- [Base64 Encoder & Decoder](https://lookforit.xyz/free-tools/base64-encoder.html)
-- [Color Palette & Gradient Generator](https://lookforit.xyz/free-tools/color-palette.html)
-- [Color Contrast Checker](https://lookforit.xyz/free-tools/contrast-checker.html)
-- [CSV to JSON Converter](https://lookforit.xyz/free-tools/csv-to-json.html)
-- [Focus Timer](https://lookforit.xyz/free-tools/focus-timer.html)
-- [JSON Formatter & Validator](https://lookforit.xyz/free-tools/json-formatter.html)
-- [Lorem Ipsum Generator](https://lookforit.xyz/free-tools/lorem-ipsum.html)
-- [Markdown Preview](https://lookforit.xyz/free-tools/markdown-preview.html)
-- [Meta Tag Generator](https://lookforit.xyz/free-tools/meta-tag-generator.html)
-- [Password Generator](https://lookforit.xyz/free-tools/password-generator.html)
 - [Prompt Builder](https://lookforit.xyz/free-tools/prompt-builder.html)
-- [Random Picker](https://lookforit.xyz/free-tools/random-picker.html)
-- [Regex Tester](https://lookforit.xyz/free-tools/regex-tester.html)
-- [Stopwatch & Countdown](https://lookforit.xyz/free-tools/stopwatch.html)
-- [Text Diff](https://lookforit.xyz/free-tools/text-diff.html)
+- [Word Counter & Readability](https://lookforit.xyz/free-tools/word-counter.html)
+- [JSON Formatter & Validator](https://lookforit.xyz/free-tools/json-formatter.html)
+- [Password Generator](https://lookforit.xyz/free-tools/password-generator.html)
+- [Color Palette & Gradient](https://lookforit.xyz/free-tools/color-palette.html)
+- [Meta Tag Generator](https://lookforit.xyz/free-tools/meta-tag-generator.html)
 - [Text Toolkit](https://lookforit.xyz/free-tools/text-toolkit.html)
 - [Unit Converter](https://lookforit.xyz/free-tools/unit-converter.html)
+- [Markdown Preview](https://lookforit.xyz/free-tools/markdown-preview.html)
+- [Focus Timer](https://lookforit.xyz/free-tools/focus-timer.html)
+- [Base64 Encoder & Decoder](https://lookforit.xyz/free-tools/base64-encoder.html)
 - [UUID Generator](https://lookforit.xyz/free-tools/uuid-generator.html)
-- [Word Counter & Readability](https://lookforit.xyz/free-tools/word-counter.html)
+- [Regex Tester](https://lookforit.xyz/free-tools/regex-tester.html)
+- [Color Contrast Checker](https://lookforit.xyz/free-tools/contrast-checker.html)
+- [Lorem Ipsum Generator](https://lookforit.xyz/free-tools/lorem-ipsum.html)
+- [CSV to JSON Converter](https://lookforit.xyz/free-tools/csv-to-json.html)
+- [Text Diff](https://lookforit.xyz/free-tools/text-diff.html)
+- [Stopwatch & Countdown](https://lookforit.xyz/free-tools/stopwatch.html)
+- [Random Picker](https://lookforit.xyz/free-tools/random-picker.html)
 
 ## Articles (56 articles)
 
-Guides and comparisons on AI tools, including pricing, code ownership and how to choose a tool for a particular task. Every article is written by Syed Shahed and ends with frequently asked questions answered in plain language.
+Guides and comparisons on AI tools, including pricing, code ownership and how to choose a tool for a particular task.
 
 - [AI Agents Explained: What They Do in 2026](https://lookforit.xyz/articles/ai-agents-explained-2026.html)
 - [AI Coding Tools: A Practical Guide for 2026](https://lookforit.xyz/articles/ai-coding-tools-guide-2026.html)
@@ -89,32 +101,32 @@ Guides and comparisons on AI tools, including pricing, code ownership and how to
 - [Best AI Chatbots for Small Business in 2026](https://lookforit.xyz/articles/best-ai-chatbots-small-business-2026.html)
 - [Best AI Note-Taking Apps in 2026: Capture, Recall, Connect](https://lookforit.xyz/articles/best-ai-note-taking-apps-2026.html)
 - [Best AI Tools for Accountants in 2026](https://lookforit.xyz/articles/best-ai-tools-accountants-2026.html)
-- [Best AI Tools for Customer Support in 2026: Faster Replies, Happier Customers](https://lookforit.xyz/articles/best-ai-tools-customer-support-2026.html)
+- [Best AI Tools for Customer Support in 2026: Chat, Tickets and Knowledge](https://lookforit.xyz/articles/best-ai-tools-customer-support-2026.html)
 - [Best AI Tools for Data Analysis in 2026: Spreadsheets to Dashboards](https://lookforit.xyz/articles/best-ai-tools-data-analysis-2026.html)
 - [Best AI Tools for E-commerce Sellers in 2026: Listings, Images and Support](https://lookforit.xyz/articles/best-ai-tools-ecommerce-sellers-2026.html)
 - [Best AI Tools for Email Marketing in 2026: Subject Lines to Sequences](https://lookforit.xyz/articles/best-ai-tools-email-marketing-2026.html)
 - [Best AI Tools for Authors in 2026: Draft, Edit and Publish a Book](https://lookforit.xyz/articles/best-ai-tools-for-authors-2026.html)
 - [Best AI Tools for Students: Study Smarter](https://lookforit.xyz/articles/best-ai-tools-for-students-2026.html)
-- [Best AI Tools for Teachers in 2026: Lesson Plans, Feedback, and Differentiation](https://lookforit.xyz/articles/best-ai-tools-for-teachers-2026.html)
-- [Best AI Tools for Graphic Designers in 2026: Layouts, Logos and Images](https://lookforit.xyz/articles/best-ai-tools-graphic-designers-2026.html)
+- [Best AI Tools for Teachers 2026](https://lookforit.xyz/articles/best-ai-tools-for-teachers-2026.html)
+- [Best AI Tools for Graphic Designers in 2026: Layout, Images and Brand](https://lookforit.xyz/articles/best-ai-tools-graphic-designers-2026.html)
 - [Best AI Tools for Job Seekers in 2026: Resumes, ATS and Interviews](https://lookforit.xyz/articles/best-ai-tools-job-seekers-2026.html)
 - [Best AI Tools for Language Learning 2026: Speak from Day One](https://lookforit.xyz/articles/best-ai-tools-language-learning-2026.html)
 - [Best AI Tools for Lawyers in 2026: Research, Drafting and Review](https://lookforit.xyz/articles/best-ai-tools-lawyers-2026.html)
-- [Best AI Tools for Meetings in 2026: Notes, Transcripts and Action Items](https://lookforit.xyz/articles/best-ai-tools-meetings-2026.html)
-- [Best AI Tools for Music Creators in 2026: Compose, Produce and Release](https://lookforit.xyz/articles/best-ai-tools-music-creators-2026.html)
+- [Best AI Tools for Meetings in 2026: Notes, Summaries and Follow-Up](https://lookforit.xyz/articles/best-ai-tools-meetings-2026.html)
+- [Best AI Tools for Music Creators in 2026: Writing, Production and Release](https://lookforit.xyz/articles/best-ai-tools-music-creators-2026.html)
 - [Best AI Tools for Photographers in 2026: Culling, Editing and Delivery](https://lookforit.xyz/articles/best-ai-tools-photographers-2026.html)
 - [Best AI Tools for Podcasters in 2026: Record, Edit and Grow](https://lookforit.xyz/articles/best-ai-tools-podcasters-2026.html)
 - [Best AI Tools for Project Management 2026: Pick by the Job](https://lookforit.xyz/articles/best-ai-tools-project-management-2026.html)
 - [Best AI Tools for Real Estate Agents in 2026: Leads, Listings and Follow-Up](https://lookforit.xyz/articles/best-ai-tools-real-estate-agents-2026.html)
-- [Best AI Tools for Recruiters in 2026: Sourcing, Screening and Scheduling](https://lookforit.xyz/articles/best-ai-tools-recruiters-2026.html)
+- [Best AI Tools for Recruiters in 2026: Sourcing, Screening and Outreach](https://lookforit.xyz/articles/best-ai-tools-recruiters-2026.html)
 - [Best AI Tools for Researchers in 2026: Search, Read and Cite Faster](https://lookforit.xyz/articles/best-ai-tools-researchers-2026.html)
 - [Best AI Tools for Restaurants in 2026](https://lookforit.xyz/articles/best-ai-tools-restaurants-2026.html)
 - [Best AI Tools for Sales Teams in 2026: Prospecting, Outreach and Follow-Up](https://lookforit.xyz/articles/best-ai-tools-sales-teams-2026.html)
-- [Best AI Tools for SEO in 2026: Keywords, Content and Rankings](https://lookforit.xyz/articles/best-ai-tools-seo-2026.html)
+- [Best AI Tools for SEO in 2026: Research, Content and Audits](https://lookforit.xyz/articles/best-ai-tools-seo-2026.html)
 - [Best AI Tools for Small Business in 2026](https://lookforit.xyz/articles/best-ai-tools-small-business-2026.html)
 - [Best AI Tools to Repurpose Content in 2026: One Video or Post, Everywhere](https://lookforit.xyz/articles/best-ai-tools-to-repurpose-content-2026.html)
 - [Best AI Tools for UPSC Preparation (Free, 2026)](https://lookforit.xyz/articles/best-ai-tools-upsc-preparation-2026.html)
-- [Best AI Tools for YouTubers in 2026: Script, Edit and Grow](https://lookforit.xyz/articles/best-ai-tools-youtubers-2026.html)
+- [Best AI Tools for YouTubers in 2026: Scripts, Editing and Growth](https://lookforit.xyz/articles/best-ai-tools-youtubers-2026.html)
 - [Best AI Video Generators Compared for 2026](https://lookforit.xyz/articles/best-ai-video-generators-compared-2026.html)
 - [Best AI Voice Generators for Creators in 2026](https://lookforit.xyz/articles/best-ai-voice-generators-2026.html)
 - [Best AI Website Builders 2026: Framer, Lovable and Durable](https://lookforit.xyz/articles/best-ai-website-builders-2026.html)
@@ -134,3 +146,11 @@ Guides and comparisons on AI tools, including pricing, code ownership and how to
 - [Microsoft for Startups Founders Hub Benefits](https://lookforit.xyz/articles/microsoft-for-startups-founders-hub.html)
 - [Midjourney vs DALL-E vs Stable Diffusion](https://lookforit.xyz/articles/midjourney-vs-dalle-vs-stable-diffusion.html)
 - [remove.bg Alternatives: Best Free AI Background Removers (2026)](https://lookforit.xyz/articles/removebg-alternatives-free-background-remover-2026.html)
+
+## Optional
+
+- [Privacy Policy](https://lookforit.xyz/privacy-policy.html)
+- [Terms](https://lookforit.xyz/terms.html)
+- [Refund Policy](https://lookforit.xyz/refund.html)
+- [Disclaimer](https://lookforit.xyz/disclaimer.html)
+- [DMCA](https://lookforit.xyz/dmca.html)
