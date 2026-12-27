@@ -154,3 +154,8 @@ Guides and comparisons on AI tools, including pricing, code ownership and how to
 - [Refund Policy](https://lookforit.xyz/refund.html)
 - [Disclaimer](https://lookforit.xyz/disclaimer.html)
 - [DMCA](https://lookforit.xyz/dmca.html)
+
+## Launch
+- Submit a tool: https://lookforit.xyz/submit/ (free with badge, $19 without, +$29 fast-track, $49/month Sponsored featured)
+- Badge: https://lookforit.xyz/badge/
+- Launch queue: https://lookforit.xyz/queue/

@@ -1,0 +1,37 @@
+{
+  "cleanUrls": false,
+  "trailingSlash": true,
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/listing-requests",
+      "destination": "/submit/",
+      "permanent": false
+    },
+    {
+      "source": "/listing-requests/",
+      "destination": "/submit/",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/u/:username",
+      "destination": "/u/index.html"
+    },
+    {
+      "source": "/p/:slug",
+      "destination": "/p/index.html"
+    }
+  ]
+}

@@ -834,4 +834,24 @@
   </url>
   <url><loc>https://lookforit.xyz/search.html</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://lookforit.xyz/articles/ai-tool-security-best-practices-startups.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url>
+    <loc>https://lookforit.xyz/submit/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://lookforit.xyz/badge/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://lookforit.xyz/queue/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://lookforit.xyz/launches/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://lookforit.xyz/signup/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
 </urlset>
