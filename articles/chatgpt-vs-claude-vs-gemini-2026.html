@@ -7,7 +7,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-<meta name="theme-color" content="#0b1220" />
+<meta name="theme-color" content="#f6f4f0" />
 <meta name="description" content="ChatGPT vs Claude vs Gemini compared by job: everyday use, long documents and writing, coding help, and life inside Google apps." />
 <link rel="canonical" href="https://lookforit.xyz/articles/chatgpt-vs-claude-vs-gemini-2026.html" />
 <meta property="og:title" content="ChatGPT vs Claude vs Gemini: Which for You?" />
@@ -23,7 +23,7 @@
 <meta name="twitter:title" content="ChatGPT vs Claude vs Gemini: Which for You?" />
 <meta name="twitter:description" content="ChatGPT vs Claude vs Gemini compared by job: everyday use, long documents and writing, coding help, and life inside Google apps." />
 <meta name="twitter:image" content="https://lookforit.xyz/Images/chatgpt-vs-claude-vs-gemini-2026.jpg" />
-<link rel="stylesheet" href="/assets/css/style.css?v=2" />
+<link rel="stylesheet" href="/assets/css/style.css?v=4" />
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ChatGPT vs Claude vs Gemini: Which for You?", "description": "ChatGPT vs Claude vs Gemini compared by job: everyday use, long documents and writing, coding help, and life inside Google apps.", "author": {"@type": "Person", "@id": "https://syedsenterprises.org/#founder", "name": "Syed Shahed", "url": "https://lookforit.xyz/about.html#author", "sameAs": ["https://www.linkedin.com/in/syedsenterprises", "https://github.com/syedsenterprises", "https://x.com/FounderatSE", "https://www.kaggle.com/letusassume", "https://orcid.org/0009-0002-0723-0151"]}, "datePublished": "2026-10-25", "image": "https://lookforit.xyz/Images/chatgpt-vs-claude-vs-gemini-2026.jpg", "mainEntityOfPage": "https://lookforit.xyz/articles/chatgpt-vs-claude-vs-gemini-2026.html", "publisher": {"@type": "Organization", "@id": "https://lookforit.xyz/#organization", "name": "LookForIt", "url": "https://lookforit.xyz/", "logo": {"@type": "ImageObject", "url": "https://lookforit.xyz/assets/img/og-default.png", "width": 1200, "height": 630}}, "dateModified": "2026-12-17", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "@id": "https://lookforit.xyz/#website", "name": "LookForIt", "url": "https://lookforit.xyz/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which chatbot is best overall?", "acceptedAnswer": {"@type": "Answer", "text": "For most people, ChatGPT is the best all-rounder, because it covers the widest range of everyday tasks in one account. The best overall choice still depends on your main jobs."}}, {"@type": "Question", "name": "Which is best for writing?", "acceptedAnswer": {"@type": "Answer", "text": "Claude is the usual pick for long-form writing and careful documents, because it follows style guidance closely and structures long arguments coherently."}}, {"@type": "Question", "name": "Which is best for coding help?", "acceptedAnswer": {"@type": "Answer", "text": "Claude is often preferred inside real code projects, while ChatGPT covers everyday coding questions well. Test both on your own codebase tasks before committing."}}, {"@type": "Question", "name": "Which works best with Google Docs and Gmail?", "acceptedAnswer": {"@type": "Answer", "text": "Gemini, because it is built into Google's apps and handles files and documents inside the workspace you already use."}}, {"@type": "Question", "name": "Are the free tiers enough?", "acceptedAnswer": {"@type": "Answer", "text": "For trying and for light everyday use, yes. Pay when message limits, file sizes, or advanced features genuinely slow down your real work."}}, {"@type": "Question", "name": "Should I pay for more than one chatbot?", "acceptedAnswer": {"@type": "Answer", "text": "Usually not at first. Pay for the one that handles most of your week, and use free tiers of the others for jobs where they are clearly stronger."}}]}</script>
 <meta name="author" content="Syed Shahed" />
@@ -34,7 +34,47 @@
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
-<header class="site-header"><div class="header-inner"><a class="logo" href="/">Lookforit<span>.xyz</span></a><button id="nav-toggle" class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button><nav class="site-nav" aria-label="Main"><a href="/">Home</a><a href="/tools/">AI Tools</a><a href="/articles/">Articles</a><a href="/earn-online.html">Earn Online</a><a href="/listing-requests/">Submit Tool</a><a href="/faq.html">FAQ</a><a href="/contact.html">Contact</a></nav><button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false">☾</button><form class="header-search" method="get" action="/tools/" role="search"><input type="search" name="query" placeholder="Search tools… " aria-label="Search tools" /><button type="submit">Search</button></form></div></header>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="/" aria-label="LookForIt.xyz Home"><span class="logo-mark" aria-hidden="true">L</span><span>LookForIt<span class="logo-tld">.xyz</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/tools/">AI Tools</a>
+      <a href="/free-tools/">Free Tools</a>
+      <a href="/articles/">Articles</a>
+      <a href="/faq.html">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" id="open-search-btn" class="header-search-trigger" aria-label="Search tools and articles">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span class="search-label">Search</span>
+        <kbd>&#8984;K</kbd>
+      </button>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false"></button>
+      <a class="header-submit" href="/submit/">Submit Tool</a>
+      <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div id="nav-drawer-backdrop" class="nav-drawer-backdrop"></div>
+<aside id="nav-drawer" class="nav-drawer" aria-hidden="true" aria-label="Mobile menu">
+  <div class="nav-drawer-head">
+    <span class="logo"><span class="logo-mark" aria-hidden="true">L</span><span>LookForIt<span class="logo-tld">.xyz</span></span></span>
+    <button type="button" id="nav-drawer-close" class="nav-drawer-close" aria-label="Close menu">&times;</button>
+  </div>
+  <a href="/">Home</a>
+  <a href="/tools/">AI Tools (153)</a>
+  <a href="/free-tools/">Free Browser Tools (20)</a>
+  <a href="/articles/">Articles &amp; Guides</a>
+  <a href="/search.html">Search</a>
+  <a href="/queue/">Launch Queue</a>
+  <a href="/faq.html">FAQ</a>
+  <a href="/about.html">About</a>
+  <a href="/contact.html">Contact</a>
+  <a class="drawer-cta" href="/submit/">Submit Your Tool — $0+</a>
+  <div class="nav-drawer-foot">A publication of <strong>Syeds Enterprises</strong></div>
+</aside>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/articles/">Articles</a> › ChatGPT vs Claude vs Gemini: Which for You?</nav>
 <main id="main-content" class="page-wrap">
 <article>
@@ -81,8 +121,63 @@
 </section>
 </article>
 </main>
-<footer class="site-footer"><div class="footer-inner"><div><div class="footer-brand">Lookforit<span>.xyz</span></div><p>Discover the best AI tools, useful websites, and practical guides — curated for real work.</p><p><a href="#" class="js-email" data-email-user="syedsinterprises" data-email-domain="gmail.com">syedsinterprises [at] gmail.com</a></p></div><div><h4>Explore</h4><ul><li><a href="/tools/">AI Tools</a></li><li><a href="/articles/">Articles</a></li><li><a href="/earn-online.html">Earn Online</a></li><li><a href="/resources.html">Resources</a></li></ul></div><div><h4>Company</h4><ul><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/listing-requests/">Submit Tool</a></li></ul></div><div><h4>Legal</h4><ul><li><a href="/privacy-policy.html">Privacy Policy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="/refund.html">Refund Policy</a></li><li><a href="/disclaimer.html">Disclaimer</a></li><li><a href="/dmca.html">DMCA</a></li></ul></div><div><h4>Our ventures</h4><ul><li><a href="https://syedsenterprises.org">Syeds Enterprises</a></li><li><a href="https://www.estatepath.online">Estate Path</a></li><li><a href="https://seoforge.syedsenterprises.org/">SEOForge</a></li><li><a href="https://www.letusassume.in">Let Us Assume</a></li><li><a href="https://github.com/syedsenterprises">GitHub</a></li></ul></div></div><div class="footer-bottom"><p>© 2026 Lookforit.xyz. All rights reserved. Last updated October 2026.</p></div></footer>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">LookForIt<span>.xyz</span></div>
+      <p>Discover manually reviewed AI tools, 20 private browser utilities, and practical guides — curated for real work by <strong style="color:#fff;">Syeds Enterprises</strong>.</p>
+      <p><a href="#" class="js-email" data-email-user="syedsinterprises" data-email-domain="gmail.com">syedsinterprises [at] gmail.com</a></p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="/tools/">AI Tools</a></li>
+        <li><a href="/free-tools/">Free Tools</a></li>
+        <li><a href="/articles/">Articles</a></li>
+        <li><a href="/search.html">Search</a></li>
+        <li><a href="/earn-online.html">Earn Online</a></li>
+        <li><a href="/resources.html">Resources</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Makers &amp; Company</h4>
+      <ul>
+        <li><a href="/submit/">Submit Tool</a></li>
+        <li><a href="/queue/">Launch Queue</a></li>
+        <li><a href="/badge/">Launch Badge</a></li>
+        <li><a href="/launches/">Launch Board</a></li>
+        <li><a href="/signup/">Maker Profile</a></li>
+        <li><a href="/guest-post/">Guest Post</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a href="/faq.html">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Legal &amp; Ventures</h4>
+      <ul>
+        <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="/terms.html">Terms</a></li>
+        <li><a href="/refund.html">Refund Policy</a></li>
+        <li><a href="/disclaimer.html">Disclaimer</a></li>
+        <li><a href="/dmca.html">DMCA</a></li>
+      </ul>
+      <div class="footer-ventures">
+        <strong>Syeds Enterprises</strong>
+        <a href="https://syedsenterprises.org">Syeds Enterprises</a> &middot;
+        <a href="https://www.estatepath.online">Estate Path</a> &middot;
+        <a href="https://seoforge.syedsenterprises.org/">SEOForge</a> &middot;
+        <a href="https://www.letusassume.in">Let Us Assume</a> &middot;
+        <a href="https://github.com/syedsenterprises">GitHub</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 LookForIt.xyz &middot; Syeds Enterprises. All rights reserved.</span>
+    <span>Updated December 2026</span>
+  </div>
+</footer>
 <button id="to-top" aria-label="Back to top">↑</button>
-<script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/main.js?v=4" defer></script>
 </body>
 </html>

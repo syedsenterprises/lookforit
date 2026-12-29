@@ -7,7 +7,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-<meta name="theme-color" content="#0b1220" />
+<meta name="theme-color" content="#f6f4f0" />
 <meta name="description" content="Build harmony color palettes from one color and copy gradient CSS — free, in your browser." />
 <link rel="canonical" href="https://lookforit.xyz/free-tools/color-palette.html" />
 <meta property="og:title" content="Color Palette Generator — LookForIt" />
@@ -24,14 +24,54 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Color Palette Generator — LookForIt" />
 <meta name="twitter:description" content="Build harmony color palettes from one color and copy gradient CSS — free, in your browser." />
-<link rel="stylesheet" href="/assets/css/style.css?v=2" />
+<link rel="stylesheet" href="/assets/css/style.css?v=4" />
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Color Palette & Gradient Generator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web browser", "url": "https://lookforit.xyz/free-tools/color-palette.html", "description": "Build harmony color palettes from one color and copy gradient CSS — free, in your browser.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en", "isPartOf": {"@type": "WebSite", "@id": "https://lookforit.xyz/#website", "name": "LookForIt", "url": "https://lookforit.xyz/"}, "author": {"@type": "Person", "@id": "https://syedsenterprises.org/#founder", "name": "Syed Shahed", "url": "https://lookforit.xyz/about.html#author", "sameAs": ["https://www.linkedin.com/in/syedsenterprises", "https://github.com/syedsenterprises", "https://x.com/FounderatSE", "https://www.kaggle.com/letusassume", "https://orcid.org/0009-0002-0723-0151"]}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://lookforit.xyz/"}, {"@type": "ListItem", "position": 2, "name": "Free Tools", "item": "https://lookforit.xyz/free-tools/"}, {"@type": "ListItem", "position": 3, "name": "Color Palette & Gradient Generator", "item": "https://lookforit.xyz/free-tools/color-palette.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a harmony palette?", "acceptedAnswer": {"@type": "Answer", "text": "A set of colors chosen by fixed relationships on the color wheel, such as opposite or neighbouring hues, so they naturally look balanced together."}}, {"@type": "Question", "name": "Can I use the gradient CSS commercially?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The generated CSS is plain code you can paste into any project."}}, {"@type": "Question", "name": "Is anything uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Palettes are generated in your browser."}}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
-<header class="site-header"><div class="header-inner"><a class="logo" href="/">Lookforit<span>.xyz</span></a><button id="nav-toggle" class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button><nav class="site-nav" aria-label="Main"><a href="/">Home</a><a href="/tools/">AI Tools</a><a href="/free-tools/">Free Tools</a><a href="/articles/">Articles</a><a href="/earn-online.html">Earn Online</a><a href="/listing-requests/">Submit Tool</a><a href="/faq.html">FAQ</a><a href="/contact.html">Contact</a></nav><button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false">☾</button><form class="header-search" method="get" action="/tools/" role="search"><input type="search" name="query" placeholder="Search tools and free tools…" aria-label="Search tools and free tools" /><button type="submit">Search</button></form></div></header>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="/" aria-label="LookForIt.xyz Home"><span class="logo-mark" aria-hidden="true">L</span><span>LookForIt<span class="logo-tld">.xyz</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/tools/">AI Tools</a>
+      <a href="/free-tools/">Free Tools</a>
+      <a href="/articles/">Articles</a>
+      <a href="/faq.html">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" id="open-search-btn" class="header-search-trigger" aria-label="Search tools and articles">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span class="search-label">Search</span>
+        <kbd>&#8984;K</kbd>
+      </button>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false"></button>
+      <a class="header-submit" href="/submit/">Submit Tool</a>
+      <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div id="nav-drawer-backdrop" class="nav-drawer-backdrop"></div>
+<aside id="nav-drawer" class="nav-drawer" aria-hidden="true" aria-label="Mobile menu">
+  <div class="nav-drawer-head">
+    <span class="logo"><span class="logo-mark" aria-hidden="true">L</span><span>LookForIt<span class="logo-tld">.xyz</span></span></span>
+    <button type="button" id="nav-drawer-close" class="nav-drawer-close" aria-label="Close menu">&times;</button>
+  </div>
+  <a href="/">Home</a>
+  <a href="/tools/">AI Tools (153)</a>
+  <a href="/free-tools/">Free Browser Tools (20)</a>
+  <a href="/articles/">Articles &amp; Guides</a>
+  <a href="/search.html">Search</a>
+  <a href="/queue/">Launch Queue</a>
+  <a href="/faq.html">FAQ</a>
+  <a href="/about.html">About</a>
+  <a href="/contact.html">Contact</a>
+  <a class="drawer-cta" href="/submit/">Submit Your Tool — $0+</a>
+  <div class="nav-drawer-foot">A publication of <strong>Syeds Enterprises</strong></div>
+</aside>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/free-tools/">Free Tools</a> › Color Palette & Gradient Generator</nav>
 <main id="main-content" class="page-wrap">
 <section class="reveal">
@@ -54,8 +94,63 @@
 </section>
 <section class="reveal"><h2>More free tools</h2><p>These also run entirely in your browser, with no sign-up:</p><ul><li><a href="/free-tools/contrast-checker.html">Color Contrast Checker</a></li><li><a href="/free-tools/csv-to-json.html">CSV to JSON Converter</a></li><li><a href="/free-tools/focus-timer.html">Focus Timer</a></li><li><a href="/free-tools/json-formatter.html">JSON Formatter &amp; Validator</a></li></ul><p>Browse all <a href="/free-tools/">20 free tools</a> or the <a href="/tools/">verified AI tools directory</a>.</p></section><section class="reveal week1-depth"><h2>How to build a color palette from one color</h2><p>Pick a base color and the tool builds harmony palettes around it — complementary, analogous and other combinations that are known to sit well together — then lets you copy ready-made gradient CSS for your website or app. Starting from one color you already like, such as a brand color, is the fastest way to get a scheme that looks deliberate instead of random. Copy the hex codes into your design tool or stylesheet and adjust lightness for backgrounds and text.</p><h2>Worked examples</h2><p>Example 1: starting from a deep teal brand color, the complementary palette gives a warm orange accent that works for buttons and highlights. Example 2: an analogous palette of blues and greens suits a calm dashboard where nothing should shout. Example 3: copying the gradient CSS gives you a background that fades between two palette colors with no image file needed, so the page stays fast.</p><h2>Choosing colors that still work</h2><p>A palette that looks good as swatches can still fail as text on a background. Check important text and background pairs with a contrast checker, and test the scheme in both light and dark surroundings before committing a whole site to it.</p><p>Keep your palette small: one primary color, one accent, and neutrals for text and backgrounds cover most designs. Too many competing hues make interfaces feel noisy. Save the hex codes with your project notes so the same colors are reused consistently across pages, social posts and documents instead of drifting slightly each time.</p><h2>Frequently asked questions</h2><h3>What is a harmony palette?</h3><p>A set of colors chosen by fixed relationships on the color wheel, such as opposite or neighbouring hues, so they naturally look balanced together.</p><h3>Can I use the gradient CSS commercially?</h3><p>Yes. The generated CSS is plain code you can paste into any project.</p><h3>Is anything uploaded?</h3><p>No. Palettes are generated in your browser.</p><p>More free tools: <a href="/free-tools/contrast-checker.html">Color Contrast Checker</a> · <a href="/free-tools/meta-tag-generator.html">Meta Tag Generator</a> · <a href="/free-tools/">All 20 free tools</a></p><p>Built by Syeds Enterprises, Hyderabad.</p></section>
 </main>
-<footer class="site-footer"><div class="footer-inner"><div><div class="footer-brand">Lookforit<span>.xyz</span></div><p>Discover the best AI tools, useful websites, and practical guides — curated for real work.</p><p><a href="#" class="js-email" data-email-user="syedsinterprises" data-email-domain="gmail.com">syedsinterprises [at] gmail.com</a></p></div><div><h4>Explore</h4><ul><li><a href="/tools/">AI Tools</a></li><li><a href="/free-tools/">Free Tools</a></li><li><a href="/articles/">Articles</a></li><li><a href="/earn-online.html">Earn Online</a></li><li><a href="/resources.html">Resources</a></li></ul></div><div><h4>Company</h4><ul><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/listing-requests/">Submit Tool</a></li></ul></div><div><h4>Legal</h4><ul><li><a href="/privacy-policy.html">Privacy Policy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="/refund.html">Refund Policy</a></li><li><a href="/disclaimer.html">Disclaimer</a></li><li><a href="/dmca.html">DMCA</a></li></ul></div><div><h4>Our ventures</h4><ul><li><a href="https://syedsenterprises.org">Syeds Enterprises</a></li><li><a href="https://www.estatepath.online">Estate Path</a></li><li><a href="https://seoforge.syedsenterprises.org/">SEOForge</a></li><li><a href="https://www.letusassume.in">Let Us Assume</a></li><li><a href="https://github.com/syedsenterprises">GitHub</a></li></ul></div></div><div class="footer-bottom"><p>© 2026 Lookforit.xyz. All rights reserved. Last updated October 2026.</p></div></footer><button id="to-top" aria-label="Back to top">↑</button>
-<script src="/assets/js/main.js" defer></script>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">LookForIt<span>.xyz</span></div>
+      <p>Discover manually reviewed AI tools, 20 private browser utilities, and practical guides — curated for real work by <strong style="color:#fff;">Syeds Enterprises</strong>.</p>
+      <p><a href="#" class="js-email" data-email-user="syedsinterprises" data-email-domain="gmail.com">syedsinterprises [at] gmail.com</a></p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="/tools/">AI Tools</a></li>
+        <li><a href="/free-tools/">Free Tools</a></li>
+        <li><a href="/articles/">Articles</a></li>
+        <li><a href="/search.html">Search</a></li>
+        <li><a href="/earn-online.html">Earn Online</a></li>
+        <li><a href="/resources.html">Resources</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Makers &amp; Company</h4>
+      <ul>
+        <li><a href="/submit/">Submit Tool</a></li>
+        <li><a href="/queue/">Launch Queue</a></li>
+        <li><a href="/badge/">Launch Badge</a></li>
+        <li><a href="/launches/">Launch Board</a></li>
+        <li><a href="/signup/">Maker Profile</a></li>
+        <li><a href="/guest-post/">Guest Post</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a href="/faq.html">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Legal &amp; Ventures</h4>
+      <ul>
+        <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="/terms.html">Terms</a></li>
+        <li><a href="/refund.html">Refund Policy</a></li>
+        <li><a href="/disclaimer.html">Disclaimer</a></li>
+        <li><a href="/dmca.html">DMCA</a></li>
+      </ul>
+      <div class="footer-ventures">
+        <strong>Syeds Enterprises</strong>
+        <a href="https://syedsenterprises.org">Syeds Enterprises</a> &middot;
+        <a href="https://www.estatepath.online">Estate Path</a> &middot;
+        <a href="https://seoforge.syedsenterprises.org/">SEOForge</a> &middot;
+        <a href="https://www.letusassume.in">Let Us Assume</a> &middot;
+        <a href="https://github.com/syedsenterprises">GitHub</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 LookForIt.xyz &middot; Syeds Enterprises. All rights reserved.</span>
+    <span>Updated December 2026</span>
+  </div>
+</footer><button id="to-top" aria-label="Back to top">↑</button>
+<script src="/assets/js/main.js?v=4" defer></script>
 <script>
 
 function copyText(text, btn) {
