@@ -27,8 +27,9 @@
 <meta name="twitter:title" content="DeepSeek — LLM AI Tool — LookForIt" />
 <meta name="twitter:description" content="Reasoning-focused LLM platform with competitive coding performance. Manually reviewed on LookForIt — no invented ratings or prices." />
 <link rel="stylesheet" href="/assets/css/style.css?v=13" />
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "DeepSeek", "applicationCategory": "LLM", "url": "https://www.deepseek.com", "description": "Reasoning-focused LLM platform with competitive coding performance. Manually reviewed on LookForIt — no invented ratings or prices.", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Chat free; API pay-per-token from $0.15 per 1M input tokens (V4.1 Flash, off-peak)"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "DeepSeek", "applicationCategory": "LLM", "url": "https://www.deepseek.com", "description": "Reasoning-focused LLM platform with competitive coding performance. Manually reviewed on LookForIt — no invented ratings or prices.", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0.15", "priceCurrency": "USD", "description": "deepseek-flash off-peak $0.15/$0.60 per 1M tokens (peak $0.30/$1.20); deepseek-v4-pro off-peak $0.66/$1.98 (peak $1.32/$3.96)"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://lookforit.xyz/"}, {"@type": "ListItem", "position": 2, "name": "AI Tools", "item": "https://lookforit.xyz/tools/"}, {"@type": "ListItem", "position": 3, "name": "LLM", "item": "https://lookforit.xyz/tools/category/llm.html"}, {"@type": "ListItem", "position": 4, "name": "DeepSeek", "item": "https://lookforit.xyz/tools/deepseek.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does DeepSeek API cost per million tokens?", "acceptedAnswer": {"@type": "Answer", "text": "Verified on api-docs.deepseek.com/quick_start/pricing on 29 December 2026, deepseek-flash costs $0.15 input and $0.60 output per 1M tokens off-peak ($0.30/$1.20 peak). deepseek-v4-pro costs $0.66 input and $1.98 output off-peak ($1.32/$3.96 peak). Cache hits drop as low as $0.003 per 1M tokens."}}, {"@type": "Question", "name": "When do DeepSeek peak and off-peak API rates apply?", "acceptedAnswer": {"@type": "Answer", "text": "Per DeepSeek's official docs checked on 29 December 2026, peak hours run 01:00–04:00 UTC and 06:00–10:00 UTC Monday through Friday, excluding Chinese public holidays. All other hours—including full weekends and Chinese public holidays—automatically bill at off-peak rates (50% lower than peak)."}}, {"@type": "Question", "name": "What happened to deepseek-v4-flash model names?", "acceptedAnswer": {"@type": "Answer", "text": "DeepSeek's official pricing docs (checked 29 December 2026) state that deepseek-v4-flash and deepseek-v4-flash-vision-exp have been retired. Requests using those legacy model names are still accepted without changing your calling method, routed to DeepSeek-V4.1-Flash-1214, and billed at standard deepseek-flash token rates."}}, {"@type": "Question", "name": "Does deepseek-v4-pro support Vision inputs?", "acceptedAnswer": {"@type": "Answer", "text": "No. According to the model comparison table on api-docs.deepseek.com/quick_start/pricing (verified 29 December 2026), Vision is supported on deepseek-flash (DeepSeek-V4.1-Flash-1214) only—not on deepseek-v4-pro. Both models share a 1M token context window, 384K max output, tool calls, JSON output, and OpenAI/Anthropic API compatibility."}}, {"@type": "Question", "name": "How are DeepSeek Search, OCR, TTS, and ASR billed?", "acceptedAnswer": {"@type": "Answer", "text": "On 29 December 2026, DeepSeek lists Search API and Fetch API at $0.75 per 1,000 successful requests, File parsing/OCR at $0.225 per 1,000 pages, TTS at $0.225 promo ($0.45 list) per 10,000 characters, and ASR at $0.058 promo ($0.116 list) per hour of audio."}}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -78,60 +79,65 @@
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/tools/">AI Tools</a> › <a href="/tools/category/llm.html">LLM</a> › DeepSeek</nav>
 <main id="main-content" class="page-wrap">
 <section class="reveal">
-<p class="eyebrow">AI Tool · LLM</p>
+<p class="eyebrow">AI Tool Listing &middot; Verified 29 December 2026</p>
 <h1>DeepSeek</h1>
-<img class="tool-logo" src="/assets/img/logos/deepseek.png" alt="DeepSeek logo" width="120" height="120" />
-<p class="lede">Reasoning-focused LLM platform with competitive coding performance.</p>
-<p class="byline">By Syed Shahed · Updated December 2026</p>
+<img class="tool-logo" src="/assets/img/logos/deepseek.png" alt="DeepSeek logo" width="48" height="48" />
+<p class="lede">1M-context reasoning and coding LLMs (DeepSeek-V4.1-Flash and DeepSeek-V4-Pro) with aggressive peak/off-peak API pricing.</p>
+<p class="byline">By <a href="/author/syed-shahed/" rel="author">Syed Shahed</a> &middot; Last verified: 29 December 2026</p>
 <div class="key-box">
-<p><strong>Category:</strong> <a href="/tools/category/llm.html">LLM</a><br />
+<p style="margin:0"><strong>Category:</strong> <a href="/tools/category/llm.html">LLM</a><br />
 <strong>Official website:</strong> <a href="https://www.deepseek.com" target="_blank" rel="noopener noreferrer">https://www.deepseek.com</a><br />
-<strong>Pricing:</strong> Chat free; API pay-per-token from $0.15 per 1M input tokens (V4.1 Flash, off-peak).</p>
+<strong>Pricing:</strong> API PAYG (per 1M tokens, off-peak / peak): deepseek-flash $0.15/$0.30 input, $0.60/$1.20 output; deepseek-v4-pro $0.66/$1.32 input, $1.98/$3.96 output. Search/Fetch $0.75/1K; OCR $0.225/1K pages.<br />
+<strong>Official sources:</strong> <a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener noreferrer">DeepSeek Models &amp; Pricing Docs ↗</a> &middot; <a href="https://www.deepseek.com" target="_blank" rel="noopener noreferrer">DeepSeek Official Site ↗</a></p>
 </div>
 <p><a class="button primary" href="https://www.deepseek.com" target="_blank" rel="noopener noreferrer">Visit DeepSeek ↗</a> <button id="copy-link-btn" class="button ghost">Copy link</button></p>
 </section>
 <section class="reveal">
-<h2>What it does</h2>
-<p>DeepSeek is an AI chat and API platform built around its DeepSeek-V4 models. The chat app is free: you can ask questions, get help with writing and coding, upload files, and switch on a thinking mode that shows the model's reasoning step by step.</p>
-<p>DeepSeek became widely known for strong reasoning and coding performance at a much lower price than its Western rivals, and for publishing open-weight versions of its models that anyone can download and run. Developers use the DeepSeek API, billed per token, to build DeepSeek into their own apps; the API supports tool calls, JSON output, vision input and a large 1M-token context window on the current models.</p>
-<p>There is no paid chat subscription. The chat is free and the API is pay-per-token, with rates halved outside peak hours and steep discounts when a request reuses cached input.</p>
-<p class="form-note">LookForIt does not rate tools and does not invent prices or features. Descriptions are kept short and factual; the official site is the source of truth for the current feature set and pricing.</p>
+<h2>1M-context API models with half-price off-peak billing</h2>
+<p>DeepSeek&#x27;s API platform centers on two 1M-context models (up to 384K maximum output tokens) supporting both thinking (default) and non-thinking modes, JSON output, tool calls, OpenAI-format and Anthropic-format base URLs, and Responses API compatibility. Developers call deepseek-flash (served by DeepSeek-V4.1-Flash-1214, with Vision support) or deepseek-v4-pro (served by DeepSeek-V4-Pro-0813, text-only).</p><p>A standout cost mechanism is DeepSeek&#x27;s 50% off-peak discount: outside weekday peak hours (01:00–04:00 and 06:00–10:00 UTC Monday–Friday, excluding Chinese public holidays), token charges drop in half across cache-hit input, cache-miss input, and output—even before adding Search, Fetch, OCR, TTS, and ASR APIs.</p>
+<p class="form-note">LookForIt does not publish invented ratings, review counts, user counts, or benchmark claims. Every fact below reflects official documentation checked live on 29 December 2026.</p>
 </section>
 <section class="reveal">
+<h2>Who it is for</h2>
+<p>Backend engineers, AI agent builders, and startups needing 1M-context reasoning and coding models at low per-token cost; batch-job pipelines that can schedule workloads during off-peak UTC hours and weekends; and teams migrating cleanly from OpenAI or Anthropic SDKs.</p>
 <h2>Key features</h2>
 <ul>
-<li>Free chat on web, iOS and Android, with no subscription tier.</li>
-<li>Thinking mode that shows step-by-step reasoning.</li>
-<li>Strong coding and maths performance for a free tool.</li>
-<li>API billed per token, from $0.15 per 1M input tokens off-peak (V4.1 Flash).</li>
-<li>1M-token context window on current API models.</li>
-<li>Open-weight models available to download and self-host.</li>
+<li>Dual API compatibility: OpenAI base URL (api.deepseek.com) and Anthropic base URL (api.deepseek.com/anthropic).</li><li>1M token context length and up to 384K max output on both deepseek-flash and deepseek-v4-pro.</li><li>Thinking (default) and non-thinking modes, JSON output, tool calls, FIM beta, and Vision on deepseek-flash.</li><li>Automatic 50% off-peak discount during nights, weekends, and Chinese public holidays.</li><li>Additional APIs: Search/Fetch ($0.75/1K requests), OCR ($0.225/1K pages), TTS, and ASR.</li>
 </ul>
 </section>
 <section class="reveal">
-<h2>Who it's for</h2>
-<p>Students and developers who want a capable free chatbot, coders who want a cheap reasoning model, and teams building AI features on a tight budget who are comfortable with a per-token API.</p>
+<h2>How pricing works</h2>
+<div style="overflow-x:auto;margin:0.85rem 0 0.5rem"><table class="lfi-price-table"><thead><tr><th>Plan</th><th>Price</th><th>Key limit</th></tr></thead><tbody>
+<tr><td><strong>deepseek-flash (V4.1)</strong></td><td>$0.15 / $0.60 off-peak ($0.30 / $1.20 peak)</td><td>Per 1M in (miss) / out; cache hit $0.003/$0.006; 1M ctx; Vision; 2,500 concurrency</td></tr>
+<tr><td><strong>deepseek-v4-pro</strong></td><td>$0.66 / $1.98 off-peak ($1.32 / $3.96 peak)</td><td>Per 1M in (miss) / out; cache hit $0.022/$0.044; 1M ctx; no Vision; 500 concurrency</td></tr>
+<tr><td><strong>Search &amp; Fetch APIs</strong></td><td>$0.75 per 1,000 requests</td><td>Per-use billing; server-side web_search/fetch tool results billed as model tokens</td></tr>
+<tr><td><strong>File Parsing / OCR</strong></td><td>$0.225 per 1,000 pages</td><td>Document parsing and OCR extraction API</td></tr>
+<tr><td><strong>TTS &amp; ASR APIs</strong></td><td>TTS $0.225 promo ($0.45 list) / 10K chars</td><td>ASR $0.058 promo ($0.116 list) per hour of audio (50% limited-time discount)</td></tr>
+</tbody></table></div>
+<p class="form-note" style="margin:0.25rem 0 0.9rem">Verified on api-docs.deepseek.com/quick_start/pricing on 29 December 2026. Peak hours: 01:00–04:00 &amp; 06:00–10:00 UTC Mon–Fri (excl. Chinese public holidays). All other hours are off-peak (50% off).</p>
+<p>DeepSeek bills API usage strictly from topped-up or granted balances (spending granted credits first). Calling deepseek-flash (DeepSeek-V4.1-Flash-1214) costs $0.15 input / $0.60 output per 1M tokens off-peak and $0.30 / $1.20 peak, with cache-hit inputs dropping to $0.003 / $0.006 per 1M tokens. Calling deepseek-v4-pro (DeepSeek-V4-Pro-0813) costs $0.66 input / $1.98 output off-peak and $1.32 / $3.96 peak, with cache hits at $0.022 / $0.044. Note that legacy names (deepseek-v4-flash, deepseek-v4-flash-vision-exp) are retired aliases routed to V4.1-Flash. Search and Fetch APIs cost $0.75/1K requests, OCR $0.225/1K pages, and TTS/ASR carry a 50% promo.</p>
 </section>
 <section class="reveal">
-<h2>What stands out — and what to watch for</h2>
-<p>The chat costs nothing and the API is among the cheapest from a major lab; open weights mean you can self-host; and the free chat includes the same flagship models as the API.</p>
-<p>Peak-hour API rates are double off-peak rates, so timing matters; there is no paid chat tier, so heavy chat users cannot pay for higher limits; and API prices have changed more than once in 2026, so check the pricing page before building on it.</p>
+<h2>Honest pros and cons</h2>
+<h3>Pros</h3>
+<ul>
+<li>Extremely competitive cache-hit pricing ($0.003/1M off-peak on Flash) and 50% off-peak UTC discount.</li><li>Supports both OpenAI and Anthropic SDK formats natively for fast drop-in integration.</li><li>1M context window, 384K max output, and high concurrency (2,500 Flash / 500 Pro).</li><li>Includes Search, Fetch, OCR, TTS, and ASR APIs under one prepaid balance.</li>
+</ul>
+<h3>Cons</h3>
+<ul>
+<li>Peak pricing doubles between 01:00–04:00 and 06:00–10:00 UTC on weekdays (excluding Chinese holidays).</li><li>Vision input is supported only on deepseek-flash, not on deepseek-v4-pro.</li><li>FIM (Fill-in-the-Middle) completion beta works in non-thinking mode only.</li><li>Official docs note prices may vary and recommend topping up based on actual usage.</li>
+</ul>
 </section>
 <section class="reveal">
 <h2>Frequently asked questions</h2>
-<h3>Is DeepSeek really free?</h3>
-<p>The chat app is free, with no paid tier. Only the developer API costs money, billed per token.</p>
-<h3>What is DeepSeek's thinking mode?</h3>
-<p>A mode that shows the model's step-by-step reasoning before its answer, useful for maths, coding and logic problems.</p>
-<h3>Can I use DeepSeek in my own app?</h3>
-<p>Yes. Through the DeepSeek API, billed per token, or by self-hosting its open-weight models.</p>
-<h3>How much does the DeepSeek API cost?</h3>
-<p>From $0.15 per million input tokens off-peak for V4.1 Flash. Peak hours cost double, and cached input is far cheaper.</p>
+<h3>How much does DeepSeek API cost per million tokens?</h3><p>Verified on api-docs.deepseek.com/quick_start/pricing on 29 December 2026, deepseek-flash costs $0.15 input and $0.60 output per 1M tokens off-peak ($0.30/$1.20 peak). deepseek-v4-pro costs $0.66 input and $1.98 output off-peak ($1.32/$3.96 peak). Cache hits drop as low as $0.003 per 1M tokens.</p><h3>When do DeepSeek peak and off-peak API rates apply?</h3><p>Per DeepSeek&#x27;s official docs checked on 29 December 2026, peak hours run 01:00–04:00 UTC and 06:00–10:00 UTC Monday through Friday, excluding Chinese public holidays. All other hours—including full weekends and Chinese public holidays—automatically bill at off-peak rates (50% lower than peak).</p><h3>What happened to deepseek-v4-flash model names?</h3><p>DeepSeek&#x27;s official pricing docs (checked 29 December 2026) state that deepseek-v4-flash and deepseek-v4-flash-vision-exp have been retired. Requests using those legacy model names are still accepted without changing your calling method, routed to DeepSeek-V4.1-Flash-1214, and billed at standard deepseek-flash token rates.</p><h3>Does deepseek-v4-pro support Vision inputs?</h3><p>No. According to the model comparison table on api-docs.deepseek.com/quick_start/pricing (verified 29 December 2026), Vision is supported on deepseek-flash (DeepSeek-V4.1-Flash-1214) only—not on deepseek-v4-pro. Both models share a 1M token context window, 384K max output, tool calls, JSON output, and OpenAI/Anthropic API compatibility.</p><h3>How are DeepSeek Search, OCR, TTS, and ASR billed?</h3><p>On 29 December 2026, DeepSeek lists Search API and Fetch API at $0.75 per 1,000 successful requests, File parsing/OCR at $0.225 per 1,000 pages, TTS at $0.225 promo ($0.45 list) per 10,000 characters, and ASR at $0.058 promo ($0.116 list) per hour of audio.</p>
 </section>
-
 <section class="reveal">
-<h2>Related tools</h2>
-<div class="grid"><article class="card"><span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5L5.8 16.8M12 7.5l6.2 9.3M7.5 19h9"/></g></svg></span><h3><a href="/tools/ai21.html">AI21 Labs</a></h3><p>Language models and tools for content generation and reasoning tasks.</p><p><a href="/tools/ai21.html">View listing →</a></p></article><article class="card"><span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5L5.8 16.8M12 7.5l6.2 9.3M7.5 19h9"/></g></svg></span><h3><a href="/tools/cohere.html">Cohere</a></h3><p>Enterprise language models for chat, search, and retrieval tasks.</p><p><a href="/tools/cohere.html">View listing →</a></p></article><article class="card"><span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5L5.8 16.8M12 7.5l6.2 9.3M7.5 19h9"/></g></svg></span><h3><a href="/tools/gpt-neox.html">EleutherAI GPT-NeoX</a></h3><p>Open-source GPT-NeoX language model family.</p><p><a href="/tools/gpt-neox.html">View listing →</a></p></article><article class="card"><span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5L5.8 16.8M12 7.5l6.2 9.3M7.5 19h9"/></g></svg></span><h3><a href="/tools/llama-3.html">Llama 3</a></h3><p>Open large language model series for chat and reasoning tasks.</p><p><a href="/tools/llama-3.html">View listing →</a></p></article><article class="card"><span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5L5.8 16.8M12 7.5l6.2 9.3M7.5 19h9"/></g></svg></span><h3><a href="/tools/mistral-ai.html">Mistral AI</a></h3><p>Open and efficient language models for chat and coding.</p><p><a href="/tools/mistral-ai.html">View listing →</a></p></article><article class="card"><span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5L5.8 16.8M12 7.5l6.2 9.3M7.5 19h9"/></g></svg></span><h3><a href="/tools/upstage-solar.html">Upstage Solar LLM</a></h3><p>Enterprise-grade Korean/English LLMs and APIs.</p><p><a href="/tools/upstage-solar.html">View listing →</a></p></article></div>
+<h2>Category, alternatives &amp; guides</h2>
+<p><strong>Category:</strong> <a href="/tools/category/llm.html">LLM</a><br />
+<strong>Alternatives in directory:</strong> <a href="/tools/chatgpt.html">ChatGPT</a> &middot; <a href="/tools/claude.html">Claude</a> &middot; <a href="/tools/mistral-ai.html">Mistral AI</a><br />
+<strong>Related guides:</strong> <a href="/alternatives/chatgpt-alternatives.html">ChatGPT Alternatives</a> &middot; <a href="/alternatives/claude-alternatives.html">Claude Alternatives</a> &middot; <a href="/best/free-ai-tools.html">Best Free AI Tools</a><br />
+<strong>Pricing dataset:</strong> <a href="/reports/ai-tool-pricing-log/">AI Tool Pricing Log &rarr;</a></p>
 </section>
 </main>
 <footer class="site-footer">
