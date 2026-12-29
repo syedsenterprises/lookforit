@@ -1,7 +1,7 @@
 const {
   saveSubmission, kvConfig, sessionUser, securityGuard, isBotHoneypot,
   safeUrl, pushNotification, json, readJson
-} = require("./_lib");
+} = require("../_lib");
 
 module.exports = async (req, res) => {
   const guard = await securityGuard(req, res, { rateKey: "submit-ip", max: 12, windowSec: 3600 });

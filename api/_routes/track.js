@@ -2,7 +2,7 @@ const crypto = require("crypto");
 const {
   kv, kvConfig, securityGuard, isBotUserAgent, todayUtc,
   statKey, json, readJson
-} = require("./_lib");
+} = require("../_lib");
 
 const VALID_METRICS = { view: true, click: true, badge: true };
 

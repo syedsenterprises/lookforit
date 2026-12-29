@@ -1,7 +1,7 @@
 const {
   kv, kvConfig, sessionUser, listSubmissions, securityGuard,
   rateLimit, hasDisallowedMedia, safeParseJson, todayUtc, statKey, json, readJson
-} = require("./_lib");
+} = require("../_lib");
 
 module.exports = async (req, res) => {
   const guard = await securityGuard(req, res, { rateKey: "product-ip", max: 90, windowSec: 60 });

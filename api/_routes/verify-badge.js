@@ -1,4 +1,4 @@
-const { safeFetchText, safeUrl, securityGuard, json, readJson } = require("./_lib");
+const { safeFetchText, safeUrl, securityGuard, json, readJson } = require("../_lib");
 
 module.exports = async (req, res) => {
   const guard = await securityGuard(req, res, { rateKey: "badge-ip", max: 15, windowSec: 3600 });

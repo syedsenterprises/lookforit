@@ -1,4 +1,4 @@
-const { getSubmission, kvConfig, securityGuard, json } = require("./_lib");
+const { getSubmission, kvConfig, securityGuard, json } = require("../_lib");
 
 module.exports = async (req, res) => {
   const guard = await securityGuard(req, res, { rateKey: "status-ip", max: 30, windowSec: 60, csrf: false });
