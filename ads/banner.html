@@ -8,15 +8,52 @@
 </head>
 <body>
 <script>
-var units = {
-  '728': ['ba6760bfec1a35d4a7efb0aee8fe8a56', 728, 90],
-  '468': ['07b1b0b8b63eb31c7b4f7d3d8e1b9f3f', 468, 60],
-  '320': ['52398243f6759a3e1bb1f2b890e3b9bc', 320, 50],
-  '300': ['a5fbc4fd32110119098c960a8aac8eba', 300, 250]
-};
-var u = units[new URLSearchParams(location.search).get('s')] || units['300'];
-document.write('<scr' + 'ipt>atOptions = {\'key\' : \'' + u[0] + '\', \'format\' : \'iframe\', \'height\' : ' + u[2] + ', \'width\' : ' + u[1] + ', \'params\' : {}};</scr' + 'ipt>');
-document.write('<scr' + 'ipt data-cfasync="false" src="https://bauval.org/22/' + u[0] + '"></scr' + 'ipt>');
+(function () {
+  var params = new URLSearchParams(location.search);
+  var slot = params.get('slot') || 'bottom';
+  var units = {
+    '728': ['ba6760bfec1a35d4a7efb0aee8fe8a56', 728, 90],
+    '468': ['07b1b0b8b63eb31c7b4f7d3d8e1b9f3f', 468, 60],
+    '320': ['52398243f6759a3e1bb1f2b890e3b9bc', 320, 50],
+    '300': ['a5fbc4fd32110119098c960a8aac8eba', 300, 250]
+  };
+  var u = units[params.get('s')] || units['300'];
+
+  function notify(filled, h) {
+    try {
+      window.parent.postMessage({ type: 'lf-ad-status', slot: slot, filled: !!filled, height: h || 0 }, '*');
+    } catch (e) {}
+  }
+
+  function checkFilled() {
+    var nodes = document.body.querySelectorAll('iframe, img, ins, object, embed, a');
+    var maxH = 0;
+    for (var i = 0; i < nodes.length; i++) {
+      var rect = nodes[i].getBoundingClientRect();
+      if (rect.width >= 100 && rect.height >= 25) {
+        maxH = Math.max(maxH, Math.ceil(rect.height));
+      }
+    }
+    if (maxH > 0) notify(true, maxH);
+    return maxH > 0;
+  }
+
+  window.addEventListener('load', function () {
+    if (!checkFilled()) {
+      var attempts = 0;
+      var timer = setInterval(function () {
+        attempts++;
+        if (checkFilled() || attempts >= 10) {
+          clearInterval(timer);
+          if (attempts >= 10 && !checkFilled()) notify(false, 0);
+        }
+      }, 500);
+    }
+  });
+
+  document.write('<scr' + 'ipt>atOptions = {\'key\' : \'' + u[0] + '\', \'format\' : \'iframe\', \'height\' : ' + u[2] + ', \'width\' : ' + u[1] + ', \'params\' : {}};</scr' + 'ipt>');
+  document.write('<scr' + 'ipt data-cfasync="false" src="https://bauval.org/22/' + u[0] + '"></scr' + 'ipt>');
+})();
 </script>
 </body>
 </html>

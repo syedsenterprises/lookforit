@@ -1,4 +1,413 @@
-(function(){"use strict";var s=document.getElementById("theme-toggle");if(s){var d=function(){var t=document.documentElement.getAttribute("data-theme")==="dark";s.textContent=t?"\u2600":"\u263E",s.setAttribute("aria-label",t?"Switch to light mode":"Switch to dark mode")};d(),s.addEventListener("click",function(){var t=document.documentElement.getAttribute("data-theme")==="dark";if(t){document.documentElement.removeAttribute("data-theme");try{localStorage.removeItem("lookforit-theme")}catch{}}else{document.documentElement.setAttribute("data-theme","dark");try{localStorage.setItem("lookforit-theme","dark")}catch{}}d()})}var g=document.getElementById("nav-toggle"),y=document.querySelector(".site-nav");g&&y&&g.addEventListener("click",function(){var t=y.classList.toggle("open");g.setAttribute("aria-expanded",t?"true":"false")});var w=document.querySelectorAll(".reveal");if("IntersectionObserver"in window){var A=new IntersectionObserver(function(t){t.forEach(function(o){o.isIntersecting&&(o.target.classList.add("visible"),A.unobserve(o.target))})},{threshold:.12});w.forEach(function(t){A.observe(t)})}else w.forEach(function(t){t.classList.add("visible")});var k=document.getElementById("to-top");k&&(window.addEventListener("scroll",function(){k.style.display=window.scrollY>600?"block":"none"}),k.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})}));var f=document.getElementById("copy-link-btn");f&&f.addEventListener("click",function(){var t=function(){f.textContent="Link copied \u2713"};navigator.clipboard&&navigator.clipboard.writeText&&navigator.clipboard.writeText(window.location.href).then(t).catch(function(){})});var v="syedsinterprises@gmail.com";function l(t,o){var e=t.querySelector('[name="'+o+'"]');return e?e.value.trim():""}function I(t,o){window.location.href="mailto:"+v+"?subject="+encodeURIComponent(t)+"&body="+encodeURIComponent(o.join(`
-`))}var x={suggestion:"Suggest a Tool or Website",correction:"Report an Error",partnership:"Partnership / Collaboration",other:"Other"},P={standard:"Standard Listing - $49",featured:"Featured Listing - $129",sponsored:"Sponsored Campaign - Custom"},r=document.getElementById("contact-form");r&&(r.setAttribute("action","mailto:"+v),r.addEventListener("submit",function(t){t.preventDefault();var o=l(r,"name"),e=l(r,"email"),a=l(r,"subject"),n=l(r,"message");!o||!e||!n||I("Lookforit contact: "+(x[a]||"General enquiry"),["Name: "+o,"Email: "+e,"Subject: "+(x[a]||a||"-"),"",n])}));var i=document.getElementById("listing-form");i&&(i.setAttribute("action","mailto:"+v),i.addEventListener("submit",function(t){t.preventDefault();var o=l(i,"tool_name"),e=l(i,"tool_url"),a=l(i,"founder_name"),n=l(i,"email"),c=l(i,"listing_plan"),p=l(i,"category"),m=l(i,"description");!o||!e||!a||!n||!c||!m||I("New tool listing request: "+o,["Tool name: "+o,"Official website: "+e,"Your name: "+a,"Contact email: "+n,"Listing plan: "+(P[c]||c),"Suggested category: "+(p||"-"),"",m])})),(function(){for(var o=document.querySelectorAll("a.js-email"),e=0;e<o.length;e++){var a=o[e],n=(a.getAttribute("data-email-user")||"syedsinterprises")+"@"+(a.getAttribute("data-email-domain")||"gmail.com"),c=a.getAttribute("data-email-subject");a.setAttribute("href","mailto:"+n+(c?"?subject="+encodeURIComponent(c):"")),a.textContent=n}for(var p=document.querySelectorAll(".js-email-text"),m=0;m<p.length;m++){var b=p[m];b.textContent=(b.getAttribute("data-email-user")||"syedsinterprises")+"@"+(b.getAttribute("data-email-domain")||"gmail.com")}})();var C=document.getElementById("hero-search"),L=document.getElementById("hero-search-note");C&&C.addEventListener("submit",function(t){t.preventDefault();var o=(document.getElementById("hero-search-input")||{}).value||"";o=o.trim(),L&&(L.textContent=o?'No tools match "'+o+'" yet \u2014 the directory is rebuilding from zero. Submit a tool and it will appear here after editorial review.':"Type a tool name or category to search the directory."),o&&(window.location.href="/tools/?query="+encodeURIComponent(o))});var j=[{n:"Home",u:"/",k:"home lookforit directory"},{n:"AI Tools",u:"/tools/",k:"ai tools directory listings"},{n:"Free Tools",u:"/free-tools/",k:"free tools browser utilities"},{n:"Articles",u:"/articles/",k:"articles guides"},{n:"Earn Online",u:"/earn-online.html",k:"earn online freelancing guides"},{n:"Submit Tool",u:"/listing-requests/",k:"submit tool listing request"},{n:"FAQ",u:"/faq.html",k:"faq questions help"},{n:"Contact",u:"/contact.html",k:"contact email"},{n:"About",u:"/about.html",k:"about lookforit"},{n:"AI Cost Calculator",u:"/free-tools/ai-cost-calculator.html",k:"ai cost calculator tokens price api"},{n:"Prompt Builder",u:"/free-tools/prompt-builder.html",k:"prompt builder ai prompt writing"},{n:"Word Counter & Readability",u:"/free-tools/word-counter.html",k:"word counter readability flesch words characters"},{n:"JSON Formatter & Validator",u:"/free-tools/json-formatter.html",k:"json formatter validator minify"},{n:"Password Generator",u:"/free-tools/password-generator.html",k:"password generator random strong"},{n:"Color Palette & Gradient",u:"/free-tools/color-palette.html",k:"color palette gradient hex css"},{n:"Meta Tag Generator",u:"/free-tools/meta-tag-generator.html",k:"meta tags seo open graph"},{n:"Text Toolkit",u:"/free-tools/text-toolkit.html",k:"text case convert sort lines duplicates"},{n:"Unit Converter",u:"/free-tools/unit-converter.html",k:"unit converter length weight temperature data"},{n:"Markdown Preview",u:"/free-tools/markdown-preview.html",k:"markdown preview renderer"},{n:"Focus Timer",u:"/free-tools/focus-timer.html",k:"focus timer pomodoro productivity"},{n:"Base64 Encoder & Decoder",u:"/free-tools/base64-encoder.html",k:"base64 encode decode"},{n:"UUID Generator",u:"/free-tools/uuid-generator.html",k:"uuid generator random id"},{n:"Regex Tester",u:"/free-tools/regex-tester.html",k:"regex tester regular expression match"},{n:"Color Contrast Checker",u:"/free-tools/contrast-checker.html",k:"contrast checker wcag accessibility color ratio"},{n:"Lorem Ipsum Generator",u:"/free-tools/lorem-ipsum.html",k:"lorem ipsum placeholder text"},{n:"CSV to JSON Converter",u:"/free-tools/csv-to-json.html",k:"csv json converter"},{n:"Text Diff",u:"/free-tools/text-diff.html",k:"text diff compare lines"},{n:"Stopwatch & Countdown",u:"/free-tools/stopwatch.html",k:"stopwatch countdown timer"},{n:"Random Picker",u:"/free-tools/random-picker.html",k:"random picker winner number"},{n:"AI21 Labs",u:"/tools/ai21.html",k:"ai21 labs llm ai tools ai tool"},{n:"Airtable AI",u:"/tools/airtable-ai.html",k:"airtable ai productivity ai tools ai tool"},{n:"Anthropic API",u:"/tools/anthropic-api.html",k:"anthropic api platform ai tools ai tool"},{n:"Anyscale",u:"/tools/anyscale.html",k:"anyscale infrastructure ai tools ai tool"},{n:"AWS Bedrock",u:"/tools/aws-bedrock.html",k:"aws bedrock platform ai tools ai tool"},{n:"Azure OpenAI Service",u:"/tools/azure-openai.html",k:"azure openai service platform ai tools ai tool"},{n:"Black Forest Labs",u:"/tools/black-forest-labs.html",k:"black forest labs image generation ai tools ai tool"},{n:"Blackbox AI",u:"/tools/blackbox-ai.html",k:"blackbox ai developer tools ai tools ai tool"},{n:"Bolt.new",u:"/tools/bolt-new.html",k:"bolt.new developer tools ai tools ai tool"},{n:"Canva AI",u:"/tools/canva-ai.html",k:"canva ai design ai tools ai tool"},{n:"CapCut AI",u:"/tools/capcut-ai.html",k:"capcut ai video ai tools ai tool"},{n:"Cerebras",u:"/tools/cerebras.html",k:"cerebras infrastructure ai tools ai tool"},{n:"Character.AI",u:"/tools/character-ai.html",k:"character.ai ai chatbot ai tools ai tool"},{n:"ChatGPT",u:"/tools/chatgpt.html",k:"chatgpt ai chatbot ai tools ai tool"},{n:"Chroma",u:"/tools/chroma.html",k:"chroma databases ai tools ai tool"},{n:"Claude",u:"/tools/claude.html",k:"claude ai assistant ai tools ai tool"},{n:"Cleanup.pictures",u:"/tools/cleanup-pictures.html",k:"cleanup.pictures image editing ai tools ai tool"},{n:"ClickUp AI",u:"/tools/clickup-ai.html",k:"clickup ai productivity ai tools ai tool"},{n:"Coda AI",u:"/tools/coda-ai.html",k:"coda ai productivity ai tools ai tool"},{n:"Codeium",u:"/tools/codeium.html",k:"codeium developer tools ai tools ai tool"},{n:"Cohere",u:"/tools/cohere.html",k:"cohere llm ai tools ai tool"},{n:"Comet ML",u:"/tools/comet-ml.html",k:"comet ml mlops ai tools ai tool"},{n:"Copy.ai",u:"/tools/copy-ai.html",k:"copy.ai content ai tools ai tool"},{n:"Cursor",u:"/tools/cursor.html",k:"cursor developer tools ai tools ai tool"},{n:"DALL-E",u:"/tools/dall-e.html",k:"dall-e image generation ai tools ai tool"},{n:"DeepL",u:"/tools/deepl.html",k:"deepl content ai tools ai tool"},{n:"DeepSeek",u:"/tools/deepseek.html",k:"deepseek llm ai tools ai tool"},{n:"Descript",u:"/tools/descript.html",k:"descript audio/video ai tools ai tool"},{n:"EleutherAI GPT-NeoX",u:"/tools/gpt-neox.html",k:"eleutherai gpt-neox llm ai tools ai tool"},{n:"ElevenLabs",u:"/tools/elevenlabs.html",k:"elevenlabs voice ai tools ai tool"},{n:"Eval Harness (HELM)",u:"/tools/helm.html",k:"eval harness (helm) evaluation ai tools ai tool"},{n:"Figma AI",u:"/tools/figma-ai.html",k:"figma ai design ai tools ai tool"},{n:"Fireflies.ai",u:"/tools/fireflies-ai.html",k:"fireflies.ai productivity ai tools ai tool"},{n:"Framer AI",u:"/tools/framer-ai.html",k:"framer ai design ai tools ai tool"},{n:"Gamma",u:"/tools/gamma.html",k:"gamma productivity ai tools ai tool"},{n:"Genspark",u:"/tools/genspark.html",k:"genspark platform ai tools ai tool"},{n:"GitHub Copilot",u:"/tools/github-copilot.html",k:"github copilot developer tools ai tools ai tool"},{n:"Google Gemini",u:"/tools/google-gemini.html",k:"google gemini ai assistant ai tools ai tool"},{n:"Grammarly",u:"/tools/grammarly.html",k:"grammarly content ai tools ai tool"},{n:"Grok",u:"/tools/grok.html",k:"grok ai chatbot ai tools ai tool"},{n:"HeyGen",u:"/tools/heygen.html",k:"heygen video ai tools ai tool"},{n:"Hugging Face",u:"/tools/hugging-face.html",k:"hugging face platform ai tools ai tool"},{n:"Humanloop",u:"/tools/humanloop.html",k:"humanloop mlops ai tools ai tool"},{n:"Ideogram",u:"/tools/ideogram.html",k:"ideogram image generation ai tools ai tool"},{n:"InnerCanvas",u:"/tools/innercanvas.html",k:"innercanvas productivity ai tools ai tool"},{n:"InVideo AI",u:"/tools/invideo-ai.html",k:"invideo ai video ai tools ai tool"},{n:"Jasper",u:"/tools/jasper.html",k:"jasper content ai tools ai tool"},{n:"Kimi",u:"/tools/kimi.html",k:"kimi ai chatbot ai tools ai tool"},{n:"Kling",u:"/tools/kling.html",k:"kling video ai tools ai tool"},{n:"Krisp",u:"/tools/krisp.html",k:"krisp voice ai tools ai tool"},{n:"Label Studio",u:"/tools/label-studio.html",k:"label studio data labeling ai tools ai tool"},{n:"LangChain",u:"/tools/langchain.html",k:"langchain developer tools ai tools ai tool"},{n:"LangSmith",u:"/tools/langsmith.html",k:"langsmith mlops ai tools ai tool"},{n:"Leonardo AI",u:"/tools/leonardo-ai.html",k:"leonardo ai image generation ai tools ai tool"},{n:"Llama 3",u:"/tools/llama-3.html",k:"llama 3 llm ai tools ai tool"},{n:"LMSYS Chatbot Arena",u:"/tools/lmsys-arena.html",k:"lmsys chatbot arena evaluation ai tools ai tool"},{n:"Lovable",u:"/tools/lovable.html",k:"lovable developer tools ai tools ai tool"},{n:"Luma",u:"/tools/luma.html",k:"luma video ai tools ai tool"},{n:"Make.com",u:"/tools/make-com.html",k:"make.com automation ai tools ai tool"},{n:"Manus",u:"/tools/manus.html",k:"manus ai assistant ai tools ai tool"},{n:"Mem AI",u:"/tools/mem-ai.html",k:"mem ai productivity ai tools ai tool"},{n:"Midjourney",u:"/tools/midjourney.html",k:"midjourney image generation ai tools ai tool"},{n:"Milvus",u:"/tools/milvus.html",k:"milvus databases ai tools ai tool"},{n:"Mistral AI",u:"/tools/mistral-ai.html",k:"mistral ai llm ai tools ai tool"},{n:"Modal",u:"/tools/modal.html",k:"modal infrastructure ai tools ai tool"},{n:"Murf AI",u:"/tools/murf-ai.html",k:"murf ai voice ai tools ai tool"},{n:"n8n",u:"/tools/n8n.html",k:"n8n automation ai tools ai tool"},{n:"Napkin AI",u:"/tools/napkin-ai.html",k:"napkin ai design ai tools ai tool"},{n:"Neptune.ai",u:"/tools/neptune-ai.html",k:"neptune.ai mlops ai tools ai tool"},{n:"Notion AI",u:"/tools/notion-ai.html",k:"notion ai productivity ai tools ai tool"},{n:"OctoAI",u:"/tools/octoai.html",k:"octoai platform ai tools ai tool"},{n:"OpenAI API",u:"/tools/openai-api.html",k:"openai api platform ai tools ai tool"},{n:"Otter.ai",u:"/tools/otter-ai.html",k:"otter.ai productivity ai tools ai tool"},{n:"Perplexity",u:"/tools/perplexity.html",k:"perplexity ai search ai tools ai tool"},{n:"Phind",u:"/tools/phind.html",k:"phind ai search ai tools ai tool"},{n:"Pika Labs",u:"/tools/pika-labs.html",k:"pika labs video ai tools ai tool"},{n:"Pinecone",u:"/tools/pinecone.html",k:"pinecone databases ai tools ai tool"},{n:"Poe",u:"/tools/poe.html",k:"poe ai chatbot ai tools ai tool"},{n:"PromptLayer",u:"/tools/promptlayer.html",k:"promptlayer mlops ai tools ai tool"},{n:"Qdrant",u:"/tools/qdrant.html",k:"qdrant databases ai tools ai tool"},{n:"QuillBot",u:"/tools/quillbot.html",k:"quillbot content ai tools ai tool"},{n:"Qwen",u:"/tools/qwen.html",k:"qwen ai chatbot ai tools ai tool"},{n:"Raycast",u:"/tools/raycast.html",k:"raycast productivity ai tools ai tool"},{n:"Remove.bg",u:"/tools/remove-bg.html",k:"remove.bg image editing ai tools ai tool"},{n:"Replicate",u:"/tools/replicate.html",k:"replicate platform ai tools ai tool"},{n:"Replit Ghostwriter",u:"/tools/replit-ghostwriter.html",k:"replit ghostwriter developer tools ai tools ai tool"},{n:"Rewind AI",u:"/tools/rewind-ai.html",k:"rewind ai productivity ai tools ai tool"},{n:"RunPod",u:"/tools/runpod.html",k:"runpod infrastructure ai tools ai tool"},{n:"Runway",u:"/tools/runway.html",k:"runway video ai tools ai tool"},{n:"Scale AI",u:"/tools/scale-ai.html",k:"scale ai data labeling ai tools ai tool"},{n:"SlidesAI",u:"/tools/slidesai.html",k:"slidesai productivity ai tools ai tool"},{n:"Snorkel",u:"/tools/snorkel.html",k:"snorkel data labeling ai tools ai tool"},{n:"Speechify",u:"/tools/speechify.html",k:"speechify voice ai tools ai tool"},{n:"Stable Diffusion",u:"/tools/stable-diffusion.html",k:"stable diffusion image generation ai tools ai tool"},{n:"Suno",u:"/tools/suno.html",k:"suno audio/video ai tools ai tool"},{n:"Supabase Vector",u:"/tools/supabase-vector.html",k:"supabase vector databases ai tools ai tool"},{n:"Synthesia",u:"/tools/synthesia.html",k:"synthesia video ai tools ai tool"},{n:"Tabnine",u:"/tools/tabnine.html",k:"tabnine developer tools ai tools ai tool"},{n:"Together AI",u:"/tools/together-ai.html",k:"together ai platform ai tools ai tool"},{n:"Udio",u:"/tools/udio.html",k:"udio audio/video ai tools ai tool"},{n:"Upstage Solar LLM",u:"/tools/upstage-solar.html",k:"upstage solar llm llm ai tools ai tool"},{n:"v0",u:"/tools/v0.html",k:"v0 developer tools ai tools ai tool"},{n:"VEED AI",u:"/tools/veed-ai.html",k:"veed ai video ai tools ai tool"},{n:"Vertex AI",u:"/tools/vertex-ai.html",k:"vertex ai platform ai tools ai tool"},{n:"Weaviate",u:"/tools/weaviate.html",k:"weaviate databases ai tools ai tool"},{n:"Weights & Biases",u:"/tools/weights-and-biases.html",k:"weights & biases mlops ai tools ai tool"},{n:"Windsurf",u:"/tools/windsurf.html",k:"windsurf developer tools ai tools ai tool"},{n:"Wordtune",u:"/tools/wordtune.html",k:"wordtune content ai tools ai tool"},{n:"Writer",u:"/tools/writer.html",k:"writer content ai tools ai tool"},{n:"Writesonic",u:"/tools/writesonic.html",k:"writesonic content ai tools ai tool"},{n:"You.com",u:"/tools/you-com.html",k:"you.com ai search ai tools ai tool"},{n:"Zapier AI",u:"/tools/zapier-ai.html",k:"zapier ai automation ai tools ai tool"},{n:"Zilliz",u:"/tools/zilliz.html",k:"zilliz databases ai tools ai tool"}];function R(t){return t=(t||"").toLowerCase().trim(),t?j.filter(function(o){return(o.n+" "+o.k).toLowerCase().indexOf(t)>-1}):[]}var S=document.getElementById("search-results");if(S){var h=new URLSearchParams(location.search).get("query");if(h){var E=R(h),u=document.getElementById("search-note");u&&(u.hidden=!1),E.length?(u&&(u.textContent='Matches for "'+h+'":'),S.innerHTML=E.map(function(t){return'<div class="search-result"><h3><a href="'+t.u+'">'+t.n+"</a></h3><p>"+t.k+"</p></div>"}).join("")):u&&(u.textContent='No tools match "'+h+'" yet \u2014 try a category name, or try the free built-in tools.')}}var B="G-WKN1GKE1SJ";function G(t){if(!window.__lfGALoaded){window.__lfGALoaded=!0,window.dataLayer=window.dataLayer||[],window.gtag=window.gtag||function(){window.dataLayer.push(arguments)},window.gtag("consent","default",{analytics_storage:t?"granted":"denied",ad_storage:"denied"});var o=document.createElement("script");o.async=!0,o.src="https://www.googletagmanager.com/gtag/js?id="+B,document.head.appendChild(o),window.gtag("js",new Date),window.gtag("config",B)}}function M(){window.gtag&&window.gtag("consent","update",{analytics_storage:"granted"})}function _(){try{return localStorage.getItem("lookforit-consent")}catch{return null}}function T(){if(!(document.querySelector('script[src*="consent.js"]')||window.__lfConsentHandled)){var t=_();if(t==="accepted"){G(!0);return}if(t!=="declined"){var o=document.getElementById("lf-consent");o||(o=document.createElement("div"),o.id="lf-consent",o.setAttribute("role","dialog"),o.setAttribute("aria-label","Cookie consent"),o.style.cssText="display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:620px;margin:0 auto;background:#0b1220;color:#eef2fa;border:1px solid #334155;border-radius:12px;padding:14px 16px;font:14px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.35);flex-direction:column",o.innerHTML=`<p style="margin:0 0 10px">This site uses cookies for ads (Ezoic) and analytics (Google Analytics). Accept to load them, or decline and browse without them. See our <a href="/privacy-policy.html" style="color:#7dd3fc">Privacy Policy</a>.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button id="lf-consent-accept" type="button" style="cursor:pointer;border:0;border-radius:999px;padding:9px 20px;font:600 14px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#0369a1;color:#fff">Accept</button><button id="lf-consent-decline" type="button" style="cursor:pointer;border:1px solid #64748b;border-radius:999px;padding:9px 20px;font:600 14px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:transparent;color:#e2e8f0">Decline</button></div>`,document.body.appendChild(o)),o.style.display="flex";var e=document.getElementById("lf-consent-accept"),a=document.getElementById("lf-consent-decline");e&&e.addEventListener("click",function(){try{localStorage.setItem("lookforit-consent","accepted")}catch{}o.style.display="none",G(!1),M()}),a&&a.addEventListener("click",function(){try{localStorage.setItem("lookforit-consent","declined")}catch{}o.style.display="none"})}}}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",T):T()})(),(function(){var s=document.createElement("script");s.async=!0,s.type="application/javascript",s.src="https://news.google.com/swg/js/v1/swg-basic.js",document.head.appendChild(s),(self.SWG_BASIC=self.SWG_BASIC||[]).push(d=>{d.init({type:"NewsArticle",isPartOfType:["Product"],isPartOfProductId:"CAow7pTIDA:openaccess",clientOptions:{theme:"light",lang:"en-GB"}})})})();
-(function(){try{var p=location.pathname;if(/^\/(admin|dashboard|login|signup|submit|ads)(\/|$)/.test(p))return;var f=document.querySelector(".site-footer");if(!f||document.getElementById("lf-ad"))return;var wide=window.innerWidth>=768;var w=wide?728:300,h=wide?90:250;var box=document.createElement("div");box.id="lf-ad";box.style.cssText="max-width:760px;margin:28px auto 8px;padding:0 12px;text-align:center;overflow:hidden";box.innerHTML='<p style="margin:0 0 6px;font:11px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.55">Advertisement</p>';var fr=document.createElement("iframe");fr.src="/ads/banner.html?s="+w;fr.width=w;fr.height=h;fr.title="Advertisement";fr.setAttribute("scrolling","no");fr.style.cssText="border:0;max-width:100%;overflow:hidden";box.appendChild(fr);f.parentNode.insertBefore(box,f);}catch(e){}})();
-(function(){try{var p=location.pathname;if(/^\/(admin|dashboard|login|signup|submit|ads)(\/|$)/.test(p))return;var hero=document.querySelector(".hero");if(!hero||document.getElementById("lf-ad-top"))return;var wide=window.innerWidth>=768;var w=wide?468:320,h=wide?60:50;var box=document.createElement("div");box.id="lf-ad-top";box.style.cssText="max-width:760px;margin:14px auto 4px;padding:0 12px;text-align:center;overflow:hidden";box.innerHTML='<p style="margin:0 0 6px;font:11px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.55">Advertisement</p>';var fr=document.createElement("iframe");fr.src="/ads/banner.html?s="+w;fr.width=w;fr.height=h;fr.title="Advertisement";fr.setAttribute("scrolling","no");fr.style.cssText="border:0;max-width:100%;overflow:hidden";box.appendChild(fr);hero.parentNode.insertBefore(box,hero);}catch(e){}})();
+(function () {
+  "use strict";
+
+  /* ------------------------------------------------------------------
+     1. High-contrast SVG Dark / Light Mode Toggle
+     ------------------------------------------------------------------ */
+  var MOON_SVG = '<svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  var SUN_SVG = '<svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+
+  var themeBtn = document.getElementById("theme-toggle");
+  function syncThemeBtn() {
+    if (!themeBtn) return;
+    var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    themeBtn.innerHTML = isDark ? SUN_SVG : MOON_SVG;
+    themeBtn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+    themeBtn.setAttribute("aria-pressed", isDark ? "true" : "false");
+  }
+  if (themeBtn) {
+    syncThemeBtn();
+    themeBtn.addEventListener("click", function () {
+      var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      if (isDark) {
+        document.documentElement.removeAttribute("data-theme");
+        try { localStorage.removeItem("lookforit-theme"); } catch (e) {}
+      } else {
+        document.documentElement.setAttribute("data-theme", "dark");
+        try { localStorage.setItem("lookforit-theme", "dark"); } catch (e) {}
+      }
+      syncThemeBtn();
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     2. Mobile Slide-Over Drawer (never expands sticky header!)
+     ------------------------------------------------------------------ */
+  var navToggle = document.getElementById("nav-toggle");
+  var drawer = document.getElementById("nav-drawer");
+  var backdrop = document.getElementById("nav-drawer-backdrop");
+  var drawerClose = document.getElementById("nav-drawer-close");
+
+  function setDrawer(open) {
+    if (!drawer || !backdrop) return;
+    drawer.classList.toggle("open", open);
+    backdrop.classList.toggle("open", open);
+    drawer.setAttribute("aria-hidden", open ? "false" : "true");
+    if (navToggle) navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    document.body.style.overflow = open ? "hidden" : "";
+  }
+  if (navToggle) navToggle.addEventListener("click", function () { setDrawer(true); });
+  if (drawerClose) drawerClose.addEventListener("click", function () { setDrawer(false); });
+  if (backdrop) backdrop.addEventListener("click", function () { setDrawer(false); });
+
+  /* ------------------------------------------------------------------
+     3. Reveal Animations & Back-to-Top
+     ------------------------------------------------------------------ */
+  var reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add("visible"); });
+  }
+
+  var toTop = document.getElementById("to-top");
+  if (toTop) {
+    window.addEventListener("scroll", function () {
+      toTop.style.display = window.scrollY > 560 ? "inline-flex" : "none";
+      toTop.style.alignItems = "center";
+      toTop.style.justifyContent = "center";
+    }, { passive: true });
+    toTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     4. Copy link button (tool detail pages)
+     ------------------------------------------------------------------ */
+  var copyBtn = document.getElementById("copy-link-btn");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", function () {
+      var done = function () { copyBtn.textContent = "Link copied \u2713"; };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(window.location.href).then(done).catch(function () {});
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     5. Email Helpers & Unified Pricing Contact/Legacy Form Handlers
+     ------------------------------------------------------------------ */
+  var CONTACT_EMAIL = "syedsinterprises@gmail.com";
+  function val(form, name) {
+    var el = form.querySelector('[name="' + name + '"]');
+    return el ? el.value.trim() : "";
+  }
+  function openMail(subject, lines) {
+    window.location.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
+  }
+  var SUBJECTS = {
+    suggestion: "Suggest a Tool or Website",
+    correction: "Report an Error",
+    partnership: "Partnership / Collaboration",
+    other: "Other"
+  };
+  var PLANS = {
+    badge: "Badge Launch — $0 (Monday queue)",
+    nobadge: "Standard Listing — $19 one-time",
+    fast: "Skip the Queue — +$29 add-on",
+    featured: "Featured Slot — $49/month (Sponsored)",
+    verified: "Verified Listing — $9/month"
+  };
+
+  var contactForm = document.getElementById("contact-form");
+  if (contactForm) {
+    contactForm.setAttribute("action", "mailto:" + CONTACT_EMAIL);
+    contactForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = val(contactForm, "name"), email = val(contactForm, "email"), subj = val(contactForm, "subject"), msg = val(contactForm, "message");
+      if (!name || !email || !msg) return;
+      openMail("LookForIt contact: " + (SUBJECTS[subj] || "General enquiry"), ["Name: " + name, "Email: " + email, "Subject: " + (SUBJECTS[subj] || subj || "-"), "", msg]);
+    });
+  }
+
+  var listingForm = document.getElementById("listing-form");
+  if (listingForm) {
+    listingForm.setAttribute("action", "mailto:" + CONTACT_EMAIL);
+    listingForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var tn = val(listingForm, "tool_name"), tu = val(listingForm, "tool_url"), fn = val(listingForm, "founder_name"), em = val(listingForm, "email"), pl = val(listingForm, "listing_plan"), cat = val(listingForm, "category"), desc = val(listingForm, "description");
+      if (!tn || !tu || !fn || !em || !pl || !desc) return;
+      openMail("New tool listing request: " + tn, ["Tool name: " + tn, "Official website: " + tu, "Your name: " + fn, "Contact email: " + em, "Listing plan: " + (PLANS[pl] || pl), "Suggested category: " + (cat || "-"), "", desc]);
+    });
+  }
+
+  var mailLinks = document.querySelectorAll("a.js-email");
+  for (var i = 0; i < mailLinks.length; i++) {
+    var a = mailLinks[i];
+    var addr = (a.getAttribute("data-email-user") || "syedsinterprises") + "@" + (a.getAttribute("data-email-domain") || "gmail.com");
+    var s = a.getAttribute("data-email-subject");
+    a.setAttribute("href", "mailto:" + addr + (s ? "?subject=" + encodeURIComponent(s) : ""));
+    a.textContent = addr;
+  }
+  var mailSpans = document.querySelectorAll(".js-email-text");
+  for (var j = 0; j < mailSpans.length; j++) {
+    var sp = mailSpans[j];
+    sp.textContent = (sp.getAttribute("data-email-user") || "syedsinterprises") + "@" + (sp.getAttribute("data-email-domain") || "gmail.com");
+  }
+
+  /* ------------------------------------------------------------------
+     6. Global Hero Search Redirect (uses real /search.html?q= results!)
+     ------------------------------------------------------------------ */
+  var heroSearch = document.getElementById("hero-search");
+  if (heroSearch && !heroSearch.hasAttribute("data-feed-bound")) {
+    heroSearch.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var q = ((document.getElementById("hero-search-input") || {}).value || "").trim();
+      window.location.href = q ? "/search.html?q=" + encodeURIComponent(q) : "/tools/";
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     7. Instant ⌘K Command Palette Search (reads live /search-index.json)
+     ------------------------------------------------------------------ */
+  var indexCache = null;
+  var indexLoading = false;
+  var modalEl = null;
+
+  function loadIndex(cb) {
+    if (indexCache) { cb(indexCache); return; }
+    if (indexLoading) return;
+    indexLoading = true;
+    fetch("/search-index.json")
+      .then(function (r) { return r.json(); })
+      .then(function (data) { indexCache = Array.isArray(data) ? data : []; indexLoading = false; cb(indexCache); })
+      .catch(function () { indexCache = []; indexLoading = false; cb([]); });
+  }
+
+  function esc(str) {
+    return String(str || "").replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  var FREE_UTILS = [
+    { title: "AI Cost Calculator", url: "/free-tools/ai-cost-calculator.html", cat: "Free Tool" },
+    { title: "Prompt Builder", url: "/free-tools/prompt-builder.html", cat: "Free Tool" },
+    { title: "Word Counter & Readability", url: "/free-tools/word-counter.html", cat: "Free Tool" },
+    { title: "JSON Formatter & Validator", url: "/free-tools/json-formatter.html", cat: "Free Tool" },
+    { title: "Password Generator", url: "/free-tools/password-generator.html", cat: "Free Tool" },
+    { title: "Meta Tag Generator", url: "/free-tools/meta-tag-generator.html", cat: "Free Tool" },
+    { title: "Color Contrast Checker", url: "/free-tools/contrast-checker.html", cat: "Free Tool" },
+    { title: "CSV to JSON Converter", url: "/free-tools/csv-to-json.html", cat: "Free Tool" },
+    { title: "Regex Tester", url: "/free-tools/regex-tester.html", cat: "Free Tool" },
+    { title: "Text Diff", url: "/free-tools/text-diff.html", cat: "Free Tool" },
+    { title: "UUID Generator", url: "/free-tools/uuid-generator.html", cat: "Free Tool" },
+    { title: "Base64 Encoder & Decoder", url: "/free-tools/base64-encoder.html", cat: "Free Tool" }
+  ];
+
+  function renderPalette(q) {
+    var box = document.getElementById("lfi-palette-results");
+    if (!box) return;
+    var needle = (q || "").trim().toLowerCase();
+    var data = indexCache || [];
+    var tools = [], articles = [], utils = [];
+
+    for (var i = 0; i < data.length; i++) {
+      var item = data[i];
+      var hay = ((item.title || "") + " " + (item.category || "") + " " + (item.description || "") + " " + (item.keywords || []).join(" ")).toLowerCase();
+      if (needle && hay.indexOf(needle) === -1) continue;
+      if (item.type === "tool" && tools.length < 6) tools.push(item);
+      if (item.type === "article" && articles.length < 4) articles.push(item);
+    }
+    for (var k = 0; k < FREE_UTILS.length && utils.length < 4; k++) {
+      if (!needle || FREE_UTILS[k].title.toLowerCase().indexOf(needle) !== -1) utils.push(FREE_UTILS[k]);
+    }
+
+    var html = "";
+    if (tools.length) {
+      html += '<div class="lfi-search-group">AI Tools</div>';
+      tools.forEach(function (t) {
+        html += '<a class="lfi-search-item" href="' + esc(t.url) + '"><strong>' + esc(t.title) + '</strong><span>' + esc(t.category || "AI Tool") + '</span></a>';
+      });
+    }
+    if (utils.length) {
+      html += '<div class="lfi-search-group">Free Browser Tools</div>';
+      utils.forEach(function (u) {
+        html += '<a class="lfi-search-item" href="' + esc(u.url) + '"><strong>' + esc(u.title) + '</strong><span>Local</span></a>';
+      });
+    }
+    if (articles.length) {
+      html += '<div class="lfi-search-group">Guides &amp; Articles</div>';
+      articles.forEach(function (ar) {
+        html += '<a class="lfi-search-item" href="' + esc(ar.url) + '"><strong>' + esc(ar.title) + '</strong><span>Guide</span></a>';
+      });
+    }
+    if (!html) {
+      html = '<div style="padding:1rem;text-align:center;color:var(--muted);font-size:0.88rem;">No quick match — press Enter to run a full search.</div>';
+    }
+    box.innerHTML = html;
+    var fullLink = document.getElementById("lfi-palette-full");
+    if (fullLink) fullLink.href = needle ? "/search.html?q=" + encodeURIComponent(q.trim()) : "/search.html";
+  }
+
+  function ensurePalette() {
+    if (modalEl) return modalEl;
+    modalEl = document.createElement("div");
+    modalEl.className = "lfi-search-modal";
+    modalEl.setAttribute("role", "dialog");
+    modalEl.setAttribute("aria-modal", "true");
+    modalEl.setAttribute("aria-label", "Search LookForIt");
+    modalEl.innerHTML =
+      '<div class="lfi-search-dialog">' +
+        '<form class="lfi-search-bar" action="/search.html" method="get" role="search">' +
+          '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--muted);flex-shrink:0"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>' +
+          '<input id="lfi-palette-input" type="search" name="q" placeholder="Search 153 AI tools, 20 free utilities, 43+ guides…" autocomplete="off" />' +
+          '<button type="button" id="lfi-palette-close">Esc</button>' +
+        '</form>' +
+        '<div id="lfi-palette-results" class="lfi-search-results"></div>' +
+        '<div class="lfi-search-footer">' +
+          '<span>Instant local search</span>' +
+          '<a id="lfi-palette-full" href="/search.html">Open full search page &rarr;</a>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(modalEl);
+
+    var inp = document.getElementById("lfi-palette-input");
+    inp.addEventListener("input", function () { renderPalette(inp.value); });
+    document.getElementById("lfi-palette-close").addEventListener("click", closePalette);
+    modalEl.addEventListener("click", function (e) { if (e.target === modalEl) closePalette(); });
+    return modalEl;
+  }
+
+  function openPalette() {
+    var m = ensurePalette();
+    m.classList.add("open");
+    var inp = document.getElementById("lfi-palette-input");
+    setTimeout(function () { if (inp) inp.focus(); }, 20);
+    renderPalette(inp ? inp.value : "");
+    loadIndex(function () { renderPalette(inp ? inp.value : ""); });
+  }
+  function closePalette() {
+    if (modalEl) modalEl.classList.remove("open");
+  }
+
+  var triggers = document.querySelectorAll("#open-search-btn, .header-search-trigger");
+  for (var t = 0; t < triggers.length; t++) {
+    triggers[t].addEventListener("click", openPalette);
+  }
+  window.addEventListener("keydown", function (e) {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      openPalette();
+    } else if (e.key === "Escape") {
+      closePalette();
+      setDrawer(false);
+    }
+  });
+
+  /* ------------------------------------------------------------------
+     8. Compact Non-Blocking Cookie Consent (never overlaps hero!)
+     ------------------------------------------------------------------ */
+  var GA_ID = "G-WKN1GKE1SJ";
+  function loadGA(granted) {
+    if (window.__lfGALoaded) return;
+    window.__lfGALoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    window.gtag("consent", "default", { analytics_storage: granted ? "granted" : "denied", ad_storage: "denied" });
+    var sc = document.createElement("script");
+    sc.async = true;
+    sc.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+    document.head.appendChild(sc);
+    window.gtag("js", new Date());
+    window.gtag("config", GA_ID);
+  }
+  function getConsent() {
+    try { return localStorage.getItem("lookforit-consent"); } catch (e) { return null; }
+  }
+  function initConsent() {
+    if (document.querySelector('script[src*="consent.js"]') || window.__lfConsentHandled) return;
+    var status = getConsent();
+    if (status === "accepted") { loadGA(true); return; }
+    if (status === "declined") return;
+
+    var bar = document.createElement("div");
+    bar.id = "lf-consent";
+    bar.setAttribute("role", "dialog");
+    bar.setAttribute("aria-label", "Cookie preferences");
+    bar.style.cssText = "position:fixed;right:16px;bottom:16px;z-index:90;max-width:340px;background:var(--surface);color:var(--ink-2);border:1px solid var(--line-strong);border-radius:14px;padding:12px 14px;font:13px/1.45 var(--sans);box-shadow:var(--shadow-lg);";
+    bar.innerHTML =
+      '<p style="margin:0 0 9px">We use cookies for analytics and ads (Adsterra). Decline to browse without them. <a href="/privacy-policy.html">Privacy Policy</a></p>' +
+      '<div style="display:flex;gap:8px;align-items:center">' +
+        '<button id="lf-consent-accept" type="button" style="cursor:pointer;border:0;border-radius:999px;padding:6px 14px;font:600 12px var(--sans);background:var(--accent);color:#fff">Accept</button>' +
+        '<button id="lf-consent-decline" type="button" style="cursor:pointer;border:1px solid var(--line-strong);border-radius:999px;padding:6px 14px;font:600 12px var(--sans);background:transparent;color:var(--ink)">Decline</button>' +
+      '</div>';
+    document.body.appendChild(bar);
+    document.getElementById("lf-consent-accept").addEventListener("click", function () {
+      try { localStorage.setItem("lookforit-consent", "accepted"); } catch (e) {}
+      bar.remove();
+      loadGA(true);
+    });
+    document.getElementById("lf-consent-decline").addEventListener("click", function () {
+      try { localStorage.setItem("lookforit-consent", "declined"); } catch (e) {}
+      bar.remove();
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initConsent);
+  else initConsent();
+
+  /* ------------------------------------------------------------------
+     9. Smart Collapsible Adsterra Banner Slots (#lf-ad-top & #lf-ad)
+        Stay strictly 0px hidden with NO "Advertisement" label unless
+        ads/banner.html confirms a real rendered ad creative via postMessage!
+     ------------------------------------------------------------------ */
+  (function initAds() {
+    var path = location.pathname;
+    if (/^\/(admin|dashboard|login|signup|submit|ads)(\/|$)/.test(path)) return;
+
+    function createSlot(id, slotKey, width, height, insertFn) {
+      if (document.getElementById(id)) return;
+      var box = document.createElement("div");
+      box.id = id;
+      box.className = "lf-ad-slot";
+      box.innerHTML = '<span class="lf-ad-label">Advertisement</span>';
+      var fr = document.createElement("iframe");
+      fr.src = "/ads/banner.html?s=" + width + "&slot=" + slotKey;
+      fr.width = width;
+      fr.height = height;
+      fr.title = "Advertisement";
+      fr.setAttribute("scrolling", "no");
+      fr.setAttribute("loading", "lazy");
+      box.appendChild(fr);
+      insertFn(box);
+    }
+
+    var wide = window.innerWidth >= 768;
+    var header = document.querySelector(".site-header");
+    if (header && header.parentNode && !document.getElementById("lf-ad-top")) {
+      createSlot("lf-ad-top", "top", wide ? 468 : 320, wide ? 60 : 50, function (box) {
+        header.parentNode.insertBefore(box, header.nextSibling);
+      });
+    }
+    var footer = document.querySelector(".site-footer");
+    if (footer && footer.parentNode && !document.getElementById("lf-ad")) {
+      createSlot("lf-ad", "bottom", wide ? 728 : 300, wide ? 90 : 250, function (box) {
+        footer.parentNode.insertBefore(box, footer);
+      });
+    }
+
+    window.addEventListener("message", function (ev) {
+      if (ev.origin !== location.origin) return;
+      var data = ev.data;
+      if (!data || data.type !== "lf-ad-status") return;
+      var el = document.getElementById(data.slot === "top" ? "lf-ad-top" : "lf-ad");
+      if (!el) return;
+      if (data.filled && data.height > 0) {
+        var iframe = el.querySelector("iframe");
+        if (iframe) iframe.height = String(data.height);
+        el.classList.add("is-filled");
+      } else {
+        el.classList.remove("is-filled");
+      }
+    });
+  })();
+})();

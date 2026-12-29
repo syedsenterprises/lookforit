@@ -7,12 +7,12 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-<meta name="theme-color" content="#0b1220" />
+<meta name="theme-color" content="#f6f4f0" />
 <meta name="author" content="Syed Shahed" />
-<meta name="description" content="LookForIt is a curated AI tools directory, rebuilt from zero. Every listing is manually reviewed — no invented tools, ratings, or prices." />
+<meta name="description" content="LookForIt is a curated AI tools directory with 153 verified AI tools, 20 private browser utilities, and practical guides. Manually reviewed by Syeds Enterprises." />
 <link rel="canonical" href="https://lookforit.xyz/" />
 <meta property="og:title" content="LookForIt — Discover the Best AI Tools &amp; Websites" />
-<meta property="og:description" content="LookForIt is a curated AI tools directory, rebuilt from zero. Every listing is manually reviewed — no invented tools, ratings, or prices." />
+<meta property="og:description" content="153 verified AI tools, 20 private browser utilities, and practical guides. Every listing is manually reviewed — no fake ratings or invented prices." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://lookforit.xyz/" />
 <meta property="og:site_name" content="LookForIt" />
@@ -24,8 +24,8 @@
 <meta name="twitter:image:alt" content="LookForIt — Find AI tools worth your time" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="LookForIt — Discover the Best AI Tools &amp; Websites" />
-<meta name="twitter:description" content="LookForIt is a curated AI tools directory, rebuilt from zero. Every listing is manually reviewed — no invented tools, ratings, or prices." />
-<link rel="stylesheet" href="/assets/css/style.css?v=2" />
+<meta name="twitter:description" content="153 verified AI tools, 20 private browser utilities, and practical guides. Manually reviewed by Syeds Enterprises." />
+<link rel="stylesheet" href="/assets/css/style.css?v=4" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -77,109 +77,359 @@
   "@id": "https://lookforit.xyz/#website",
   "publisher": {
     "@type": "Organization",
-    "@id": "https://lookforit.xyz/#organization",
-    "name": "LookForIt",
-    "url": "https://lookforit.xyz/",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://lookforit.xyz/assets/img/og-default.png",
-      "width": 1200,
-      "height": 630
-    },
-    "parentOrganization": {
-      "@type": "Organization",
-      "@id": "https://syedsenterprises.org/#organization",
-      "name": "Syeds Enterprises",
-      "url": "https://syedsenterprises.org/",
-      "logo": "https://syedsenterprises.org/logo.png",
-      "sameAs": [
-        "https://www.instagram.com/syeds_enterprise/",
-        "https://github.com/syedsenterprises",
-        "https://syedsenterprises.gumroad.com",
-        "https://huggingface.co/syedsenterprises"
-      ]
-    }
+    "@id": "https://lookforit.xyz/#organization"
   },
   "inLanguage": "en",
   "potentialAction": {
     "@type": "SearchAction",
     "target": {
       "@type": "EntryPoint",
-      "urlTemplate": "https://lookforit.xyz/tools/?query={search_term_string}"
+      "urlTemplate": "https://lookforit.xyz/search.html?q={search_term_string}"
     },
     "query-input": "required name=search_term_string"
   }
 }
 </script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "@id": "https://lookforit.xyz/#faq", "mainEntity": [{"@type": "Question", "name": "How are tools verified?", "acceptedAnswer": {"@type": "Answer", "text": "LookForIt was rebuilt from zero in October 2026. Rather than carry over unverified entries, every listing is added only after manual editorial review — the directory now lists 153 verified AI tools."}}, {"@type": "Question", "name": "How do I get my tool listed?", "acceptedAnswer": {"@type": "Answer", "text": "Submit it through the submission form. Launch is free with the Featured on LookForIt badge (dated Monday queue), $19 without the badge, +$29 to skip the queue, and $49/month for a labelled Sponsored featured slot. Every submission is reviewed manually, and payment instructions are sent by email after acceptance."}}, {"@type": "Question", "name": "Do you endorse the tools listed?", "acceptedAnswer": {"@type": "Answer", "text": "No. A listing is not an endorsement. We describe tools accurately from publicly available information, and we encourage you to trial any paid tool before committing. See our Disclaimer."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "@id": "https://lookforit.xyz/#faq", "mainEntity": [{"@type": "Question", "name": "How are tools verified?", "acceptedAnswer": {"@type": "Answer", "text": "Every listing is manually reviewed before publication — LookForIt currently lists 153 verified AI tools across 20 categories."}}, {"@type": "Question", "name": "How do I get my tool listed?", "acceptedAnswer": {"@type": "Answer", "text": "Submit it through the submission form. Launch is $0 with the Featured on LookForIt badge (Monday queue), $19 without the badge, +$29 to skip the queue, $49/month for a labelled Featured slot, and $9/month for a Verified listing add-on. Every submission is reviewed manually, and PayPal invoices are sent after acceptance."}}, {"@type": "Question", "name": "Do you endorse the tools listed?", "acceptedAnswer": {"@type": "Answer", "text": "No. A listing is not an endorsement. We describe tools accurately from publicly available information, and we encourage you to trial any paid tool before committing. See our Disclaimer."}}]}</script>
 </head>
 <body class="home">
 <a class="skip-link" href="#main-content">Skip to content</a>
-<header class="site-header"><div class="header-inner"><a class="logo" href="/">Lookforit<span>.xyz</span></a><button id="nav-toggle" class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button><nav class="site-nav" aria-label="Main"><a href="/">Home</a><a href="/tools/">AI Tools</a><a href="/free-tools/">Free Tools</a><a href="/articles/">Articles</a><a href="/search.html">Search</a><a href="/earn-online.html">Earn Online</a><a href="/submit/">Submit Tool</a><a href="/faq.html">FAQ</a><a href="/contact.html">Contact</a></nav><button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false">☾</button><form class="header-search" method="get" action="/tools/" role="search"><input type="search" name="query" placeholder="Search tools and free tools…" aria-label="Search tools and free tools" /><button type="submit">Search</button></form></div></header>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="/" aria-label="LookForIt.xyz Home"><span class="logo-mark" aria-hidden="true">L</span><span>LookForIt<span class="logo-tld">.xyz</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/tools/">AI Tools</a>
+      <a href="/free-tools/">Free Tools</a>
+      <a href="/articles/">Articles</a>
+      <a href="/faq.html">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" id="open-search-btn" class="header-search-trigger" aria-label="Search tools and articles">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span class="search-label">Search</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false"></button>
+      <a class="header-submit" href="/submit/">Submit Tool</a>
+      <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div id="nav-drawer-backdrop" class="nav-drawer-backdrop"></div>
+<aside id="nav-drawer" class="nav-drawer" aria-hidden="true" aria-label="Mobile menu">
+  <div class="nav-drawer-head">
+    <span class="logo"><span class="logo-mark" aria-hidden="true">L</span><span>LookForIt<span class="logo-tld">.xyz</span></span></span>
+    <button type="button" id="nav-drawer-close" class="nav-drawer-close" aria-label="Close menu">&times;</button>
+  </div>
+  <a href="/">Home</a>
+  <a href="/tools/">AI Tools (153)</a>
+  <a href="/free-tools/">Free Browser Tools (20)</a>
+  <a href="/articles/">Articles &amp; Guides</a>
+  <a href="/search.html">Search</a>
+  <a href="/queue/">Launch Queue</a>
+  <a href="/faq.html">FAQ</a>
+  <a href="/about.html">About</a>
+  <a href="/contact.html">Contact</a>
+  <a class="drawer-cta" href="/submit/">Submit Your Tool — $0+</a>
+  <div class="nav-drawer-foot">A publication of <strong>Syeds Enterprises</strong></div>
+</aside>
+
 <main id="main-content" class="page-wrap">
 
-<section class="hero reveal">
-<p class="eyebrow">Rebuilt from zero — October 2026</p>
-<h1>Find AI tools worth your time.</h1>
-<p>LookForIt is a curated directory of AI tools, useful websites, and practical guides. No invented listings, no fake ratings, no padded counts — every tool here is manually reviewed before it appears.</p>
-<form class="hero-search" id="hero-search" role="search"><input type="search" id="hero-search-input" name="query" placeholder="Search tools and free tools by name…" aria-label="Search tools" /><button type="submit">Search</button></form>
-<div class="hero-actions"><a href="/free-tools/" class="button primary">Try Free Tools</a><a href="/tools/" class="button ghost">Browse AI Tools</a><a href="/submit/" class="button ghost">Submit Your Tool — free with badge</a></div>
-<p class="hero-note" id="hero-search-note">The directory now lists 153 verified AI tools — plus the free tools below, which run entirely in your browser.</p>
-</section>
+  <!-- Compact Editorial Masthead -->
+  <section class="home-masthead">
+    <div class="home-masthead-copy">
+      <p class="eyebrow">Manually reviewed directory &middot; Updated December 2026</p>
+      <h1>Find AI tools worth your time.</h1>
+      <p class="hero-sub"><strong>153</strong> verified AI tools, <strong>20</strong> private browser utilities, and practical guides — manually reviewed, zero fake ratings or invented prices.</p>
+    </div>
+    <div class="home-masthead-search">
+      <form class="hero-search" id="hero-search" role="search" action="/search.html" method="get">
+        <input type="search" id="hero-search-input" name="q" placeholder="Search tools or guides…" aria-label="Search tools and guides" />
+        <button type="submit">Search</button>
+      </form>
+      <div class="quick-hints">
+        <span>Try:</span>
+        <button type="button" data-quick-query="Notion">Notion</button>
+        <button type="button" data-quick-query="Coding">Coding</button>
+        <button type="button" data-quick-query="Video">Video</button>
+        <button type="button" data-quick-query="Voice">Voice</button>
+      </div>
+    </div>
+  </section>
 
-<section class="reveal">
-<h2>Free tools, ready now</h2>
-<p>These built-in tools work today — no sign-up, no downloads, nothing sent anywhere.</p>
-<div class="grid">
-<article class="card"><h3><a href="/free-tools/ai-cost-calculator.html">AI Cost Calculator</a></h3><p>Estimate API costs from token counts, with editable rates.</p></article>
-<article class="card"><h3><a href="/free-tools/prompt-builder.html">Prompt Builder</a></h3><p>Structured prompts from goal, audience, tone, and format.</p></article>
-<article class="card"><h3><a href="/free-tools/word-counter.html">Word Counter</a></h3><p>Words, reading time, and an approximate readability score.</p></article>
-<article class="card"><h3><a href="/free-tools/json-formatter.html">JSON Formatter</a></h3><p>Format, minify, and validate JSON with clear errors.</p></article>
-<article class="card"><h3><a href="/free-tools/password-generator.html">Password Generator</a></h3><p>Strong random passwords with a strength meter.</p></article>
-<article class="card"><h3><a href="/free-tools/meta-tag-generator.html">Meta Tag Generator</a></h3><p>Copyable SEO and Open Graph tags for any page.</p></article>
-</div>
-<p><a href="/free-tools/" class="button primary">See all 20 free tools →</a></p>
-</section>
+  <!-- Concept C: 2-Column Curated Discovery Feed + LaunchPact-Style Sticky Sidebar -->
+  <div class="discovery-layout">
 
-<section class="reveal">
-<h2>How this directory is different</h2>
-<div class="grid features">
-<article class="card"><div class="icon" aria-hidden="true">✓</div><h3>Verified before listing</h3><p>We open every tool, check what it does, and confirm its site works. A listing means a human reviewed it.</p></article>
-<article class="card"><div class="icon" aria-hidden="true">✦</div><h3>Honest pricing, or none</h3><p>If we could not verify a price, we say so. No invented prices, ratings, or review counts.</p></article>
-<article class="card"><div class="icon" aria-hidden="true">◈</div><h3>Built for decisions</h3><p>Short descriptions, real use cases, clear categories — compare fast, choose with confidence.</p></article>
-</div>
-</section>
+    <!-- MAIN FEED COLUMN -->
+    <div class="feed-column">
+      <div class="feed-toolbar">
+        <div class="feed-tabs-row">
+          <div class="feed-tabs" role="group" aria-label="Feed view">
+            <button type="button" class="feed-tab" data-feed-tab="all" aria-pressed="true">All Feed</button>
+            <button type="button" class="feed-tab" data-feed-tab="featured" aria-pressed="false">Featured</button>
+            <button type="button" class="feed-tab" data-feed-tab="guides" aria-pressed="false">Guides</button>
+          </div>
+          <span id="discovery-count" class="feed-count">Loading directory…</span>
+        </div>
+        <div id="discovery-chips" class="feed-chips" aria-label="Filter by category"></div>
+      </div>
 
-<section class="reveal">
-<h2>How this site works</h2>
-<div class="grid features">
-<article class="card"><div class="icon" aria-hidden="true">1</div><h3>Use a free tool instantly</h3><p>Every built-in tool runs in your browser. No account, no upload, no waiting.</p></article>
-<article class="card"><div class="icon" aria-hidden="true">2</div><h3>Browse verified listings</h3><p>Entries appear only after human review. 153 verified listings are live now.</p></article>
-<article class="card"><div class="icon" aria-hidden="true">3</div><h3>Submit your tool</h3><p>Tool makers submit for review. Accepted listings get honest, verified descriptions.</p></article>
-</div>
-</section>
+      <div id="discovery-stream" class="feed-stream">
+        <!-- Progressive fallback links before JS hydrates -->
+        <article class="feed-card">
+          <div class="feed-card-top">
+            <div class="feed-avatar has-logo"><img src="/assets/img/logos/claude.png" alt="" width="28" height="28" /></div>
+            <div class="feed-body">
+              <div class="feed-title-row"><h3><a href="/tools/claude.html">Claude</a></h3><span class="pill-featured">Featured</span><span class="pill-verified">&#10003; Verified</span></div>
+              <p class="feed-desc">Long-context AI assistant for writing, analysis, research, and coding tasks.</p>
+            </div>
+          </div>
+          <div class="feed-card-foot"><span class="feed-cat-tag">AI Assistant</span><a class="feed-link" href="/tools/claude.html">View listing &rarr;</a></div>
+        </article>
+        <article class="feed-card">
+          <div class="feed-card-top">
+            <div class="feed-avatar has-logo"><img src="/assets/img/logos/cursor.png" alt="" width="28" height="28" /></div>
+            <div class="feed-body">
+              <div class="feed-title-row"><h3><a href="/tools/cursor.html">Cursor</a></h3><span class="pill-featured">Featured</span><span class="pill-verified">&#10003; Verified</span></div>
+              <p class="feed-desc">AI code editor with repository context, chat, and multi-file editing workflows.</p>
+            </div>
+          </div>
+          <div class="feed-card-foot"><span class="feed-cat-tag">Developer Tools</span><a class="feed-link" href="/tools/cursor.html">View listing &rarr;</a></div>
+        </article>
+        <article class="feed-card">
+          <div class="feed-card-top">
+            <div class="feed-avatar has-logo"><img src="/assets/img/logos/notion-ai.svg" alt="" width="28" height="28" /></div>
+            <div class="feed-body">
+              <div class="feed-title-row"><h3><a href="/tools/notion-ai.html">Notion AI</a></h3><span class="pill-featured">Featured</span><span class="pill-verified">&#10003; Verified</span></div>
+              <p class="feed-desc">Workspace Q&amp;A, drafting, and meeting notes built directly inside Notion.</p>
+            </div>
+          </div>
+          <div class="feed-card-foot"><span class="feed-cat-tag">Productivity</span><a class="feed-link" href="/tools/notion-ai.html">View listing &rarr;</a></div>
+        </article>
+      </div>
 
-<section class="reveal">
-<h2>What you will find here</h2>
-<div class="grid grid-half">
-<article class="card"><h3><a href="/free-tools/">Free Tools</a></h3><p>Twenty built-in utilities that work right now, entirely in your browser.</p></article>
-<article class="card"><h3><a href="/tools/">AI Tools</a></h3><p>A curated directory of AI tools for productivity, coding, writing, image, video, voice, and business.</p></article>
-<article class="card"><h3><a href="/articles/">Articles</a></h3><p>Practical guides on using AI tools for real work.</p></article>
-<article class="card"><h3><a href="/earn-online.html">Earn Online</a></h3><p>Guides on earning with AI tools and freelancing, from real workflows.</p></article>
-</div>
-</section>
+      <div class="feed-more-wrap">
+        <button type="button" id="discovery-more" class="button ghost" style="display:none;">Load more</button>
+        <a href="/tools/" class="feed-link">Browse all 153 AI tools by category &rarr;</a>
+      </div>
+    </div>
 
-<section class="reveal faq">
-<h2>Frequently asked</h2>
-<details><summary>How are tools verified?</summary><p>LookForIt was rebuilt from zero in October 2026. Rather than carry over unverified entries, every listing is added only after manual editorial review — the directory now lists 153 verified AI tools.</p></details>
-<details><summary>How do I get my tool listed?</summary><p>Submit it through the <a href="/submit/">submission form</a>. Launch is free with the Featured on LookForIt badge (dated Monday queue), $19 without the badge, +$29 to skip the queue, and $49/month for a labelled Sponsored featured slot. Every submission is reviewed manually, and payment instructions are sent by email after acceptance.</p></details>
-<details><summary>Do you endorse the tools listed?</summary><p>No. A listing is not an endorsement. We describe tools accurately from publicly available information, and we encourage you to trial any paid tool before committing. See our <a href="/disclaimer.html">Disclaimer</a>.</p></details>
-<p><a href="/faq.html">Read all FAQs →</a></p>
-</section>
+    <!-- LAUNCHPACT-STYLE STICKY RIGHT SIDEBAR (Stacks below feed on mobile, Submit FIRST!) -->
+    <aside class="sticky-sidebar" aria-label="Submissions, queue, featured and free tools">
+
+      <!-- 1. Submit Your Tool + Pricing (TOP!) -->
+      <section class="rail-card rail-submit">
+        <div class="rail-card-head">
+          <h2>Submit Your Tool</h2>
+          <span class="rail-badge accent">Open</span>
+        </div>
+        <p class="rail-sub">Manual review by Syeds Enterprises. One transparent pricing set across the whole site.</p>
+        <ul class="rail-pricing">
+          <li><span>Badge launch (Monday queue)</span><strong class="is-free">$0</strong></li>
+          <li><span>Standard (no badge)</span><strong>$19</strong></li>
+          <li><span>Skip the queue add-on</span><strong>+$29</strong></li>
+          <li><span>Featured slot (Sponsored)</span><strong>$49/mo</strong></li>
+          <li><span>Verified listing add-on</span><strong>$9/mo</strong></li>
+        </ul>
+        <a href="/submit/" class="rail-cta">Submit for Review &rarr;</a>
+      </section>
+
+      <!-- 2. Launch Queue (Next Launch Dates) -->
+      <section class="rail-card">
+        <div class="rail-card-head">
+          <h2>Launch Queue</h2>
+          <a href="/queue/" class="feed-link" style="font-size:0.78rem;">View all</a>
+        </div>
+        <p class="rail-sub">Upcoming Monday badge-verified launches:</p>
+        <div class="rail-list">
+          <a class="rail-item" href="/tools/lobbyclip.html">
+            <span class="rail-item-icon">LC</span>
+            <span class="rail-item-body">
+              <span class="rail-item-title">LobbyClip</span>
+              <span class="rail-item-meta">Video &middot; Badge verified</span>
+            </span>
+            <span class="rail-item-date">4 Jan 2027</span>
+          </a>
+          <a class="rail-item" href="/tools/freeai-go.html">
+            <span class="rail-item-icon">FG</span>
+            <span class="rail-item-body">
+              <span class="rail-item-title">FreeAI Go</span>
+              <span class="rail-item-meta">Badge verified</span>
+            </span>
+            <span class="rail-item-date">11 Jan 2027</span>
+          </a>
+          <a class="rail-item" href="/submit/">
+            <span class="rail-item-icon">+</span>
+            <span class="rail-item-body">
+              <span class="rail-item-title">Next open slot</span>
+              <span class="rail-item-meta">Free with badge</span>
+            </span>
+            <span class="rail-item-date" id="next-open-monday">Mondays</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 3. Featured Tools -->
+      <section class="rail-card">
+        <div class="rail-card-head">
+          <h2>Featured Tools</h2>
+          <span class="rail-badge">Curated</span>
+        </div>
+        <div class="rail-list">
+          <a class="rail-item" href="/tools/claude.html">
+            <span class="rail-item-icon"><img src="/assets/img/logos/claude.png" alt="" width="22" height="22" loading="lazy" /></span>
+            <span class="rail-item-body"><span class="rail-item-title">Claude</span><span class="rail-item-meta">AI Assistant</span></span>
+          </a>
+          <a class="rail-item" href="/tools/cursor.html">
+            <span class="rail-item-icon"><img src="/assets/img/logos/cursor.png" alt="" width="22" height="22" loading="lazy" /></span>
+            <span class="rail-item-body"><span class="rail-item-title">Cursor</span><span class="rail-item-meta">Developer Tools</span></span>
+          </a>
+          <a class="rail-item" href="/tools/perplexity.html">
+            <span class="rail-item-icon"><img src="/assets/img/logos/perplexity.svg" alt="" width="22" height="22" loading="lazy" /></span>
+            <span class="rail-item-body"><span class="rail-item-title">Perplexity</span><span class="rail-item-meta">AI Search</span></span>
+          </a>
+          <a class="rail-item" href="/tools/seoforge.html">
+            <span class="rail-item-icon"><img src="/assets/img/logos/seoforge.png" alt="" width="22" height="22" loading="lazy" /></span>
+            <span class="rail-item-body"><span class="rail-item-title">SEOForge</span><span class="rail-item-meta">Syeds Enterprises</span></span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 4. Free Browser Tools -->
+      <section class="rail-card">
+        <div class="rail-card-head">
+          <h2>Free Browser Tools</h2>
+          <span class="rail-badge">Local-only</span>
+        </div>
+        <p class="rail-sub">Zero sign-up, zero uploads — runs entirely in your tab.</p>
+        <div class="rail-list">
+          <a class="rail-item" href="/free-tools/ai-cost-calculator.html">
+            <span class="rail-item-icon">&sum;</span>
+            <span class="rail-item-body"><span class="rail-item-title">AI Cost Calculator</span><span class="rail-item-meta">Token &amp; API cost estimate</span></span>
+          </a>
+          <a class="rail-item" href="/free-tools/prompt-builder.html">
+            <span class="rail-item-icon">&#8984;</span>
+            <span class="rail-item-body"><span class="rail-item-title">Prompt Builder</span><span class="rail-item-meta">Structured prompt helper</span></span>
+          </a>
+          <a class="rail-item" href="/free-tools/json-formatter.html">
+            <span class="rail-item-icon">{}</span>
+            <span class="rail-item-body"><span class="rail-item-title">JSON Formatter</span><span class="rail-item-meta">Format &amp; validate JSON</span></span>
+          </a>
+          <a class="rail-item" href="/free-tools/word-counter.html">
+            <span class="rail-item-icon">&para;</span>
+            <span class="rail-item-body"><span class="rail-item-title">Word Counter</span><span class="rail-item-meta">Words &amp; readability</span></span>
+          </a>
+          <a class="rail-item" href="/free-tools/password-generator.html">
+            <span class="rail-item-icon">&#9919;</span>
+            <span class="rail-item-body"><span class="rail-item-title">Password Generator</span><span class="rail-item-meta">Strong random passwords</span></span>
+          </a>
+          <a class="rail-item" href="/free-tools/meta-tag-generator.html">
+            <span class="rail-item-icon">&lt;&gt;</span>
+            <span class="rail-item-body"><span class="rail-item-title">Meta Tag Generator</span><span class="rail-item-meta">SEO &amp; Open Graph tags</span></span>
+          </a>
+        </div>
+        <a href="/free-tools/" class="rail-cta-ghost">See all 20 free tools &rarr;</a>
+      </section>
+
+    </aside>
+  </div>
+
+  <!-- Editorial Standards Strip -->
+  <section class="home-section reveal">
+    <h2>How LookForIt is different</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="icon" aria-hidden="true">&#10003;</div>
+        <h3>Verified before listing</h3>
+        <p>We open every tool, check what it does, and confirm its site works. A listing means a human reviewed it.</p>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true">&#10022;</div>
+        <h3>Honest pricing, or none</h3>
+        <p>If we cannot verify a price, we say so. No invented prices, fake star ratings, or padded review counts.</p>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true">&#9672;</div>
+        <h3>Built for real decisions</h3>
+        <p>Clear categories, practical guides, and 20 private browser utilities you can use immediately with no account.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Concise FAQ -->
+  <section class="home-section reveal" style="max-width:860px;">
+    <h2>Frequently asked</h2>
+    <details><summary>How are tools verified?</summary><p>Every listing is added only after manual editorial review — LookForIt currently lists 153 verified AI tools across 20 categories.</p></details>
+    <details><summary>How do I get my tool listed?</summary><p>Submit it through the <a href="/submit/">submission form</a>. Launch is <strong>$0</strong> with the Featured on LookForIt badge (dated Monday queue), <strong>$19</strong> without the badge, <strong>+$29</strong> to skip the queue, <strong>$49/month</strong> for a labelled Featured slot, and <strong>$9/month</strong> for a Verified listing add-on. PayPal invoices are sent after manual approval.</p></details>
+    <details><summary>Do you endorse the tools listed?</summary><p>No. A listing is not an endorsement. We describe tools accurately from publicly available information, and we encourage you to trial any paid tool before committing. See our <a href="/disclaimer.html">Disclaimer</a>.</p></details>
+    <p style="margin-top:1rem;"><a href="/faq.html">Read all FAQs &rarr;</a></p>
+  </section>
 
 </main>
-<footer class="site-footer"><div class="footer-inner"><div><div class="footer-brand">Lookforit<span>.xyz</span></div><p>Discover the best AI tools, useful websites, and practical guides — curated for real work.</p><p><a href="#" class="js-email" data-email-user="syedsinterprises" data-email-domain="gmail.com">syedsinterprises [at] gmail.com</a></p></div><div><h4>Explore</h4><ul><li><a href="/tools/">AI Tools</a></li><li><a href="/free-tools/">Free Tools</a></li><li><a href="/articles/">Articles</a></li><li><a href="/earn-online.html">Earn Online</a></li><li><a href="/resources.html">Resources</a></li></ul></div><div><h4>Company</h4><ul><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/submit/">Submit Tool</a></li><li><a href="/guest-post/">Guest Post</a></li><li><a href="/launches/">Launch Board</a></li><li><a href="/signup/">Maker Profile</a></li><li><a href="/badge/">Launch Badge</a></li><li><a href="/queue/">Launch Queue</a></li></ul></div><div><h4>Legal</h4><ul><li><a href="/privacy-policy.html">Privacy Policy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="/refund.html">Refund Policy</a></li><li><a href="/disclaimer.html">Disclaimer</a></li><li><a href="/dmca.html">DMCA</a></li></ul></div><div><h4>Our ventures</h4><ul><li><a href="https://syedsenterprises.org">Syeds Enterprises</a></li><li><a href="https://www.estatepath.online">Estate Path</a></li><li><a href="https://seoforge.syedsenterprises.org/">SEOForge</a></li><li><a href="https://www.letusassume.in">Let Us Assume</a></li><li><a href="https://github.com/syedsenterprises">GitHub</a></li></ul></div></div><div class="footer-bottom"><p>© 2026 Lookforit.xyz. All rights reserved. Last updated October 2026.</p></div></footer>
-<button id="to-top" aria-label="Back to top">↑</button>
-<script src="/assets/js/main.js" defer></script>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">LookForIt<span>.xyz</span></div>
+      <p>Discover manually reviewed AI tools, 20 private browser utilities, and practical guides — curated for real work by <strong style="color:#fff;">Syeds Enterprises</strong>.</p>
+      <p><a href="#" class="js-email" data-email-user="syedsinterprises" data-email-domain="gmail.com">syedsinterprises [at] gmail.com</a></p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="/tools/">AI Tools</a></li>
+        <li><a href="/free-tools/">Free Tools</a></li>
+        <li><a href="/articles/">Articles</a></li>
+        <li><a href="/search.html">Search</a></li>
+        <li><a href="/earn-online.html">Earn Online</a></li>
+        <li><a href="/resources.html">Resources</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Makers &amp; Company</h4>
+      <ul>
+        <li><a href="/submit/">Submit Tool</a></li>
+        <li><a href="/queue/">Launch Queue</a></li>
+        <li><a href="/badge/">Launch Badge</a></li>
+        <li><a href="/launches/">Launch Board</a></li>
+        <li><a href="/signup/">Maker Profile</a></li>
+        <li><a href="/guest-post/">Guest Post</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a href="/faq.html">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Legal &amp; Ventures</h4>
+      <ul>
+        <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="/terms.html">Terms</a></li>
+        <li><a href="/refund.html">Refund Policy</a></li>
+        <li><a href="/disclaimer.html">Disclaimer</a></li>
+        <li><a href="/dmca.html">DMCA</a></li>
+      </ul>
+      <div class="footer-ventures">
+        <strong>Syeds Enterprises</strong>
+        <a href="https://syedsenterprises.org">Syeds Enterprises</a> &middot;
+        <a href="https://www.estatepath.online">Estate Path</a> &middot;
+        <a href="https://seoforge.syedsenterprises.org/">SEOForge</a> &middot;
+        <a href="https://www.letusassume.in">Let Us Assume</a> &middot;
+        <a href="https://github.com/syedsenterprises">GitHub</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 LookForIt.xyz &middot; Syeds Enterprises. All rights reserved.</span>
+    <span>Updated December 2026</span>
+  </div>
+</footer>
+
+<button id="to-top" aria-label="Back to top">&uarr;</button>
+<script src="/assets/js/main.js?v=4" defer></script>
+<script src="/assets/js/feed.js?v=4" defer></script>
 </body>
 </html>
