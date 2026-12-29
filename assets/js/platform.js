@@ -125,6 +125,7 @@
     billing: '<svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>',
     queue: '<svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
     notifications: '<svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>',
+    data: '<svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
     settings: '<svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
   };
 
@@ -133,22 +134,49 @@
     var dState = {
       user: null,
       submissions: [],
-      stats: { totalTools: 0, inQueue: 0, totalPosts: 0, unreadNotifications: 0 },
+      stats: { totalTools: 0, inQueue: 0, totalPosts: 0, unreadNotifications: 0, followers: 0, following: 0 },
       posts: [],
       analytics: { days: [], tools: [] },
       selectedAnalyticsSlug: "",
-      billing: { configured: false, mode: "unconfigured", plans: [], payments: [] },
+      billing: { configured: false, mode: "unconfigured", plans: [], payments: [], featuredSlots: { max: 5, used: 0, available: 5, full: false, waitlistCount: 0, myWaitlistRefs: [] } },
       selectedBillingRef: "",
       billingMessage: "",
       openReceiptId: "",
+      badgeTheme: "dark",
       board: { today: [], thisWeek: [], upcoming: [], winnerDay: null, winnerWeek: null },
       notifications: [],
       unreadCount: 0,
       section: (location.hash || "").replace(/^#/, "") || "dashboard",
     };
 
-    var VALID_SECTIONS = ["dashboard", "tools", "posts", "analytics", "billing", "queue", "notifications", "settings"];
+    var VALID_SECTIONS = ["dashboard", "tools", "posts", "analytics", "billing", "queue", "notifications", "data", "settings"];
     if (VALID_SECTIONS.indexOf(dState.section) === -1) dState.section = "dashboard";
+
+    function copyToClipboard(text, btn, resetLabel) {
+      function done() {
+        if (!btn) return;
+        var orig = resetLabel || btn.textContent;
+        btn.textContent = "Copied ✓";
+        setTimeout(function () { btn.textContent = orig; }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fallback);
+      } else fallback();
+      function fallback() {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        ta.remove();
+        done();
+      }
+    }
+
+    function toolBadgeSnippet(slug, variant) {
+      var v = variant === "light" ? "light" : "dark";
+      return '<a href="https://lookforit.xyz/p/' + encodeURIComponent(slug) + '?ref=badge" target="_blank" rel="noopener"><img src="https://lookforit.xyz/assets/badge-' + v + '.svg" alt="Featured on LookForIt.xyz" width="220" height="48" loading="lazy"></a>';
+    }
 
     function renderLoggedOut(unconfigured) {
       setStoredUsername(null);
@@ -160,7 +188,7 @@
             '<p class="lede" style="font-size:0.96rem">' +
               (unconfigured
                 ? "Connect Upstash Redis on Vercel (<code>UPSTASH_REDIS_REST_URL</code> and <code>UPSTASH_REDIS_REST_TOKEN</code>) to enable real accounts, posts, notifications, and queue storage."
-                : "Track your submitted AI tools, launch queue dates, maker posts, analytics, billing, notifications, and Syeds Enterprises profile.") +
+                : "Track your submitted AI tools, launch queue dates, maker posts, analytics, billing, followers, notifications, data controls, and Syeds Enterprises profile.") +
             "</p>" +
             '<div style="display:flex;gap:0.65rem;flex-wrap:wrap;margin-top:1.1rem">' +
               '<a class="button primary" href="/login/">Sign in</a>' +
@@ -181,16 +209,18 @@
         { id: "billing", label: "Billing" },
         { id: "queue", label: "Launch Queue" },
         { id: "notifications", label: "Notifications", badge: dState.unreadCount || 0, highlight: dState.unreadCount > 0 },
+        { id: "data", label: "My Data" },
         { id: "settings", label: "Settings" },
       ];
 
+      var fCount = Number(dState.stats.followers || 0);
       var sidebarHtml =
         '<aside class="dash-sidebar" aria-label="Dashboard navigation">' +
           '<div class="dash-profile-card">' +
             '<div class="dash-avatar" aria-hidden="true">' + esc(initials(u.name, u.username)) + "</div>" +
             '<div class="dash-profile-meta">' +
               '<span class="dash-profile-name">' + esc(u.name) + "</span>" +
-              '<span class="dash-profile-handle">@' + esc(u.username) + "</span>" +
+              '<span class="dash-profile-handle">@' + esc(u.username) + " &middot; " + fCount + (fCount === 1 ? " follower" : " followers") + "</span>" +
               '<a class="dash-profile-link" href="/u/' + encodeURIComponent(u.username) + '">View public profile &rarr;</a>' +
             "</div>" +
           "</div>" +
@@ -224,22 +254,45 @@
       else if (dState.section === "billing") mainHtml = renderBillingPanel();
       else if (dState.section === "queue") mainHtml = renderQueuePanel();
       else if (dState.section === "notifications") mainHtml = renderNotificationsPanel();
+      else if (dState.section === "data") mainHtml = renderDataPanel();
       else if (dState.section === "settings") mainHtml = renderSettingsPanel();
 
       dash.innerHTML = '<div class="dash-shell">' + sidebarHtml + '<section class="dash-main">' + mainHtml + "</section></div>";
       bindDashboardEvents();
     }
 
-    function toolRowCard(s) {
+    function toolRowCard(s, showEmbed) {
+      var slug = s.slug || s.ref.toLowerCase();
       var badges =
         (s.featured || s.sponsored ? '<span class="pill-featured">Sponsored</span>' : "") +
         (s.verified ? '<span class="pill-verified">&#10003; Verified</span>' : "");
+      var embedHtml = "";
+      if (showEmbed) {
+        var variant = dState.badgeTheme === "light" ? "light" : "dark";
+        var snippet = toolBadgeSnippet(slug, variant);
+        embedHtml =
+          '<div class="badge-embed-box">' +
+            '<div class="badge-embed-head">' +
+              '<strong>Embed LookForIt Badge on your site</strong>' +
+              '<div style="display:flex;gap:0.35rem">' +
+                '<button type="button" class="button ghost" style="padding:0.18rem 0.58rem;font-size:0.72rem" data-badge-theme="dark" aria-pressed="' + (variant === "dark" ? "true" : "false") + '">Dark</button>' +
+                '<button type="button" class="button ghost" style="padding:0.18rem 0.58rem;font-size:0.72rem" data-badge-theme="light" aria-pressed="' + (variant === "light" ? "true" : "false") + '">Light</button>' +
+              "</div>" +
+            "</div>" +
+            '<img src="/assets/badge-' + variant + '.svg" alt="Featured on LookForIt.xyz badge preview" width="200" height="44" loading="lazy" />' +
+            '<textarea readonly rows="2" aria-label="Badge embed HTML for ' + esc(s.name) + '" style="font-family:var(--mono);font-size:0.74rem">' + esc(snippet) + "</textarea>" +
+            '<div style="display:flex;flex-wrap:wrap;gap:0.65rem;align-items:center">' +
+              '<button type="button" class="button ghost" style="padding:0.28rem 0.78rem;font-size:0.76rem" data-copy-badge="' + esc(snippet) + '">Copy badge HTML</button>' +
+              '<span class="form-note" style="margin:0;font-size:0.76rem">Clicks from this badge include <code>?ref=badge</code> and count in your Analytics.</span>' +
+            "</div>" +
+          "</div>";
+      }
       return (
         '<article class="dash-card">' +
           '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:0.5rem">' +
             "<div>" +
               '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.4rem">' +
-                '<h3><a href="/p/' + encodeURIComponent(s.slug || s.ref.toLowerCase()) + '">' + esc(s.name) + "</a></h3>" +
+                '<h3><a href="/p/' + encodeURIComponent(slug) + '">' + esc(s.name) + "</a></h3>" +
                 badges +
               "</div>" +
               '<p style="margin:0.2rem 0 0;font-size:0.9rem;color:var(--ink-2)">' + esc(s.tagline) + "</p>" +
@@ -253,10 +306,11 @@
             " &middot; Plan: " + esc(s.pathLabel || s.path) +
           "</p>" +
           '<div style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;font-size:0.84rem;font-weight:600">' +
-            '<a href="/badge/">Get launch badge</a>' +
+            '<a href="/p/' + encodeURIComponent(slug) + '#ask-maker">Ask-the-maker Q&amp;A</a>' +
             '<a href="/queue/">Check queue</a>' +
             '<button type="button" class="button ghost" style="padding:0.26rem 0.78rem;font-size:0.78rem" data-upgrade-ref="' + esc(s.ref) + '">Upgrade / Pay &rarr;</button>' +
           "</div>" +
+          embedHtml +
         "</article>"
       );
     }
@@ -269,16 +323,17 @@
           "<div><p class=\"eyebrow\">Maker Workspace</p><h1>Welcome back, " + esc(dState.user.name) + "</h1></div>" +
           '<a class="button primary" href="/submit/">+ Submit a tool</a>' +
         "</div>" +
-        '<div class="dash-stats-grid">' +
+        '<div class="analytics-stats-grid">' +
           '<div class="dash-stat"><strong>' + dState.stats.totalTools + "</strong><span>My Tools</span></div>" +
           '<div class="dash-stat"><strong>' + dState.stats.inQueue + "</strong><span>In Launch Queue</span></div>" +
           '<div class="dash-stat"><strong>' + dState.stats.totalPosts + "</strong><span>My Posts</span></div>" +
+          '<div class="dash-stat"><strong>' + Number(dState.stats.followers || 0) + "</strong><span>Followers</span></div>" +
           '<div class="dash-stat"><strong>' + dState.unreadCount + "</strong><span>Unread Alerts</span></div>" +
         "</div>" +
         '<div class="dash-card">' +
           '<div class="rail-card-head"><h2>Recent submissions</h2><button type="button" class="feed-link" style="border:0;background:none;cursor:pointer;font-size:0.82rem" data-dash-nav="tools">View all &rarr;</button></div>' +
           (recentSubs.length
-            ? '<div style="display:flex;flex-direction:column;gap:0.75rem;margin-top:0.5rem">' + recentSubs.map(toolRowCard).join("") + "</div>"
+            ? '<div style="display:flex;flex-direction:column;gap:0.75rem;margin-top:0.5rem">' + recentSubs.map(function (s) { return toolRowCard(s, false); }).join("") + "</div>"
             : '<p class="form-note" style="margin:0.4rem 0 0">No tool submissions yet. Launch free with the LookForIt badge ($0), $19 without badge, +$29 skip queue, $49/mo Featured, or $9/mo Verified.</p>') +
         "</div>" +
         '<div class="dash-card">' +
@@ -295,11 +350,11 @@
     function renderToolsPanel() {
       return (
         '<div class="dash-panel-head">' +
-          '<div><p class="eyebrow">Submissions</p><h1>My Tools (' + dState.submissions.length + ")</h1></div>" +
+          '<div><p class="eyebrow">Submissions &amp; Embed Badges</p><h1>My Tools (' + dState.submissions.length + ")</h1></div>" +
           '<a class="button primary" href="/submit/">+ Submit new tool</a>' +
         "</div>" +
         (dState.submissions.length
-          ? dState.submissions.map(toolRowCard).join("")
+          ? dState.submissions.map(function (s) { return toolRowCard(s, true); }).join("")
           : '<div class="dash-card"><h3>No tools submitted yet</h3><p class="form-note">Submit your product to join the Monday launch queue — $0 with the LookForIt badge, $19 without badge, +$29 to skip the queue, $49/mo Featured, or $9/mo Verified.</p><p><a class="button primary" href="/submit/">Submit your first tool &rarr;</a></p></div>')
       );
     }
@@ -539,9 +594,27 @@
       dState.selectedBillingRef = selectedRef;
       var payments = bill.payments || [];
 
+      var slots = bill.featuredSlots || { max: 5, used: 0, available: 5, full: false, waitlistCount: 0, myWaitlistRefs: [] };
+      var isWaitlisted = Array.isArray(slots.myWaitlistRefs) && slots.myWaitlistRefs.indexOf(selectedRef) !== -1;
+
       var configBanner = bill.configured
         ? '<div class="dash-card" style="padding:0.75rem 1rem"><p class="form-note" style="margin:0">Payments are verified server-side via <strong>PayPal (' + esc(bill.mode) + ')</strong>. Upgrades apply automatically only after PayPal confirms completion. If cancelled or failed, nothing changes.</p></div>'
         : '<div class="key-box" style="margin:0"><p style="margin:0;font-size:0.88rem"><strong>PayPal setup pending:</strong> Add <code>PAYPAL_CLIENT_ID</code>, <code>PAYPAL_CLIENT_SECRET</code>, and <code>PAYPAL_MODE</code> (<code>sandbox</code> or <code>live</code>) in Vercel Environment Variables to activate live self-serve checkout. Exact prices below are locked server-side.</p></div>';
+
+      var slotBanner =
+        '<div class="dash-card" style="padding:0.75rem 1rem">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:0.65rem;flex-wrap:wrap">' +
+            '<p class="form-note" style="margin:0"><strong>Featured Slots (max ' + Number(slots.max || 5) + ' at one time):</strong> ' +
+              (slots.full
+                ? '<span style="color:#b91c1c;font-weight:700">0 of ' + Number(slots.max || 5) + ' available — currently full</span>. Waiting list open (no payment taken).'
+                : '<strong>' + Number(slots.available) + " of " + Number(slots.max || 5) + "</strong> available (" + Number(slots.used) + " active).") +
+            "</p>" +
+            '<span class="dash-status-pill ' + (slots.full ? "is-warn" : "is-ok") + '">' +
+              (slots.full ? "Waitlist (" + Number(slots.waitlistCount || 0) + ")" : Number(slots.used) + " / " + Number(slots.max || 5) + " used") +
+            "</span>" +
+          "</div>" +
+          '<div class="slot-meter" aria-hidden="true"><div style="width:' + Math.min(100, Math.round((Number(slots.used || 0) / Math.max(1, Number(slots.max || 5))) * 100)) + '%"></div></div>' +
+        "</div>";
 
       var msgBanner = dState.billingMessage
         ? '<div class="key-box" role="status" style="margin:0">' + esc(dState.billingMessage) + "</div>"
@@ -562,12 +635,20 @@
             plans.map(function (p) {
               var priceText = "$" + p.amount.replace(/\.00$/, "") + (p.billing === "monthly" ? "/mo" : "");
               if (p.id === "fast") priceText = "+$" + p.amount.replace(/\.00$/, "");
+              var isFeaturedFull = p.id === "featured" && slots.full;
+              var ctaHtml = isFeaturedFull
+                ? (isWaitlisted
+                    ? '<button type="button" class="button ghost" style="width:100%" disabled>On Featured Waiting List &#10003;</button>'
+                    : '<button type="button" class="button ghost" style="width:100%" data-join-featured-waitlist="' + esc(selectedRef) + '">Join Featured Waiting List (no charge)</button>')
+                : '<button type="button" class="button primary" style="width:100%" data-buy-plan="' + esc(p.id) + '"' + (bill.configured ? "" : " disabled") + ">" +
+                    (bill.configured ? "Pay " + esc(priceText) + " with PayPal &rarr;" : "PayPal not configured yet") +
+                  "</button>";
               return '<article class="billing-plan-card">' +
                 '<div class="rail-card-head" style="margin:0"><h3>' + esc(p.label) + '</h3><strong class="billing-price">' + esc(priceText) + "</strong></div>" +
-                '<p class="form-note" style="margin:0;flex:1">' + esc(p.description || "") + "</p>" +
-                '<button type="button" class="button primary" style="width:100%" data-buy-plan="' + esc(p.id) + '"' + (bill.configured ? "" : " disabled") + '>' +
-                  (bill.configured ? "Pay " + esc(priceText) + " with PayPal &rarr;" : "PayPal not configured yet") +
-                "</button>" +
+                '<p class="form-note" style="margin:0;flex:1">' + esc(p.description || "") +
+                  (isFeaturedFull ? " <strong>All " + Number(slots.max || 5) + " slots are taken right now — no money is charged to join the waiting list.</strong>" : "") +
+                "</p>" +
+                ctaHtml +
               "</article>";
             }).join("") +
           "</div>"
@@ -663,6 +744,52 @@
       );
     }
 
+    function renderDataPanel() {
+      var u = dState.user;
+      var items = [
+        { label: "Account & Profile", value: "@" + esc(u.username) + " (" + esc(u.email) + ")", detail: "Display name, bio, website, socials, DPDP consent timestamp, and salted scrypt password hash (never plain text)." },
+        { label: "Tool Submissions", value: dState.stats.totalTools + (dState.stats.totalTools === 1 ? " tool" : " tools"), detail: "Tool details, launch dates, queue status, badge verification status, and reference codes." },
+        { label: "Community Posts", value: dState.stats.totalPosts + (dState.stats.totalPosts === 1 ? " post" : " posts"), detail: "Your text + code community posts, moderation status, upvotes, and comments." },
+        { label: "Ask-the-Maker Q&A", value: "Stored when you ask or answer", detail: "Questions you ask on tool pages (and answers as a maker) are moderated before going public and included in your export." },
+        { label: "Followers & Following", value: Number(dState.stats.followers || 0) + " followers &middot; " + Number(dState.stats.following || 0) + " following", detail: "Used strictly to show real counts and send in-app launch notifications." },
+        { label: "Notifications & Receipts", value: dState.notifications.length + " alerts &middot; " + ((dState.billing.payments || []).length) + " receipts", detail: "In-app inbox alerts and PayPal upgrade receipts (non-personal ledger anonymized if you delete your account)." },
+        { label: "Visitor Analytics", value: "Zero personal data", detail: "Daily views, clicks, and badge traffic use a short-lived one-way hash only. No visitor IPs or profiles are stored." },
+      ];
+      return (
+        '<div class="dash-panel-head">' +
+          '<div><p class="eyebrow">DPDP Act, 2023 &middot; Syeds Enterprises</p><h1>My Data &amp; Privacy</h1></div>' +
+          '<a class="button ghost" href="/privacy-policy.html">Privacy Policy &rarr;</a>' +
+        "</div>" +
+        '<div class="dash-card">' +
+          '<h3>What data LookForIt keeps about you</h3>' +
+          '<p class="form-note" style="margin:0 0 0.85rem">No hidden tracking or third-party ad profiling profiles. Below is a clear summary of every category of data stored under <strong>@' + esc(u.username) + "</strong>.</p>" +
+          '<div class="data-summary-grid">' +
+            items.map(function (it) {
+              return '<div class="data-summary-item">' +
+                '<strong>' + esc(it.label) + "</strong>" +
+                '<span class="data-summary-val">' + it.value + "</span>" +
+                "<p>" + esc(it.detail) + "</p>" +
+              "</div>";
+            }).join("") +
+          "</div>" +
+        "</div>" +
+        '<div class="dash-card">' +
+          "<h3>Download My Data</h3>" +
+          '<p class="form-note" style="margin:0 0 0.75rem">Export a complete JSON copy of your profile, tool submissions, community posts, Q&amp;A questions, follower graph, notifications, payment receipts, Featured waitlist entries, and newsletter status.</p>' +
+          '<a class="button primary" href="/api/auth?action=export" download>Download my data (JSON) &darr;</a>' +
+        "</div>" +
+        '<form id="delete-account-form" class="dash-card dash-danger">' +
+          "<h3>Delete My Data &amp; Account</h3>" +
+          '<p class="form-note" style="margin:0 0 0.7rem">Permanently deletes your profile, email lookup, active sessions, notifications, follower links, Featured waitlist entries, <strong>all community posts</strong> (with comments &amp; upvotes), <strong>all questions you asked</strong>, newsletter signup, and pending submissions, and scrubs your personal data from launched listings. Payment receipt ledgers are anonymized to <code>erased_user</code>. Enter your password to confirm.</p>' +
+          '<div class="row">' +
+            '<label>Confirm password<input type="password" name="password" required autocomplete="current-password" /></label>' +
+          "</div>" +
+          '<p style="margin:0.9rem 0 0"><button class="button ghost" style="border-color:#b91c1c;color:#b91c1c" type="submit">Delete my account &amp; data</button></p>' +
+          '<p id="delete-result" class="form-note" role="status"></p>' +
+        "</form>"
+      );
+    }
+
     function renderSettingsPanel() {
       var u = dState.user;
       var emailUpdates = !u.prefs || u.prefs.emailUpdates !== false;
@@ -696,18 +823,9 @@
         "</form>" +
         '<div class="dash-card">' +
           "<h3>Your Data (DPDP Act, 2023)</h3>" +
-          '<p class="form-note" style="margin:0 0 0.75rem">Download a complete JSON copy of your profile, submissions, community posts, and notifications anytime. See our <a href="/privacy-policy.html">Privacy Policy</a>.</p>' +
-          '<a class="button ghost" href="/api/auth?action=export" download>Download my data (JSON) &darr;</a>' +
-        "</div>" +
-        '<form id="delete-account-form" class="dash-card dash-danger">' +
-          "<h3>Delete Account &amp; All Data</h3>" +
-          '<p class="form-note" style="margin:0 0 0.7rem">Permanently deletes your profile, email lookup, active sessions, notifications, <strong>all community posts</strong> (with comments &amp; upvotes), and pending submissions, and scrubs your personal data from launched listings. Enter your password to confirm.</p>' +
-          '<div class="row">' +
-            '<label>Confirm password<input type="password" name="password" required autocomplete="current-password" /></label>' +
-          "</div>" +
-          '<p style="margin:0.9rem 0 0"><button class="button ghost" style="border-color:#b91c1c;color:#b91c1c" type="submit">Delete my account &amp; data</button></p>' +
-          '<p id="delete-result" class="form-note" role="status"></p>' +
-        "</form>"
+          '<p class="form-note" style="margin:0 0 0.75rem">See exactly what personal data LookForIt stores about you, download a JSON export, or permanently delete your account with password confirmation on the <strong>My Data</strong> page.</p>' +
+          '<button type="button" class="button ghost" data-dash-nav="data">Open My Data &amp; Privacy &rarr;</button>' +
+        "</div>"
       );
     }
 
@@ -956,12 +1074,51 @@
         });
       });
 
+      dash.querySelectorAll("[data-badge-theme]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          dState.badgeTheme = btn.getAttribute("data-badge-theme") === "light" ? "light" : "dark";
+          renderDashboard();
+        });
+      });
+
+      dash.querySelectorAll("[data-copy-badge]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          copyToClipboard(btn.getAttribute("data-copy-badge") || "", btn, "Copy badge HTML");
+        });
+      });
+
       var bSelect = document.getElementById("billing-tool-select");
       if (bSelect) {
         bSelect.addEventListener("change", function () {
           dState.selectedBillingRef = bSelect.value;
+          renderDashboard();
         });
       }
+
+      dash.querySelectorAll("[data-join-featured-waitlist]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var ref = btn.getAttribute("data-join-featured-waitlist") || dState.selectedBillingRef || "";
+          if (!ref) return;
+          btn.disabled = true;
+          dState.billingMessage = "Adding your tool to the Featured waiting list (no charge)…";
+          api("/api/payments?action=featured_waitlist", {
+            method: "POST",
+            body: JSON.stringify({ ref: ref }),
+          }).then(function (x) {
+            if (x.ok && x.j) {
+              if (x.j.featuredSlots) dState.billing.featuredSlots = x.j.featuredSlots;
+              dState.billingMessage = x.j.message || "Added to the Featured waiting list (no payment taken).";
+            } else {
+              dState.billingMessage = (x.j && x.j.error) || "Could not join waiting list.";
+            }
+            renderDashboard();
+          }).catch(function () {
+            btn.disabled = false;
+            dState.billingMessage = "Payments API unreachable right now.";
+            renderDashboard();
+          });
+        });
+      });
 
       dash.querySelectorAll("[data-buy-plan]").forEach(function (btn) {
         btn.addEventListener("click", function () {
@@ -982,6 +1139,7 @@
               location.href = x.j.approveUrl;
             } else {
               btn.disabled = false;
+              if (x.j && x.j.featuredSlots) dState.billing.featuredSlots = x.j.featuredSlots;
               dState.billingMessage = (x.j && x.j.error) || "Could not start PayPal checkout.";
               renderDashboard();
             }
@@ -1090,48 +1248,83 @@
   var prof = document.getElementById("maker-profile");
   if (prof) {
     var username = (location.pathname.match(/\/u\/([a-z0-9_]+)/i) || [])[1] || new URLSearchParams(location.search).get("username") || "";
-    api("/api/profile?username=" + encodeURIComponent(username))
-      .then(function (x) {
-        if (!x.ok) {
-          prof.innerHTML = '<p class="form-note">' + esc(x.j.error || "Profile not found.") + "</p>";
-          return;
-        }
-        var p = x.j.profile;
-        prof.innerHTML =
-          '<div class="dash-card" style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap">' +
-            '<div class="dash-avatar" style="width:60px;height:60px;font-size:1.3rem">' + esc(initials(p.name, p.username)) + "</div>" +
-            '<div><h1 style="margin:0">' + esc(p.name) + '</h1><p class="form-note" style="margin:0.15rem 0 0">@' + esc(p.username) + " &middot; Maker since " + esc((p.createdAt || "").slice(0, 10)) + "</p>" +
-            (p.bio ? '<p style="margin:0.5rem 0 0">' + esc(p.bio) + "</p>" : "") +
-            '<p class="form-note" style="margin:0.4rem 0 0">' +
-              (p.website ? '<a href="' + esc(p.website) + '" rel="noopener" target="_blank">' + esc(p.website) + "</a> " : "") +
-              ((p.socials || {}).x ? "&middot; X: " + esc(p.socials.x) + " " : "") +
-              ((p.socials || {}).github ? "&middot; GitHub: " + esc(p.socials.github) : "") +
-            "</p></div>" +
-          "</div>" +
-          "<h2>Launched products</h2>" +
-          (x.j.products.length
-            ? '<div class="grid">' + x.j.products.map(function (s) {
-                return '<article class="card"><h3><a href="/p/' + encodeURIComponent(s.slug) + '">' + esc(s.name) + "</a></h3><p>" + esc(s.tagline) + '</p><p class="form-note">' + esc(s.status) + " &middot; Launch " + esc(s.launchDate) + "</p></article>";
-              }).join("") + "</div>"
-            : '<p class="form-note">No launches yet.</p>') +
-          '<h2 style="margin-top:2.2rem">Community Posts</h2>' +
-          ((x.j.posts || []).length
-            ? '<div style="display:flex;flex-direction:column;gap:0.9rem">' + (x.j.posts || []).map(function (cp) {
-                var L = window.LookForItCode;
-                return '<article class="comm-post-card">' +
-                  '<div class="comm-post-head">' +
-                    '<div class="comm-author"><span class="comm-avatar" aria-hidden="true">' + esc(initials(p.name, p.username)) + "</span>" +
-                    '<span><span class="comm-author-name">' + esc(p.name) + '</span><span class="comm-author-meta">@' + esc(p.username) + " &middot; " + esc((cp.approvedAt || cp.createdAt || "").slice(0, 10)) + "</span></span></div>" +
-                    '<span class="comm-tag">Community</span>' +
-                  "</div>" +
-                  '<h3 class="comm-post-title"><a href="/community/#post-' + esc(cp.id) + '">' + esc(cp.title) + "</a></h3>" +
-                  '<div class="comm-body">' + (L ? L.renderBody(cp.body) : esc(cp.body)) + "</div>" +
-                  '<div class="comm-post-actions"><span class="form-note" style="margin:0">&#9650; ' + (cp.upvotes || 0) + " &middot; &#128172; " + (cp.commentCount || 0) + '</span><a class="feed-link" style="margin-left:auto" href="/community/#post-' + esc(cp.id) + '">View &amp; discuss &rarr;</a></div>' +
-                "</article>";
-              }).join("") + "</div>"
-            : '<p class="form-note">No approved community posts yet.</p>');
-      })
-      .catch(function () { prof.innerHTML = '<p class="form-note">Profiles API unavailable on this host yet.</p>'; });
+    function loadProfile() {
+      api("/api/profile?username=" + encodeURIComponent(username))
+        .then(function (x) {
+          if (!x.ok) {
+            prof.innerHTML = '<p class="form-note">' + esc(x.j.error || "Profile not found.") + "</p>";
+            return;
+          }
+          var p = x.j.profile;
+          var fCount = Number(x.j.followerCount || 0);
+          var gCount = Number(x.j.followingCount || 0);
+          var isFollowing = Boolean(x.j.viewerFollowing);
+          var isSelf = Boolean(x.j.viewerIsSelf);
+          var followHtml = isSelf
+            ? '<span class="comm-tag" style="margin-left:auto">Your profile</span>'
+            : '<button type="button" id="follow-maker-btn" class="follow-btn' + (isFollowing ? " is-following" : "") + '" aria-pressed="' + (isFollowing ? "true" : "false") + '" style="margin-left:auto">' + (isFollowing ? "Following &#10003;" : "+ Follow") + "</button>";
+          prof.innerHTML =
+            '<div class="dash-card" style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap">' +
+              '<div class="dash-avatar" style="width:60px;height:60px;font-size:1.3rem">' + esc(initials(p.name, p.username)) + "</div>" +
+              '<div style="flex:1;min-width:200px"><h1 style="margin:0">' + esc(p.name) + '</h1><p class="form-note" style="margin:0.15rem 0 0">@' + esc(p.username) + " &middot; Maker since " + esc((p.createdAt || "").slice(0, 10)) + ' &middot; <strong id="maker-follower-count">' + fCount + "</strong> " + (fCount === 1 ? "follower" : "followers") + " &middot; " + gCount + " following</p>" +
+              (p.bio ? '<p style="margin:0.5rem 0 0">' + esc(p.bio) + "</p>" : "") +
+              '<p class="form-note" style="margin:0.4rem 0 0">' +
+                (p.website ? '<a href="' + esc(p.website) + '" rel="noopener" target="_blank">' + esc(p.website) + "</a> " : "") +
+                ((p.socials || {}).x ? "&middot; X: " + esc(p.socials.x) + " " : "") +
+                ((p.socials || {}).github ? "&middot; GitHub: " + esc(p.socials.github) : "") +
+              "</p></div>" +
+              followHtml +
+            "</div>" +
+            '<p id="follow-status" class="form-note" role="status" style="margin:0.35rem 0 1rem"></p>' +
+            "<h2>Launched products</h2>" +
+            (x.j.products.length
+              ? '<div class="grid">' + x.j.products.map(function (s) {
+                  return '<article class="card"><h3><a href="/p/' + encodeURIComponent(s.slug) + '">' + esc(s.name) + "</a></h3><p>" + esc(s.tagline) + '</p><p class="form-note">' + esc(s.status) + " &middot; Launch " + esc(s.launchDate) + "</p></article>";
+                }).join("") + "</div>"
+              : '<p class="form-note">No launches yet.</p>') +
+            '<h2 style="margin-top:2.2rem">Community Posts</h2>' +
+            ((x.j.posts || []).length
+              ? '<div style="display:flex;flex-direction:column;gap:0.9rem">' + (x.j.posts || []).map(function (cp) {
+                  var L = window.LookForItCode;
+                  return '<article class="comm-post-card">' +
+                    '<div class="comm-post-head">' +
+                      '<div class="comm-author"><span class="comm-avatar" aria-hidden="true">' + esc(initials(p.name, p.username)) + "</span>" +
+                      '<span><span class="comm-author-name">' + esc(p.name) + '</span><span class="comm-author-meta">@' + esc(p.username) + " &middot; " + esc((cp.approvedAt || cp.createdAt || "").slice(0, 10)) + "</span></span></div>" +
+                      '<span class="comm-tag">Community</span>' +
+                    "</div>" +
+                    '<h3 class="comm-post-title"><a href="/community/#post-' + esc(cp.id) + '">' + esc(cp.title) + "</a></h3>" +
+                    '<div class="comm-body">' + (L ? L.renderBody(cp.body) : esc(cp.body)) + "</div>" +
+                    '<div class="comm-post-actions"><span class="form-note" style="margin:0">&#9650; ' + (cp.upvotes || 0) + " &middot; &#128172; " + (cp.commentCount || 0) + '</span><a class="feed-link" style="margin-left:auto" href="/community/#post-' + esc(cp.id) + '">View &amp; discuss &rarr;</a></div>' +
+                  "</article>";
+                }).join("") + "</div>"
+              : '<p class="form-note">No approved community posts yet.</p>');
+
+          var fBtn = document.getElementById("follow-maker-btn");
+          if (fBtn) {
+            fBtn.addEventListener("click", function () {
+              var st = document.getElementById("follow-status");
+              fBtn.disabled = true;
+              api("/api/follow", {
+                method: "POST",
+                body: JSON.stringify({ targetUsername: p.username }),
+              }).then(function (y) {
+                fBtn.disabled = false;
+                if (y.ok) {
+                  if (st) st.textContent = y.j.following ? "Following @" + p.username + " — you'll get in-app alerts when they launch a new tool." : "Unfollowed @" + p.username + ".";
+                  loadProfile();
+                } else {
+                  if (st) st.textContent = (y.j && y.j.error) || "Sign in to follow makers.";
+                }
+              }).catch(function () {
+                fBtn.disabled = false;
+                if (st) st.textContent = "Follow API unavailable right now.";
+              });
+            });
+          }
+        })
+        .catch(function () { prof.innerHTML = '<p class="form-note">Profiles API unavailable on this host yet.</p>'; });
+    }
+    loadProfile();
   }
 
   /* ------------------------------------------------------------------
@@ -1141,18 +1334,88 @@
   if (prod) {
     var slug = (location.pathname.match(/\/p\/([a-z0-9-]+)/i) || [])[1] || new URLSearchParams(location.search).get("slug") || "";
     function loadProduct() {
-      api("/api/product?slug=" + encodeURIComponent(slug))
-        .then(function (x) {
+      Promise.all([
+        api("/api/product?slug=" + encodeURIComponent(slug)),
+        api("/api/qa?slug=" + encodeURIComponent(slug)),
+      ])
+        .then(function (both) {
+          var x = both[0];
+          var qaRes = both[1];
           if (!x.ok) {
             prod.innerHTML = '<p class="form-note">' + esc(x.j.error || "Product not found.") + ' Browse the <a href="/tools/">catalog</a>.</p>';
             return;
           }
           var s = x.j.product;
+          var L = window.LookForItCode;
+          var qaData = (qaRes && qaRes.ok && qaRes.j) ? qaRes.j : { isMaker: false, questions: [] };
+          var qaList = qaData.questions || [];
           var isUp = Boolean(x.j.viewerUpvoted);
           var upBadges =
             (s.featured || s.sponsored ? ' <span class="pill-featured">Sponsored</span>' : "") +
             (s.verified ? ' <span class="pill-verified">&#10003; Verified</span>' : "");
           var isUpcoming = s.launchDate && s.launchDate > new Date().toISOString().slice(0, 10);
+
+          var qaHtml =
+            '<section id="ask-maker" style="margin-top:2.2rem">' +
+              '<div class="rail-card-head" style="margin-bottom:0.65rem">' +
+                '<h2 style="margin:0">Ask the Maker</h2>' +
+                '<span class="comm-tag">Moderated &middot; Text &amp; code only</span>' +
+              "</div>" +
+              '<p class="form-note" style="margin:0 0 0.9rem">Questions and maker answers follow the same strict moderation rules as community posts — no images or videos, reviewed by an admin before going public.</p>' +
+              (qaList.length
+                ? '<div style="display:flex;flex-direction:column;gap:0.85rem;margin-bottom:1.1rem">' + qaList.map(function (q) {
+                    var qPill = q.status === "pending"
+                      ? '<span class="dash-status-pill is-warn">Pending moderation</span>'
+                      : q.status === "rejected"
+                        ? '<span class="dash-status-pill is-err">Not approved</span>'
+                        : "";
+                    var aBlock = "";
+                    if (q.answer && (q.answerStatus === "approved" || qaData.isMaker)) {
+                      var aPill = q.answerStatus === "pending"
+                        ? '<span class="dash-status-pill is-warn">Answer pending review</span>'
+                        : q.answerStatus === "rejected"
+                          ? '<span class="dash-status-pill is-err">Answer rejected</span>'
+                          : '<span class="dash-status-pill is-ok">Maker answer</span>';
+                      aBlock =
+                        '<div class="qa-answer">' +
+                          '<div class="rail-card-head" style="margin:0 0 0.35rem">' +
+                            '<span class="form-note" style="margin:0"><strong>@' + esc(q.answeredBy || s.username) + "</strong> &middot; " + esc((q.answeredAt || "").slice(0, 10)) + "</span>" +
+                            aPill +
+                          "</div>" +
+                          '<div class="comm-body">' + (L ? L.renderBody(q.answer) : esc(q.answer)) + "</div>" +
+                          (qaData.isMaker && q.answerStatus === "rejected" && q.answerModerationNote ? '<p class="form-note" style="margin:0.35rem 0 0"><strong>Moderator note:</strong> ' + esc(q.answerModerationNote) + "</p>" : "") +
+                        "</div>";
+                    }
+                    var answerForm = (qaData.isMaker && q.status === "approved" && (!q.answer || q.answerStatus === "rejected"))
+                      ? '<form class="qa-answer-form" data-answer-q="' + esc(q.id) + '" style="margin-top:0.65rem">' +
+                          '<input type="text" name="company_website_hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;" aria-hidden="true" />' +
+                          '<textarea name="answer" rows="3" maxlength="4000" required placeholder="Write your answer (text & code blocks allowed; moderated before going live)…"></textarea>' +
+                          '<p style="margin:0.45rem 0 0"><button type="submit" class="button primary" style="padding:0.36rem 0.9rem;font-size:0.8rem">Submit answer for review</button></p>' +
+                          '<p class="form-note" data-answer-status style="margin:0.35rem 0 0"></p>' +
+                        "</form>"
+                      : "";
+                    return '<article class="qa-card">' +
+                      '<div class="rail-card-head" style="margin:0 0 0.35rem">' +
+                        '<span class="form-note" style="margin:0"><strong>' + esc(q.askedByName || q.askedBy) + "</strong> (@" + esc(q.askedBy) + ") &middot; " + esc((q.createdAt || "").slice(0, 10)) + "</span>" +
+                        qPill +
+                      "</div>" +
+                      '<div class="comm-body">' + (L ? L.renderBody(q.question) : esc(q.question)) + "</div>" +
+                      (q.status === "rejected" && q.moderationNote ? '<p class="form-note" style="margin:0.35rem 0 0"><strong>Moderator note:</strong> ' + esc(q.moderationNote) + "</p>" : "") +
+                      aBlock +
+                      answerForm +
+                    "</article>";
+                  }).join("") + "</div>"
+                : '<p class="form-note">No approved questions yet. Ask the maker the first question below.</p>') +
+              '<form id="qa-ask-form" class="tool-panel">' +
+                '<div class="row">' +
+                  '<label>Ask a question (sign-in required &middot; moderated before publishing)<textarea name="question" rows="3" maxlength="2000" required placeholder="e.g. How do you handle API rate limits on the free plan?"></textarea></label>' +
+                  '<input type="text" name="company_website_hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;" aria-hidden="true" />' +
+                "</div>" +
+                '<p style="display:flex;gap:0.65rem;align-items:center;flex-wrap:wrap"><button class="button primary" type="submit">Submit question for review</button><a class="form-note" href="/login/">Need an account? Sign in</a></p>' +
+                '<p id="qa-ask-status" class="form-note" role="status" style="margin:0"></p>' +
+              "</form>" +
+            "</section>";
+
           prod.innerHTML =
             (s.logo ? '<p><img src="' + esc(s.logo) + '" alt="' + esc(s.name) + ' logo" style="max-height:72px;border-radius:12px"></p>' : "") +
             "<h1>" + esc(s.name) + upBadges + '</h1><p class="lede">' + esc(s.tagline) + "</p><p>" + esc(s.description) + "</p>" +
@@ -1174,13 +1437,15 @@
                 "</form>"
               : "") +
             '<p id="upvote-result" class="form-note" role="status"></p>' +
-            "<h2>Comments</h2><div>" +
+            qaHtml +
+            '<h2 style="margin-top:2.2rem">Comments</h2><div>' +
             (x.j.comments.length
               ? x.j.comments.map(function (c) {
                   return '<div class="search-result"><p><strong>@' + esc(c.user) + "</strong> &middot; " + esc((c.at || "").slice(0, 10)) + "</p><p>" + esc(c.text) + "</p></div>";
                 }).join("")
               : '<p class="form-note">No comments yet.</p>') +
             '</div><form id="comment-form" class="tool-panel"><div class="row"><label>Comment (sign-in required)<textarea name="text" rows="3" maxlength="1000"></textarea></label></div><p><button class="button primary" type="submit">Post comment</button></p></form>';
+
           var pnTog = document.getElementById("p-notify-toggle");
           var pnForm = document.getElementById("p-notify-form");
           if (pnTog && pnForm) {
@@ -1207,6 +1472,52 @@
               });
             });
           }
+          var qaAsk = document.getElementById("qa-ask-form");
+          if (qaAsk) {
+            qaAsk.addEventListener("submit", function (ev) {
+              ev.preventDefault();
+              var st = document.getElementById("qa-ask-status");
+              if (st) st.textContent = "Submitting for moderation…";
+              api("/api/qa?action=ask", {
+                method: "POST",
+                body: JSON.stringify({
+                  slug: slug,
+                  question: qaAsk.elements.question.value,
+                  hp: qaAsk.elements.company_website_hp ? qaAsk.elements.company_website_hp.value : "",
+                }),
+              }).then(function (y) {
+                if (y.ok) {
+                  qaAsk.reset();
+                  if (st) st.textContent = y.j.message || "Question submitted for moderation ✓";
+                  setTimeout(loadProduct, 600);
+                } else if (st) {
+                  st.textContent = (y.j && y.j.error) || "Sign in to ask a question.";
+                }
+              });
+            });
+          }
+          prod.querySelectorAll("[data-answer-q]").forEach(function (af) {
+            af.addEventListener("submit", function (ev) {
+              ev.preventDefault();
+              var st = af.querySelector("[data-answer-status]");
+              if (st) st.textContent = "Submitting answer for moderation…";
+              api("/api/qa?action=answer", {
+                method: "POST",
+                body: JSON.stringify({
+                  id: af.getAttribute("data-answer-q"),
+                  answer: af.elements.answer.value,
+                  hp: af.elements.company_website_hp ? af.elements.company_website_hp.value : "",
+                }),
+              }).then(function (y) {
+                if (y.ok) {
+                  if (st) st.textContent = y.j.message || "Answer submitted for review ✓";
+                  setTimeout(loadProduct, 600);
+                } else if (st) {
+                  st.textContent = (y.j && y.j.error) || "Could not submit answer.";
+                }
+              });
+            });
+          });
           document.getElementById("upvote").addEventListener("click", function () {
             api("/api/product?slug=" + encodeURIComponent(slug), { method: "POST", body: JSON.stringify({ action: "upvote" }) }).then(function (y) {
               var outEl = document.getElementById("upvote-result");

@@ -1,5 +1,6 @@
 const {
-  kvConfig, sessionUser, listSubmissions, listUserSubmissions, listUserPosts, listNotifications, securityGuard, json
+  kvConfig, sessionUser, listSubmissions, listUserSubmissions, listUserPosts, listNotifications,
+  getFollowCounts, securityGuard, json
 } = require("../_lib");
 
 module.exports = async (req, res) => {
@@ -11,11 +12,12 @@ module.exports = async (req, res) => {
     const u = await sessionUser(req);
     if (!u) return json(res, 401, { error: "Sign in first." });
 
-    const [all, mine, posts, notifications] = await Promise.all([
+    const [all, mine, posts, notifications, followCounts] = await Promise.all([
       listSubmissions(200),
       listUserSubmissions(u),
       listUserPosts(u),
       listNotifications(u),
+      getFollowCounts(u, null),
     ]);
 
     const queue = (all || [])
@@ -36,6 +38,8 @@ module.exports = async (req, res) => {
         inQueue: mine.filter((s) => s.queuePosition !== null).length,
         totalPosts: posts.length,
         unreadNotifications: unreadCount,
+        followers: followCounts.followerCount,
+        following: followCounts.followingCount,
       },
     });
   } catch (e) {

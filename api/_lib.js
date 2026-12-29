@@ -486,20 +486,163 @@ async function markNotificationsRead(username, targetId) {
   return changed;
 }
 
+/* ---------------- Maker Followers ---------------- */
+async function toggleFollowMaker(targetUsername, followerUsername) {
+  if (!kvConfig() || !targetUsername || !followerUsername) return null;
+  const fKey = "lfi:followers:" + targetUsername;
+  const gKey = "lfi:following:" + followerUsername;
+  const isFollowing = Number(await kv(["SISMEMBER", fKey, followerUsername])) === 1;
+  if (isFollowing) {
+    await kv(["SREM", fKey, followerUsername]);
+    await kv(["SREM", gKey, targetUsername]);
+  } else {
+    await kv(["SADD", fKey, followerUsername]);
+    await kv(["SADD", gKey, targetUsername]);
+  }
+  const followerCount = Number((await kv(["SCARD", fKey])) || 0);
+  return { following: !isFollowing, followerCount };
+}
+
+async function getFollowCounts(targetUsername, viewerUsername) {
+  if (!kvConfig() || !targetUsername) {
+    return { followerCount: 0, followingCount: 0, viewerFollowing: false };
+  }
+  const cmds = [
+    ["SCARD", "lfi:followers:" + targetUsername],
+    ["SCARD", "lfi:following:" + targetUsername],
+  ];
+  if (viewerUsername && viewerUsername !== targetUsername) {
+    cmds.push(["SISMEMBER", "lfi:followers:" + targetUsername, viewerUsername]);
+  }
+  const res = await kvPipeline(cmds);
+  return {
+    followerCount: Number(res[0] || 0),
+    followingCount: Number(res[1] || 0),
+    viewerFollowing: viewerUsername && viewerUsername !== targetUsername ? Boolean(Number(res[2] || 0)) : false,
+  };
+}
+
+async function notifyFollowersOfLaunch(makerUsername, submission) {
+  if (!kvConfig() || !makerUsername || !submission) return 0;
+  const followers = (await kv(["SMEMBERS", "lfi:followers:" + makerUsername])) || [];
+  if (!followers.length) return 0;
+  const toolName = String(submission.name || submission.slug || "a new tool").slice(0, 80);
+  const link = submission.slug ? "/p/" + encodeURIComponent(submission.slug) : "/launches/";
+  let sent = 0;
+  for (const f of followers) {
+    if (!f || f === makerUsername) continue;
+    await pushNotification(f, {
+      title: "@" + makerUsername + " launched " + toolName,
+      body: submission.tagline
+        ? String(submission.tagline).slice(0, 180)
+        : "Check out their new launch on LookForIt.xyz.",
+      type: "launch",
+      link,
+    });
+    sent++;
+  }
+  return sent;
+}
+
+/* ---------------- Ask-the-Maker Q&A (Strictly Moderated: Text + Code Only) ---------------- */
+async function saveQuestion(q) {
+  if (!kvConfig() || !q || !q.id) return false;
+  await kv(["SET", "lfi:qa:" + q.id, JSON.stringify(q)]);
+  if (q.slug) {
+    await kv(["LREM", "lfi:qa_tool:" + q.slug, 0, q.id]);
+    await kv(["LPUSH", "lfi:qa_tool:" + q.slug, q.id]);
+  }
+  await kv(["LREM", "lfi:qa_all", 0, q.id]);
+  await kv(["LPUSH", "lfi:qa_all", q.id]);
+  await kv(["LTRIM", "lfi:qa_all", 0, 499]);
+  if (q.askedBy) {
+    await kv(["LREM", "lfi:qa_user:" + q.askedBy, 0, q.id]);
+    await kv(["LPUSH", "lfi:qa_user:" + q.askedBy, q.id]);
+  }
+  return true;
+}
+
+async function getQuestion(id) {
+  if (!kvConfig() || !id) return null;
+  return safeParseJson(await kv(["GET", "lfi:qa:" + id]), null);
+}
+
+async function batchGetQuestions(ids) {
+  if (!kvConfig() || !ids.length) return [];
+  const seen = new Set();
+  const uniq = ids.filter((id) => {
+    if (!id || seen.has(id)) return false;
+    seen.add(id);
+    return true;
+  });
+  if (!uniq.length) return [];
+  const raws = (await kv(["MGET"].concat(uniq.map((id) => "lfi:qa:" + id)))) || [];
+  return raws.map((r) => safeParseJson(r, null)).filter(Boolean);
+}
+
+async function listToolQuestions(slug, limit) {
+  if (!kvConfig() || !slug) return [];
+  const max = Math.min(Math.max(Number(limit) || 100, 1), 200);
+  const ids = (await kv(["LRANGE", "lfi:qa_tool:" + slug, 0, max - 1])) || [];
+  return batchGetQuestions(ids);
+}
+
+async function listUserQuestions(username, limit) {
+  if (!kvConfig() || !username) return [];
+  const max = Math.min(Math.max(Number(limit) || 100, 1), 200);
+  const ids = (await kv(["LRANGE", "lfi:qa_user:" + username, 0, max - 1])) || [];
+  return batchGetQuestions(ids);
+}
+
+async function listAllQuestions(limit) {
+  if (!kvConfig()) return [];
+  const max = Math.min(Math.max(Number(limit) || 150, 1), 300);
+  const ids = (await kv(["LRANGE", "lfi:qa_all", 0, max - 1])) || [];
+  return batchGetQuestions(ids);
+}
+
+async function deleteQuestion(q) {
+  if (!kvConfig() || !q || !q.id) return false;
+  await kv(["DEL", "lfi:qa:" + q.id]);
+  if (q.slug) await kv(["LREM", "lfi:qa_tool:" + q.slug, 0, q.id]);
+  await kv(["LREM", "lfi:qa_all", 0, q.id]);
+  if (q.askedBy) await kv(["LREM", "lfi:qa_user:" + q.askedBy, 0, q.id]);
+  return true;
+}
+
 /* ---------------- DPDP Act (India): Data Export & Full Erasure ---------------- */
 async function exportUserData(username) {
   const user = safeParseJson(await kv(["GET", "lfi:user:" + username]), null);
   if (!user) return null;
-  const [submissions, posts, notifications, payIds] = await Promise.all([
+  const [submissions, posts, notifications, payIds, followCounts, following, questionsAsked, waitlistRaw] = await Promise.all([
     listUserSubmissions(username),
     listUserPosts(username),
     listNotifications(username),
     kv(["LRANGE", "lfi:user_payments:" + username, 0, 99]),
+    getFollowCounts(username, null),
+    kv(["SMEMBERS", "lfi:following:" + username]),
+    listUserQuestions(username, 100),
+    kv(["LRANGE", "lfi:featured_waitlist", 0, 199]),
   ]);
   let payments = [];
   if (Array.isArray(payIds) && payIds.length) {
     const raws = (await kv(["MGET"].concat(payIds.map((id) => "lfi:pay:" + id)))) || [];
     payments = raws.map((r) => safeParseJson(r, null)).filter(Boolean);
+  }
+  const featuredWaitlist = (waitlistRaw || [])
+    .map((r) => safeParseJson(r, null))
+    .filter((w) => w && w.username === username);
+  let newsletter = null;
+  if (user.email) {
+    const eh = crypto.createHash("sha256").update(String(user.email).trim().toLowerCase()).digest("hex").slice(0, 24);
+    const nlRec = safeParseJson(await kv(["GET", "lfi:nl:sub:" + eh]), null);
+    if (nlRec) {
+      newsletter = {
+        status: nlRec.status || "unknown",
+        subscribedAt: nlRec.createdAt || nlRec.subscribedAt || null,
+        confirmedAt: nlRec.confirmedAt || null,
+      };
+    }
   }
   return {
     exportedAt: new Date().toISOString(),
@@ -508,8 +651,16 @@ async function exportUserData(username) {
     profile: stripPrivateUser(user),
     submissions,
     communityPosts: posts,
+    questionsAsked,
+    followers: {
+      followerCount: followCounts.followerCount,
+      followingCount: followCounts.followingCount,
+      following: Array.isArray(following) ? following : [],
+    },
     notifications,
     payments,
+    featuredWaitlist,
+    newsletter,
   };
 }
 
@@ -521,6 +672,33 @@ async function eraseUserData(username, email) {
     if (p && p.id) await deletePost(username, p.id);
   }
   await kv(["DEL", "lfi:user_posts:" + username]);
+
+  // Delete all Ask-the-Maker questions asked by this user
+  const asked = await listUserQuestions(username, 200);
+  for (const q of asked) {
+    if (q && q.id) await deleteQuestion(q);
+  }
+  await kv(["DEL", "lfi:qa_user:" + username]);
+
+  // Clean up follower/following graph edges
+  const following = (await kv(["SMEMBERS", "lfi:following:" + username])) || [];
+  for (const target of following) {
+    if (target) await kv(["SREM", "lfi:followers:" + target, username]);
+  }
+  const followers = (await kv(["SMEMBERS", "lfi:followers:" + username])) || [];
+  for (const f of followers) {
+    if (f) await kv(["SREM", "lfi:following:" + f, username]);
+  }
+  await kv(["DEL", "lfi:following:" + username, "lfi:followers:" + username]);
+
+  // Remove user's entries from Featured waiting list
+  const waitlistRaw = (await kv(["LRANGE", "lfi:featured_waitlist", 0, 199])) || [];
+  for (const raw of waitlistRaw) {
+    const entry = safeParseJson(raw, null);
+    if (entry && entry.username === username) {
+      await kv(["LREM", "lfi:featured_waitlist", 0, raw]);
+    }
+  }
 
   // Scrub personal email & username from user's submissions (or remove unlaunched pending ones)
   const subs = await listUserSubmissions(username);
@@ -558,7 +736,12 @@ async function eraseUserData(username, email) {
     await kv(["SREM", "lfi:nl:unsubscribed", eh]);
   }
   await kv(["DEL", "lfi:user:" + username]);
-  return { deletedPosts: posts.length, processedSubmissions: subs.length, anonymizedPayments: payIds.length };
+  return {
+    deletedPosts: posts.length,
+    deletedQuestions: asked.length,
+    processedSubmissions: subs.length,
+    anonymizedPayments: payIds.length,
+  };
 }
 
 /* ---------------- Password Hashing & Sessions ---------------- */
@@ -735,6 +918,8 @@ module.exports = {
   savePost, getPost, listUserPosts, listAllPosts, listApprovedPosts, deletePost,
   enrichPosts, togglePostUpvote, listPostComments, addPostComment,
   pushNotification, listNotifications, markNotificationsRead,
+  toggleFollowMaker, getFollowCounts, notifyFollowersOfLaunch,
+  saveQuestion, getQuestion, listToolQuestions, listUserQuestions, listAllQuestions, deleteQuestion,
   exportUserData, eraseUserData,
   hashPassword, verifyPassword, getSessionToken, createSession,
   sessionUser, destroySession, destroyAllUserSessions,

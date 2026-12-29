@@ -75,12 +75,12 @@
     }
   ],
   "rewrites": [
-    { "source": "/api/:route(profile|my|notifications)", "destination": "/api/account?route=:route" },
-    { "source": "/api/:route(profile|my|notifications)/", "destination": "/api/account?route=:route" },
+    { "source": "/api/:route(profile|my|notifications|follow)", "destination": "/api/account?route=:route" },
+    { "source": "/api/:route(profile|my|notifications|follow)/", "destination": "/api/account?route=:route" },
     { "source": "/api/:route(community|posts)", "destination": "/api/community-hub?route=:route" },
     { "source": "/api/:route(community|posts)/", "destination": "/api/community-hub?route=:route" },
-    { "source": "/api/:route(board|product)", "destination": "/api/launches?route=:route" },
-    { "source": "/api/:route(board|product)/", "destination": "/api/launches?route=:route" },
+    { "source": "/api/:route(board|product|qa)", "destination": "/api/launches?route=:route" },
+    { "source": "/api/:route(board|product|qa)/", "destination": "/api/launches?route=:route" },
     { "source": "/api/:route(submit|status|verify-badge)", "destination": "/api/submissions?route=:route" },
     { "source": "/api/:route(submit|status|verify-badge)/", "destination": "/api/submissions?route=:route" },
     { "source": "/api/:route(analytics|track)", "destination": "/api/metrics?route=:route" },

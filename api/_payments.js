@@ -7,7 +7,9 @@
 // Optional:
 //   PAYPAL_WEBHOOK_ID (enables verified server-to-server webhook handling)
 const crypto = require("crypto");
-const { kv, kvConfig, safeParseJson } = require("./_lib");
+const { kv, kvConfig, listSubmissions, safeParseJson } = require("./_lib");
+
+const MAX_FEATURED_SLOTS = 5;
 
 const PAYMENT_PLANS = {
   featured: {
@@ -320,7 +322,50 @@ function receiptNumber(orderId) {
   return "LFI-RCPT-" + h;
 }
 
+/* ---------------- Featured Slot Cap (Max 5 Active) & Honest Waitlist ---------------- */
+async function listFeaturedWaitlist() {
+  if (!kvConfig()) return [];
+  const raws = (await kv(["LRANGE", "lfi:featured_waitlist", 0, 199])) || [];
+  return raws.map((r) => safeParseJson(r, null)).filter(Boolean);
+}
+
+async function addToFeaturedWaitlist(entry) {
+  if (!kvConfig() || !entry || !entry.ref) return false;
+  const existing = await listFeaturedWaitlist();
+  if (existing.some((w) => w && w.ref === entry.ref)) return false;
+  await kv(["LPUSH", "lfi:featured_waitlist", JSON.stringify(entry)]);
+  await kv(["LTRIM", "lfi:featured_waitlist", 0, 199]);
+  return true;
+}
+
+async function getFeaturedSlotStatus(excludeRef) {
+  const nowIso = new Date().toISOString();
+  const [subs, waitlist] = await Promise.all([
+    listSubmissions(250),
+    listFeaturedWaitlist(),
+  ]);
+  const active = (subs || []).filter((s) => {
+    if (!s || (excludeRef && s.ref === excludeRef)) return false;
+    if (/reject/i.test(s.status || "")) return false;
+    if (!(s.featured || s.sponsored)) return false;
+    if (s.featuredUntil && s.featuredUntil <= nowIso) return false;
+    return true;
+  });
+  const used = active.length;
+  const available = Math.max(0, MAX_FEATURED_SLOTS - used);
+  return {
+    max: MAX_FEATURED_SLOTS,
+    used,
+    available,
+    full: used >= MAX_FEATURED_SLOTS,
+    activeRefs: active.map((s) => ({ ref: s.ref, name: s.name, slug: s.slug || "", featuredUntil: s.featuredUntil || null })),
+    waitlistCount: waitlist.length,
+    waitlist,
+  };
+}
+
 module.exports = {
+  MAX_FEATURED_SLOTS,
   PAYMENT_PLANS,
   paypalConfig,
   createPaypalOrder,
@@ -330,6 +375,9 @@ module.exports = {
   getPayment,
   listUserPayments,
   listAllPayments,
+  listFeaturedWaitlist,
+  addToFeaturedWaitlist,
+  getFeaturedSlotStatus,
   applyUpgradeToSubmission,
   revokeUpgradeFromSubmission,
   receiptNumber,

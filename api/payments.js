@@ -3,8 +3,9 @@ const {
   appendAudit, pushNotification, json, readJson
 } = require("./_lib");
 const {
-  PAYMENT_PLANS, paypalConfig, createPaypalOrder, capturePaypalOrder,
+  MAX_FEATURED_SLOTS, PAYMENT_PLANS, paypalConfig, createPaypalOrder, capturePaypalOrder,
   verifyPaypalWebhook, savePayment, getPayment, listUserPayments,
+  getFeaturedSlotStatus, addToFeaturedWaitlist,
   applyUpgradeToSubmission, receiptNumber
 } = require("./_payments");
 
@@ -56,20 +57,78 @@ module.exports = async (req, res) => {
     const u = await sessionUser(req);
     if (!u) return json(res, 401, { error: "Sign in first." });
 
-    // GET: Maker payment history & receipts + live plan catalog
+    // GET: Maker payment history & receipts + live plan catalog + live Featured slot availability
     if (req.method === "GET") {
-      const payments = await listUserPayments(u);
+      const [payments, slots] = await Promise.all([
+        listUserPayments(u),
+        getFeaturedSlotStatus(),
+      ]);
+      const myWaitlistRefs = slots.waitlist.filter((w) => w.username === u).map((w) => w.ref);
       return json(res, 200, {
         configured: Boolean(ppCfg),
         mode: ppCfg ? ppCfg.mode : "unconfigured",
         plans: Object.values(PAYMENT_PLANS),
         payments,
+        featuredSlots: {
+          max: slots.max,
+          used: slots.used,
+          available: slots.available,
+          full: slots.full,
+          waitlistCount: slots.waitlistCount,
+          myWaitlistRefs,
+        },
       });
     }
 
     if (req.method !== "POST") return json(res, 405, { error: "Method not allowed." });
     let b;
     try { b = await readJson(req); } catch (e) { return json(res, 400, { error: "Invalid JSON." }); }
+
+    // 0. Join Featured Waiting List (when all 5 slots are full — zero charge!)
+    if (action === "featured_waitlist") {
+      if (!(await rateLimit("feat-waitlist:" + u, 15, 3600))) {
+        return json(res, 429, { error: "Too many waitlist requests. Please try again later." });
+      }
+      const ref = String(b.ref || "").toUpperCase().trim();
+      if (!/^LFI-[A-Z0-9]{6}$/.test(ref)) return json(res, 400, { error: "Valid tool reference code required." });
+      const s = await getSubmission(ref);
+      if (!s) return json(res, 404, { error: "Tool submission not found." });
+      if (!s.username || s.username !== u) {
+        return json(res, 403, { error: "You can only join the waiting list for your own tools." });
+      }
+      const entry = {
+        ref: s.ref,
+        slug: s.slug || "",
+        toolName: s.name || s.ref,
+        username: u,
+        joinedAt: new Date().toISOString(),
+      };
+      const added = await addToFeaturedWaitlist(entry);
+      if (added) {
+        await appendAudit({
+          action: "featured_waitlist_joined",
+          target: s.ref,
+          ip: guard.ip,
+          detail: "@" + u + " | " + (s.name || s.ref),
+        });
+      }
+      const slots = await getFeaturedSlotStatus();
+      return json(res, 200, {
+        ok: true,
+        already: !added,
+        message: added
+          ? "Added to the Featured waiting list (no payment taken). We will notify you when a slot opens."
+          : "This tool is already on the Featured waiting list.",
+        featuredSlots: {
+          max: slots.max,
+          used: slots.used,
+          available: slots.available,
+          full: slots.full,
+          waitlistCount: slots.waitlistCount,
+          myWaitlistRefs: slots.waitlist.filter((w) => w.username === u).map((w) => w.ref),
+        },
+      });
+    }
 
     // 1. Create PayPal order (server-side price ONLY — ignores any client amount!)
     if (action === "create") {
@@ -91,6 +150,30 @@ module.exports = async (req, res) => {
       if (!s) return json(res, 404, { error: "Tool submission not found." });
       if (!s.username || s.username !== u) {
         return json(res, 403, { error: "You can only purchase upgrades for your own tools." });
+      }
+
+      // Strictly enforce maximum 5 Featured slots — NEVER take money for a non-existent slot!
+      if (plan.id === "featured") {
+        const slots = await getFeaturedSlotStatus(s.ref);
+        if (slots.full) {
+          await appendAudit({
+            action: "featured_slot_full_blocked",
+            target: s.ref,
+            ip: guard.ip,
+            detail: "@" + u + " | used=" + slots.used + "/" + MAX_FEATURED_SLOTS,
+          });
+          return json(res, 409, {
+            error: "All " + MAX_FEATURED_SLOTS + " Featured slots are currently full. Join the waiting list instead — no payment was taken.",
+            featuredFull: true,
+            featuredSlots: {
+              max: slots.max,
+              used: slots.used,
+              available: 0,
+              full: true,
+              waitlistCount: slots.waitlistCount,
+            },
+          });
+        }
       }
 
       const order = await createPaypalOrder(ppCfg, req, {
@@ -170,6 +253,26 @@ module.exports = async (req, res) => {
       }
 
       try {
+        // Re-check Featured slot availability right before capturing money (race-condition guard)
+        if (rec.plan === "featured") {
+          const slots = await getFeaturedSlotStatus(rec.ref);
+          if (slots.full) {
+            rec.status = "cancelled";
+            rec.cancelledAt = new Date().toISOString();
+            await savePayment(rec);
+            await appendAudit({
+              action: "featured_capture_blocked_full",
+              target: orderId,
+              ip: guard.ip,
+              detail: "@" + u + " | all " + MAX_FEATURED_SLOTS + " slots filled before capture",
+            });
+            return json(res, 409, {
+              error: "All " + MAX_FEATURED_SLOTS + " Featured slots filled up before checkout completed. No money was captured — join the waiting list instead.",
+              featuredFull: true,
+            });
+          }
+        }
+
         const capRes = await capturePaypalOrder(ppCfg, orderId);
         const data = capRes.data || {};
         const unit = Array.isArray(data.purchase_units) ? data.purchase_units[0] : null;

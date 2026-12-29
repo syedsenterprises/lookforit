@@ -1,6 +1,6 @@
 const {
   kv, kvConfig, sessionUser, listUserSubmissions, listUserPosts, enrichPosts,
-  securityGuard, rateLimit, safeUrl, stripPrivateUser, safeParseJson, json, readJson
+  getFollowCounts, securityGuard, rateLimit, safeUrl, stripPrivateUser, safeParseJson, json, readJson
 } = require("../_lib");
 
 module.exports = async (req, res) => {
@@ -40,14 +40,19 @@ module.exports = async (req, res) => {
     if (!user) return json(res, 404, { error: "Profile not found." });
     const { email, ...pub } = stripPrivateUser(user);
     const viewer = await sessionUser(req);
-    const [products, allUserPosts] = await Promise.all([
+    const [products, allUserPosts, followCounts] = await Promise.all([
       listUserSubmissions(username),
       listUserPosts(username),
+      getFollowCounts(username, viewer),
     ]);
     const approvedPosts = allUserPosts.filter((p) => p && p.status === "approved");
     const posts = await enrichPosts(approvedPosts, viewer);
     return json(res, 200, {
       profile: pub,
+      followerCount: followCounts.followerCount,
+      followingCount: followCounts.followingCount,
+      viewerFollowing: followCounts.viewerFollowing,
+      viewerIsSelf: Boolean(viewer && viewer === username),
       products: products.map(({ email, description, ...p }) => p),
       posts,
     });
