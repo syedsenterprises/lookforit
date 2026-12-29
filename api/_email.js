@@ -1,0 +1,188 @@
+// Server-side email & newsletter helper for LookForIt.xyz (Syeds Enterprises).
+// Provider: Resend (free plan: 3,000 emails/mo, zero npm deps — REST API only).
+// NEVER hardcode API keys or sender secrets.
+// Required Vercel env vars:
+//   RESEND_API_KEY
+//   EMAIL_FROM   (e.g. "LookForIt <hello@lookforit.xyz>")
+const crypto = require("crypto");
+const { kv, kvConfig, safeParseJson } = require("./_lib");
+
+function emailConfig() {
+  const apiKey = String(process.env.RESEND_API_KEY || "").trim();
+  const from = String(process.env.EMAIL_FROM || "").trim();
+  if (!apiKey || !from) return null;
+  return { apiKey, from };
+}
+
+function emailApiBase() {
+  // Test override is strictly ignored in production / Vercel!
+  if (process.env.VERCEL !== "1" && process.env.NODE_ENV !== "production" && process.env.EMAIL_API_BASE) {
+    return String(process.env.EMAIL_API_BASE).replace(/\/$/, "");
+  }
+  return "https://api.resend.com";
+}
+
+function emailHash(email) {
+  return crypto.createHash("sha256").update(String(email || "").trim().toLowerCase()).digest("hex").slice(0, 24);
+}
+
+function publicBaseUrl(req) {
+  const host = String((req && req.headers && req.headers.host) || "").toLowerCase();
+  if (process.env.VERCEL !== "1" && process.env.NODE_ENV !== "production") {
+    if (/^(127\.0\.0\.1|localhost)(:\d+)?$/.test(host)) return "http://" + host;
+  }
+  return "https://lookforit.xyz";
+}
+
+function escHtml(s) {
+  return String(s || "").replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  })[c]);
+}
+
+function currentIsoWeekId() {
+  const d = new Date();
+  const utc = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
+  const dayNum = utc.getUTCDay() || 7;
+  utc.setUTCDate(utc.getUTCDate() + 4 - dayNum);
+  const yearStart = new Date(Date.UTC(utc.getUTCFullYear(), 0, 1));
+  const weekNo = Math.ceil((((utc - yearStart) / 86400000) + 1) / 7);
+  return utc.getUTCFullYear() + "-W" + String(weekNo).padStart(2, "0");
+}
+
+async function sendEmail(cfg, { to, subject, html, text, unsubscribeUrl }) {
+  if (!cfg) return { ok: false, error: "Email provider not configured." };
+  const payload = {
+    from: cfg.from,
+    to: [to],
+    subject: String(subject || "").slice(0, 180),
+    html: String(html || ""),
+    text: String(text || ""),
+  };
+  if (unsubscribeUrl) {
+    payload.headers = {
+      "List-Unsubscribe": `<${unsubscribeUrl}>`,
+      "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+    };
+  }
+  const r = await fetch(emailApiBase() + "/emails", {
+    method: "POST",
+    headers: {
+      Authorization: "Bearer " + cfg.apiKey,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(payload),
+  });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) return { ok: false, status: r.status, error: "Email provider rejected request." };
+  return { ok: true, id: String((data && data.id) || "") };
+}
+
+/* ---------------- Redis Newsletter Storage ---------------- */
+async function getSubscriberByHash(eh) {
+  if (!kvConfig() || !eh) return null;
+  return safeParseJson(await kv(["GET", "lfi:nl:sub:" + eh]), null);
+}
+
+async function saveSubscriber(eh, rec) {
+  if (!kvConfig() || !eh) return false;
+  await kv(["SET", "lfi:nl:sub:" + eh, JSON.stringify(rec)]);
+  if (rec.status === "confirmed") {
+    await kv(["SADD", "lfi:nl:confirmed", eh]);
+    await kv(["SREM", "lfi:nl:pending", eh]);
+    await kv(["SREM", "lfi:nl:unsubscribed", eh]);
+  } else if (rec.status === "unsubscribed") {
+    await kv(["SADD", "lfi:nl:unsubscribed", eh]);
+    await kv(["SREM", "lfi:nl:confirmed", eh]);
+    await kv(["SREM", "lfi:nl:pending", eh]);
+  } else {
+    await kv(["SADD", "lfi:nl:pending", eh]);
+    await kv(["SREM", "lfi:nl:confirmed", eh]);
+    await kv(["SREM", "lfi:nl:unsubscribed", eh]);
+  }
+  return true;
+}
+
+async function isUnsubscribed(eh) {
+  if (!kvConfig() || !eh) return false;
+  return Number(await kv(["SISMEMBER", "lfi:nl:unsubscribed", eh])) === 1;
+}
+
+async function listNewsletterStats() {
+  if (!kvConfig()) {
+    return {
+      emailConfigured: Boolean(emailConfig()),
+      confirmedCount: 0,
+      pendingCount: 0,
+      unsubscribedCount: 0,
+      reminderCount: 0,
+      reminderSlugs: [],
+      recentDigests: [],
+    };
+  }
+  const [confirmedCount, pendingCount, unsubscribedCount, slugs, digestRaws] = await Promise.all([
+    kv(["SCARD", "lfi:nl:confirmed"]),
+    kv(["SCARD", "lfi:nl:pending"]),
+    kv(["SCARD", "lfi:nl:unsubscribed"]),
+    kv(["SMEMBERS", "lfi:nl:reminder_slugs"]),
+    kv(["LRANGE", "lfi:nl:digests", 0, 14]),
+  ]);
+
+  const slugList = Array.isArray(slugs) ? slugs : [];
+  let reminderCount = 0;
+  const reminderSlugs = [];
+  for (const slug of slugList) {
+    const cnt = Number((await kv(["SCARD", "lfi:launch_notify:" + slug])) || 0);
+    const sentCnt = Number((await kv(["SCARD", "lfi:launch_notify_sent_set:" + slug])) || 0);
+    if (cnt > 0) {
+      reminderCount += cnt;
+      reminderSlugs.push({ slug, count: cnt, sentCount: sentCnt });
+    }
+  }
+  reminderSlugs.sort((a, b) => b.count - a.count);
+
+  const recentDigests = (Array.isArray(digestRaws) ? digestRaws : [])
+    .map((r) => safeParseJson(r, null))
+    .filter(Boolean);
+
+  return {
+    emailConfigured: Boolean(emailConfig()),
+    confirmedCount: Number(confirmedCount || 0),
+    pendingCount: Number(pendingCount || 0),
+    unsubscribedCount: Number(unsubscribedCount || 0),
+    reminderCount,
+    reminderSlugs,
+    recentDigests,
+  };
+}
+
+function renderEmailWrap(title, bodyInner, unsubscribeUrl) {
+  return `<!DOCTYPE html>
+<html lang="en"><body style="margin:0;padding:24px;background:#f6f4f0;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#161614;">
+  <div style="max-width:600px;margin:0 auto;background:#ffffff;border:1px solid #e5e0d8;border-radius:14px;padding:26px;">
+    <p style="margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#c2410c;">LookForIt.xyz &middot; Syeds Enterprises</p>
+    <h1 style="margin:0 0 12px;font-size:22px;line-height:1.25;color:#161614;">${escHtml(title)}</h1>
+    ${bodyInner}
+    <hr style="border:0;border-top:1px solid #e5e0d8;margin:22px 0 14px;" />
+    <p style="margin:0;font-size:12px;color:#6b6a66;line-height:1.5;">
+      You received this email because you opted in on LookForIt.xyz (Syeds Enterprises).<br />
+      ${unsubscribeUrl ? `<a href="${escHtml(unsubscribeUrl)}" style="color:#c2410c;font-weight:600;">One-click unsubscribe</a> &middot; ` : ""}
+      <a href="https://lookforit.xyz/privacy-policy.html" style="color:#6b6a66;">Privacy Policy</a>
+    </p>
+  </div>
+</body></html>`;
+}
+
+module.exports = {
+  emailConfig,
+  emailHash,
+  publicBaseUrl,
+  escHtml,
+  currentIsoWeekId,
+  sendEmail,
+  getSubscriberByHash,
+  saveSubscriber,
+  isUnsubscribed,
+  listNewsletterStats,
+  renderEmailWrap,
+};

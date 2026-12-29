@@ -549,7 +549,14 @@ async function eraseUserData(username, email) {
   await kv(["DEL", "lfi:user_payments:" + username]);
   await kv(["DEL", "lfi:user_subs:" + username]);
   await kv(["DEL", "lfi:notif:" + username]);
-  if (email) await kv(["DEL", "lfi:email:" + email]);
+  if (email) {
+    await kv(["DEL", "lfi:email:" + email]);
+    const eh = crypto.createHash("sha256").update(String(email).trim().toLowerCase()).digest("hex").slice(0, 24);
+    await kv(["DEL", "lfi:nl:sub:" + eh]);
+    await kv(["SREM", "lfi:nl:confirmed", eh]);
+    await kv(["SREM", "lfi:nl:pending", eh]);
+    await kv(["SREM", "lfi:nl:unsubscribed", eh]);
+  }
   await kv(["DEL", "lfi:user:" + username]);
   return { deletedPosts: posts.length, processedSubmissions: subs.length, anonymizedPayments: payIds.length };
 }

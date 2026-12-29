@@ -1152,6 +1152,7 @@
           var upBadges =
             (s.featured || s.sponsored ? ' <span class="pill-featured">Sponsored</span>' : "") +
             (s.verified ? ' <span class="pill-verified">&#10003; Verified</span>' : "");
+          var isUpcoming = s.launchDate && s.launchDate > new Date().toISOString().slice(0, 10);
           prod.innerHTML =
             (s.logo ? '<p><img src="' + esc(s.logo) + '" alt="' + esc(s.name) + ' logo" style="max-height:72px;border-radius:12px"></p>' : "") +
             "<h1>" + esc(s.name) + upBadges + '</h1><p class="lede">' + esc(s.tagline) + "</p><p>" + esc(s.description) + "</p>" +
@@ -1159,7 +1160,19 @@
             (/whitelist|badge verified/i.test(s.status) ? " &middot; &#10003; Badge verified" : "") +
             (s.username ? ' &middot; Maker: <a href="/u/' + encodeURIComponent(s.username) + '">@' + esc(s.username) + "</a>" : "") + "</p>" +
             '<p style="display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center"><a class="button primary" href="' + esc(s.url) + '" rel="noopener" target="_blank">Visit product &#8599;</a> ' +
-            '<button type="button" class="vote-btn' + (isUp ? " is-upvoted" : "") + '" id="upvote" aria-pressed="' + (isUp ? "true" : "false") + '">&#9650; ' + (isUp ? "Upvoted" : "Upvote") + " (" + x.j.upvotes + ")</button></p>" +
+            '<button type="button" class="vote-btn' + (isUp ? " is-upvoted" : "") + '" id="upvote" aria-pressed="' + (isUp ? "true" : "false") + '">&#9650; ' + (isUp ? "Upvoted" : "Upvote") + " (" + x.j.upvotes + ")</button>" +
+            (isUpcoming ? ' <button type="button" class="button ghost" id="p-notify-toggle">Notify me on launch</button>' : "") + "</p>" +
+            (isUpcoming
+              ? '<form id="p-notify-form" class="notify-inline-form" style="display:none;max-width:460px">' +
+                  '<div style="display:flex;gap:0.45rem;flex-wrap:wrap">' +
+                    '<input type="email" name="email" required placeholder="you@example.com" aria-label="Email for launch reminder" style="flex:1;min-width:180px;padding:0.36rem 0.7rem;font-size:0.84rem" />' +
+                    '<input type="text" name="company_website_hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;" aria-hidden="true" />' +
+                    '<button type="submit" class="button primary" style="padding:0.36rem 0.9rem;font-size:0.8rem">Remind me once</button>' +
+                  "</div>" +
+                  '<label class="nl-consent"><input type="checkbox" name="consent" required /><span>One email on launch day for ' + esc(s.name) + ', nothing more. I consent under DPDP Act.</span></label>' +
+                  '<p class="form-note" id="p-notify-status" style="margin:0"></p>' +
+                "</form>"
+              : "") +
             '<p id="upvote-result" class="form-note" role="status"></p>' +
             "<h2>Comments</h2><div>" +
             (x.j.comments.length
@@ -1168,6 +1181,32 @@
                 }).join("")
               : '<p class="form-note">No comments yet.</p>') +
             '</div><form id="comment-form" class="tool-panel"><div class="row"><label>Comment (sign-in required)<textarea name="text" rows="3" maxlength="1000"></textarea></label></div><p><button class="button primary" type="submit">Post comment</button></p></form>';
+          var pnTog = document.getElementById("p-notify-toggle");
+          var pnForm = document.getElementById("p-notify-form");
+          if (pnTog && pnForm) {
+            pnTog.addEventListener("click", function () {
+              pnForm.style.display = pnForm.style.display === "none" ? "flex" : "none";
+            });
+            pnForm.addEventListener("submit", function (ev) {
+              ev.preventDefault();
+              var st = document.getElementById("p-notify-status");
+              if (st) st.textContent = "Saving…";
+              api("/api/newsletter?action=notify", {
+                method: "POST",
+                body: JSON.stringify({
+                  slug: slug,
+                  toolName: s.name,
+                  launchDate: s.launchDate,
+                  email: pnForm.elements.email.value.trim(),
+                  consent: Boolean(pnForm.elements.consent && pnForm.elements.consent.checked),
+                  hp: pnForm.elements.company_website_hp ? pnForm.elements.company_website_hp.value : "",
+                }),
+              }).then(function (y) {
+                if (st) st.textContent = (y.j && (y.j.message || y.j.error)) || (y.ok ? "Reminder saved!" : "Failed.");
+                if (y.ok) pnForm.reset();
+              });
+            });
+          }
           document.getElementById("upvote").addEventListener("click", function () {
             api("/api/product?slug=" + encodeURIComponent(slug), { method: "POST", body: JSON.stringify({ action: "upvote" }) }).then(function (y) {
               var outEl = document.getElementById("upvote-result");

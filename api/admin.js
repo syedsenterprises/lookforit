@@ -7,6 +7,10 @@ const {
 const {
   getPayment, savePayment, listAllPayments, revokeUpgradeFromSubmission
 } = require("./_payments");
+const {
+  emailConfig, publicBaseUrl, escHtml, currentIsoWeekId, sendEmail,
+  getSubscriberByHash, isUnsubscribed, listNewsletterStats, renderEmailWrap
+} = require("./_email");
 
 module.exports = async (req, res) => {
   const guard = await securityGuard(req, res, { rateKey: "admin-ip", max: 60, windowSec: 3600 });
@@ -132,6 +136,125 @@ module.exports = async (req, res) => {
         return json(res, 200, { ok: true, orderId: rec.orderId, status: rec.status, submission: sub || null });
       }
 
+      // Newsletter: send weekly digest or one-time launch reminders
+      if (b.type === "newsletter") {
+        const mailCfg = emailConfig();
+        if (!mailCfg) {
+          return json(res, 503, { error: "Email provider not configured. Set RESEND_API_KEY and EMAIL_FROM on Vercel." });
+        }
+        const base = publicBaseUrl(req);
+
+        if (b.action === "send_digest") {
+          const digestId = String(b.digestId || currentIsoWeekId()).replace(/[^A-Za-z0-9-]/g, "").slice(0, 24);
+          const allSubs = (await listSubmissions(150)) || [];
+          const recentLaunches = allSubs
+            .filter((s) => /launched|approved|whitelist/i.test(s.status || ""))
+            .slice(0, 8);
+          const customNote = String(b.note || "").trim().slice(0, 600);
+          const subject = String(b.subject || ("LookForIt Weekly — Best New AI Tools & Launches (" + digestId + ")")).trim().slice(0, 140);
+
+          const hashes = (await kv(["SMEMBERS", "lfi:nl:confirmed"])) || [];
+          let sent = 0, skipped = 0, failed = 0;
+
+          for (const eh of hashes) {
+            if (await isUnsubscribed(eh)) { skipped++; continue; }
+            const sub = await getSubscriberByHash(eh);
+            if (!sub || sub.status !== "confirmed" || !sub.email) { skipped++; continue; }
+
+            // Duplicate send protection (per digestId + subscriber hash)
+            const claimed = await kv(["SET", "lfi:digest_sent:" + digestId + ":" + eh, "1", "EX", 60 * 60 * 24 * 90, "NX"]);
+            if (!claimed) { skipped++; continue; }
+
+            const unsubUrl = base + "/api/newsletter?action=unsubscribe&token=" + encodeURIComponent(sub.unsubToken || "");
+            const launchRowsHtml = recentLaunches.length
+              ? recentLaunches.map((l) => {
+                  const link = l.slug ? base + "/p/" + encodeURIComponent(l.slug) : base + "/queue/";
+                  return `<li style="margin:6px 0;"><a href="${escHtml(link)}" style="color:#161614;font-weight:700;text-decoration:none;">${escHtml(l.name)}</a> — ${escHtml(l.tagline || l.category || "")}</li>`;
+                }).join("")
+              : "<li>Explore 153 verified AI tools and 20 free browser utilities on LookForIt.xyz.</li>";
+            const launchRowsText = recentLaunches.length
+              ? recentLaunches.map((l) => `- ${l.name}: ${l.tagline || ""} (${base}/p/${l.slug || ""})`).join("\n")
+              : `- Explore 153 verified AI tools at ${base}/tools/`;
+
+            const r = await sendEmail(mailCfg, {
+              to: sub.email,
+              subject,
+              unsubscribeUrl: unsubUrl,
+              text: (customNote ? customNote + "\n\n" : "") + "This week on LookForIt:\n" + launchRowsText + "\n\nBrowse comparisons: " + base + "/compare/\nOne-click unsubscribe: " + unsubUrl,
+              html: renderEmailWrap(
+                subject,
+                `${customNote ? `<p style="line-height:1.6;">${escHtml(customNote)}</p>` : ""}
+                <h2 style="font-size:15px;margin:14px 0 8px;">Recent launches &amp; queue highlights</h2>
+                <ul style="padding-left:18px;margin:0 0 14px;line-height:1.5;">${launchRowsHtml}</ul>
+                <p style="margin:14px 0;"><a href="${escHtml(base)}/compare/" style="color:#c2410c;font-weight:600;">Explore AI tool comparisons &rarr;</a> &middot; <a href="${escHtml(base)}/free-tools/" style="color:#0f766e;font-weight:600;">20 free browser utilities &rarr;</a></p>`,
+                unsubUrl
+              ),
+            });
+            if (r.ok) sent++;
+            else {
+              failed++;
+              await kv(["DEL", "lfi:digest_sent:" + digestId + ":" + eh]);
+            }
+          }
+
+          const record = { digestId, subject, sent, skipped, failed, at: new Date().toISOString() };
+          await kv(["LPUSH", "lfi:nl:digests", JSON.stringify(record)]);
+          await kv(["LTRIM", "lfi:nl:digests", 0, 49]);
+          await appendAudit({ action: "newsletter_digest_sent", target: digestId, ip, detail: `sent=${sent} skipped=${skipped} failed=${failed}` });
+          return json(res, 200, { ok: true, digest: record });
+        }
+
+        if (b.action === "send_reminders") {
+          const slug = String(b.slug || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 80);
+          if (!slug) return json(res, 400, { error: "Launch slug required." });
+          const hashes = (await kv(["SMEMBERS", "lfi:launch_notify:" + slug])) || [];
+          let sent = 0, skipped = 0, failed = 0;
+
+          for (const eh of hashes) {
+            if (await isUnsubscribed(eh)) { skipped++; continue; }
+            const remKey = "lfi:nl:reminder:" + slug + ":" + eh;
+            const rem = JSON.parse((await kv(["GET", remKey])) || "null");
+            if (!rem || rem.unsubscribed || !rem.email) { skipped++; continue; }
+
+            // Strictly ONE launch-day email per subscriber per launch!
+            const claimed = await kv(["SET", "lfi:notify_sent:" + slug + ":" + eh, "1", "EX", 60 * 60 * 24 * 180, "NX"]);
+            if (!claimed) { skipped++; continue; }
+
+            const unsubUrl = base + "/api/newsletter?action=unsubscribe&token=" + encodeURIComponent(rem.unsubToken || "");
+            const launchUrl = base + "/p/" + encodeURIComponent(slug);
+            const tName = rem.toolName || slug;
+            const r = await sendEmail(mailCfg, {
+              to: rem.email,
+              subject: tName + " is live on LookForIt.xyz",
+              unsubscribeUrl: unsubUrl,
+              text: tName + " has launched on LookForIt.xyz!\n\nCheck it out: " + launchUrl + "\n\nThis is the only reminder email for this launch.\nUnsubscribe: " + unsubUrl,
+              html: renderEmailWrap(
+                tName + " is live!",
+                `<p style="line-height:1.6;">You asked for a one-time launch-day reminder for <strong>${escHtml(tName)}</strong>. It is now live on LookForIt.</p>
+                <p style="margin:18px 0;"><a href="${escHtml(launchUrl)}" style="display:inline-block;background:#c2410c;color:#ffffff;text-decoration:none;font-weight:700;padding:11px 22px;border-radius:999px;">View ${escHtml(tName)} &rarr;</a></p>
+                <p style="font-size:13px;color:#6b6a66;">This is the only email you will receive for this launch.</p>`,
+                unsubUrl
+              ),
+            });
+            if (r.ok) {
+              sent++;
+              rem.sent = true;
+              rem.sentAt = new Date().toISOString();
+              await kv(["SET", remKey, JSON.stringify(rem)]);
+              await kv(["SADD", "lfi:launch_notify_sent_set:" + slug, eh]);
+            } else {
+              failed++;
+              await kv(["DEL", "lfi:notify_sent:" + slug + ":" + eh]);
+            }
+          }
+
+          await appendAudit({ action: "launch_reminders_sent", target: slug, ip, detail: `sent=${sent} skipped=${skipped} failed=${failed}` });
+          return json(res, 200, { ok: true, slug, sent, skipped, failed });
+        }
+
+        return json(res, 400, { error: "Unknown newsletter action." });
+      }
+
       // Tool submission moderation
       const s = await getSubmission(String(b.ref || "").toUpperCase());
       if (!s) return json(res, 404, { error: "Submission not found." });
@@ -168,12 +291,13 @@ module.exports = async (req, res) => {
       return json(res, 200, { ok: true, ref: s.ref, status: s.status, launchDate: s.launchDate });
     }
 
-    const [submissions, rawPosts, audit, blockedIps, payments] = await Promise.all([
+    const [submissions, rawPosts, audit, blockedIps, payments, newsletter] = await Promise.all([
       listSubmissions(150),
       listAllPosts(150),
       listAuditLog(100),
       listBlockedIps(),
       listAllPayments(150),
+      listNewsletterStats(),
     ]);
     const posts = await enrichPosts(rawPosts, null);
     posts.forEach((p) => { if (p.status === "published") p.status = "pending"; });
@@ -185,7 +309,7 @@ module.exports = async (req, res) => {
       return (b.updatedAt || b.createdAt || "").localeCompare(a.updatedAt || a.createdAt || "");
     });
     const pendingPostCount = posts.filter((p) => p.status === "pending").length;
-    return json(res, 200, { submissions, posts, pendingPostCount, audit, blockedIps, payments });
+    return json(res, 200, { submissions, posts, pendingPostCount, audit, blockedIps, payments, newsletter });
   } catch (e) {
     return json(res, 500, { error: "Internal server error." });
   }
