@@ -8,13 +8,15 @@
 </head>
 <body>
 <script>
-if (new URLSearchParams(location.search).get('s') === '728') {
-  document.write('<scr' + 'ipt>atOptions = {\'key\' : \'ba6760bfec1a35d4a7efb0aee8fe8a56\', \'format\' : \'iframe\', \'height\' : 90, \'width\' : 728, \'params\' : {}};</scr' + 'ipt>');
-  document.write('<scr' + 'ipt data-cfasync="false" src="https://bauval.org/22/ba6760bfec1a35d4a7efb0aee8fe8a56"></scr' + 'ipt>');
-} else {
-  document.write('<scr' + 'ipt>atOptions = {\'key\' : \'a5fbc4fd32110119098c960a8aac8eba\', \'format\' : \'iframe\', \'height\' : 250, \'width\' : 300, \'params\' : {}};</scr' + 'ipt>');
-  document.write('<scr' + 'ipt data-cfasync="false" src="https://bauval.org/22/a5fbc4fd32110119098c960a8aac8eba"></scr' + 'ipt>');
-}
+var units = {
+  '728': ['ba6760bfec1a35d4a7efb0aee8fe8a56', 728, 90],
+  '468': ['07b1b0b8b63eb31c7b4f7d3d8e1b9f3f', 468, 60],
+  '320': ['52398243f6759a3e1bb1f2b890e3b9bc', 320, 50],
+  '300': ['a5fbc4fd32110119098c960a8aac8eba', 300, 250]
+};
+var u = units[new URLSearchParams(location.search).get('s')] || units['300'];
+document.write('<scr' + 'ipt>atOptions = {\'key\' : \'' + u[0] + '\', \'format\' : \'iframe\', \'height\' : ' + u[2] + ', \'width\' : ' + u[1] + ', \'params\' : {}};</scr' + 'ipt>');
+document.write('<scr' + 'ipt data-cfasync="false" src="https://bauval.org/22/' + u[0] + '"></scr' + 'ipt>');
 </script>
 </body>
 </html>
