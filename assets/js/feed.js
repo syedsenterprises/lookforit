@@ -344,4 +344,37 @@
       })
       .catch(function () {});
   }
+
+  // Weekly Digest double opt-in form (DPDP consent required)
+  var nlForm = document.getElementById("newsletter-form");
+  if (nlForm) {
+    nlForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var out = document.getElementById("newsletter-result");
+      var btn = nlForm.querySelector('button[type="submit"]');
+      if (btn) btn.disabled = true;
+      if (out) out.textContent = "Submitting…";
+      fetch("/api/newsletter?action=subscribe", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: nlForm.elements.email.value.trim(),
+          consent: Boolean(nlForm.elements.consent && nlForm.elements.consent.checked),
+          hp: nlForm.elements.company_website_hp ? nlForm.elements.company_website_hp.value : "",
+          source: "homepage",
+        }),
+      })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (x) {
+          if (btn) btn.disabled = false;
+          if (out) out.textContent = (x.j && (x.j.message || x.j.error)) || (x.ok ? "Subscribed!" : "Could not subscribe.");
+          if (x.ok) nlForm.reset();
+        })
+        .catch(function () {
+          if (btn) btn.disabled = false;
+          if (out) out.textContent = "Newsletter service unavailable right now.";
+        });
+    });
+  }
 })();

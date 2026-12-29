@@ -2478,5 +2478,49 @@ html[data-theme="dark"] .dash-status-pill.is-err { background: rgba(239, 68, 68,
   display: inline-block;
 }
 
+/* --------------------------------------------------------------------------
+   Milestone 11: Weekly Digest Card & Launch Notify-Me Inline Form
+   -------------------------------------------------------------------------- */
+.nl-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.nl-form input[type="email"] {
+  width: 100%;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.84rem;
+}
+.nl-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.42rem;
+  font-size: 0.72rem;
+  line-height: 1.38;
+  color: var(--muted);
+  font-weight: 400;
+  cursor: pointer;
+}
+.nl-consent input[type="checkbox"] {
+  margin-top: 0.12rem;
+  flex-shrink: 0;
+}
+.notify-inline-form {
+  margin-top: 0.65rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+
 
 

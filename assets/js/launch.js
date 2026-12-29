@@ -189,6 +189,7 @@
             var subs = x.j.submissions || [];
             var posts = x.j.posts || [];
             var payments = x.j.payments || [];
+            var nl = x.j.newsletter || { emailConfigured: false, confirmedCount: 0, pendingCount: 0, unsubscribedCount: 0, reminderCount: 0, reminderSlugs: [], recentDigests: [] };
             var audit = x.j.audit || [];
             var blocked = x.j.blockedIps || [];
             var pendingN = Number(x.j.pendingPostCount || 0);
@@ -198,6 +199,7 @@
                 '<button type="button" class="admin-tab" data-admin-tab="posts" aria-pressed="' + (activeTab === "posts" ? "true" : "false") + '">Community Posts' + (pendingN ? " (" + pendingN + " pending)" : " (" + posts.length + ")") + "</button>" +
                 '<button type="button" class="admin-tab" data-admin-tab="subs" aria-pressed="' + (activeTab === "subs" ? "true" : "false") + '">Tool Submissions (' + subs.length + ")</button>" +
                 '<button type="button" class="admin-tab" data-admin-tab="payments" aria-pressed="' + (activeTab === "payments" ? "true" : "false") + '">Payments (' + payments.length + ")</button>" +
+                '<button type="button" class="admin-tab" data-admin-tab="newsletter" aria-pressed="' + (activeTab === "newsletter" ? "true" : "false") + '">Newsletter (' + Number(nl.confirmedCount || 0) + ")</button>" +
                 '<button type="button" class="admin-tab" data-admin-tab="ips" aria-pressed="' + (activeTab === "ips" ? "true" : "false") + '">Blocked IPs (' + blocked.length + ")</button>" +
                 '<button type="button" class="admin-tab" data-admin-tab="audit" aria-pressed="' + (activeTab === "audit" ? "true" : "false") + '">Audit Log (' + audit.length + ")</button>" +
               "</div>";
@@ -257,6 +259,43 @@
                     "</div>";
                   }).join("")
                 : '<p class="form-note">No payments recorded yet.</p>';
+            } else if (activeTab === "newsletter") {
+              var nlNotice = nl.emailConfigured
+                ? '<div class="dash-card" style="margin-bottom:0.85rem;padding:0.75rem 1rem"><p class="form-note" style="margin:0"><strong>Email provider connected (Resend).</strong> Duplicate sends are blocked automatically and unsubscribes are honoured instantly.</p></div>'
+                : '<div class="key-box" style="margin-bottom:0.85rem"><p style="margin:0;font-size:0.88rem"><strong>Email sending disabled:</strong> Set <code>RESEND_API_KEY</code> and <code>EMAIL_FROM</code> in Vercel Environment Variables to enable double opt-in delivery, weekly digests, and launch-day reminders. Subscribers are still collected honestly in Redis.</p></div>';
+              bodyHtml = nlNotice +
+                '<div class="dash-stats-grid" style="margin-bottom:0.9rem">' +
+                  '<div class="dash-stat"><strong>' + Number(nl.confirmedCount || 0) + "</strong><span>Confirmed</span></div>" +
+                  '<div class="dash-stat"><strong>' + Number(nl.pendingCount || 0) + "</strong><span>Pending Opt-In</span></div>" +
+                  '<div class="dash-stat"><strong>' + Number(nl.unsubscribedCount || 0) + "</strong><span>Unsubscribed</span></div>" +
+                  '<div class="dash-stat"><strong>' + Number(nl.reminderCount || 0) + "</strong><span>Launch Reminders</span></div>" +
+                "</div>" +
+                '<div class="dash-card" style="margin-bottom:0.9rem">' +
+                  "<h3>Send Weekly Digest</h3>" +
+                  '<p class="form-note" style="margin:0 0 0.6rem">Sends once per ISO week to confirmed, non-unsubscribed subscribers only.</p>' +
+                  '<div style="display:flex;flex-direction:column;gap:0.5rem">' +
+                    '<input type="text" id="digest-subject" placeholder="Optional custom subject…" style="padding:0.42rem 0.75rem;font-size:0.86rem" />' +
+                    '<textarea id="digest-note" rows="2" placeholder="Optional intro note for this week…" style="padding:0.42rem 0.75rem;font-size:0.86rem"></textarea>' +
+                    '<button type="button" id="send-digest-btn" class="button primary" style="align-self:flex-start"' + (nl.emailConfigured ? "" : " disabled") + '>' + (nl.emailConfigured ? "Send Weekly Digest" : "Sending disabled (configure Resend)") + "</button>" +
+                    '<p id="digest-status" class="form-note" role="status" style="margin:0"></p>' +
+                  "</div>" +
+                "</div>" +
+                '<div class="dash-card" style="margin-bottom:0.9rem"><h3>Launch-Day Reminders</h3>' +
+                  ((nl.reminderSlugs || []).length
+                    ? nl.reminderSlugs.map(function (rs) {
+                        return '<div class="dash-notif-item" style="margin-top:0.5rem"><div><strong>' + esc(rs.slug) + '</strong><p>' + rs.count + " subscribed &middot; " + rs.sentCount + ' sent</p></div><button type="button" class="button ghost" style="padding:0.3rem 0.8rem;font-size:0.78rem" data-send-reminders="' + esc(rs.slug) + '"' + (nl.emailConfigured ? "" : " disabled") + ">Send launch-day email</button></div>";
+                      }).join("")
+                    : '<p class="form-note" style="margin:0.35rem 0 0">No launch reminder signups yet.</p>') +
+                "</div>" +
+                '<div class="dash-card"><h3>Digest Send History</h3>' +
+                  ((nl.recentDigests || []).length
+                    ? '<div style="overflow-x:auto"><table class="pay-table"><thead><tr><th>Week ID</th><th>Sent</th><th>Skipped</th><th>Failed</th><th>Time (UTC)</th></tr></thead><tbody>' +
+                        nl.recentDigests.map(function (d) {
+                          return "<tr><td><code>" + esc(d.digestId) + "</code></td><td>" + d.sent + "</td><td>" + d.skipped + "</td><td>" + d.failed + "</td><td>" + esc((d.at || "").slice(0, 16).replace("T", " ")) + "</td></tr>";
+                        }).join("") +
+                      "</tbody></table></div>"
+                    : '<p class="form-note" style="margin:0.35rem 0 0">No digests sent yet.</p>') +
+                "</div>";
             } else if (activeTab === "ips") {
               bodyHtml =
                 '<div class="dash-card" style="margin-bottom:0.85rem"><h3>Block an abusive IP</h3>' +
@@ -338,6 +377,40 @@
                 }).then(loadAdmin);
               });
             });
+            var sendDigestBtn = document.getElementById("send-digest-btn");
+            if (sendDigestBtn) {
+              sendDigestBtn.addEventListener("click", function () {
+                if (!confirm("Send this week's digest to all confirmed, non-unsubscribed subscribers? Duplicates are skipped automatically.")) return;
+                sendDigestBtn.disabled = true;
+                var stEl = document.getElementById("digest-status");
+                if (stEl) stEl.textContent = "Sending digest…";
+                fetch("/api/admin", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json", "x-admin-password": pass },
+                  body: JSON.stringify({
+                    type: "newsletter",
+                    action: "send_digest",
+                    subject: (document.getElementById("digest-subject") || {}).value || "",
+                    note: (document.getElementById("digest-note") || {}).value || "",
+                  }),
+                }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); }).then(function (res) {
+                  if (stEl) stEl.textContent = res.ok && res.j.digest ? ("Sent: " + res.j.digest.sent + ", skipped: " + res.j.digest.skipped + ", failed: " + res.j.digest.failed) : ((res.j && res.j.error) || "Send failed.");
+                  setTimeout(loadAdmin, 500);
+                });
+              });
+            }
+            out.querySelectorAll("[data-send-reminders]").forEach(function (btn) {
+              btn.addEventListener("click", function () {
+                var slug = btn.getAttribute("data-send-reminders");
+                if (!confirm("Send one-time launch-day reminder emails for " + slug + "?")) return;
+                btn.disabled = true;
+                fetch("/api/admin", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json", "x-admin-password": pass },
+                  body: JSON.stringify({ type: "newsletter", action: "send_reminders", slug: slug }),
+                }).then(loadAdmin);
+              });
+            });
           }).catch(function () { out.innerHTML = '<p class="form-note">Admin API unavailable on this host.</p>'; });
       }
       loadAdmin();
@@ -345,7 +418,7 @@
   }
 
   /* ------------------------------------------------------------------
-     Queue Page: Real Launch of the Day / Week Winners + Voting
+     Queue Page: Real Launch of the Day / Week Winners + Voting + Notify Me
      ------------------------------------------------------------------ */
   var qw = document.getElementById("queue-winners");
   var qv = document.getElementById("queue-voting");
@@ -395,22 +468,75 @@
               qv.innerHTML = '<p class="form-note">No launches scheduled right now. <a href="/submit/">Submit your tool</a>.</p>';
               return;
             }
+            var todayIso = new Date().toISOString().slice(0, 10);
             qv.innerHTML = all.map(function (s) {
               var href = s.isStatic ? s.url : "/p/" + encodeURIComponent(s.slug || "");
+              var isUpcoming = s.launchDate && s.launchDate > todayIso;
+              var notifyBtn = isUpcoming
+                ? '<button type="button" class="button ghost" style="padding:0.28rem 0.72rem;font-size:0.76rem" data-notify-open="' + esc(s.slug || "") + '">Notify me</button>'
+                : "";
               var voteControl = s.isStatic
                 ? '<span class="rail-item-date">Scheduled</span>'
                 : '<button type="button" class="vote-btn' + (s.viewerUpvoted ? " is-upvoted" : "") + '" aria-pressed="' + (s.viewerUpvoted ? "true" : "false") + '" data-queue-vote="' + esc(s.slug || "") + '">&#9650; ' + Number(s.upvotes || 0) + "</button>";
               var qBadges =
                 (s.featured || s.sponsored ? ' <span class="pill-featured">Sponsored</span>' : "") +
                 (s.verified ? ' <span class="pill-verified">&#10003; Verified</span>' : "");
-              return '<div class="queue-vote-row">' +
-                '<div>' +
-                  '<a href="' + esc(href) + '" style="font-weight:700;color:var(--ink);text-decoration:none">' + esc(s.name) + "</a>" + qBadges +
-                  '<p class="form-note" style="margin:0.2rem 0 0">' + esc(s.tagline || "") + " &middot; Launch <strong>" + esc(s.launchDate || "TBD") + "</strong> &middot; " + esc(s.status || "") + "</p>" +
+              return '<div class="dash-card" style="padding:0.85rem 1rem">' +
+                '<div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap">' +
+                  '<div>' +
+                    '<a href="' + esc(href) + '" style="font-weight:700;color:var(--ink);text-decoration:none">' + esc(s.name) + "</a>" + qBadges +
+                    '<p class="form-note" style="margin:0.2rem 0 0">' + esc(s.tagline || "") + " &middot; Launch <strong>" + esc(s.launchDate || "TBD") + "</strong> &middot; " + esc(s.status || "") + "</p>" +
+                  "</div>" +
+                  '<div style="display:flex;gap:0.45rem;align-items:center;flex-wrap:wrap">' + notifyBtn + voteControl + "</div>" +
                 "</div>" +
-                voteControl +
+                (isUpcoming
+                  ? '<form class="notify-inline-form" data-notify-form="' + esc(s.slug || "") + '" data-notify-name="' + esc(s.name) + '" data-notify-date="' + esc(s.launchDate || "") + '" style="display:none">' +
+                      '<div style="display:flex;gap:0.45rem;flex-wrap:wrap">' +
+                        '<input type="email" name="email" required placeholder="you@example.com" aria-label="Email for launch reminder" style="flex:1;min-width:180px;padding:0.36rem 0.7rem;font-size:0.82rem" />' +
+                        '<input type="text" name="company_website_hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;" aria-hidden="true" />' +
+                        '<button type="submit" class="button primary" style="padding:0.35rem 0.85rem;font-size:0.78rem">Remind me once</button>' +
+                      "</div>" +
+                      '<label class="nl-consent"><input type="checkbox" name="consent" required /><span>One email on launch day for ' + esc(s.name) + ', nothing more. I consent under DPDP Act.</span></label>' +
+                      '<p class="form-note" data-notify-status style="margin:0"></p>' +
+                    "</form>"
+                  : "") +
               "</div>";
             }).join("");
+
+            qv.querySelectorAll("[data-notify-open]").forEach(function (btn) {
+              btn.addEventListener("click", function () {
+                var slug = btn.getAttribute("data-notify-open");
+                var f = qv.querySelector('[data-notify-form="' + slug + '"]');
+                if (f) f.style.display = f.style.display === "none" ? "flex" : "none";
+              });
+            });
+
+            qv.querySelectorAll("[data-notify-form]").forEach(function (f) {
+              f.addEventListener("submit", function (ev) {
+                ev.preventDefault();
+                var st = f.querySelector("[data-notify-status]");
+                if (st) st.textContent = "Saving…";
+                fetch("/api/newsletter?action=notify", {
+                  method: "POST",
+                  credentials: "same-origin",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    slug: f.getAttribute("data-notify-form"),
+                    toolName: f.getAttribute("data-notify-name"),
+                    launchDate: f.getAttribute("data-notify-date"),
+                    email: f.elements.email.value.trim(),
+                    consent: Boolean(f.elements.consent && f.elements.consent.checked),
+                    hp: f.elements.company_website_hp ? f.elements.company_website_hp.value : "",
+                  }),
+                })
+                  .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+                  .then(function (x) {
+                    if (st) st.textContent = (x.j && (x.j.message || x.j.error)) || (x.ok ? "Reminder saved!" : "Could not save reminder.");
+                    if (x.ok) f.reset();
+                  })
+                  .catch(function () { if (st) st.textContent = "Reminder service unavailable right now."; });
+              });
+            });
 
             qv.querySelectorAll("[data-queue-vote]").forEach(function (btn) {
               btn.addEventListener("click", function () {
