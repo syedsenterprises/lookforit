@@ -1,6 +1,6 @@
 # LookForIt
 
-> LookForIt is a curated directory for discovering the best AI tools, useful websites and online resources. Every listing is manually reviewed and verified, with no invented listings, ratings, prices or review counts. It lists 153 verified AI tools in 20 categories, 20 free browser tools and 56 articles. LookForIt is independently run by Syed Shahed and is not affiliated with any AI company listed in the directory; a listing is not an endorsement.
+> LookForIt is a curated directory for discovering the best AI tools, useful websites and online resources. Every listing is manually reviewed and verified, with no invented listings, ratings, prices or review counts. It lists 153 verified AI tools in 20 categories, 20 free browser tools and 57 articles. LookForIt is independently run by Syed Shahed and is not affiliated with any AI company listed in the directory; a listing is not an endorsement.
 
 - Site: https://lookforit.xyz/
 - Sitemap: https://lookforit.xyz/sitemap.xml
@@ -12,13 +12,19 @@
 - [Home](https://lookforit.xyz/)
 - [AI Tools](https://lookforit.xyz/tools/)
 - [Free Tools](https://lookforit.xyz/free-tools/)
+- [Compare AI Tools](https://lookforit.xyz/compare/)
+- [AI Tool Alternatives](https://lookforit.xyz/alternatives/)
+- [Best AI Tools by Use Case](https://lookforit.xyz/best/)
 - [Articles](https://lookforit.xyz/articles/)
+- [Community](https://lookforit.xyz/community/)
+- [Launch Board](https://lookforit.xyz/launches/)
+- [Launch Queue](https://lookforit.xyz/queue/)
 - [Earn Online](https://lookforit.xyz/earn-online.html)
 - [Resources](https://lookforit.xyz/resources.html)
 - [About](https://lookforit.xyz/about.html)
 - [FAQ](https://lookforit.xyz/faq.html)
 - [Contact](https://lookforit.xyz/contact.html)
-- [Submit a Tool](https://lookforit.xyz/listing-requests/)
+- [Submit a Tool](https://lookforit.xyz/submit/)
 - [Guest Post](https://lookforit.xyz/guest-post/)
 
 ## AI tool categories (20 categories, 153 tools)
@@ -86,7 +92,7 @@ Free tools that run entirely in the browser, with no sign-up and no downloads.
 - [Stopwatch & Countdown](https://lookforit.xyz/free-tools/stopwatch.html)
 - [Random Picker](https://lookforit.xyz/free-tools/random-picker.html)
 
-## Articles (56 articles)
+## Articles (57 articles)
 
 Guides and comparisons on AI tools, including pricing, code ownership and how to choose a tool for a particular task.
 
@@ -94,6 +100,7 @@ Guides and comparisons on AI tools, including pricing, code ownership and how to
 - [AI Coding Tools: A Practical Guide for 2026](https://lookforit.xyz/articles/ai-coding-tools-guide-2026.html)
 - [AI Tools for Social Media Creators in 2026](https://lookforit.xyz/articles/ai-tools-social-media-creators-2026.html)
 - [AI Voice Agents for Small Business 2026: A Practical Guide](https://lookforit.xyz/articles/ai-voice-agents-small-business-2026.html)
+- [Enhancing AI Tool Security: Best Practices for Startups](https://lookforit.xyz/articles/ai-tool-security-best-practices-startups.html)
 - [Claude for Startups Program: Benefits and Status](https://lookforit.xyz/articles/anthropic-claude-startups-program.html)
 - [AWS Activate Credits for Startups Explained](https://lookforit.xyz/articles/aws-activate-startup-credits.html)
 - [Best AI Automation Tools for Small Teams in 2026: Less Busywork](https://lookforit.xyz/articles/best-ai-automation-tools-small-teams-2026.html)

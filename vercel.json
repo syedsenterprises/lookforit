@@ -66,12 +66,12 @@
     {
       "source": "/listing-requests",
       "destination": "/submit/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/listing-requests/",
       "destination": "/submit/",
-      "permanent": false
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -90,7 +90,15 @@
       "destination": "/u/index.html"
     },
     {
+      "source": "/u/:username/",
+      "destination": "/u/index.html"
+    },
+    {
       "source": "/p/:slug",
+      "destination": "/p/index.html"
+    },
+    {
+      "source": "/p/:slug/",
       "destination": "/p/index.html"
     }
   ]
