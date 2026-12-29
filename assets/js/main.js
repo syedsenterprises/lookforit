@@ -455,4 +455,71 @@
       else if (drawerCta) drawer.insertBefore(dc, drawerCta);
     }
   })();
+
+  /* ------------------------------------------------------------------
+     11. Privacy-Safe Maker Analytics (no visitor personal data stored!)
+         Counts daily views, badge referral traffic (?ref=badge or
+         ?utm_source=badge), and outbound official-site clicks on
+         /tools/<slug>.html and /p/<slug>.
+     ------------------------------------------------------------------ */
+  (function initPrivacySafeAnalytics() {
+    var path = location.pathname || "";
+    var toolMatch = path.match(/^\/tools\/([a-z0-9-]+)\.html$/i);
+    var pMatch = path.match(/^\/p\/([a-z0-9-]+)\/?$/i);
+    var slug = "";
+    if (toolMatch && toolMatch[1].toLowerCase() !== "index") {
+      slug = toolMatch[1].toLowerCase();
+    } else if (pMatch) {
+      slug = pMatch[1].toLowerCase();
+    } else if (path === "/p/" || path === "/p/index.html") {
+      try {
+        slug = (new URLSearchParams(location.search).get("slug") || "").toLowerCase().replace(/[^a-z0-9-]/g, "");
+      } catch (e) {}
+    }
+    if (!slug) return;
+
+    function sendEvent(metric) {
+      var payload = JSON.stringify({ slug: slug, metric: metric });
+      try {
+        if (navigator.sendBeacon) {
+          var blob = new Blob([payload], { type: "application/json" });
+          if (navigator.sendBeacon("/api/track", blob)) return;
+        }
+      } catch (e) {}
+      try {
+        fetch("/api/track", {
+          method: "POST",
+          credentials: "same-origin",
+          keepalive: true,
+          headers: { "Content-Type": "application/json" },
+          body: payload,
+        }).catch(function () {});
+      } catch (e) {}
+    }
+
+    sendEvent("view");
+
+    try {
+      var sp = new URLSearchParams(location.search);
+      var ref = (sp.get("ref") || "").toLowerCase();
+      var utm = (sp.get("utm_source") || "").toLowerCase();
+      if (ref === "badge" || ref === "lookforit-badge" || utm === "badge") {
+        sendEvent("badge");
+      }
+    } catch (e) {}
+
+    var mainEl = document.querySelector("main") || document.body;
+    mainEl.addEventListener("click", function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+      if (!a) return;
+      var href = a.getAttribute("href") || "";
+      if (!/^https?:\/\//i.test(href)) return;
+      try {
+        var u = new URL(href);
+        var host = u.hostname.toLowerCase();
+        if (host === location.hostname.toLowerCase() || host.indexOf("lookforit.xyz") !== -1) return;
+        sendEvent("click");
+      } catch (e) {}
+    }, { passive: true });
+  })();
 })();

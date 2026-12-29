@@ -121,6 +121,7 @@
     dashboard: '<svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>',
     tools: '<svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>',
     posts: '<svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>',
+    analytics: '<svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-3"/></svg>',
     queue: '<svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
     notifications: '<svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>',
     settings: '<svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
@@ -133,13 +134,15 @@
       submissions: [],
       stats: { totalTools: 0, inQueue: 0, totalPosts: 0, unreadNotifications: 0 },
       posts: [],
-      board: { today: [], thisWeek: [], upcoming: [] },
+      analytics: { days: [], tools: [] },
+      selectedAnalyticsSlug: "",
+      board: { today: [], thisWeek: [], upcoming: [], winnerDay: null, winnerWeek: null },
       notifications: [],
       unreadCount: 0,
       section: (location.hash || "").replace(/^#/, "") || "dashboard",
     };
 
-    var VALID_SECTIONS = ["dashboard", "tools", "posts", "queue", "notifications", "settings"];
+    var VALID_SECTIONS = ["dashboard", "tools", "posts", "analytics", "queue", "notifications", "settings"];
     if (VALID_SECTIONS.indexOf(dState.section) === -1) dState.section = "dashboard";
 
     function renderLoggedOut(unconfigured) {
@@ -152,7 +155,7 @@
             '<p class="lede" style="font-size:0.96rem">' +
               (unconfigured
                 ? "Connect Upstash Redis on Vercel (<code>UPSTASH_REDIS_REST_URL</code> and <code>UPSTASH_REDIS_REST_TOKEN</code>) to enable real accounts, posts, notifications, and queue storage."
-                : "Track your submitted AI tools, launch queue dates, maker posts, notifications, and Syeds Enterprises profile.") +
+                : "Track your submitted AI tools, launch queue dates, maker posts, analytics, notifications, and Syeds Enterprises profile.") +
             "</p>" +
             '<div style="display:flex;gap:0.65rem;flex-wrap:wrap;margin-top:1.1rem">' +
               '<a class="button primary" href="/login/">Sign in</a>' +
@@ -169,6 +172,7 @@
         { id: "dashboard", label: "Dashboard" },
         { id: "tools", label: "My Tools", badge: dState.stats.totalTools || 0 },
         { id: "posts", label: "My Posts", badge: dState.stats.totalPosts || 0 },
+        { id: "analytics", label: "Analytics" },
         { id: "queue", label: "Launch Queue" },
         { id: "notifications", label: "Notifications", badge: dState.unreadCount || 0, highlight: dState.unreadCount > 0 },
         { id: "settings", label: "Settings" },
@@ -210,6 +214,7 @@
       if (dState.section === "dashboard") mainHtml = renderOverviewPanel();
       else if (dState.section === "tools") mainHtml = renderToolsPanel();
       else if (dState.section === "posts") mainHtml = renderPostsPanel();
+      else if (dState.section === "analytics") mainHtml = renderAnalyticsPanel();
       else if (dState.section === "queue") mainHtml = renderQueuePanel();
       else if (dState.section === "notifications") mainHtml = renderNotificationsPanel();
       else if (dState.section === "settings") mainHtml = renderSettingsPanel();
@@ -348,6 +353,155 @@
               "</article>";
             }).join("")
           : '<div class="dash-card"><p class="form-note" style="margin:0">No posts saved yet. Submit a text + code post for moderation and it will appear on <strong>/community/</strong> and your public profile once approved.</p></div>')
+      );
+    }
+
+    function renderGroupedBarChart(days, seriesList, emptyText) {
+      var n = (days && days.length) || 0;
+      if (!n) return '<p class="form-note" style="margin:0.4rem 0 0">No daily history available yet.</p>';
+      var maxVal = 0;
+      var totalSum = 0;
+      for (var i = 0; i < n; i++) {
+        for (var s = 0; s < seriesList.length; s++) {
+          var v = Number((seriesList[s].values && seriesList[s].values[i]) || 0);
+          if (v > maxVal) maxVal = v;
+          totalSum += v;
+        }
+      }
+      if (totalSum === 0) {
+        return '<p class="form-note" style="margin:0.65rem 0 0.25rem">' + esc(emptyText || "No recorded activity in the last 30 days yet. Real counts appear as visitors interact with your tool page.") + "</p>";
+      }
+
+      var W = 640;
+      var H = 160;
+      var padTop = 10;
+      var padBottom = 18;
+      var padLeft = 28;
+      var padRight = 8;
+      var plotW = W - padLeft - padRight;
+      var plotH = H - padTop - padBottom;
+      var groupW = plotW / n;
+      var barW = Math.max(2, (groupW - 3) / seriesList.length);
+      var yMax = Math.max(1, maxVal);
+
+      var grid = "";
+      [0, 0.5, 1].forEach(function (frac) {
+        var y = (padTop + plotH * (1 - frac)).toFixed(1);
+        var label = Math.round(yMax * frac);
+        grid += '<line x1="' + padLeft + '" y1="' + y + '" x2="' + (W - padRight) + '" y2="' + y + '" stroke="var(--line)" stroke-width="1" />' +
+          '<text x="' + (padLeft - 6) + '" y="' + (Number(y) + 3) + '" text-anchor="end" font-size="9" fill="var(--muted)" font-family="var(--mono)">' + label + "</text>";
+      });
+
+      var bars = "";
+      for (var di = 0; di < n; di++) {
+        var x0 = padLeft + di * groupW + 1.5;
+        for (var si = 0; si < seriesList.length; si++) {
+          var val = Number((seriesList[si].values && seriesList[si].values[di]) || 0);
+          if (val <= 0) continue;
+          var bh = Math.max(2, (val / yMax) * plotH);
+          var x = (x0 + si * barW).toFixed(1);
+          var y = (padTop + plotH - bh).toFixed(1);
+          bars += '<rect x="' + x + '" y="' + y + '" width="' + (barW - 0.5).toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="1.5" fill="' + seriesList[si].color + '">' +
+            "<title>" + esc(days[di]) + " — " + esc(seriesList[si].label) + ": " + val + "</title></rect>";
+        }
+      }
+
+      return (
+        '<div class="chart-svg-wrap">' +
+          '<svg class="chart-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="30-day daily metrics chart">' +
+            grid + bars +
+          "</svg>" +
+        "</div>" +
+        '<div class="chart-axis-row"><span>' + esc(days[0]) + "</span><span>" + esc(days[Math.floor(n / 2)]) + "</span><span>" + esc(days[n - 1]) + "</span></div>"
+      );
+    }
+
+    function renderAnalyticsPanel() {
+      var data = dState.analytics || { days: [], tools: [] };
+      var tools = data.tools || [];
+      if (!tools.length) {
+        return (
+          '<div class="dash-panel-head">' +
+            '<div><p class="eyebrow">Privacy-Safe &middot; Last 30 Days</p><h1>Analytics</h1></div>' +
+            '<a class="button primary" href="/submit/">+ Submit a tool</a>' +
+          "</div>" +
+          '<div class="dash-card"><h3>No tools to measure yet</h3><p class="form-note">Once you submit a tool, daily views, outbound clicks, badge referral traffic, upvotes, and comments will appear here. Real counts only — bot traffic is filtered and no personal data of visitors is stored.</p></div>'
+        );
+      }
+
+      var current = tools.filter(function (t) { return t.slug === dState.selectedAnalyticsSlug; })[0] || tools[0];
+      dState.selectedAnalyticsSlug = current.slug;
+      var tot = current.totals || {};
+      var s = current.series || {};
+      var days = data.days || [];
+
+      var wonDay = dState.board && dState.board.winnerDay && dState.board.winnerDay.slug === current.slug;
+      var wonWeek = dState.board && dState.board.winnerWeek && dState.board.winnerWeek.slug === current.slug;
+      var winnerBlock = "";
+      if (wonDay || wonWeek) {
+        var bFile = wonDay ? "badge-winner-day.svg" : "badge-winner-week.svg";
+        var bAlt = wonDay ? "Launch of the Day on LookForIt.xyz" : "Launch of the Week on LookForIt.xyz";
+        var snippet = '<a href="https://lookforit.xyz/p/' + encodeURIComponent(current.slug) + '?ref=badge" target="_blank" rel="noopener"><img src="https://lookforit.xyz/assets/' + bFile + '" alt="' + bAlt + '" width="248" height="52" loading="lazy"></a>';
+        var lv = Number(tot.lifetimeUpvotes || 0);
+        winnerBlock =
+          '<div class="winner-card' + (wonWeek && !wonDay ? " is-week" : "") + '">' +
+            '<div class="rail-card-head" style="margin:0">' +
+              '<span class="winner-pill' + (wonWeek && !wonDay ? " is-week" : "") + '">' + (wonDay ? "&#127942; Launch of the Day Winner" : "&#127941; Launch of the Week Winner") + "</span>" +
+              '<span class="feed-count">' + lv + (lv === 1 ? " real vote" : " real votes") + "</span>" +
+            "</div>" +
+            '<p class="form-note" style="margin:0">Congratulations! Embed your official winner badge on your website:</p>' +
+            '<img class="winner-badge-preview" src="/assets/' + bFile + '" alt="' + bAlt + '" width="248" height="52" />' +
+            '<textarea id="winner-badge-snippet" rows="3" readonly aria-label="Winner badge HTML snippet" style="font-family:var(--mono);font-size:0.76rem">' + esc(snippet) + "</textarea>" +
+            '<p style="margin:0"><button type="button" class="button ghost" id="copy-winner-badge" style="padding:0.35rem 0.9rem;font-size:0.8rem">Copy winner badge HTML</button></p>' +
+          "</div>";
+      }
+
+      return (
+        '<div class="dash-panel-head">' +
+          '<div><p class="eyebrow">Privacy-Safe &middot; Last 30 Days</p><h1>Analytics</h1></div>' +
+          (tools.length > 1
+            ? '<select id="analytics-tool-select" class="analytics-select" aria-label="Select tool">' +
+                tools.map(function (t) {
+                  return '<option value="' + esc(t.slug) + '"' + (t.slug === current.slug ? " selected" : "") + ">" + esc(t.name) + "</option>";
+                }).join("") +
+              "</select>"
+            : '<span class="comm-tag">' + esc(current.name) + "</span>") +
+        "</div>" +
+        '<div class="dash-card" style="padding:0.75rem 1rem"><p class="form-note" style="margin:0">Real numbers only, updated daily (UTC). Automated bots are filtered out, counts are deduplicated hourly with a one-way hash, and <strong>no personal data of visitors is stored</strong>.</p></div>' +
+        winnerBlock +
+        '<div class="analytics-stats-grid">' +
+          '<div class="dash-stat"><strong>' + Number(tot.view || 0) + "</strong><span>Tool Views (30d)</span></div>" +
+          '<div class="dash-stat"><strong>' + Number(tot.click || 0) + "</strong><span>Website Clicks (30d)</span></div>" +
+          '<div class="dash-stat"><strong>' + Number(tot.badge || 0) + "</strong><span>Badge Traffic (30d)</span></div>" +
+          '<div class="dash-stat"><strong>' + Number(tot.lifetimeUpvotes || 0) + "</strong><span>Upvotes (Total)</span></div>" +
+          '<div class="dash-stat"><strong>' + Number(tot.comment || 0) + "</strong><span>Comments (30d)</span></div>" +
+        "</div>" +
+        '<div class="chart-card">' +
+          '<div class="chart-head"><h3>Traffic &amp; Referrals (30 days)</h3>' +
+            '<div class="chart-legend">' +
+              '<span><i class="chart-dot" style="background:var(--accent)"></i>Views</span>' +
+              '<span><i class="chart-dot" style="background:var(--teal)"></i>Website clicks</span>' +
+              '<span><i class="chart-dot" style="background:#6b7280"></i>Badge traffic</span>' +
+            "</div>" +
+          "</div>" +
+          renderGroupedBarChart(days, [
+            { label: "Views", color: "var(--accent)", values: s.view || [] },
+            { label: "Website clicks", color: "var(--teal)", values: s.click || [] },
+            { label: "Badge traffic", color: "#6b7280", values: s.badge || [] },
+          ], "No views, clicks, or badge visits recorded in the last 30 days yet.") +
+        "</div>" +
+        '<div class="chart-card">' +
+          '<div class="chart-head"><h3>Launch Engagement (30 days)</h3>' +
+            '<div class="chart-legend">' +
+              '<span><i class="chart-dot" style="background:var(--accent)"></i>Upvotes</span>' +
+              '<span><i class="chart-dot" style="background:var(--teal)"></i>Comments</span>' +
+            "</div>" +
+          "</div>" +
+          renderGroupedBarChart(days, [
+            { label: "Upvotes", color: "var(--accent)", values: s.upvote || [] },
+            { label: "Comments", color: "var(--teal)", values: s.comment || [] },
+          ], "No upvotes or comments recorded in the last 30 days yet.") +
+        "</div>"
       );
     }
 
@@ -657,6 +811,33 @@
           });
         });
       });
+
+      var aSelect = document.getElementById("analytics-tool-select");
+      if (aSelect) {
+        aSelect.addEventListener("change", function () {
+          dState.selectedAnalyticsSlug = aSelect.value;
+          renderDashboard();
+        });
+      }
+
+      var copyWinner = document.getElementById("copy-winner-badge");
+      if (copyWinner) {
+        copyWinner.addEventListener("click", function () {
+          var ta = document.getElementById("winner-badge-snippet");
+          if (!ta) return;
+          var done = function () {
+            copyWinner.textContent = "Copied ✓";
+            setTimeout(function () { copyWinner.textContent = "Copy winner badge HTML"; }, 1600);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(ta.value).then(done).catch(function () {});
+          } else {
+            ta.select();
+            try { document.execCommand("copy"); } catch (e) {}
+            done();
+          }
+        });
+      }
     }
 
     function loadDashboardData() {
@@ -665,6 +846,7 @@
         api("/api/posts"),
         api("/api/board"),
         api("/api/notifications"),
+        api("/api/analytics"),
       ]).then(function (res) {
         if (res[0].ok) {
           dState.submissions = res[0].j.submissions || [];
@@ -675,6 +857,9 @@
         if (res[3].ok) {
           dState.notifications = res[3].j.notifications || [];
           dState.unreadCount = res[3].j.unreadCount || 0;
+        }
+        if (res[4].ok && res[4].j) {
+          dState.analytics = res[4].j;
         }
         renderDashboard();
       });
@@ -771,14 +956,16 @@
             return;
           }
           var s = x.j.product;
+          var isUp = Boolean(x.j.viewerUpvoted);
           prod.innerHTML =
             (s.logo ? '<p><img src="' + esc(s.logo) + '" alt="' + esc(s.name) + ' logo" style="max-height:72px;border-radius:12px"></p>' : "") +
             "<h1>" + esc(s.name) + '</h1><p class="lede">' + esc(s.tagline) + "</p><p>" + esc(s.description) + "</p>" +
             '<p class="form-note">' + esc(s.category) + " &middot; " + esc(s.pricing) + " &middot; Launch " + esc(s.launchDate) + " &middot; " + esc(s.status) +
             (/whitelist|badge verified/i.test(s.status) ? " &middot; &#10003; Badge verified" : "") +
             (s.username ? ' &middot; Maker: <a href="/u/' + encodeURIComponent(s.username) + '">@' + esc(s.username) + "</a>" : "") + "</p>" +
-            '<p><a class="button primary" href="' + esc(s.url) + '" rel="noopener" target="_blank">Visit product &#8599;</a> ' +
-            '<button class="button ghost" id="upvote">&#9650; Upvote (' + x.j.upvotes + ')</button></p><p id="upvote-result" class="form-note"></p>' +
+            '<p style="display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center"><a class="button primary" href="' + esc(s.url) + '" rel="noopener" target="_blank">Visit product &#8599;</a> ' +
+            '<button type="button" class="vote-btn' + (isUp ? " is-upvoted" : "") + '" id="upvote" aria-pressed="' + (isUp ? "true" : "false") + '">&#9650; ' + (isUp ? "Upvoted" : "Upvote") + " (" + x.j.upvotes + ")</button></p>" +
+            '<p id="upvote-result" class="form-note" role="status"></p>' +
             "<h2>Comments</h2><div>" +
             (x.j.comments.length
               ? x.j.comments.map(function (c) {
@@ -788,8 +975,13 @@
             '</div><form id="comment-form" class="tool-panel"><div class="row"><label>Comment (sign-in required)<textarea name="text" rows="3" maxlength="1000"></textarea></label></div><p><button class="button primary" type="submit">Post comment</button></p></form>';
           document.getElementById("upvote").addEventListener("click", function () {
             api("/api/product?slug=" + encodeURIComponent(slug), { method: "POST", body: JSON.stringify({ action: "upvote" }) }).then(function (y) {
-              document.getElementById("upvote-result").textContent = y.ok ? (y.j.already ? "You already upvoted." : "Thanks for the upvote ✓") : (y.j.error || "Sign in to upvote.");
-              if (y.ok && !y.j.already) loadProduct();
+              var outEl = document.getElementById("upvote-result");
+              if (y.ok) {
+                if (outEl) outEl.textContent = y.j.upvoted ? "Upvote recorded ✓" : "Upvote removed.";
+                loadProduct();
+              } else if (outEl) {
+                outEl.textContent = y.j.error || "Sign in to upvote.";
+              }
             });
           });
           document.getElementById("comment-form").addEventListener("submit", function (e) {
@@ -810,19 +1002,67 @@
      ------------------------------------------------------------------ */
   var board = document.getElementById("launch-board");
   if (board) {
-    api("/api/board")
-      .then(function (x) {
-        function list(title, items) {
-          return "<h2>" + title + "</h2>" +
-            (items.length
-              ? '<div class="grid">' + items.map(function (s) {
-                  var href = s.isStatic ? s.url : "/p/" + encodeURIComponent(s.slug || "");
-                  return '<article class="card"><h3><a href="' + esc(href) + '">' + esc(s.name) + "</a></h3><p>" + esc(s.tagline) + '</p><p class="form-note">Launch ' + esc(s.launchDate) + " &middot; " + esc(s.status) + (s.username ? ' &middot; <a href="/u/' + encodeURIComponent(s.username) + '">@' + esc(s.username) + "</a>" : "") + "</p></article>";
-                }).join("") + "</div>"
-              : '<p class="form-note">Nothing here yet — real launches appear as makers submit. <a href="/submit/">Submit your tool</a>.</p>');
-        }
-        board.innerHTML = list("Today's launches", x.j.today || []) + list("This week's queue", x.j.thisWeek || []) + list("Upcoming dated queue", x.j.upcoming || []);
-      })
-      .catch(function () { board.innerHTML = '<p class="form-note">Launch board API unavailable on this host yet. <a href="/submit/">Submit your tool</a>.</p>'; });
+    function loadLaunchBoard() {
+      api("/api/board")
+        .then(function (x) {
+          var j = x.j || {};
+          function winnerCard(label, item, isWeek) {
+            var cls = isWeek ? "winner-card is-week" : "winner-card";
+            var pillCls = isWeek ? "winner-pill is-week" : "winner-pill";
+            var badge = isWeek ? "badge-winner-week.svg" : "badge-winner-day.svg";
+            if (!item) {
+              return '<article class="' + cls + '"><span class="' + pillCls + '" style="align-self:flex-start">' + label + '</span><p class="form-note" style="margin:0.15rem 0 0">Voting open — no winner yet. Winners appear once real community votes are cast.</p></article>';
+            }
+            var href = item.isStatic ? item.url : "/p/" + encodeURIComponent(item.slug || "");
+            return '<article class="' + cls + '">' +
+              '<div class="rail-card-head" style="margin:0"><span class="' + pillCls + '">' + label + '</span><span class="feed-count">&#9650; ' + Number(item.upvotes || 0) + "</span></div>" +
+              '<h3><a href="' + esc(href) + '">' + esc(item.name) + "</a></h3>" +
+              '<p style="margin:0;font-size:0.88rem;color:var(--ink-2)">' + esc(item.tagline || "") + "</p>" +
+              '<img class="winner-badge-preview" src="/assets/' + badge + '" alt="' + esc(label) + ' badge" width="248" height="52" loading="lazy" />' +
+            "</article>";
+          }
+          function list(title, items) {
+            return "<h2>" + title + "</h2>" +
+              (items.length
+                ? '<div class="grid">' + items.map(function (s) {
+                    var href = s.isStatic ? s.url : "/p/" + encodeURIComponent(s.slug || "");
+                    var voteHtml = s.isStatic
+                      ? '<span class="feed-count">Scheduled</span>'
+                      : '<button type="button" class="vote-btn' + (s.viewerUpvoted ? " is-upvoted" : "") + '" aria-pressed="' + (s.viewerUpvoted ? "true" : "false") + '" data-board-vote="' + esc(s.slug || "") + '">&#9650; ' + Number(s.upvotes || 0) + "</button>";
+                    return '<article class="card">' +
+                      '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.5rem">' +
+                        '<h3><a href="' + esc(href) + '">' + esc(s.name) + "</a></h3>" + voteHtml +
+                      "</div>" +
+                      "<p>" + esc(s.tagline) + '</p><p class="form-note">Launch ' + esc(s.launchDate) + " &middot; " + esc(s.status) + (s.username ? ' &middot; <a href="/u/' + encodeURIComponent(s.username) + '">@' + esc(s.username) + "</a>" : "") + "</p></article>";
+                  }).join("") + "</div>"
+                : '<p class="form-note">Nothing here yet — real launches appear as makers submit. <a href="/submit/">Submit your tool</a>.</p>');
+          }
+          board.innerHTML =
+            '<div class="winner-grid">' +
+              winnerCard("Launch of the Day", j.winnerDay, false) +
+              winnerCard("Launch of the Week", j.winnerWeek, true) +
+            "</div>" +
+            '<p id="board-vote-status" class="form-note" role="status" style="margin:0.75rem 0 0"></p>' +
+            list("Today's launches", j.today || []) +
+            list("This week's queue", j.thisWeek || []) +
+            list("Upcoming dated queue", j.upcoming || []);
+          board.querySelectorAll("[data-board-vote]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              var vSlug = btn.getAttribute("data-board-vote");
+              var stEl = document.getElementById("board-vote-status");
+              api("/api/product?slug=" + encodeURIComponent(vSlug), { method: "POST", body: JSON.stringify({ action: "upvote" }) }).then(function (y) {
+                if (y.ok) {
+                  if (stEl) stEl.textContent = y.j.upvoted ? "Vote recorded ✓" : "Vote removed.";
+                  loadLaunchBoard();
+                } else if (stEl) {
+                  stEl.textContent = y.j.error || "Sign in to vote.";
+                }
+              });
+            });
+          });
+        })
+        .catch(function () { board.innerHTML = '<p class="form-note">Launch board API unavailable on this host yet. <a href="/submit/">Submit your tool</a>.</p>'; });
+    }
+    loadLaunchBoard();
   }
 })();

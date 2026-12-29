@@ -95,6 +95,33 @@ function hasDisallowedMedia(text) {
   return false;
 }
 
+/* ---------------- Privacy-Safe Analytics Helpers ---------------- */
+const BOT_UA_RE = /bot|crawl|spider|slurp|mediapartners|facebookexternalhit|bingpreview|lighthouse|headless|phantom|puppeteer|playwright|curl|wget|python-requests|go-http-client|scrapy|ahrefs|semrush|mj12bot|dotbot|bytespider|uptime|pingdom|httpclient|libwww|axios|node-fetch|undici/i;
+
+function isBotUserAgent(ua) {
+  const s = String(ua || "").trim();
+  if (!s || s.length < 10) return true;
+  return BOT_UA_RE.test(s);
+}
+
+function todayUtc() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function lastNDaysUtc(n) {
+  const count = Math.min(Math.max(Number(n) || 30, 1), 90);
+  const now = Date.now();
+  const out = [];
+  for (let i = count - 1; i >= 0; i--) {
+    out.push(new Date(now - i * 864e5).toISOString().slice(0, 10));
+  }
+  return out;
+}
+
+function statKey(slug, metric, day) {
+  return "lfi:stat:" + slug + ":" + metric + ":" + day;
+}
+
 /* ---------------- CSRF & Security Guard ---------------- */
 function isAllowedOrigin(originStr, hostHeader) {
   if (!originStr) return true; // Non-browser clients without Origin (e.g. curl) still need auth/session cookie
@@ -137,7 +164,10 @@ async function securityGuard(req, res, opts) {
         return { ok: false, ip };
       }
       if (o.rateKey && o.max && o.windowSec) {
-        const ok = await rateLimit(o.rateKey + ":" + ip, o.max, o.windowSec);
+        const rlSubject = o.hashRateIp
+          ? crypto.createHash("sha256").update((process.env.ANALYTICS_SALT || "lfi-anon-v1") + ":rl:" + ip).digest("hex").slice(0, 16)
+          : ip;
+        const ok = await rateLimit(o.rateKey + ":" + rlSubject, o.max, o.windowSec);
         if (!ok) {
           res.setHeader("Retry-After", String(o.windowSec));
           json(res, 429, { error: "Too many requests. Please slow down and try again shortly." });
@@ -671,7 +701,9 @@ function stripPrivateUser(u) {
 
 module.exports = {
   CONSENT_VERSION, kvConfig, kv, kvPipeline, safeParseJson, isSafeEqual, safeUrl,
-  clientIp, isBotHoneypot, hasDisallowedMedia, checkCsrf, securityGuard,
+  clientIp, isBotHoneypot, hasDisallowedMedia,
+  isBotUserAgent, todayUtc, lastNDaysUtc, statKey,
+  checkCsrf, securityGuard,
   isIpBlocked, blockIp, unblockIp, listBlockedIps,
   isLockedOut, recordFailure, clearFailures, appendAudit, listAuditLog,
   saveSubmission, getSubmission, listSubmissions, listUserSubmissions,
