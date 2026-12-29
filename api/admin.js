@@ -1,11 +1,12 @@
 const {
   kv, kvConfig, listSubmissions, getSubmission, listAllPosts, getPost, savePost,
+  listAllQuestions, getQuestion, saveQuestion, notifyFollowersOfLaunch,
   enrichPosts, isSafeEqual, pushNotification, securityGuard,
   isLockedOut, recordFailure, clearFailures, appendAudit, listAuditLog,
   blockIp, unblockIp, listBlockedIps, json, readJson
 } = require("./_lib");
 const {
-  getPayment, savePayment, listAllPayments, revokeUpgradeFromSubmission
+  getPayment, savePayment, listAllPayments, getFeaturedSlotStatus, revokeUpgradeFromSubmission
 } = require("./_payments");
 const {
   emailConfig, publicBaseUrl, escHtml, currentIsoWeekId, sendEmail,
@@ -255,6 +256,85 @@ module.exports = async (req, res) => {
         return json(res, 400, { error: "Unknown newsletter action." });
       }
 
+      // Ask-the-Maker Q&A moderation (same strict rules as community posts)
+      if (b.type === "qa") {
+        const q = await getQuestion(String(b.id || "").trim());
+        if (!q) return json(res, 404, { error: "Question not found." });
+        const act = String(b.action || "").toLowerCase();
+        const note = String(b.reason || "").trim().slice(0, 300);
+        const now = new Date().toISOString();
+
+        if (act === "approve_q" || act === "reject_q") {
+          q.status = act === "approve_q" ? "approved" : "rejected";
+          q.moderationNote = note;
+          q.approvedAt = act === "approve_q" ? now : null;
+          await saveQuestion(q);
+          await appendAudit({
+            action: "qa_" + act,
+            target: q.id,
+            ip,
+            detail: q.slug + " | @" + q.askedBy + (note ? " | " + note : ""),
+          });
+          if (q.askedBy) {
+            await pushNotification(q.askedBy, {
+              title: act === "approve_q"
+                ? "Your question on " + (q.toolName || q.slug) + " is live"
+                : "Question not approved on " + (q.toolName || q.slug),
+              body: act === "approve_q"
+                ? "Your question passed moderation and is now visible on the tool page."
+                : (note || "Your question did not pass moderation guidelines."),
+              type: act === "approve_q" ? "success" : "warning",
+              link: "/p/" + encodeURIComponent(q.slug),
+            });
+          }
+          if (act === "approve_q" && q.makerUsername) {
+            await pushNotification(q.makerUsername, {
+              title: "New question on " + (q.toolName || q.slug),
+              body: "@" + q.askedBy + ": " + String(q.question || "").slice(0, 140),
+              type: "info",
+              link: "/p/" + encodeURIComponent(q.slug),
+            });
+          }
+          return json(res, 200, { ok: true, id: q.id, status: q.status });
+        }
+
+        if (act === "approve_a" || act === "reject_a") {
+          if (!q.answer) return json(res, 400, { error: "This question has no answer to moderate." });
+          q.answerStatus = act === "approve_a" ? "approved" : "rejected";
+          q.answerModerationNote = note;
+          await saveQuestion(q);
+          await appendAudit({
+            action: "qa_" + act,
+            target: q.id,
+            ip,
+            detail: q.slug + " | answer by @" + (q.answeredBy || q.makerUsername) + (note ? " | " + note : ""),
+          });
+          if (q.answeredBy || q.makerUsername) {
+            await pushNotification(q.answeredBy || q.makerUsername, {
+              title: act === "approve_a"
+                ? "Your answer on " + (q.toolName || q.slug) + " is live"
+                : "Answer not approved on " + (q.toolName || q.slug),
+              body: act === "approve_a"
+                ? "Your answer passed moderation and is now visible publicly."
+                : (note || "Your answer did not pass moderation guidelines."),
+              type: act === "approve_a" ? "success" : "warning",
+              link: "/p/" + encodeURIComponent(q.slug),
+            });
+          }
+          if (act === "approve_a" && q.askedBy) {
+            await pushNotification(q.askedBy, {
+              title: "Maker answered your question on " + (q.toolName || q.slug),
+              body: String(q.answer || "").slice(0, 140),
+              type: "info",
+              link: "/p/" + encodeURIComponent(q.slug),
+            });
+          }
+          return json(res, 200, { ok: true, id: q.id, answerStatus: q.answerStatus });
+        }
+
+        return json(res, 400, { error: "Unknown Q&A action." });
+      }
+
       // Tool submission moderation
       const s = await getSubmission(String(b.ref || "").toUpperCase());
       if (!s) return json(res, 404, { error: "Submission not found." });
@@ -273,12 +353,20 @@ module.exports = async (req, res) => {
       }
       if (b.launchDate && /^\d{4}-\d{2}-\d{2}$/.test(b.launchDate)) s.launchDate = b.launchDate;
       s.updatedAt = new Date().toISOString();
+
+      // Notify maker's followers in-app once when the tool actually launches
+      let notifiedFollowers = 0;
+      if ((b.action === "launch" || b.action === "feature") && s.username && !s.followersNotifiedAt) {
+        notifiedFollowers = await notifyFollowersOfLaunch(s.username, s);
+        s.followersNotifiedAt = new Date().toISOString();
+      }
+
       await kv(["SET", "lfi:sub:" + s.ref, JSON.stringify(s)]);
       await appendAudit({
         action: "sub_" + b.action,
         target: s.ref,
         ip,
-        detail: s.name + " -> " + s.status,
+        detail: s.name + " -> " + s.status + (notifiedFollowers ? " | notified=" + notifiedFollowers : ""),
       });
       if (s.username) {
         await pushNotification(s.username, {
@@ -288,16 +376,18 @@ module.exports = async (req, res) => {
           link: "/dashboard/#tools",
         });
       }
-      return json(res, 200, { ok: true, ref: s.ref, status: s.status, launchDate: s.launchDate });
+      return json(res, 200, { ok: true, ref: s.ref, status: s.status, launchDate: s.launchDate, notifiedFollowers });
     }
 
-    const [submissions, rawPosts, audit, blockedIps, payments, newsletter] = await Promise.all([
+    const [submissions, rawPosts, questions, audit, blockedIps, payments, newsletter, featuredSlots] = await Promise.all([
       listSubmissions(150),
       listAllPosts(150),
+      listAllQuestions(150),
       listAuditLog(100),
       listBlockedIps(),
       listAllPayments(150),
       listNewsletterStats(),
+      getFeaturedSlotStatus(),
     ]);
     const posts = await enrichPosts(rawPosts, null);
     posts.forEach((p) => { if (p.status === "published") p.status = "pending"; });
@@ -309,7 +399,18 @@ module.exports = async (req, res) => {
       return (b.updatedAt || b.createdAt || "").localeCompare(a.updatedAt || a.createdAt || "");
     });
     const pendingPostCount = posts.filter((p) => p.status === "pending").length;
-    return json(res, 200, { submissions, posts, pendingPostCount, audit, blockedIps, payments, newsletter });
+    questions.sort((a, b) => {
+      const ap = (a.status === "pending" || a.answerStatus === "pending") ? 0 : 1;
+      const bp = (b.status === "pending" || b.answerStatus === "pending") ? 0 : 1;
+      if (ap !== bp) return ap - bp;
+      return (b.answeredAt || b.createdAt || "").localeCompare(a.answeredAt || a.createdAt || "");
+    });
+    const pendingQaCount = questions.filter((q) => q.status === "pending" || q.answerStatus === "pending").length;
+    return json(res, 200, {
+      submissions, posts, pendingPostCount,
+      questions, pendingQaCount,
+      audit, blockedIps, payments, featuredSlots, newsletter,
+    });
   } catch (e) {
     return json(res, 500, { error: "Internal server error." });
   }

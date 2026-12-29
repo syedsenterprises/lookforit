@@ -188,15 +188,19 @@
             if (!x.ok) { out.innerHTML = '<p class="form-note">' + esc(x.j.error || "Admin unavailable.") + "</p>"; return; }
             var subs = x.j.submissions || [];
             var posts = x.j.posts || [];
+            var questions = x.j.questions || [];
             var payments = x.j.payments || [];
+            var featSlots = x.j.featuredSlots || { max: 5, used: 0, available: 5, waitlistCount: 0, waitlist: [] };
             var nl = x.j.newsletter || { emailConfigured: false, confirmedCount: 0, pendingCount: 0, unsubscribedCount: 0, reminderCount: 0, reminderSlugs: [], recentDigests: [] };
             var audit = x.j.audit || [];
             var blocked = x.j.blockedIps || [];
             var pendingN = Number(x.j.pendingPostCount || 0);
+            var pendingQaN = Number(x.j.pendingQaCount || 0);
 
             var tabsHtml =
               '<div class="admin-tabs" role="group" aria-label="Moderation queues" style="flex-wrap:wrap">' +
                 '<button type="button" class="admin-tab" data-admin-tab="posts" aria-pressed="' + (activeTab === "posts" ? "true" : "false") + '">Community Posts' + (pendingN ? " (" + pendingN + " pending)" : " (" + posts.length + ")") + "</button>" +
+                '<button type="button" class="admin-tab" data-admin-tab="qa" aria-pressed="' + (activeTab === "qa" ? "true" : "false") + '">Q&amp;A' + (pendingQaN ? " (" + pendingQaN + " pending)" : " (" + questions.length + ")") + "</button>" +
                 '<button type="button" class="admin-tab" data-admin-tab="subs" aria-pressed="' + (activeTab === "subs" ? "true" : "false") + '">Tool Submissions (' + subs.length + ")</button>" +
                 '<button type="button" class="admin-tab" data-admin-tab="payments" aria-pressed="' + (activeTab === "payments" ? "true" : "false") + '">Payments (' + payments.length + ")</button>" +
                 '<button type="button" class="admin-tab" data-admin-tab="newsletter" aria-pressed="' + (activeTab === "newsletter" ? "true" : "false") + '">Newsletter (' + Number(nl.confirmedCount || 0) + ")</button>" +
@@ -224,6 +228,39 @@
                       "</div></div>";
                   }).join("")
                 : '<p class="form-note">No community posts submitted yet.</p>';
+            } else if (activeTab === "qa") {
+              bodyHtml = questions.length
+                ? questions.map(function (q) {
+                    var qCls = q.status === "approved" ? "is-ok" : q.status === "rejected" ? "is-err" : "is-warn";
+                    var aCls = q.answerStatus === "approved" ? "is-ok" : q.answerStatus === "rejected" ? "is-err" : "is-warn";
+                    return '<div class="dash-card" style="margin-bottom:0.85rem">' +
+                      '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.75rem;flex-wrap:wrap">' +
+                        '<div><strong>' + esc(q.toolName || q.slug) + '</strong> <span class="feed-count">/' + esc(q.slug) + '</span>' +
+                        '<p class="form-note" style="margin:0.15rem 0 0">Question by @' + esc(q.askedBy) + " &middot; " + esc((q.createdAt || "").slice(0, 10)) + "</p></div>" +
+                        '<span class="dash-status-pill ' + qCls + '">Q: ' + esc(q.status) + "</span>" +
+                      "</div>" +
+                      '<div class="comm-body" style="margin-top:0.5rem">' + (L ? L.renderBody(q.question) : esc(q.question)) + "</div>" +
+                      '<div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;padding-top:0.55rem;border-top:1px solid var(--line);margin-top:0.5rem">' +
+                        '<input type="text" data-qa-reason="' + esc(q.id) + '" placeholder="Optional moderation note…" style="flex:1;min-width:180px;padding:0.36rem 0.7rem;font-size:0.8rem" />' +
+                        '<button type="button" class="button primary" style="padding:0.34rem 0.85rem;font-size:0.78rem" data-mod-qa="' + esc(q.id) + '" data-qa-act="approve_q">Approve Q</button>' +
+                        '<button type="button" class="button ghost" style="padding:0.34rem 0.85rem;font-size:0.78rem;border-color:#b91c1c;color:#b91c1c" data-mod-qa="' + esc(q.id) + '" data-qa-act="reject_q">Reject Q</button>' +
+                      "</div>" +
+                      (q.answer
+                        ? '<div class="qa-answer" style="margin-top:0.75rem">' +
+                            '<div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap">' +
+                              '<span class="form-note" style="margin:0">Maker answer by @' + esc(q.answeredBy || q.makerUsername) + "</span>" +
+                              '<span class="dash-status-pill ' + aCls + '">A: ' + esc(q.answerStatus) + "</span>" +
+                            "</div>" +
+                            '<div class="comm-body" style="margin-top:0.35rem">' + (L ? L.renderBody(q.answer) : esc(q.answer)) + "</div>" +
+                            '<div style="display:flex;gap:0.45rem;margin-top:0.5rem;flex-wrap:wrap">' +
+                              '<button type="button" class="button primary" style="padding:0.3rem 0.8rem;font-size:0.76rem" data-mod-qa="' + esc(q.id) + '" data-qa-act="approve_a">Approve Answer</button>' +
+                              '<button type="button" class="button ghost" style="padding:0.3rem 0.8rem;font-size:0.76rem;border-color:#b91c1c;color:#b91c1c" data-mod-qa="' + esc(q.id) + '" data-qa-act="reject_a">Reject Answer</button>' +
+                            "</div>" +
+                          "</div>"
+                        : "") +
+                    "</div>";
+                  }).join("")
+                : '<p class="form-note">No Ask-the-Maker questions submitted yet.</p>';
             } else if (activeTab === "subs") {
               bodyHtml = subs.length
                 ? subs.map(function (s) {
@@ -241,7 +278,21 @@
                   }).join("")
                 : '<p class="form-note">No tool submissions in Redis queue yet.</p>';
             } else if (activeTab === "payments") {
-              bodyHtml = payments.length
+              var slotSummary =
+                '<div class="dash-card" style="margin-bottom:0.85rem">' +
+                  '<div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap">' +
+                    '<h3 style="margin:0">Featured Slots: ' + Number(featSlots.used || 0) + " / " + Number(featSlots.max || 5) + " active</h3>" +
+                    '<span class="dash-status-pill ' + (featSlots.full ? "is-warn" : "is-ok") + '">' + (featSlots.full ? "Full — Waitlist Open" : Number(featSlots.available) + " open") + "</span>" +
+                  "</div>" +
+                  ((featSlots.waitlist || []).length
+                    ? '<p class="form-note" style="margin:0.55rem 0 0.25rem"><strong>Waiting list (' + featSlots.waitlist.length + '):</strong></p><ul style="margin:0;padding-left:1.2rem;font-size:0.84rem">' +
+                        featSlots.waitlist.map(function (w) {
+                          return "<li><strong>" + esc(w.toolName || w.ref) + "</strong> (<code>" + esc(w.ref) + "</code>) — @" + esc(w.username) + " &middot; " + esc((w.joinedAt || "").slice(0, 10)) + "</li>";
+                        }).join("") +
+                      "</ul>"
+                    : '<p class="form-note" style="margin:0.4rem 0 0">Featured waiting list is empty.</p>') +
+                "</div>";
+              bodyHtml = slotSummary + (payments.length
                 ? payments.map(function (p) {
                     var stCls = p.status === "completed" ? "is-ok" : (p.status === "revoked" || p.status === "failed") ? "is-err" : "is-warn";
                     return '<div class="dash-card" style="margin-bottom:0.8rem">' +
@@ -258,7 +309,7 @@
                         : (p.revokeReason ? '<p class="form-note" style="margin:0.4rem 0 0">Note: ' + esc(p.revokeReason) + "</p>" : "")) +
                     "</div>";
                   }).join("")
-                : '<p class="form-note">No payments recorded yet.</p>';
+                : '<p class="form-note">No payments recorded yet.</p>');
             } else if (activeTab === "newsletter") {
               var nlNotice = nl.emailConfigured
                 ? '<div class="dash-card" style="margin-bottom:0.85rem;padding:0.75rem 1rem"><p class="form-note" style="margin:0"><strong>Email provider connected (Resend).</strong> Duplicate sends are blocked automatically and unsubscribes are honoured instantly.</p></div>'
@@ -332,6 +383,18 @@
                   method: "POST",
                   headers: { "Content-Type": "application/json", "x-admin-password": pass },
                   body: JSON.stringify({ type: "post", id: id, action: act, reason: rInput ? rInput.value.trim() : "" }),
+                }).then(loadAdmin);
+              });
+            });
+            out.querySelectorAll("[data-mod-qa]").forEach(function (btn) {
+              btn.addEventListener("click", function () {
+                var id = btn.getAttribute("data-mod-qa");
+                var act = btn.getAttribute("data-qa-act");
+                var rInput = out.querySelector('[data-qa-reason="' + id + '"]');
+                fetch("/api/admin", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json", "x-admin-password": pass },
+                  body: JSON.stringify({ type: "qa", id: id, action: act, reason: rInput ? rInput.value.trim() : "" }),
                 }).then(loadAdmin);
               });
             });
