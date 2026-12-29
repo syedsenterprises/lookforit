@@ -184,6 +184,8 @@
   var af = document.getElementById("admin-form");
   if (af) {
     var activeTab = "posts";
+    var subsOffset = 0;
+    var subsLimit = 150;
     af.addEventListener("submit", function (ev) {
       ev.preventDefault();
       var out = document.getElementById("admin-result");
@@ -191,26 +193,30 @@
       var L = window.LookForItCode;
       out.textContent = "Loading queues from Upstash Redis…";
       function loadAdmin() {
-        fetch("/api/admin/", { headers: { "x-admin-password": pass } })
+        fetch("/api/admin/?subsOffset=" + subsOffset + "&subsLimit=" + subsLimit, { headers: { "x-admin-password": pass } })
           .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
           .then(function (x) {
             if (!x.ok) { out.innerHTML = '<p class="form-note">' + esc(x.j.error || "Admin unavailable.") + "</p>"; return; }
             var subs = x.j.submissions || [];
+            var subsPag = x.j.submissionsPagination || { total: subs.length, offset: subsOffset, limit: subsLimit, nextOffset: null, hasMore: false };
             var posts = x.j.posts || [];
             var questions = x.j.questions || [];
+            var pComments = x.j.productCommentsPending || [];
             var payments = x.j.payments || [];
             var featSlots = x.j.featuredSlots || { max: 5, used: 0, available: 5, waitlistCount: 0, waitlist: [] };
-            var nl = x.j.newsletter || { emailConfigured: false, confirmedCount: 0, pendingCount: 0, unsubscribedCount: 0, reminderCount: 0, reminderSlugs: [], recentDigests: [] };
+            var nl = x.j.newsletter || { emailConfigured: false, confirmedCount: 0, pendingCount: 0, unsubscribedCount: 0, suppressedCount: 0, reminderCount: 0, reminderSlugs: [], recentDigests: [] };
             var audit = x.j.audit || [];
             var blocked = x.j.blockedIps || [];
             var pendingN = Number(x.j.pendingPostCount || 0);
             var pendingQaN = Number(x.j.pendingQaCount || 0);
+            var pendingPcN = Number(x.j.pendingProductCommentCount || pComments.length || 0);
 
             var tabsHtml =
               '<div class="admin-tabs" role="group" aria-label="Moderation queues" style="flex-wrap:wrap">' +
                 '<button type="button" class="admin-tab" data-admin-tab="posts" aria-pressed="' + (activeTab === "posts" ? "true" : "false") + '">Community Posts' + (pendingN ? " (" + pendingN + " pending)" : " (" + posts.length + ")") + "</button>" +
                 '<button type="button" class="admin-tab" data-admin-tab="qa" aria-pressed="' + (activeTab === "qa" ? "true" : "false") + '">Q&amp;A' + (pendingQaN ? " (" + pendingQaN + " pending)" : " (" + questions.length + ")") + "</button>" +
-                '<button type="button" class="admin-tab" data-admin-tab="subs" aria-pressed="' + (activeTab === "subs" ? "true" : "false") + '">Tool Submissions (' + subs.length + ")</button>" +
+                '<button type="button" class="admin-tab" data-admin-tab="comments" aria-pressed="' + (activeTab === "comments" ? "true" : "false") + '">Product Comments' + (pendingPcN ? " (" + pendingPcN + " pending)" : " (0)") + "</button>" +
+                '<button type="button" class="admin-tab" data-admin-tab="subs" aria-pressed="' + (activeTab === "subs" ? "true" : "false") + '">Tool Submissions (' + Number(subsPag.total || subs.length) + ")</button>" +
                 '<button type="button" class="admin-tab" data-admin-tab="payments" aria-pressed="' + (activeTab === "payments" ? "true" : "false") + '">Payments (' + payments.length + ")</button>" +
                 '<button type="button" class="admin-tab" data-admin-tab="newsletter" aria-pressed="' + (activeTab === "newsletter" ? "true" : "false") + '">Newsletter (' + Number(nl.confirmedCount || 0) + ")</button>" +
                 '<button type="button" class="admin-tab" data-admin-tab="ips" aria-pressed="' + (activeTab === "ips" ? "true" : "false") + '">Blocked IPs (' + blocked.length + ")</button>" +
@@ -270,8 +276,31 @@
                     "</div>";
                   }).join("")
                 : '<p class="form-note">No Ask-the-Maker questions submitted yet.</p>';
+            } else if (activeTab === "comments") {
+              bodyHtml = pComments.length
+                ? pComments.map(function (c) {
+                    return '<div class="dash-card" style="margin-bottom:0.85rem">' +
+                      '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.75rem;flex-wrap:wrap">' +
+                        '<div><strong>' + esc(c.slug) + '</strong> <span class="feed-count">#' + esc(c.id) + '</span>' +
+                        '<p class="form-note" style="margin:0.15rem 0 0">By @' + esc(c.user || "unknown") + " &middot; " + esc((c.at || "").slice(0, 16).replace("T", " ")) + "</p></div>" +
+                        '<span class="dash-status-pill is-warn">pending</span>' +
+                      "</div>" +
+                      '<p style="margin:0.55rem 0;line-height:1.55">' + esc(c.text || "") + "</p>" +
+                      '<div style="display:flex;gap:0.45rem;flex-wrap:wrap;padding-top:0.5rem;border-top:1px solid var(--line)">' +
+                        '<button type="button" class="button primary" style="padding:0.34rem 0.85rem;font-size:0.78rem" data-mod-pc-id="' + esc(c.id) + '" data-mod-pc-slug="' + esc(c.slug) + '" data-mod-pc-act="approve">Approve</button>' +
+                        '<button type="button" class="button ghost" style="padding:0.34rem 0.85rem;font-size:0.78rem;border-color:#b91c1c;color:#b91c1c" data-mod-pc-id="' + esc(c.id) + '" data-mod-pc-slug="' + esc(c.slug) + '" data-mod-pc-act="reject">Reject</button>' +
+                      "</div></div>";
+                  }).join("")
+                : '<p class="form-note">No pending product comments to moderate.</p>';
             } else if (activeTab === "subs") {
-              bodyHtml = subs.length
+              var pagBar = (subsPag.hasMore || subsPag.offset > 0)
+                ? '<div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:0.8rem;flex-wrap:wrap">' +
+                    '<span class="form-note" style="margin:0">Showing ' + (subsPag.offset + 1) + "&ndash;" + (subsPag.offset + subs.length) + " of " + Number(subsPag.total || subs.length) + "</span>" +
+                    (subsPag.offset > 0 ? '<button type="button" class="button ghost" style="padding:0.28rem 0.7rem;font-size:0.78rem" id="subs-prev-btn">&larr; Prev</button>' : "") +
+                    (subsPag.hasMore ? '<button type="button" class="button ghost" style="padding:0.28rem 0.7rem;font-size:0.78rem" id="subs-next-btn">Next &rarr;</button>' : "") +
+                  "</div>"
+                : "";
+              bodyHtml = pagBar + (subs.length
                 ? subs.map(function (s) {
                     return '<div class="dash-card" style="margin-bottom:0.8rem">' +
                       "<h3>" + esc(s.ref) + " — " + esc(s.name) +
@@ -285,7 +314,7 @@
                         }).join("") +
                       "</div></div>";
                   }).join("")
-                : '<p class="form-note">No tool submissions in Redis queue yet.</p>';
+                : '<p class="form-note">No tool submissions in Redis queue yet.</p>');
             } else if (activeTab === "payments") {
               var slotSummary =
                 '<div class="dash-card" style="margin-bottom:0.85rem">' +
@@ -328,6 +357,7 @@
                   '<div class="dash-stat"><strong>' + Number(nl.confirmedCount || 0) + "</strong><span>Confirmed</span></div>" +
                   '<div class="dash-stat"><strong>' + Number(nl.pendingCount || 0) + "</strong><span>Pending Opt-In</span></div>" +
                   '<div class="dash-stat"><strong>' + Number(nl.unsubscribedCount || 0) + "</strong><span>Unsubscribed</span></div>" +
+                  '<div class="dash-stat"><strong>' + Number(nl.suppressedCount || 0) + "</strong><span>Suppressed</span></div>" +
                   '<div class="dash-stat"><strong>' + Number(nl.reminderCount || 0) + "</strong><span>Launch Reminders</span></div>" +
                 "</div>" +
                 '<div class="dash-card" style="margin-bottom:0.9rem">' +
@@ -407,6 +437,35 @@
                 }).then(loadAdmin);
               });
             });
+            out.querySelectorAll("[data-mod-pc-id]").forEach(function (btn) {
+              btn.addEventListener("click", function () {
+                btn.disabled = true;
+                fetch("/api/admin/", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json", "x-admin-password": pass },
+                  body: JSON.stringify({
+                    type: "product_comment",
+                    slug: btn.getAttribute("data-mod-pc-slug"),
+                    id: btn.getAttribute("data-mod-pc-id"),
+                    action: btn.getAttribute("data-mod-pc-act"),
+                  }),
+                }).then(loadAdmin);
+              });
+            });
+            var prevBtn = document.getElementById("subs-prev-btn");
+            if (prevBtn) {
+              prevBtn.addEventListener("click", function () {
+                subsOffset = Math.max(0, subsOffset - subsLimit);
+                loadAdmin();
+              });
+            }
+            var nextBtn = document.getElementById("subs-next-btn");
+            if (nextBtn) {
+              nextBtn.addEventListener("click", function () {
+                subsOffset = subsPag.nextOffset || (subsOffset + subsLimit);
+                loadAdmin();
+              });
+            }
             var blkBtn = document.getElementById("block-ip-btn");
             if (blkBtn) {
               blkBtn.addEventListener("click", function () {
@@ -452,10 +511,10 @@
             var sendDigestBtn = document.getElementById("send-digest-btn");
             if (sendDigestBtn) {
               sendDigestBtn.addEventListener("click", function () {
-                if (!confirm("Send this week's digest to all confirmed, non-unsubscribed subscribers? Duplicates are skipped automatically.")) return;
+                if (!confirm("Send this week's digest batch (up to 25 recipients per click) to confirmed, non-suppressed subscribers?")) return;
                 sendDigestBtn.disabled = true;
                 var stEl = document.getElementById("digest-status");
-                if (stEl) stEl.textContent = "Sending digest…";
+                if (stEl) stEl.textContent = "Sending digest batch…";
                 fetch("/api/admin/", {
                   method: "POST",
                   headers: { "Content-Type": "application/json", "x-admin-password": pass },
@@ -464,9 +523,18 @@
                     action: "send_digest",
                     subject: (document.getElementById("digest-subject") || {}).value || "",
                     note: (document.getElementById("digest-note") || {}).value || "",
+                    resume: true,
                   }),
                 }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); }).then(function (res) {
-                  if (stEl) stEl.textContent = res.ok && res.j.digest ? ("Sent: " + res.j.digest.sent + ", skipped: " + res.j.digest.skipped + ", failed: " + res.j.digest.failed) : ((res.j && res.j.error) || "Send failed.");
+                  if (stEl) {
+                    if (res.ok && res.j.digest) {
+                      var dg = res.j.digest;
+                      stEl.textContent = "Sent: " + dg.sent + ", skipped: " + dg.skipped + ", failed: " + dg.failed +
+                        (dg.hasMore ? " (batch paused at " + dg.nextCursor + "/" + dg.total + " — click again to continue)" : " (complete)");
+                    } else {
+                      stEl.textContent = (res.j && res.j.error) || "Send failed.";
+                    }
+                  }
                   setTimeout(loadAdmin, 500);
                 });
               });
@@ -474,12 +542,12 @@
             out.querySelectorAll("[data-send-reminders]").forEach(function (btn) {
               btn.addEventListener("click", function () {
                 var slug = btn.getAttribute("data-send-reminders");
-                if (!confirm("Send one-time launch-day reminder emails for " + slug + "?")) return;
+                if (!confirm("Send one-time launch-day reminder batch (up to 25 recipients) for " + slug + "?")) return;
                 btn.disabled = true;
                 fetch("/api/admin/", {
                   method: "POST",
                   headers: { "Content-Type": "application/json", "x-admin-password": pass },
-                  body: JSON.stringify({ type: "newsletter", action: "send_reminders", slug: slug }),
+                  body: JSON.stringify({ type: "newsletter", action: "send_reminders", slug: slug, resume: true }),
                 }).then(loadAdmin);
               });
             });

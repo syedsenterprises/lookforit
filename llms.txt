@@ -1,6 +1,6 @@
 # LookForIt
 
-> LookForIt (lookforit.xyz) is a curated AI tools directory operated by **Syeds Enterprises, Hyderabad, India** (founded by Syed Shahed). Every listing is manually reviewed with no invented ratings, reviews, user counts, or prices. As of 29 December 2026, LookForIt indexes **91 AI tool pages** (51 enriched and verified against official docs), **20 categories**, **20 private browser utilities**, **57 articles**, **10 comparisons**, **8 alternatives guides**, and **6 best-of lists** (235 sitemap URLs total; 65 archived/upcoming/pending tool pages are intentionally kept noindex and excluded from the sitemap). Most listed tools are independent third-party products; **SEOForge** is built by Syeds Enterprises and explicitly disclosed as our own product on its listing page.
+> LookForIt (lookforit.xyz) is a curated AI tools directory operated by **Syeds Enterprises, Hyderabad, India** (founded by Syed Shahed). Every listing is manually reviewed with no invented ratings, reviews, user counts, or prices. As of 29 December 2026, LookForIt indexes **91 AI tool pages** (51 enriched and verified against official docs), **20 categories**, **20 private browser utilities**, **57 articles**, **10 comparisons**, **8 alternatives guides**, and **6 best-of lists** (237 sitemap URLs total; 65 archived/upcoming/pending tool pages are intentionally kept noindex and excluded from the sitemap). Most listed tools are independent third-party products; **SEOForge** is built by Syeds Enterprises and explicitly disclosed as our own product on its listing page.
 
 - Site: https://lookforit.xyz/
 - Sitemap: https://lookforit.xyz/sitemap.xml
@@ -282,3 +282,7 @@ Free client-side utilities that run entirely in the browser with no sign-up and 
 - Badge: https://lookforit.xyz/badge/
 - Launch queue: https://lookforit.xyz/queue/
 - Guest post: https://lookforit.xyz/guest-post/ ($30 per approved post, PayPal invoice after approval)
+
+## Author & Original Reports
+- [Syed Shahed — Founder & Author](https://lookforit.xyz/author/syed-shahed/): Verified founder profile (Syeds Enterprises, Hyderabad, India), editorial standards, correction policy, and official profiles.
+- [AI Tool Pricing Log (51 Verified Tools)](https://lookforit.xyz/reports/ai-tool-pricing-log/): Dated dataset of plan names, verified public prices, partial-pricing caveats, and official source links.
