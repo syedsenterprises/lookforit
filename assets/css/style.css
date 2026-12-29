@@ -924,15 +924,103 @@ html[data-theme="dark"] .rail-cta:hover { color: #160c05; }
   color: var(--muted);
 }
 
+@property --chips-fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --chips-fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.feed-chips-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+}
 .feed-chips {
   display: flex;
   align-items: center;
   gap: 0.4rem;
+  flex: 1;
+  min-width: 0;
   overflow-x: auto;
-  padding-bottom: 0.25rem;
+  overflow-y: hidden;
+  padding: 0.15rem 0.1rem 0.25rem;
+  scroll-padding-inline: 2.25rem;
   scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  cursor: grab;
+  user-select: none;
+  --chips-fade-size: 2rem;
+  --chips-fade-dir: right;
+  --chips-fade-start-pos: 0;
+  --chips-fade-end-pos: 100%;
+  -webkit-mask:
+    linear-gradient(#000, #000) no-clip subtract,
+    linear-gradient(to var(--chips-fade-dir), #000, transparent) var(--chips-fade-start-pos) 0 / var(--chips-fade-start) 100% no-repeat no-clip,
+    linear-gradient(to var(--chips-fade-dir), transparent, #000) var(--chips-fade-end-pos) 0 / var(--chips-fade-end) 100% no-repeat no-clip;
+  mask:
+    linear-gradient(#000, #000) no-clip subtract,
+    linear-gradient(to var(--chips-fade-dir), #000, transparent) var(--chips-fade-start-pos) 0 / var(--chips-fade-start) 100% no-repeat no-clip,
+    linear-gradient(to var(--chips-fade-dir), transparent, #000) var(--chips-fade-end-pos) 0 / var(--chips-fade-end) 100% no-repeat no-clip;
+  transition: --chips-fade-start 160ms ease, --chips-fade-end 160ms ease;
 }
+@supports (animation-timeline: scroll()) {
+  .feed-chips {
+    animation: chips-reveal-start linear both, chips-hide-end linear both;
+    animation-timeline: scroll(self inline);
+    animation-range: 0 var(--chips-fade-size), calc(100% - var(--chips-fade-size)) 100%;
+  }
+}
+@keyframes chips-reveal-start {
+  to { --chips-fade-start: var(--chips-fade-size); }
+}
+@keyframes chips-hide-end {
+  from { --chips-fade-end: var(--chips-fade-size); }
+}
+.feed-chips.more-start { --chips-fade-start: var(--chips-fade-size); }
+.feed-chips.more-end { --chips-fade-end: var(--chips-fade-size); }
+.feed-chips.is-dragging { cursor: grabbing; }
 .feed-chips::-webkit-scrollbar { display: none; }
+
+.chips-arrow {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1.05rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease, opacity 140ms ease;
+}
+.chips-arrow[hidden] { display: none; }
+.chips-arrow:hover:not(:disabled) {
+  border-color: var(--ink);
+  background: var(--surface-alt);
+}
+.chips-arrow:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+}
+.chips-arrow:focus-visible,
+.feed-chip:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
 .feed-chip {
   border: 1px solid var(--line);
   background: var(--surface);
@@ -945,7 +1033,7 @@ html[data-theme="dark"] .rail-cta:hover { color: #160c05; }
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
-  transition: all 140ms ease;
+  transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
 }
 .feed-chip:hover { border-color: var(--ink); color: var(--ink); }
 .feed-chip[aria-pressed="true"] {
@@ -1041,6 +1129,22 @@ html[data-theme="dark"] .rail-cta:hover { color: #160c05; }
   background: var(--accent-soft);
   color: var(--accent-text);
   white-space: nowrap;
+}
+.pill-house {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.1rem 0.48rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.feed-card.feed-house {
+  border-left: 3px solid var(--teal-text);
+}
+.feed-card.feed-sponsored {
+  border-left: 3px solid var(--accent);
 }
 .feed-desc {
   margin: 0.3rem 0 0;
