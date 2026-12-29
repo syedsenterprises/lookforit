@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Create Maker Profile — LookForIt" />
 <meta name="twitter:description" content="Create your free LookForIt maker profile: launch products, track your queue, earn the badge." />
-<link rel="stylesheet" href="/assets/css/style.css?v=4" />
+<link rel="stylesheet" href="/assets/css/style.css?v=5" />
 
 </head>
 <body>
@@ -66,16 +66,24 @@
   <div class="nav-drawer-foot">A publication of <strong>Syeds Enterprises</strong></div>
 </aside>
 <main id="main" class="page-wrap">
-<p class="eyebrow">Maker profile</p><h1>Create your profile</h1>
-<p class="lede">Every maker gets a public profile, a dashboard for submissions and queue status, and product pages for launches.</p>
-<form id="signup-form" class="tool-panel"><div class="row">
-<label>Username *<input type="text" name="username" required pattern="[a-z0-9_]{3,24}" placeholder="yourname"></label>
-<label>Display name<input type="text" name="name" maxlength="60" placeholder="Your name"></label>
-<label>Email *<input type="email" name="email" required></label>
-<label>Password * (8+ characters)<input type="password" name="password" required minlength="8" autocomplete="new-password"></label>
-</div><p><button class="button primary" type="submit">Create profile</button></p>
-<div id="auth-result" role="status"></div>
-<p class="form-note">Passwords are hashed (scrypt), never stored in plain text. Already have a profile? <a href="/login/">Sign in</a>.</p></form>
+  <div class="auth-card-wrap">
+    <div class="dash-card">
+      <p class="eyebrow">Maker Account</p>
+      <h1>Create your profile</h1>
+      <p class="form-note" style="margin:0 0 0.9rem">Manage tool submissions, track the Monday launch queue, publish updates, and get notifications.</p>
+      <form id="signup-form">
+        <div class="row">
+          <label>Username *<input type="text" name="username" required pattern="[a-z0-9_]{3,24}" placeholder="yourname"></label>
+          <label>Display name<input type="text" name="name" maxlength="60" placeholder="Your name"></label>
+          <label>Email *<input type="email" name="email" required placeholder="you@company.com"></label>
+          <label>Password * (8+ characters)<input type="password" name="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></label>
+        </div>
+        <p style="margin:1rem 0 0"><button class="button primary" style="width:100%" type="submit">Create maker account &rarr;</button></p>
+        <div id="auth-result" role="status"></div>
+        <p class="form-note" style="margin:1rem 0 0;text-align:center">Passwords are salted &amp; scrypt-hashed — never stored plain. Already have one? <a href="/login/">Sign in</a>.</p>
+      </form>
+    </div>
+  </div>
 </main>
 <footer class="site-footer">
   <div class="footer-inner">
@@ -134,7 +142,7 @@
   </div>
 </footer>
 <button id="to-top" aria-label="Back to top">↑</button>
-<script src="/assets/js/main.js?v=4" defer></script>
-<script src="/assets/js/platform.js" defer></script>
+<script src="/assets/js/main.js?v=5" defer></script>
+<script src="/assets/js/platform.js?v=5" defer></script>
 </body>
 </html>

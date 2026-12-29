@@ -1,15 +1,21 @@
-// Shared helpers for LookForIt launch API (Vercel serverless).
-// Storage: Upstash/Vercel KV REST when KV_REST_API_URL + KV_REST_API_TOKEN
-// (or UPSTASH_REDIS_REST_URL/TOKEN) are set. Without them, stored=false and
-// the email flow remains authoritative — never fake persistence.
+// Shared helpers for LookForIt platform API (Vercel serverless).
+// Storage: Upstash Redis REST API via UPSTASH_REDIS_REST_URL + UPSTASH_REDIS_REST_TOKEN
+// (also accepts legacy KV_REST_API_URL + KV_REST_API_TOKEN aliases).
+// Without those env vars, kvConfig() returns null and endpoints report 503 / stored:false —
+// never fake persistence.
+const crypto = require("crypto");
 const dns = require("dns").promises;
 const net = require("net");
 
+const SESSION_TTL_SEC = 60 * 60 * 24 * 30; // 30 days
+const MAX_QUEUE_SCAN = 250;
+
 function kvConfig() {
-  const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+  const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
   return url && token ? { url: url.replace(/\/$/, ""), token } : null;
 }
+
 async function kv(cmd) {
   const c = kvConfig();
   if (!c) return null;
@@ -19,26 +25,246 @@ async function kv(cmd) {
     body: JSON.stringify(cmd),
   });
   if (!r.ok) throw new Error("kv " + r.status);
-  return (await r.json()).result;
+  const data = await r.json();
+  if (data && data.error) throw new Error("kv " + data.error);
+  return data.result;
 }
+
+async function kvPipeline(cmds) {
+  const c = kvConfig();
+  if (!c || !cmds.length) return [];
+  const r = await fetch(c.url + "/pipeline", {
+    method: "POST",
+    headers: { Authorization: "Bearer " + c.token, "Content-Type": "application/json" },
+    body: JSON.stringify(cmds),
+  });
+  if (!r.ok) throw new Error("kv pipeline " + r.status);
+  const rows = await r.json();
+  return Array.isArray(rows) ? rows.map((row) => (row ? row.result : null)) : [];
+}
+
+function safeParseJson(raw, fallback) {
+  if (!raw) return fallback;
+  try { return JSON.parse(raw); } catch (e) { return fallback; }
+}
+
+function isSafeEqual(a, b) {
+  const ha = crypto.createHash("sha256").update(String(a || "")).digest();
+  const hb = crypto.createHash("sha256").update(String(b || "")).digest();
+  return crypto.timingSafeEqual(ha, hb);
+}
+
+/* ---------------- Submissions & Launch Queue ---------------- */
 async function saveSubmission(s) {
   if (!kvConfig()) return false;
   await kv(["SET", "lfi:sub:" + s.ref, JSON.stringify(s)]);
+  await kv(["LREM", "lfi:queue", 0, s.ref]);
   await kv(["LPUSH", "lfi:queue", s.ref]);
+  if (s.username) {
+    await kv(["LREM", "lfi:user_subs:" + s.username, 0, s.ref]);
+    await kv(["LPUSH", "lfi:user_subs:" + s.username, s.ref]);
+  }
   return true;
 }
+
 async function getSubmission(ref) {
   if (!kvConfig()) return null;
   const raw = await kv(["GET", "lfi:sub:" + ref]);
-  return raw ? JSON.parse(raw) : null;
+  return safeParseJson(raw, null);
 }
+
 async function listSubmissions(limit) {
   if (!kvConfig()) return null;
-  const refs = (await kv(["LRANGE", "lfi:queue", 0, (limit || 100) - 1])) || [];
+  const max = Math.min(Math.max(Number(limit) || 100, 1), MAX_QUEUE_SCAN);
+  const refs = (await kv(["LRANGE", "lfi:queue", 0, max - 1])) || [];
+  if (!refs.length) return [];
+  const seen = new Set();
+  const uniq = refs.filter((ref) => {
+    if (!ref || seen.has(ref)) return false;
+    seen.add(ref);
+    return true;
+  });
+  if (!uniq.length) return [];
+  const raws = (await kv(["MGET"].concat(uniq.map((ref) => "lfi:sub:" + ref)))) || [];
   const out = [];
-  for (const ref of refs) { const s = await getSubmission(ref); if (s) out.push(s); }
+  for (const raw of raws) {
+    const s = safeParseJson(raw, null);
+    if (s) out.push(s);
+  }
   return out;
 }
+
+async function listUserSubmissions(username) {
+  if (!kvConfig() || !username) return [];
+  const refs = (await kv(["LRANGE", "lfi:user_subs:" + username, 0, 99])) || [];
+  if (refs.length) {
+    const raws = (await kv(["MGET"].concat(refs.map((r) => "lfi:sub:" + r)))) || [];
+    const list = raws.map((raw) => safeParseJson(raw, null)).filter(Boolean);
+    if (list.length) return list;
+  }
+  // Fallback scan for older records saved before lfi:user_subs index existed
+  const all = (await listSubmissions(200)) || [];
+  return all.filter((s) => s.username === username);
+}
+
+/* ---------------- Maker Posts (Updates / Articles) ---------------- */
+async function savePost(post) {
+  if (!kvConfig()) return false;
+  await kv(["SET", "lfi:post:" + post.id, JSON.stringify(post)]);
+  await kv(["LREM", "lfi:user_posts:" + post.username, 0, post.id]);
+  await kv(["LPUSH", "lfi:user_posts:" + post.username, post.id]);
+  await kv(["LREM", "lfi:posts", 0, post.id]);
+  if (post.status === "published") {
+    await kv(["LPUSH", "lfi:posts", post.id]);
+  }
+  return true;
+}
+
+async function getPost(id) {
+  if (!kvConfig() || !id) return null;
+  return safeParseJson(await kv(["GET", "lfi:post:" + id]), null);
+}
+
+async function listUserPosts(username) {
+  if (!kvConfig() || !username) return [];
+  const ids = (await kv(["LRANGE", "lfi:user_posts:" + username, 0, 99])) || [];
+  if (!ids.length) return [];
+  const raws = (await kv(["MGET"].concat(ids.map((id) => "lfi:post:" + id)))) || [];
+  return raws.map((raw) => safeParseJson(raw, null)).filter(Boolean);
+}
+
+async function deletePost(username, id) {
+  if (!kvConfig() || !username || !id) return false;
+  await kv(["DEL", "lfi:post:" + id]);
+  await kv(["LREM", "lfi:user_posts:" + username, 0, id]);
+  await kv(["LREM", "lfi:posts", 0, id]);
+  return true;
+}
+
+/* ---------------- Notifications ---------------- */
+async function pushNotification(username, notif) {
+  if (!kvConfig() || !username) return false;
+  const item = {
+    id: "n_" + crypto.randomBytes(6).toString("hex"),
+    title: String(notif.title || "").slice(0, 120),
+    body: String(notif.body || "").slice(0, 400),
+    type: String(notif.type || "info").slice(0, 24),
+    link: String(notif.link || "").slice(0, 200),
+    read: false,
+    at: new Date().toISOString(),
+  };
+  await kv(["LPUSH", "lfi:notif:" + username, JSON.stringify(item)]);
+  await kv(["LTRIM", "lfi:notif:" + username, 0, 49]);
+  return true;
+}
+
+async function listNotifications(username) {
+  if (!kvConfig() || !username) return [];
+  const raws = (await kv(["LRANGE", "lfi:notif:" + username, 0, 49])) || [];
+  return raws.map((raw) => safeParseJson(raw, null)).filter(Boolean);
+}
+
+async function markNotificationsRead(username, targetId) {
+  if (!kvConfig() || !username) return 0;
+  const list = await listNotifications(username);
+  let changed = 0;
+  const updated = list.map((n) => {
+    if (!n.read && (!targetId || targetId === "all" || n.id === targetId)) {
+      changed++;
+      return Object.assign({}, n, { read: true });
+    }
+    return n;
+  });
+  if (changed > 0) {
+    await kv(["DEL", "lfi:notif:" + username]);
+    for (let i = updated.length - 1; i >= 0; i--) {
+      await kv(["LPUSH", "lfi:notif:" + username, JSON.stringify(updated[i])]);
+    }
+  }
+  return changed;
+}
+
+/* ---------------- Password Hashing & Sessions ---------------- */
+function hashPassword(pw, salt) {
+  salt = salt || crypto.randomBytes(16).toString("hex");
+  const hash = crypto.scryptSync(String(pw), salt, 64).toString("hex");
+  return { salt, hash };
+}
+
+function verifyPassword(pw, salt, expected) {
+  if (!pw || !salt || !expected) return false;
+  const { hash } = hashPassword(pw, salt);
+  const a = Buffer.from(hash, "hex");
+  const b = Buffer.from(String(expected), "hex");
+  if (a.length !== b.length) return false;
+  return crypto.timingSafeEqual(a, b);
+}
+
+function getSessionToken(req) {
+  const cookie = req.headers.cookie || "";
+  const m = cookie.match(/(?:^|;\s*)lfi_session=([a-f0-9]{64})(?:;|$)/);
+  return m ? m[1] : null;
+}
+
+async function createSession(username) {
+  const token = crypto.randomBytes(32).toString("hex");
+  await kv(["SET", "lfi:sess:" + token, username, "EX", SESSION_TTL_SEC]);
+  await kv(["SADD", "lfi:user_sessions:" + username, token]);
+  return token;
+}
+
+async function sessionUser(req) {
+  const token = getSessionToken(req);
+  if (!token || !kvConfig()) return null;
+  return await kv(["GET", "lfi:sess:" + token]);
+}
+
+async function destroySession(req) {
+  const token = getSessionToken(req);
+  if (!token || !kvConfig()) return false;
+  const username = await kv(["GET", "lfi:sess:" + token]);
+  await kv(["DEL", "lfi:sess:" + token]);
+  if (username) await kv(["SREM", "lfi:user_sessions:" + username, token]);
+  return true;
+}
+
+async function destroyAllUserSessions(username) {
+  if (!kvConfig() || !username) return 0;
+  const tokens = (await kv(["SMEMBERS", "lfi:user_sessions:" + username])) || [];
+  if (tokens.length) {
+    await kv(["DEL"].concat(tokens.map((t) => "lfi:sess:" + t)));
+  }
+  await kv(["DEL", "lfi:user_sessions:" + username]);
+  return tokens.length;
+}
+
+function isSecureRequest(req) {
+  if (process.env.VERCEL === "1" || process.env.NODE_ENV === "production") return true;
+  const proto = String((req && req.headers && req.headers["x-forwarded-proto"]) || "");
+  return proto.split(",")[0].trim() === "https";
+}
+
+function setSessionCookie(res, token, req) {
+  const secure = isSecureRequest(req) ? "; Secure" : "";
+  res.setHeader(
+    "Set-Cookie",
+    "lfi_session=" + token + "; Path=/; HttpOnly" + secure + "; SameSite=Lax; Max-Age=" + SESSION_TTL_SEC
+  );
+}
+
+function clearSessionCookie(res, req) {
+  const secure = isSecureRequest(req) ? "; Secure" : "";
+  res.setHeader("Set-Cookie", "lfi_session=; Path=/; HttpOnly" + secure + "; SameSite=Lax; Max-Age=0");
+}
+
+async function rateLimit(key, max, windowSec) {
+  if (!kvConfig()) return true;
+  const n = await kv(["INCR", "lfi:rl:" + key]);
+  if (n === 1) await kv(["EXPIRE", "lfi:rl:" + key, windowSec]);
+  return n <= max;
+}
+
+/* ---------------- SSRF-Safe Badge Fetch & HTTP Helpers ---------------- */
 function isPrivateIp(ip) {
   if (net.isIPv4(ip)) {
     const p = ip.split(".").map(Number);
@@ -49,10 +275,10 @@ function isPrivateIp(ip) {
       (p[0] === 100 && p[1] >= 64 && p[1] <= 127) || p[0] >= 224;
   }
   const v = ip.toLowerCase();
-  return v === "::1" || v.startsWith("fe80") || v.startsWith("fc") || v.startsWith("fd") || v.startsWith("::ffff:127.") || v.startsWith("::ffff:10.") || v.startsWith("::ffff:192.168.");
+  return v === "::1" || v.startsWith("fe80") || v.startsWith("fc") || v.startsWith("fd") ||
+    v.startsWith("::ffff:127.") || v.startsWith("::ffff:10.") || v.startsWith("::ffff:192.168.");
 }
-// SSRF-safe fetch: http/https only, DNS resolved + private IPs blocked,
-// 8s timeout, 512KB cap, max 3 redirects revalidated each hop.
+
 async function safeFetchText(rawUrl) {
   let url = new URL(rawUrl);
   for (let hop = 0; hop <= 3; hop++) {
@@ -69,17 +295,21 @@ async function safeFetchText(rawUrl) {
     let res;
     try {
       res = await fetch(url.toString(), {
-        redirect: "manual", signal: ctrl.signal,
+        redirect: "manual",
+        signal: ctrl.signal,
         headers: { "User-Agent": "LookForItBadgeVerifier/1.0 (+https://lookforit.xyz/badge/)" },
       });
     } finally { clearTimeout(t); }
-    if ([301, 302, 303, 307, 308].includes(res.status)) {
+    if (res.status >= 300 && res.status < 400) {
       const loc = res.headers.get("location");
       if (!loc || hop === 3) throw new Error("too many redirects");
-      url = new URL(loc, url); continue;
+      url = new URL(loc, url);
+      continue;
     }
     if (!res.ok) throw new Error("site returned " + res.status);
-    const reader = res.body.getReader(); const chunks = []; let total = 0;
+    const reader = res.body.getReader();
+    const chunks = [];
+    let total = 0;
     for (;;) {
       const { done, value } = await reader.read();
       if (done) break;
@@ -91,47 +321,38 @@ async function safeFetchText(rawUrl) {
   }
   throw new Error("too many redirects");
 }
+
 function json(res, code, obj) {
   res.statusCode = code;
   res.setHeader("Content-Type", "application/json");
   res.setHeader("Cache-Control", "no-store");
   res.end(JSON.stringify(obj));
 }
+
 async function readJson(req) {
-  const chunks = []; let total = 0;
-  for await (const c of req) { total += c.length; if (total > 64 * 1024) throw new Error("too large"); chunks.push(c); }
+  const chunks = [];
+  let total = 0;
+  for await (const c of req) {
+    total += c.length;
+    if (total > 64 * 1024) throw new Error("too large");
+    chunks.push(c);
+  }
   return JSON.parse(Buffer.concat(chunks).toString("utf8") || "{}");
 }
-module.exports = { kvConfig, saveSubmission, getSubmission, listSubmissions, safeFetchText, json, readJson };
-// --- auth/session helpers (appended; re-exported below) ---
-const crypto = require("crypto");
-function hashPassword(pw, salt) {
-  salt = salt || crypto.randomBytes(16).toString("hex");
-  const hash = crypto.scryptSync(pw, salt, 64).toString("hex");
-  return { salt, hash };
+
+function stripPrivateUser(u) {
+  if (!u) return null;
+  const { passHash, passSalt, ...pub } = u;
+  return pub;
 }
-function verifyPassword(pw, salt, expected) {
-  const { hash } = hashPassword(pw, salt);
-  return crypto.timingSafeEqual(Buffer.from(hash, "hex"), Buffer.from(expected, "hex"));
-}
-async function createSession(username) {
-  const token = crypto.randomBytes(32).toString("hex");
-  await kv(["SET", "lfi:sess:" + token, username, "EX", 60 * 60 * 24 * 30]);
-  return token;
-}
-async function sessionUser(req) {
-  const cookie = req.headers.cookie || "";
-  const m = cookie.match(/lfi_session=([a-f0-9]{64})/);
-  if (!m || !kvConfig()) return null;
-  return await kv(["GET", "lfi:sess:" + m[1]]);
-}
-async function rateLimit(key, max, windowSec) {
-  if (!kvConfig()) return true;
-  const n = await kv(["INCR", "lfi:rl:" + key]);
-  if (n === 1) await kv(["EXPIRE", "lfi:rl:" + key, windowSec]);
-  return n <= max;
-}
-function setSessionCookie(res, token) {
-  res.setHeader("Set-Cookie", "lfi_session=" + token + "; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=" + 60 * 60 * 24 * 30);
-}
-module.exports = Object.assign(module.exports, { kv, hashPassword, verifyPassword, createSession, sessionUser, rateLimit, setSessionCookie });
+
+module.exports = {
+  kvConfig, kv, kvPipeline, safeParseJson, isSafeEqual,
+  saveSubmission, getSubmission, listSubmissions, listUserSubmissions,
+  savePost, getPost, listUserPosts, deletePost,
+  pushNotification, listNotifications, markNotificationsRead,
+  hashPassword, verifyPassword, getSessionToken, createSession,
+  sessionUser, destroySession, destroyAllUserSessions,
+  setSessionCookie, clearSessionCookie, rateLimit,
+  safeFetchText, json, readJson, stripPrivateUser,
+};

@@ -8,22 +8,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex, nofollow" />
 <meta name="theme-color" content="#f6f4f0" />
-<meta name="description" content="Your submissions, queue status and dates, badge code, profile editing and upgrade options." />
+<meta name="description" content="Manage your submitted tools, posts, launch queue status, notifications, and Syeds Enterprises maker profile." />
 <link rel="canonical" href="https://lookforit.xyz/dashboard/" />
 <meta property="og:title" content="Maker Dashboard — LookForIt" />
-<meta property="og:description" content="Your submissions, queue status and dates, badge code, profile editing and upgrade options." />
+<meta property="og:description" content="Your submissions, posts, launch queue status, notifications, and profile settings." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://lookforit.xyz/dashboard/" />
 <meta property="og:site_name" content="LookForIt" />
 <meta property="og:image" content="https://lookforit.xyz/assets/img/og-default.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Maker Dashboard — LookForIt" />
-<meta name="twitter:description" content="Your submissions, queue status and dates, badge code, profile editing and upgrade options." />
-<link rel="stylesheet" href="/assets/css/style.css?v=4" />
-
+<meta name="twitter:description" content="Your submissions, posts, launch queue status, notifications, and profile settings." />
+<link rel="stylesheet" href="/assets/css/style.css?v=5" />
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
+
 <header class="site-header">
   <div class="header-inner">
     <a class="logo" href="/" aria-label="LookForIt.xyz Home"><span class="logo-mark" aria-hidden="true">L</span><span>LookForIt<span class="logo-tld">.xyz</span></span></a>
@@ -59,28 +59,24 @@
   <a href="/articles/">Articles &amp; Guides</a>
   <a href="/search.html">Search</a>
   <a href="/queue/">Launch Queue</a>
+  <a href="/dashboard/">Dashboard</a>
   <a href="/faq.html">FAQ</a>
   <a href="/about.html">About</a>
   <a href="/contact.html">Contact</a>
   <a class="drawer-cta" href="/submit/">Submit Your Tool — $0+</a>
   <div class="nav-drawer-foot">A publication of <strong>Syeds Enterprises</strong></div>
 </aside>
+
 <main id="main" class="page-wrap">
-<h1 id="dash-name">Maker dashboard</h1>
-<div id="dashboard">
-<p><a id="profile-link" class="button ghost" href="/u/">View public profile</a> <a class="button primary" href="/submit/">Submit a tool</a> <button id="logout" class="button ghost" type="button">Sign out</button></p>
-<h2>My submissions</h2><div id="my-submissions"><p class="form-note">Loading…</p></div>
-<h2>Edit profile</h2>
-<form id="profile-form" class="tool-panel"><div class="row">
-<label>Display name<input type="text" name="name" maxlength="60"></label>
-<label>Bio<textarea name="bio" rows="3" maxlength="500"></textarea></label>
-<label>Website<input type="url" name="website" placeholder="https://"></label>
-<label>X handle<input type="text" name="x" placeholder="@handle"></label>
-<label>GitHub<input type="text" name="github" placeholder="username"></label>
-</div><p><button class="button primary" type="submit">Save profile</button></p>
-<p id="profile-result" class="form-note" role="status"></p></form>
-</div>
+  <div id="dashboard" class="dash-loading">
+    <div class="dash-card">
+      <p class="eyebrow">Maker Dashboard</p>
+      <h1 style="margin-top:0.3rem;">Loading your workspace…</h1>
+      <p class="form-note">Checking your active session with LookForIt.</p>
+    </div>
+  </div>
 </main>
+
 <footer class="site-footer">
   <div class="footer-inner">
     <div>
@@ -102,11 +98,12 @@
     <div>
       <h4>Makers &amp; Company</h4>
       <ul>
+        <li><a href="/dashboard/">Dashboard</a></li>
+        <li><a href="/login/">Sign in</a></li>
         <li><a href="/submit/">Submit Tool</a></li>
         <li><a href="/queue/">Launch Queue</a></li>
         <li><a href="/badge/">Launch Badge</a></li>
         <li><a href="/launches/">Launch Board</a></li>
-        <li><a href="/signup/">Maker Profile</a></li>
         <li><a href="/guest-post/">Guest Post</a></li>
         <li><a href="/about.html">About</a></li>
         <li><a href="/contact.html">Contact</a></li>
@@ -137,8 +134,8 @@
     <span>Updated December 2026</span>
   </div>
 </footer>
-<button id="to-top" aria-label="Back to top">↑</button>
-<script src="/assets/js/main.js?v=4" defer></script>
-<script src="/assets/js/platform.js" defer></script>
+<button id="to-top" aria-label="Back to top">&uarr;</button>
+<script src="/assets/js/main.js?v=5" defer></script>
+<script src="/assets/js/platform.js?v=5" defer></script>
 </body>
 </html>

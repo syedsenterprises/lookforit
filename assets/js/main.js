@@ -410,4 +410,29 @@
       }
     });
   })();
+
+  /* ------------------------------------------------------------------
+     10. Compact Header Auth Link (Sign in / Dashboard)
+     ------------------------------------------------------------------ */
+  (function initHeaderAuth() {
+    var actions = document.querySelector(".header-actions");
+    var submitBtn = actions && actions.querySelector(".header-submit");
+    if (!actions || !submitBtn || document.getElementById("header-auth-link")) return;
+    var hasUser = false;
+    try { hasUser = Boolean(localStorage.getItem("lfi-username")); } catch (e) {}
+    var link = document.createElement("a");
+    link.id = "header-auth-link";
+    link.className = "header-auth-link";
+    link.href = hasUser ? "/dashboard/" : "/login/";
+    link.textContent = hasUser ? "Dashboard" : "Sign in";
+    actions.insertBefore(link, submitBtn);
+
+    var drawerCta = document.querySelector("#nav-drawer .drawer-cta");
+    if (drawerCta && !document.querySelector('#nav-drawer a[href="/dashboard/"]')) {
+      var dl = document.createElement("a");
+      dl.href = hasUser ? "/dashboard/" : "/login/";
+      dl.textContent = hasUser ? "Dashboard" : "Sign in";
+      drawerCta.parentNode.insertBefore(dl, drawerCta);
+    }
+  })();
 })();

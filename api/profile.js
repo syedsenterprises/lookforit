@@ -1,24 +1,38 @@
-const { kv, kvConfig, sessionUser, listSubmissions, json, readJson } = require("./_lib");
+const {
+  kv, kvConfig, sessionUser, listUserSubmissions, stripPrivateUser, safeParseJson, json, readJson
+} = require("./_lib");
+
 module.exports = async (req, res) => {
-  if (!kvConfig()) return json(res, 503, { error: "Profiles not configured yet (KV env vars missing)." });
+  if (!kvConfig()) {
+    return json(res, 503, { error: "Profiles not configured yet: add UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN on Vercel." });
+  }
   if (req.method === "POST") {
     const u = await sessionUser(req);
     if (!u) return json(res, 401, { error: "Sign in first." });
-    let b; try { b = await readJson(req); } catch (e) { return json(res, 400, { error: "Invalid JSON" }); }
-    const user = JSON.parse(await kv(["GET", "lfi:user:" + u]));
-    user.name = String(b.name || user.name).slice(0, 60);
-    user.bio = String(b.bio || "").slice(0, 500);
-    user.website = /^https?:\/\//.test(b.website || "") ? b.website.slice(0, 200) : "";
-    user.socials = { x: String((b.socials || {}).x || "").slice(0, 100), github: String((b.socials || {}).github || "").slice(0, 100) };
+    let b;
+    try { b = await readJson(req); } catch (e) { return json(res, 400, { error: "Invalid JSON" }); }
+    const user = safeParseJson(await kv(["GET", "lfi:user:" + u]), null);
+    if (!user) return json(res, 404, { error: "User not found." });
+
+    user.name = String(b.name || user.name).trim().slice(0, 60) || user.username;
+    user.bio = String(b.bio || "").trim().slice(0, 500);
+    user.website = /^https?:\/\//.test(String(b.website || "").trim()) ? String(b.website).trim().slice(0, 200) : "";
+    user.socials = {
+      x: String((b.socials || {}).x || "").trim().slice(0, 100),
+      github: String((b.socials || {}).github || "").trim().slice(0, 100),
+    };
+    if (typeof b.emailUpdates === "boolean") {
+      user.prefs = Object.assign({}, user.prefs || {}, { emailUpdates: b.emailUpdates });
+    }
+    user.updatedAt = new Date().toISOString();
     await kv(["SET", "lfi:user:" + u, JSON.stringify(user)]);
-    const { passHash, passSalt, email, ...pub } = user;
-    return json(res, 200, { ok: true, user: pub });
+    return json(res, 200, { ok: true, user: stripPrivateUser(user) });
   }
-  const username = String(new URL(req.url, "http://x").searchParams.get("username") || "").toLowerCase();
-  const raw = username && await kv(["GET", "lfi:user:" + username]);
-  if (!raw) return json(res, 404, { error: "Profile not found." });
-  const { passHash, passSalt, email, ...pub } = JSON.parse(raw);
-  const all = (await listSubmissions(200)) || [];
-  const products = all.filter(s => s.username === username).map(({ email, description, ...p }) => p);
+
+  const username = String(new URL(req.url, "http://x").searchParams.get("username") || "").toLowerCase().trim();
+  const user = username ? safeParseJson(await kv(["GET", "lfi:user:" + username]), null) : null;
+  if (!user) return json(res, 404, { error: "Profile not found." });
+  const { email, ...pub } = stripPrivateUser(user);
+  const products = (await listUserSubmissions(username)).map(({ email, description, ...p }) => p);
   return json(res, 200, { profile: pub, products });
 };
