@@ -1,4 +1,6 @@
-const { kvConfig, listSubmissions, securityGuard, json } = require("./_lib");
+const {
+  kv, kvConfig, kvPipeline, listSubmissions, sessionUser, securityGuard, json
+} = require("./_lib");
 
 module.exports = async (req, res) => {
   const guard = await securityGuard(req, res, { rateKey: "board-ip", max: 60, windowSec: 60, csrf: false });
@@ -29,9 +31,13 @@ module.exports = async (req, res) => {
     },
   ];
 
-  const today = new Date().toISOString().slice(0, 10);
-  const weekEnd = new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10);
+  const now = new Date();
+  const today = now.toISOString().slice(0, 10);
+  const weekAgo = new Date(now.getTime() - 6 * 864e5).toISOString().slice(0, 10);
+  const weekEnd = new Date(now.getTime() + 7 * 864e5).toISOString().slice(0, 10);
   const configured = Boolean(kvConfig());
+  const viewer = configured ? await sessionUser(req) : null;
+
   let dbItems = [];
   if (configured) {
     try {
@@ -44,11 +50,40 @@ module.exports = async (req, res) => {
   const seenSlugs = new Set(dbItems.map((s) => s.slug));
   const combined = dbItems.concat(scheduledStatic.filter((s) => !seenSlugs.has(s.slug)));
 
+  // Attach real upvote counts from Redis (0 when none — never fake or inflate!)
+  let enriched = combined.map((s) => Object.assign({}, s, { upvotes: 0, viewerUpvoted: false }));
+  if (configured && enriched.length) {
+    try {
+      const cmds = [];
+      for (const s of enriched) {
+        cmds.push(["SCARD", "lfi:up:" + s.slug]);
+        if (viewer) cmds.push(["SISMEMBER", "lfi:up:" + s.slug, viewer]);
+      }
+      const stride = viewer ? 2 : 1;
+      const vals = await kvPipeline(cmds);
+      enriched = enriched.map((s, idx) => Object.assign({}, s, {
+        upvotes: Number(vals[idx * stride] || 0),
+        viewerUpvoted: viewer ? Boolean(Number(vals[idx * stride + 1] || 0)) : false,
+      }));
+    } catch (e) {}
+  }
+
+  // Real winners ONLY (must have at least 1 real vote!)
+  const eligibleDay = enriched
+    .filter((s) => !s.isStatic && s.launchDate === today && s.upvotes >= 1)
+    .sort((a, b) => b.upvotes - a.upvotes);
+  const eligibleWeek = enriched
+    .filter((s) => !s.isStatic && s.launchDate >= weekAgo && s.launchDate <= today && s.upvotes >= 1)
+    .sort((a, b) => b.upvotes - a.upvotes);
+
   return json(res, 200, {
     configured,
-    today: combined.filter((s) => s.launchDate === today),
-    thisWeek: combined.filter((s) => s.launchDate > today && s.launchDate <= weekEnd),
-    upcoming: combined
+    viewer: viewer || null,
+    winnerDay: eligibleDay[0] || null,
+    winnerWeek: eligibleWeek[0] || null,
+    today: enriched.filter((s) => s.launchDate === today).sort((a, b) => b.upvotes - a.upvotes),
+    thisWeek: enriched.filter((s) => s.launchDate > today && s.launchDate <= weekEnd),
+    upcoming: enriched
       .filter((s) => s.launchDate > weekEnd || !s.launchDate)
       .sort((a, b) => (a.launchDate || "9999").localeCompare(b.launchDate || "9999")),
   });

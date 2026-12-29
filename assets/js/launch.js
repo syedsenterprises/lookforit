@@ -4,7 +4,7 @@
     return (s || "").toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "your-tool";
   }
   function badgeCode(slug, variant) {
-    return '<a href="https://lookforit.xyz/tools/' + slug + '.html" target="_blank" rel="noopener"><img src="https://lookforit.xyz/assets/badge-' + (variant || "dark") + '.svg" alt="Featured on LookForIt" width="220" height="48" loading="lazy"></a>';
+    return '<a href="https://lookforit.xyz/tools/' + slug + '.html?ref=badge" target="_blank" rel="noopener"><img src="https://lookforit.xyz/assets/badge-' + (variant || "dark") + '.svg" alt="Featured on LookForIt" width="220" height="48" loading="lazy"></a>';
   }
   var BOOKED_MONDAYS = ["2027-01-04", "2027-01-11"];
   function isoDay(d) {
@@ -306,5 +306,107 @@
       }
       loadAdmin();
     });
+  }
+
+  /* ------------------------------------------------------------------
+     Queue Page: Real Launch of the Day / Week Winners + Voting
+     ------------------------------------------------------------------ */
+  var qw = document.getElementById("queue-winners");
+  var qv = document.getElementById("queue-voting");
+  if (qw || qv) {
+    function loadQueueBoard() {
+      fetch("/api/board", { credentials: "same-origin" })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (res) {
+          if (!res.ok) throw new Error("board error");
+          var b = res.j || {};
+          if (qw) {
+            function wCard(label, item, isWeek) {
+              var cls = isWeek ? "winner-card is-week" : "winner-card";
+              var pillCls = isWeek ? "winner-pill is-week" : "winner-pill";
+              var svgFile = isWeek ? "badge-winner-week.svg" : "badge-winner-day.svg";
+              if (!item) {
+                return '<article class="' + cls + '">' +
+                  '<span class="' + pillCls + '" style="align-self:flex-start">' + esc(label) + "</span>" +
+                  '<p class="form-note" style="margin:0">Voting open — no winner yet. Winners appear once real community votes are cast.</p>' +
+                  '<img class="winner-badge-preview" src="/assets/' + svgFile + '" alt="' + esc(label) + ' badge preview" width="248" height="52" loading="lazy" />' +
+                "</article>";
+              }
+              var href = item.isStatic ? item.url : "/p/" + encodeURIComponent(item.slug || "");
+              var snippet = '<a href="https://lookforit.xyz/p/' + encodeURIComponent(item.slug || "") + '?ref=badge" target="_blank" rel="noopener"><img src="https://lookforit.xyz/assets/' + svgFile + '" alt="' + esc(label) + ' on LookForIt.xyz" width="248" height="52" loading="lazy"></a>';
+              var vCount = Number(item.upvotes || 0);
+              return '<article class="' + cls + '">' +
+                '<div class="rail-card-head" style="margin:0"><span class="' + pillCls + '">' + esc(label) + '</span><span class="feed-count">&#9650; ' + vCount + (vCount === 1 ? " vote" : " votes") + "</span></div>" +
+                '<h3><a href="' + esc(href) + '">' + esc(item.name) + "</a></h3>" +
+                '<p style="margin:0;font-size:0.88rem;color:var(--ink-2)">' + esc(item.tagline || "") + "</p>" +
+                '<img class="winner-badge-preview" src="/assets/' + svgFile + '" alt="' + esc(label) + ' badge" width="248" height="52" loading="lazy" />' +
+                '<textarea readonly rows="2" aria-label="Winner badge HTML" style="font-family:var(--mono);font-size:0.72rem">' + esc(snippet) + "</textarea>" +
+                '<button type="button" class="button ghost" style="align-self:flex-start;padding:0.3rem 0.8rem;font-size:0.78rem" data-copy-snippet="' + esc(snippet) + '">Copy winner badge</button>' +
+              "</article>";
+            }
+            qw.innerHTML = '<div class="winner-grid">' +
+              wCard("Launch of the Day", b.winnerDay, false) +
+              wCard("Launch of the Week", b.winnerWeek, true) +
+            "</div>";
+            qw.querySelectorAll("[data-copy-snippet]").forEach(function (btn) {
+              btn.addEventListener("click", function () { copyText(btn.getAttribute("data-copy-snippet") || "", btn); });
+            });
+          }
+
+          if (qv) {
+            var all = [].concat(b.today || [], b.thisWeek || [], b.upcoming || []);
+            if (!all.length) {
+              qv.innerHTML = '<p class="form-note">No launches scheduled right now. <a href="/submit/">Submit your tool</a>.</p>';
+              return;
+            }
+            qv.innerHTML = all.map(function (s) {
+              var href = s.isStatic ? s.url : "/p/" + encodeURIComponent(s.slug || "");
+              var voteControl = s.isStatic
+                ? '<span class="rail-item-date">Scheduled</span>'
+                : '<button type="button" class="vote-btn' + (s.viewerUpvoted ? " is-upvoted" : "") + '" aria-pressed="' + (s.viewerUpvoted ? "true" : "false") + '" data-queue-vote="' + esc(s.slug || "") + '">&#9650; ' + Number(s.upvotes || 0) + "</button>";
+              return '<div class="queue-vote-row">' +
+                '<div>' +
+                  '<a href="' + esc(href) + '" style="font-weight:700;color:var(--ink);text-decoration:none">' + esc(s.name) + "</a>" +
+                  '<p class="form-note" style="margin:0.2rem 0 0">' + esc(s.tagline || "") + " &middot; Launch <strong>" + esc(s.launchDate || "TBD") + "</strong> &middot; " + esc(s.status || "") + "</p>" +
+                "</div>" +
+                voteControl +
+              "</div>";
+            }).join("");
+
+            qv.querySelectorAll("[data-queue-vote]").forEach(function (btn) {
+              btn.addEventListener("click", function () {
+                var slug = btn.getAttribute("data-queue-vote");
+                var stEl = document.getElementById("queue-vote-status");
+                btn.disabled = true;
+                fetch("/api/product?slug=" + encodeURIComponent(slug), {
+                  method: "POST",
+                  credentials: "same-origin",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ action: "upvote" }),
+                })
+                  .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+                  .then(function (y) {
+                    btn.disabled = false;
+                    if (y.ok) {
+                      if (stEl) stEl.textContent = y.j.upvoted ? "Vote recorded ✓" : "Vote removed.";
+                      loadQueueBoard();
+                    } else if (stEl) {
+                      stEl.textContent = y.j.error || "Sign in to upvote launches.";
+                    }
+                  })
+                  .catch(function () {
+                    btn.disabled = false;
+                    if (stEl) stEl.textContent = "Voting API unavailable right now.";
+                  });
+              });
+            });
+          }
+        })
+        .catch(function () {
+          if (qw) qw.innerHTML = '<p class="form-note">Live winners unavailable on this host right now.</p>';
+          if (qv) qv.innerHTML = '<p class="form-note">Live queue unavailable on this host right now.</p>';
+        });
+    }
+    loadQueueBoard();
   }
 })();

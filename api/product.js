@@ -1,6 +1,6 @@
 const {
   kv, kvConfig, sessionUser, listSubmissions, securityGuard,
-  rateLimit, hasDisallowedMedia, safeParseJson, json, readJson
+  rateLimit, hasDisallowedMedia, safeParseJson, todayUtc, statKey, json, readJson
 } = require("./_lib");
 
 module.exports = async (req, res) => {
@@ -15,20 +15,41 @@ module.exports = async (req, res) => {
     const product = all.find((s) => s.slug === slug);
     if (!product) return json(res, 404, { error: "Product not found." });
 
+    const u = await sessionUser(req);
+
     if (req.method === "POST") {
-      const u = await sessionUser(req);
       if (!u) return json(res, 401, { error: "Sign in to upvote or comment." });
-      if (!(await rateLimit("product-act:" + u, 40, 3600))) {
-        return json(res, 429, { error: "Too many actions. Please wait a bit." });
-      }
       let b;
       try { b = await readJson(req); } catch (e) { return json(res, 400, { error: "Invalid JSON." }); }
+
       if (b.action === "upvote") {
-        const added = await kv(["SADD", "lfi:up:" + slug, u]);
-        const count = await kv(["SCARD", "lfi:up:" + slug]);
-        return json(res, 200, { ok: true, upvotes: count, already: added === 0 });
+        // Anti-cheating: block self-vote farming + strict per-user vote rate limit
+        if (product.username && product.username === u) {
+          return json(res, 403, { error: "Makers cannot upvote their own launch." });
+        }
+        if (!(await rateLimit("launch-vote:" + u, 30, 3600))) {
+          return json(res, 429, { error: "Vote rate limit reached. Please try again later." });
+        }
+        const isMember = Number(await kv(["SISMEMBER", "lfi:up:" + slug, u])) === 1;
+        const day = todayUtc();
+        const uKey = statKey(slug, "upvote", day);
+        if (isMember) {
+          await kv(["SREM", "lfi:up:" + slug, u]);
+          const cur = Number((await kv(["GET", uKey])) || 0);
+          if (cur > 0) await kv(["SET", uKey, String(cur - 1), "EX", 60 * 60 * 24 * 45]);
+        } else {
+          await kv(["SADD", "lfi:up:" + slug, u]);
+          const next = Number(await kv(["INCR", uKey]));
+          if (next === 1) await kv(["EXPIRE", uKey, 60 * 60 * 24 * 45]);
+        }
+        const count = Number((await kv(["SCARD", "lfi:up:" + slug])) || 0);
+        return json(res, 200, { ok: true, upvotes: count, upvoted: !isMember, already: isMember });
       }
+
       if (b.action === "comment") {
+        if (!(await rateLimit("product-act:" + u, 30, 3600))) {
+          return json(res, 429, { error: "Comment limit reached. Please wait a bit." });
+        }
         const text = String(b.text || "").trim().slice(0, 1000);
         if (!text) return json(res, 400, { error: "Comment empty." });
         if (hasDisallowedMedia(text)) {
@@ -36,17 +57,22 @@ module.exports = async (req, res) => {
         }
         await kv(["LPUSH", "lfi:comments:" + slug, JSON.stringify({ user: u, text, at: new Date().toISOString() })]);
         await kv(["LTRIM", "lfi:comments:" + slug, 0, 199]);
+        const cKey = statKey(slug, "comment", todayUtc());
+        const next = Number(await kv(["INCR", cKey]));
+        if (next === 1) await kv(["EXPIRE", cKey, 60 * 60 * 24 * 45]);
         return json(res, 200, { ok: true });
       }
+
       return json(res, 400, { error: "Unknown action." });
     }
 
     const upvotes = Number((await kv(["SCARD", "lfi:up:" + slug])) || 0);
+    const viewerUpvoted = u ? Number(await kv(["SISMEMBER", "lfi:up:" + slug, u])) === 1 : false;
     const comments = ((await kv(["LRANGE", "lfi:comments:" + slug, 0, 49])) || [])
       .map((c) => safeParseJson(c, null))
       .filter(Boolean);
     const { email, ...pub } = product;
-    return json(res, 200, { product: pub, upvotes, comments });
+    return json(res, 200, { product: pub, upvotes, viewerUpvoted, comments });
   } catch (e) {
     return json(res, 500, { error: "Internal server error." });
   }

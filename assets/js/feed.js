@@ -312,4 +312,36 @@
     .catch(function () {
       streamEl.innerHTML = '<div class="empty-state"><p>Explore our <a href="/tools/">153 AI tools directory</a> or <a href="/free-tools/">20 free browser utilities</a>.</p></div>';
     });
+
+  // Hydrate real Launch Winners in sticky right sidebar (never fake winners!)
+  var winnersBox = document.getElementById("rail-winners");
+  if (winnersBox) {
+    fetch("/api/board", { credentials: "same-origin" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (b) {
+        if (!b) return;
+        var day = b.winnerDay;
+        var week = b.winnerWeek;
+        if (!day && !week) {
+          winnersBox.innerHTML = '<p class="rail-winner-empty">Voting open — no winner yet. Sign in and upvote launches on the <a href="/queue/">queue page</a>.</p>';
+          return;
+        }
+        function row(label, item, isWeek) {
+          if (!item) return "";
+          var href = item.isStatic ? item.url : "/p/" + encodeURIComponent(item.slug || "");
+          return '<a class="rail-winner-item" href="' + esc(href) + '">' +
+            '<span class="rail-item-body">' +
+              '<span class="winner-pill' + (isWeek ? " is-week" : "") + '" style="margin-bottom:0.2rem">' + esc(label) + "</span>" +
+              '<span class="rail-item-title">' + esc(item.name) + "</span>" +
+            "</span>" +
+            '<span class="rail-item-date">&#9650; ' + Number(item.upvotes || 0) + "</span>" +
+          "</a>";
+        }
+        winnersBox.innerHTML = '<div class="rail-list">' +
+          row("Launch of the Day", day, false) +
+          row("Launch of the Week", week, true) +
+        "</div>";
+      })
+      .catch(function () {});
+  }
 })();
