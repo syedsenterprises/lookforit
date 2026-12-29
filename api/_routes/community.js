@@ -2,7 +2,7 @@ const {
   kv, kvConfig, sessionUser, listApprovedPosts, getPost, enrichPosts,
   togglePostUpvote, listPostComments, addPostComment, hasDisallowedMedia,
   securityGuard, isBotHoneypot, rateLimit, pushNotification, safeParseJson, json, readJson
-} = require("./_lib");
+} = require("../_lib");
 
 module.exports = async (req, res) => {
   const guard = await securityGuard(req, res, {
