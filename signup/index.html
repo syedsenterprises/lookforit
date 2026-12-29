@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Create Maker Profile — LookForIt" />
 <meta name="twitter:description" content="Create your free LookForIt maker profile: launch products, track your queue, earn the badge." />
-<link rel="stylesheet" href="/assets/css/style.css?v=5" />
+<link rel="stylesheet" href="/assets/css/style.css?v=7" />
 
 </head>
 <body>
@@ -77,6 +77,13 @@
           <label>Display name<input type="text" name="name" maxlength="60" placeholder="Your name"></label>
           <label>Email *<input type="email" name="email" required placeholder="you@company.com"></label>
           <label>Password * (8+ characters)<input type="password" name="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></label>
+          <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true">
+            <label>Leave empty<input type="text" name="company_website_hp" tabindex="-1" autocomplete="off"></label>
+          </div>
+          <label style="display:flex;align-items:flex-start;gap:0.55rem;font-weight:400;font-size:0.84rem;line-height:1.45;margin-top:0.35rem">
+            <input type="checkbox" name="consent" required style="width:auto;margin-top:0.2rem;flex-shrink:0">
+            <span>I consent to LookForIt.xyz (<strong>Syeds Enterprises</strong>) storing my username, display name, email, hashed password, and maker submissions/posts to provide my account under the <a href="/privacy-policy.html">Privacy Policy</a> (DPDP Act, 2023). I can download or delete all my data anytime from Settings.</span>
+          </label>
         </div>
         <p style="margin:1rem 0 0"><button class="button primary" style="width:100%" type="submit">Create maker account &rarr;</button></p>
         <div id="auth-result" role="status"></div>
@@ -142,7 +149,7 @@
   </div>
 </footer>
 <button id="to-top" aria-label="Back to top">↑</button>
-<script src="/assets/js/main.js?v=5" defer></script>
-<script src="/assets/js/platform.js?v=5" defer></script>
+<script src="/assets/js/main.js?v=7" defer></script>
+<script src="/assets/js/platform.js?v=7" defer></script>
 </body>
 </html>
