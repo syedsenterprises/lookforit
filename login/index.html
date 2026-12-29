@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Sign In — LookForIt" />
 <meta name="twitter:description" content="Sign in to your LookForIt maker dashboard." />
-<link rel="stylesheet" href="/assets/css/style.css?v=4" />
+<link rel="stylesheet" href="/assets/css/style.css?v=5" />
 
 </head>
 <body>
@@ -66,13 +66,22 @@
   <div class="nav-drawer-foot">A publication of <strong>Syeds Enterprises</strong></div>
 </aside>
 <main id="main" class="page-wrap">
-<h1>Sign in</h1>
-<form id="login-form" class="tool-panel"><div class="row">
-<label>Username or email *<input type="text" name="id" required autocomplete="username"></label>
-<label>Password *<input type="password" name="password" required autocomplete="current-password"></label>
-</div><p><button class="button primary" type="submit">Sign in</button></p>
-<div id="auth-result" role="status"></div>
-<p class="form-note">New here? <a href="/signup/">Create your maker profile</a>.</p></form>
+  <div class="auth-card-wrap">
+    <div class="dash-card">
+      <p class="eyebrow">Maker Account</p>
+      <h1>Sign in</h1>
+      <p class="form-note" style="margin:0 0 0.9rem">Access your submitted tools, launch queue dates, maker posts, and notifications.</p>
+      <form id="login-form">
+        <div class="row">
+          <label>Username or email *<input type="text" name="id" required autocomplete="username" placeholder="you@company.com or handle"></label>
+          <label>Password *<input type="password" name="password" required autocomplete="current-password" placeholder="••••••••"></label>
+        </div>
+        <p style="margin:1rem 0 0"><button class="button primary" style="width:100%" type="submit">Sign in &rarr;</button></p>
+        <div id="auth-result" role="status"></div>
+        <p class="form-note" style="margin:1rem 0 0;text-align:center">New here? <a href="/signup/">Create your maker account</a>.</p>
+      </form>
+    </div>
+  </div>
 </main>
 <footer class="site-footer">
   <div class="footer-inner">
@@ -131,7 +140,7 @@
   </div>
 </footer>
 <button id="to-top" aria-label="Back to top">↑</button>
-<script src="/assets/js/main.js?v=4" defer></script>
-<script src="/assets/js/platform.js" defer></script>
+<script src="/assets/js/main.js?v=5" defer></script>
+<script src="/assets/js/platform.js?v=5" defer></script>
 </body>
 </html>
