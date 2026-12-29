@@ -66,6 +66,7 @@
       category: "SEO",
       logo: "/assets/img/logos/seoforge.png",
       monogram: "SF",
+      metaLabel: "Free tier · Pro $9/mo",
       description: "19 lightweight SEO tools — site audits, Google PageSpeed checks, keyword ideas, and link rel verification. Free tier; Pro $9/mo, Agency $29/mo."
     },
     {
@@ -79,6 +80,7 @@
       category: "Security",
       logo: null,
       monogram: "FC",
+      metaLabel: "Free",
       description: "Free scam shield built for India: check suspicious messages, links, apps, calls, UPI IDs/QR codes, and screenshots in 14 Indian languages."
     },
     {
@@ -92,7 +94,36 @@
       category: "Launch",
       logo: null,
       monogram: "L",
+      metaLabel: "$0 with badge",
       description: "Free $0 Monday launch queue for makers who place the Featured on LookForIt badge in their site footer. Manual review by Syeds Enterprises."
+    },
+    {
+      slotType: "house",
+      slug: "syeds-enterprises",
+      title: "Syeds Enterprises",
+      url: "https://syedsenterprises.org/",
+      external: true,
+      secondaryUrl: "https://syedsenterprises.org/",
+      secondaryLabel: "Visit studio hub ↗",
+      category: "Studio",
+      logo: null,
+      monogram: "SE",
+      metaLabel: "Studio hub",
+      description: "One-founder software studio in Hyderabad, India behind LookForIt, SEOForge, Fraud Checker, Web3User, and open-source projects built in public."
+    },
+    {
+      slotType: "house",
+      slug: "web3user",
+      title: "Web3User",
+      url: "https://web3user.tech/",
+      external: true,
+      secondaryUrl: "https://web3user.tech/",
+      secondaryLabel: "View preview ↗",
+      category: "Web3",
+      logo: null,
+      monogram: "W3",
+      metaLabel: "In development",
+      description: "In development (21% production-ready — not for production yet). Off-chain policy checks for ERC-20 transfers using Ed25519-signed witnesses across EVM chains."
     }
   ];
 
@@ -158,6 +189,7 @@
         category: s.category || "AI Tool",
         logo: LOGOS[s.slug] || null,
         monogram: monogram(s.name || "SP"),
+        metaLabel: s.pricing || s.pricingLabel || "",
         description: s.tagline || "Paid Sponsored listing reviewed by Syeds Enterprises.",
         verified: isActivePaidVerified(s, nowMs)
       });
@@ -212,19 +244,47 @@
     return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   }
 
-  function renderSlotCard(slot) {
+  function renderSlotCard(slot, isSpotlight) {
     var isSponsored = slot.slotType === "sponsored";
+    var imgSize = isSpotlight ? 38 : 28;
     var avatar = slot.logo
-      ? '<div class="feed-avatar has-logo"><img src="' + esc(slot.logo) + '" alt="" width="28" height="28" loading="lazy" /></div>'
+      ? '<div class="feed-avatar has-logo"><img src="' + esc(slot.logo) + '" alt="" width="' + imgSize + '" height="' + imgSize + '" loading="lazy" /></div>'
       : '<div class="feed-avatar" style="background:' + hashColor(slot.title) + '">' + esc(slot.monogram || monogram(slot.title)) + "</div>";
     var linkAttrs = slot.external ? ' target="_blank" rel="noopener noreferrer"' : "";
     var badgeHtml = isSponsored
-      ? '<span class="pill-featured">Sponsored</span>' + (slot.verified ? '<span class="pill-verified">\u2713 Verified</span>' : "")
+      ? '<span class="pill-featured"><span aria-hidden="true">\u2605</span> Sponsored</span>' + (slot.verified ? '<span class="pill-verified">\u2713 Verified</span>' : "")
       : '<span class="pill-house">From Syeds Enterprises</span>';
-    var cardClass = isSponsored ? "feed-card feed-sponsored" : "feed-card feed-house";
+    var cardClass = (isSpotlight ? "feed-card feed-slot-spotlight " : "feed-card ") + (isSponsored ? "feed-sponsored" : "feed-house");
     var footLink = slot.secondaryUrl || slot.url;
     var footLabel = slot.secondaryLabel || (slot.external ? "Visit site ↗" : "View listing →");
     var footAttrs = (!slot.secondaryUrl && slot.external) ? ' target="_blank" rel="noopener noreferrer"' : "";
+
+    if (isSpotlight) {
+      var eyebrowText = isSponsored ? "Featured" : "Studio showcase";
+      var metaHtml = '<span class="feed-cat-tag">' + esc(slot.category || "AI Tool") + "</span>" +
+        (slot.metaLabel ? '<span class="feed-price-tag">' + esc(slot.metaLabel) + "</span>" : "");
+      return (
+        '<article class="' + cardClass + '">' +
+          '<div class="feed-slot-ribbon">' +
+            '<span class="feed-slot-eyebrow">' + eyebrowText + "</span>" +
+            '<div class="feed-slot-badges">' + badgeHtml + "</div>" +
+          "</div>" +
+          '<div class="feed-card-top">' +
+            avatar +
+            '<div class="feed-body">' +
+              '<div class="feed-title-row">' +
+                '<h3><a href="' + esc(slot.url) + '"' + linkAttrs + ">" + esc(slot.title) + "</a></h3>" +
+              "</div>" +
+              '<p class="feed-desc">' + esc(slot.description) + "</p>" +
+            "</div>" +
+          "</div>" +
+          '<div class="feed-card-foot">' +
+            '<div class="feed-slot-meta">' + metaHtml + "</div>" +
+            '<a class="feed-slot-cta" href="' + esc(footLink) + '"' + footAttrs + ">" + esc(footLabel) + "</a>" +
+          "</div>" +
+        "</article>"
+      );
+    }
 
     return (
       '<article class="' + cardClass + '">' +
@@ -553,6 +613,9 @@
       }
     }
 
+    var isFeaturedTab = state.tab === "featured";
+    streamEl.classList.toggle("is-featured-tab", isFeaturedTab);
+
     if (!shown.length) {
       streamEl.innerHTML = '<div class="empty-state"><p>No listings match your filter. <button type="button" class="button ghost" id="reset-feed-btn">Reset filters</button></p></div>';
       var rb = document.getElementById("reset-feed-btn");
@@ -563,7 +626,7 @@
       });
     } else {
       streamEl.innerHTML = shown.map(function (item) {
-        if (item.kind === "slot") return renderSlotCard(item.data);
+        if (item.kind === "slot") return renderSlotCard(item.data, isFeaturedTab);
         return item.data.type === "article" ? renderGuideCard(item.data) : renderToolCard(item.data);
       }).join("");
     }
