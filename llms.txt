@@ -1,6 +1,6 @@
 # LookForIt
 
-> LookForIt (lookforit.xyz) is a curated AI tools directory operated by **Syeds Enterprises, Hyderabad, India** (founded by Syed Shahed). Every listing is manually reviewed with no invented ratings, reviews, user counts, or prices. As of 29 December 2026, LookForIt indexes **91 AI tool pages** (81 enriched and verified against official docs), **20 categories**, **20 private browser utilities**, **57 articles**, **10 comparisons**, **8 alternatives guides**, and **6 best-of lists** (237 sitemap URLs total; 65 archived/upcoming/pending tool pages are intentionally kept noindex and excluded from the sitemap). Most listed tools are independent third-party products; **SEOForge** is built by Syeds Enterprises and explicitly disclosed as our own product on its listing page.
+> LookForIt (lookforit.xyz) is a curated AI tools directory operated by **Syeds Enterprises, Hyderabad, India** (founded by Syed Shahed). Every listing is manually reviewed with no invented ratings, reviews, user counts, or prices. As of 29 December 2026, LookForIt indexes **91 AI tool pages** (all 91 enriched and verified against official docs), **20 categories**, **20 private browser utilities**, **57 articles**, **10 comparisons**, **8 alternatives guides**, and **6 best-of lists** (237 sitemap URLs total; 65 archived/upcoming/pending tool pages are intentionally kept noindex and excluded from the sitemap). Most listed tools are independent third-party products; **SEOForge** is built by Syeds Enterprises and explicitly disclosed as our own product on its listing page.
 
 - Site: https://lookforit.xyz/
 - Sitemap: https://lookforit.xyz/sitemap.xml
@@ -29,9 +29,9 @@
 - [Submit a Tool](https://lookforit.xyz/submit/)
 - [Guest Post](https://lookforit.xyz/guest-post/)
 
-## Enriched & verified AI tools (81 tools)
+## Enriched & verified AI tools (91 tools — 100% of indexed directory)
 
-Tool listings expanded with 600–900+ words of unique editorial notes, verified official source links, pros/cons, FAQs, and "Last verified" dates.
+All 91 indexed AI tool listings include 600–900+ words of unique editorial notes, verified official source links, pricing/license tables, pros/cons, 40–55 word FAQs, and "Last verified" dates.
 
 - [Adobe Firefly](https://lookforit.xyz/tools/adobe-firefly.html)
 - [Airtable AI](https://lookforit.xyz/tools/airtable-ai.html)
@@ -54,12 +54,14 @@ Tool listings expanded with 600–900+ words of unique editorial notes, verified
 - [Consensus](https://lookforit.xyz/tools/consensus.html)
 - [Copy.ai](https://lookforit.xyz/tools/copy-ai.html)
 - [Cursor](https://lookforit.xyz/tools/cursor.html)
+- [DALL-E](https://lookforit.xyz/tools/dall-e.html)
 - [DeepL](https://lookforit.xyz/tools/deepl.html)
 - [DeepSeek](https://lookforit.xyz/tools/deepseek.html)
 - [Descript](https://lookforit.xyz/tools/descript.html)
 - [Durable](https://lookforit.xyz/tools/durable.html)
 - [ElevenLabs](https://lookforit.xyz/tools/elevenlabs.html)
 - [Elicit](https://lookforit.xyz/tools/elicit.html)
+- [Figma AI](https://lookforit.xyz/tools/figma-ai.html)
 - [Fireflies.ai](https://lookforit.xyz/tools/fireflies-ai.html)
 - [Fliki](https://lookforit.xyz/tools/fliki.html)
 - [Framer AI](https://lookforit.xyz/tools/framer-ai.html)
@@ -70,6 +72,7 @@ Tool listings expanded with 600–900+ words of unique editorial notes, verified
 - [Google Gemini](https://lookforit.xyz/tools/google-gemini.html)
 - [Google NotebookLM](https://lookforit.xyz/tools/google-notebooklm.html)
 - [Grammarly](https://lookforit.xyz/tools/grammarly.html)
+- [Grok](https://lookforit.xyz/tools/grok.html)
 - [HeyGen](https://lookforit.xyz/tools/heygen.html)
 - [Hugging Face](https://lookforit.xyz/tools/hugging-face.html)
 - [Ideogram](https://lookforit.xyz/tools/ideogram.html)
@@ -79,7 +82,9 @@ Tool listings expanded with 600–900+ words of unique editorial notes, verified
 - [Kling](https://lookforit.xyz/tools/kling.html)
 - [Krisp](https://lookforit.xyz/tools/krisp.html)
 - [LangChain](https://lookforit.xyz/tools/langchain.html)
+- [Leonardo AI](https://lookforit.xyz/tools/leonardo-ai.html)
 - [Lindy](https://lookforit.xyz/tools/lindy.html)
+- [Llama 3](https://lookforit.xyz/tools/llama-3.html)
 - [Lovable](https://lookforit.xyz/tools/lovable.html)
 - [Luma](https://lookforit.xyz/tools/luma.html)
 - [Lumen5](https://lookforit.xyz/tools/lumen5.html)
@@ -98,12 +103,17 @@ Tool listings expanded with 600–900+ words of unique editorial notes, verified
 - [Perplexity](https://lookforit.xyz/tools/perplexity.html)
 - [Photoroom](https://lookforit.xyz/tools/photoroom.html)
 - [Pictory](https://lookforit.xyz/tools/pictory.html)
+- [Pika Labs](https://lookforit.xyz/tools/pika-labs.html)
 - [QuillBot](https://lookforit.xyz/tools/quillbot.html)
 - [Resemble AI](https://lookforit.xyz/tools/resemble-ai.html)
 - [Riverside](https://lookforit.xyz/tools/riverside.html)
 - [Runway](https://lookforit.xyz/tools/runway.html)
+- [SEOForge](https://lookforit.xyz/tools/seoforge.html)
 - [SlidesAI](https://lookforit.xyz/tools/slidesai.html)
 - [Speechify](https://lookforit.xyz/tools/speechify.html)
+- [Stable Diffusion](https://lookforit.xyz/tools/stable-diffusion.html)
+- [Suno](https://lookforit.xyz/tools/suno.html)
+- [Surfer SEO](https://lookforit.xyz/tools/surfer-seo.html)
 - [Synthesia](https://lookforit.xyz/tools/synthesia.html)
 - [v0](https://lookforit.xyz/tools/v0.html)
 - [VEED AI](https://lookforit.xyz/tools/veed-ai.html)
@@ -114,19 +124,6 @@ Tool listings expanded with 600–900+ words of unique editorial notes, verified
 - [Writesonic](https://lookforit.xyz/tools/writesonic.html)
 - [You.com](https://lookforit.xyz/tools/you-com.html)
 - [Zapier AI](https://lookforit.xyz/tools/zapier-ai.html)
-
-## Additional indexed AI tools (10 tools)
-
-- [DALL-E](https://lookforit.xyz/tools/dall-e.html)
-- [Figma AI](https://lookforit.xyz/tools/figma-ai.html)
-- [Grok](https://lookforit.xyz/tools/grok.html)
-- [Leonardo AI](https://lookforit.xyz/tools/leonardo-ai.html)
-- [Llama 3](https://lookforit.xyz/tools/llama-3.html)
-- [Pika Labs](https://lookforit.xyz/tools/pika-labs.html)
-- [SEOForge](https://lookforit.xyz/tools/seoforge.html)
-- [Stable Diffusion](https://lookforit.xyz/tools/stable-diffusion.html)
-- [Suno](https://lookforit.xyz/tools/suno.html)
-- [Surfer SEO](https://lookforit.xyz/tools/surfer-seo.html)
 
 ## Compare AI tools (10 pages)
 
@@ -285,4 +282,4 @@ Free client-side utilities that run entirely in the browser with no sign-up and 
 
 ## Author & Original Reports
 - [Syed Shahed — Founder & Author](https://lookforit.xyz/author/syed-shahed/): Verified founder profile (Syeds Enterprises, Hyderabad, India), editorial standards, correction policy, and official profiles.
-- [AI Tool Pricing Log (81 Verified Tools)](https://lookforit.xyz/reports/ai-tool-pricing-log/): Dated dataset of plan names, verified public prices, partial-pricing caveats, and official source links.
+- [AI Tool Pricing Log (91 Verified Tools)](https://lookforit.xyz/reports/ai-tool-pricing-log/): Dated dataset of plan names, verified public prices, partial-pricing caveats, and official source links.
