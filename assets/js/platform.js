@@ -175,7 +175,7 @@
 
     function toolBadgeSnippet(slug, variant) {
       var v = variant === "light" ? "light" : "dark";
-      return '<a href="https://lookforit.xyz/p/' + encodeURIComponent(slug) + '?ref=badge" target="_blank" rel="noopener"><img src="https://lookforit.xyz/assets/badge-' + v + '.svg" alt="Featured on LookForIt.xyz" width="220" height="48" loading="lazy"></a>';
+      return '<a href="https://lookforit.xyz/p/' + encodeURIComponent(slug) + '/?ref=badge" target="_blank" rel="noopener"><img src="https://lookforit.xyz/assets/badge-' + v + '.svg" alt="Featured on LookForIt.xyz" width="220" height="48" loading="lazy"></a>';
     }
 
     function renderLoggedOut(unconfigured) {
@@ -221,7 +221,7 @@
             '<div class="dash-profile-meta">' +
               '<span class="dash-profile-name">' + esc(u.name) + "</span>" +
               '<span class="dash-profile-handle">@' + esc(u.username) + " &middot; " + fCount + (fCount === 1 ? " follower" : " followers") + "</span>" +
-              '<a class="dash-profile-link" href="/u/' + encodeURIComponent(u.username) + '">View public profile &rarr;</a>' +
+              '<a class="dash-profile-link" href="/u/' + encodeURIComponent(u.username) + '/">View public profile &rarr;</a>' +
             "</div>" +
           "</div>" +
           '<nav class="dash-nav" aria-label="Workspace sections">' +
@@ -292,7 +292,7 @@
           '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:0.5rem">' +
             "<div>" +
               '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.4rem">' +
-                '<h3><a href="/p/' + encodeURIComponent(slug) + '">' + esc(s.name) + "</a></h3>" +
+                '<h3><a href="/p/' + encodeURIComponent(slug) + '/">' + esc(s.name) + "</a></h3>" +
                 badges +
               "</div>" +
               '<p style="margin:0.2rem 0 0;font-size:0.9rem;color:var(--ink-2)">' + esc(s.tagline) + "</p>" +
@@ -306,7 +306,7 @@
             " &middot; Plan: " + esc(s.pathLabel || s.path) +
           "</p>" +
           '<div style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;font-size:0.84rem;font-weight:600">' +
-            '<a href="/p/' + encodeURIComponent(slug) + '#ask-maker">Ask-the-maker Q&amp;A</a>' +
+            '<a href="/p/' + encodeURIComponent(slug) + '/#ask-maker">Ask-the-maker Q&amp;A</a>' +
             '<a href="/queue/">Check queue</a>' +
             '<button type="button" class="button ghost" style="padding:0.26rem 0.78rem;font-size:0.78rem" data-upgrade-ref="' + esc(s.ref) + '">Upgrade / Pay &rarr;</button>' +
           "</div>" +
@@ -509,7 +509,7 @@
       if (wonDay || wonWeek) {
         var bFile = wonDay ? "badge-winner-day.svg" : "badge-winner-week.svg";
         var bAlt = wonDay ? "Launch of the Day on LookForIt.xyz" : "Launch of the Week on LookForIt.xyz";
-        var snippet = '<a href="https://lookforit.xyz/p/' + encodeURIComponent(current.slug) + '?ref=badge" target="_blank" rel="noopener"><img src="https://lookforit.xyz/assets/' + bFile + '" alt="' + bAlt + '" width="248" height="52" loading="lazy"></a>';
+        var snippet = '<a href="https://lookforit.xyz/p/' + encodeURIComponent(current.slug) + '/?ref=badge" target="_blank" rel="noopener"><img src="https://lookforit.xyz/assets/' + bFile + '" alt="' + bAlt + '" width="248" height="52" loading="lazy"></a>';
         var lv = Number(tot.lifetimeUpvotes || 0);
         winnerBlock =
           '<div class="winner-card' + (wonWeek && !wonDay ? " is-week" : "") + '">' +
@@ -708,7 +708,7 @@
           return '<div class="dash-card"><h3>' + g.title + "</h3>" +
             (g.items.length
               ? '<div style="display:flex;flex-direction:column;gap:0.65rem;margin-top:0.65rem">' + g.items.map(function (s) {
-                  var href = s.isStatic ? s.url : "/p/" + encodeURIComponent(s.slug || "");
+                  var href = s.isStatic ? s.url : "/p/" + encodeURIComponent(s.slug || "") + "/";
                   return '<div class="dash-notif-item">' +
                     '<div><a href="' + esc(href) + '" style="font-weight:700;color:var(--ink);text-decoration:none">' + esc(s.name) + '</a><p>' + esc(s.tagline || "") + "</p></div>" +
                     '<div style="text-align:right;flex-shrink:0"><span class="rail-item-date">' + esc(s.launchDate || "TBD") + '</span><span style="display:block;font-size:0.72rem;color:var(--muted);margin-top:0.2rem">' + esc(s.status) + "</span></div>" +
@@ -796,7 +796,7 @@
       return (
         '<div class="dash-panel-head">' +
           '<div><p class="eyebrow">Account</p><h1>Settings</h1></div>' +
-          '<a class="button ghost" href="/u/' + encodeURIComponent(u.username) + '">View public profile</a>' +
+          '<a class="button ghost" href="/u/' + encodeURIComponent(u.username) + '/">View public profile</a>' +
         "</div>" +
         '<form id="profile-form" class="dash-card">' +
           "<h3>Maker Profile</h3>" +
@@ -1279,7 +1279,7 @@
             "<h2>Launched products</h2>" +
             (x.j.products.length
               ? '<div class="grid">' + x.j.products.map(function (s) {
-                  return '<article class="card"><h3><a href="/p/' + encodeURIComponent(s.slug) + '">' + esc(s.name) + "</a></h3><p>" + esc(s.tagline) + '</p><p class="form-note">' + esc(s.status) + " &middot; Launch " + esc(s.launchDate) + "</p></article>";
+                  return '<article class="card"><h3><a href="/p/' + encodeURIComponent(s.slug) + '/">' + esc(s.name) + "</a></h3><p>" + esc(s.tagline) + '</p><p class="form-note">' + esc(s.status) + " &middot; Launch " + esc(s.launchDate) + "</p></article>";
                 }).join("") + "</div>"
               : '<p class="form-note">No launches yet.</p>') +
             '<h2 style="margin-top:2.2rem">Community Posts</h2>' +
@@ -1421,7 +1421,7 @@
             "<h1>" + esc(s.name) + upBadges + '</h1><p class="lede">' + esc(s.tagline) + "</p><p>" + esc(s.description) + "</p>" +
             '<p class="form-note">' + esc(s.category) + " &middot; " + esc(s.pricing) + " &middot; Launch " + esc(s.launchDate) + " &middot; " + esc(s.status) +
             (/whitelist|badge verified/i.test(s.status) ? " &middot; &#10003; Badge verified" : "") +
-            (s.username ? ' &middot; Maker: <a href="/u/' + encodeURIComponent(s.username) + '">@' + esc(s.username) + "</a>" : "") + "</p>" +
+            (s.username ? ' &middot; Maker: <a href="/u/' + encodeURIComponent(s.username) + '/">@' + esc(s.username) + "</a>" : "") + "</p>" +
             '<p style="display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center"><a class="button primary" href="' + esc(s.url) + '" rel="noopener" target="_blank">Visit product &#8599;</a> ' +
             '<button type="button" class="vote-btn' + (isUp ? " is-upvoted" : "") + '" id="upvote" aria-pressed="' + (isUp ? "true" : "false") + '">&#9650; ' + (isUp ? "Upvoted" : "Upvote") + " (" + x.j.upvotes + ")</button>" +
             (isUpcoming ? ' <button type="button" class="button ghost" id="p-notify-toggle">Notify me on launch</button>' : "") + "</p>" +
@@ -1558,7 +1558,7 @@
             if (!item) {
               return '<article class="' + cls + '"><span class="' + pillCls + '" style="align-self:flex-start">' + label + '</span><p class="form-note" style="margin:0.15rem 0 0">Voting open — no winner yet. Winners appear once real community votes are cast.</p></article>';
             }
-            var href = item.isStatic ? item.url : "/p/" + encodeURIComponent(item.slug || "");
+            var href = item.isStatic ? item.url : "/p/" + encodeURIComponent(item.slug || "") + "/";
             return '<article class="' + cls + '">' +
               '<div class="rail-card-head" style="margin:0"><span class="' + pillCls + '">' + label + '</span><span class="feed-count">&#9650; ' + Number(item.upvotes || 0) + "</span></div>" +
               '<h3><a href="' + esc(href) + '">' + esc(item.name) + "</a></h3>" +
@@ -1570,7 +1570,7 @@
             return "<h2>" + title + "</h2>" +
               (items.length
                 ? '<div class="grid">' + items.map(function (s) {
-                    var href = s.isStatic ? s.url : "/p/" + encodeURIComponent(s.slug || "");
+                    var href = s.isStatic ? s.url : "/p/" + encodeURIComponent(s.slug || "") + "/";
                     var voteHtml = s.isStatic
                       ? '<span class="feed-count">Scheduled</span>'
                       : '<button type="button" class="vote-btn' + (s.viewerUpvoted ? " is-upvoted" : "") + '" aria-pressed="' + (s.viewerUpvoted ? "true" : "false") + '" data-board-vote="' + esc(s.slug || "") + '">&#9650; ' + Number(s.upvotes || 0) + "</button>";
@@ -1581,7 +1581,7 @@
                       '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.5rem">' +
                         '<h3><a href="' + esc(href) + '">' + esc(s.name) + "</a>" + uBadges + "</h3>" + voteHtml +
                       "</div>" +
-                      "<p>" + esc(s.tagline) + '</p><p class="form-note">Launch ' + esc(s.launchDate) + " &middot; " + esc(s.status) + (s.username ? ' &middot; <a href="/u/' + encodeURIComponent(s.username) + '">@' + esc(s.username) + "</a>" : "") + "</p></article>";
+                      "<p>" + esc(s.tagline) + '</p><p class="form-note">Launch ' + esc(s.launchDate) + " &middot; " + esc(s.status) + (s.username ? ' &middot; <a href="/u/' + encodeURIComponent(s.username) + '/">@' + esc(s.username) + "</a>" : "") + "</p></article>";
                   }).join("") + "</div>"
                 : '<p class="form-note">Nothing here yet — real launches appear as makers submit. <a href="/submit/">Submit your tool</a>.</p>');
           }

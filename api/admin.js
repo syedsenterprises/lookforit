@@ -169,12 +169,12 @@ module.exports = async (req, res) => {
             const unsubUrl = base + "/api/newsletter?action=unsubscribe&token=" + encodeURIComponent(sub.unsubToken || "");
             const launchRowsHtml = recentLaunches.length
               ? recentLaunches.map((l) => {
-                  const link = l.slug ? base + "/p/" + encodeURIComponent(l.slug) : base + "/queue/";
+                  const link = l.slug ? base + "/p/" + encodeURIComponent(l.slug) + "/" : base + "/queue/";
                   return `<li style="margin:6px 0;"><a href="${escHtml(link)}" style="color:#161614;font-weight:700;text-decoration:none;">${escHtml(l.name)}</a> — ${escHtml(l.tagline || l.category || "")}</li>`;
                 }).join("")
               : "<li>Explore 153 verified AI tools and 20 free browser utilities on LookForIt.xyz.</li>";
             const launchRowsText = recentLaunches.length
-              ? recentLaunches.map((l) => `- ${l.name}: ${l.tagline || ""} (${base}/p/${l.slug || ""})`).join("\n")
+              ? recentLaunches.map((l) => `- ${l.name}: ${l.tagline || ""} (${l.slug ? base + "/p/" + l.slug + "/" : base + "/queue/"})`).join("\n")
               : `- Explore 153 verified AI tools at ${base}/tools/`;
 
             const r = await sendEmail(mailCfg, {
@@ -222,7 +222,7 @@ module.exports = async (req, res) => {
             if (!claimed) { skipped++; continue; }
 
             const unsubUrl = base + "/api/newsletter?action=unsubscribe&token=" + encodeURIComponent(rem.unsubToken || "");
-            const launchUrl = base + "/p/" + encodeURIComponent(slug);
+            const launchUrl = base + "/p/" + encodeURIComponent(slug) + "/";
             const tName = rem.toolName || slug;
             const r = await sendEmail(mailCfg, {
               to: rem.email,
@@ -284,7 +284,7 @@ module.exports = async (req, res) => {
                 ? "Your question passed moderation and is now visible on the tool page."
                 : (note || "Your question did not pass moderation guidelines."),
               type: act === "approve_q" ? "success" : "warning",
-              link: "/p/" + encodeURIComponent(q.slug),
+              link: "/p/" + encodeURIComponent(q.slug) + "/",
             });
           }
           if (act === "approve_q" && q.makerUsername) {
@@ -292,7 +292,7 @@ module.exports = async (req, res) => {
               title: "New question on " + (q.toolName || q.slug),
               body: "@" + q.askedBy + ": " + String(q.question || "").slice(0, 140),
               type: "info",
-              link: "/p/" + encodeURIComponent(q.slug),
+              link: "/p/" + encodeURIComponent(q.slug) + "/",
             });
           }
           return json(res, 200, { ok: true, id: q.id, status: q.status });
@@ -318,7 +318,7 @@ module.exports = async (req, res) => {
                 ? "Your answer passed moderation and is now visible publicly."
                 : (note || "Your answer did not pass moderation guidelines."),
               type: act === "approve_a" ? "success" : "warning",
-              link: "/p/" + encodeURIComponent(q.slug),
+              link: "/p/" + encodeURIComponent(q.slug) + "/",
             });
           }
           if (act === "approve_a" && q.askedBy) {
@@ -326,7 +326,7 @@ module.exports = async (req, res) => {
               title: "Maker answered your question on " + (q.toolName || q.slug),
               body: String(q.answer || "").slice(0, 140),
               type: "info",
-              link: "/p/" + encodeURIComponent(q.slug),
+              link: "/p/" + encodeURIComponent(q.slug) + "/",
             });
           }
           return json(res, 200, { ok: true, id: q.id, answerStatus: q.answerStatus });

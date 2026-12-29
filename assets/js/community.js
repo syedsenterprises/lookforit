@@ -45,7 +45,7 @@
       ? list.map(function (c) {
           return (
             '<div class="comm-comment-item">' +
-              '<div class="comm-comment-meta"><strong><a href="/u/' + encodeURIComponent(c.user) + '" style="color:inherit;text-decoration:none">' + esc(c.authorName || c.user) + "</a></strong> &middot; @" + esc(c.user) + " &middot; " + esc(formatDate(c.at)) + "</div>" +
+              '<div class="comm-comment-meta"><strong><a href="/u/' + encodeURIComponent(c.user) + '/" style="color:inherit;text-decoration:none">' + esc(c.authorName || c.user) + "</a></strong> &middot; @" + esc(c.user) + " &middot; " + esc(formatDate(c.at)) + "</div>" +
               '<div class="comm-body">' + L.renderBody(c.text) + "</div>" +
             "</div>"
           );
@@ -72,7 +72,7 @@
     return (
       '<article class="comm-post-card" id="post-' + esc(p.id) + '">' +
         '<div class="comm-post-head">' +
-          '<a class="comm-author" href="/u/' + encodeURIComponent(p.username) + '">' +
+          '<a class="comm-author" href="/u/' + encodeURIComponent(p.username) + '/">' +
             '<span class="comm-avatar" aria-hidden="true">' + esc(initials(p.authorName, p.username)) + "</span>" +
             "<span>" +
               '<span class="comm-author-name">' + esc(p.authorName || p.username) + "</span>" +

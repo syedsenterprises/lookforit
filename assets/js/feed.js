@@ -328,7 +328,7 @@
         }
         function row(label, item, isWeek) {
           if (!item) return "";
-          var href = item.isStatic ? item.url : "/p/" + encodeURIComponent(item.slug || "");
+          var href = item.isStatic ? item.url : "/p/" + encodeURIComponent(item.slug || "") + "/";
           return '<a class="rail-winner-item" href="' + esc(href) + '">' +
             '<span class="rail-item-body">' +
               '<span class="winner-pill' + (isWeek ? " is-week" : "") + '" style="margin-bottom:0.2rem">' + esc(label) + "</span>" +

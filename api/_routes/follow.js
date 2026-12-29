@@ -46,7 +46,7 @@ module.exports = async (req, res) => {
         title: "@" + u + " started following you",
         body: "They will be notified in-app when you launch a new tool on LookForIt.",
         type: "follow",
-        link: "/u/" + encodeURIComponent(u),
+        link: "/u/" + encodeURIComponent(u) + "/",
       });
     }
     return json(res, 200, Object.assign({ ok: true, targetUsername: target }, result));

@@ -504,8 +504,8 @@
                   '<img class="winner-badge-preview" src="/assets/' + svgFile + '" alt="' + esc(label) + ' badge preview" width="248" height="52" loading="lazy" />' +
                 "</article>";
               }
-              var href = item.isStatic ? item.url : "/p/" + encodeURIComponent(item.slug || "");
-              var snippet = '<a href="https://lookforit.xyz/p/' + encodeURIComponent(item.slug || "") + '?ref=badge" target="_blank" rel="noopener"><img src="https://lookforit.xyz/assets/' + svgFile + '" alt="' + esc(label) + ' on LookForIt.xyz" width="248" height="52" loading="lazy"></a>';
+              var href = item.isStatic ? item.url : "/p/" + encodeURIComponent(item.slug || "") + "/";
+              var snippet = '<a href="https://lookforit.xyz/p/' + encodeURIComponent(item.slug || "") + '/?ref=badge" target="_blank" rel="noopener"><img src="https://lookforit.xyz/assets/' + svgFile + '" alt="' + esc(label) + ' on LookForIt.xyz" width="248" height="52" loading="lazy"></a>';
               var vCount = Number(item.upvotes || 0);
               return '<article class="' + cls + '">' +
                 '<div class="rail-card-head" style="margin:0"><span class="' + pillCls + '">' + esc(label) + '</span><span class="feed-count">&#9650; ' + vCount + (vCount === 1 ? " vote" : " votes") + "</span></div>" +
@@ -533,7 +533,7 @@
             }
             var todayIso = new Date().toISOString().slice(0, 10);
             qv.innerHTML = all.map(function (s) {
-              var href = s.isStatic ? s.url : "/p/" + encodeURIComponent(s.slug || "");
+              var href = s.isStatic ? s.url : "/p/" + encodeURIComponent(s.slug || "") + "/";
               var isUpcoming = s.launchDate && s.launchDate > todayIso;
               var notifyBtn = isUpcoming
                 ? '<button type="button" class="button ghost" style="padding:0.28rem 0.72rem;font-size:0.76rem" data-notify-open="' + esc(s.slug || "") + '">Notify me</button>'

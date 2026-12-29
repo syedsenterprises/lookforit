@@ -527,7 +527,7 @@ async function notifyFollowersOfLaunch(makerUsername, submission) {
   const followers = (await kv(["SMEMBERS", "lfi:followers:" + makerUsername])) || [];
   if (!followers.length) return 0;
   const toolName = String(submission.name || submission.slug || "a new tool").slice(0, 80);
-  const link = submission.slug ? "/p/" + encodeURIComponent(submission.slug) : "/launches/";
+  const link = submission.slug ? "/p/" + encodeURIComponent(submission.slug) + "/" : "/launches/";
   let sent = 0;
   for (const f of followers) {
     if (!f || f === makerUsername) continue;
