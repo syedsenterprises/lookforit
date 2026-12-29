@@ -173,27 +173,79 @@
 
   var af = document.getElementById("admin-form");
   if (af) {
+    var activeTab = "posts";
     af.addEventListener("submit", function (ev) {
       ev.preventDefault();
       var out = document.getElementById("admin-result");
       var pass = document.getElementById("admin-pass").value;
-      out.textContent = "Loading submissions from Upstash Redis…";
+      var L = window.LookForItCode;
+      out.textContent = "Loading queues from Upstash Redis…";
       function loadAdmin() {
         fetch("/api/admin", { headers: { "x-admin-password": pass } })
           .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
           .then(function (x) {
             if (!x.ok) { out.innerHTML = '<p class="form-note">' + esc(x.j.error || "Admin unavailable.") + "</p>"; return; }
-            if (!x.j.submissions.length) { out.innerHTML = '<p class="form-note">No submissions in Redis queue yet.</p>'; return; }
-            out.innerHTML = x.j.submissions.map(function (s) {
-              return '<div class="dash-card" style="margin-bottom:0.8rem">' +
-                "<h3>" + esc(s.ref) + " — " + esc(s.name) + '</h3>' +
-                '<p class="form-note">' + esc(s.url) + " &middot; " + esc(s.pathLabel || s.path) + " &middot; <strong>" + esc(s.status) + "</strong> &middot; launch " + esc(s.launchDate) + "<br>" + esc(s.email) + (s.username ? " (@" + esc(s.username) + ")" : "") + "</p>" +
-                '<div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:0.5rem">' +
-                  ["approve", "whitelist", "launch", "feature", "reject"].map(function (act) {
-                    return '<button type="button" class="button ghost" style="padding:0.32rem 0.75rem;font-size:0.78rem" data-admin-ref="' + esc(s.ref) + '" data-admin-act="' + act + '">' + act + "</button>";
-                  }).join("") +
-                "</div></div>";
-            }).join("");
+            var subs = x.j.submissions || [];
+            var posts = x.j.posts || [];
+            var pendingN = Number(x.j.pendingPostCount || 0);
+
+            var tabsHtml =
+              '<div class="admin-tabs" role="group" aria-label="Moderation queues">' +
+                '<button type="button" class="admin-tab" data-admin-tab="posts" aria-pressed="' + (activeTab === "posts" ? "true" : "false") + '">Community Posts' + (pendingN ? " (" + pendingN + " pending)" : " (" + posts.length + ")") + "</button>" +
+                '<button type="button" class="admin-tab" data-admin-tab="subs" aria-pressed="' + (activeTab === "subs" ? "true" : "false") + '">Tool Submissions (' + subs.length + ")</button>" +
+              "</div>";
+
+            var bodyHtml = "";
+            if (activeTab === "posts") {
+              bodyHtml = posts.length
+                ? posts.map(function (p) {
+                    var rendered = L ? L.renderBody(p.body) : esc(p.body);
+                    var stCls = p.status === "approved" ? "is-ok" : p.status === "rejected" ? "is-err" : "is-warn";
+                    return '<div class="comm-post-card" style="margin-bottom:0.85rem">' +
+                      '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.75rem;flex-wrap:wrap">' +
+                        "<div><h3 style=\"margin:0;font-family:var(--serif)\">" + esc(p.title) + '</h3><p class="form-note" style="margin:0.15rem 0 0">By <strong>' + esc(p.authorName || p.username) + "</strong> (@" + esc(p.username) + ") &middot; " + esc((p.updatedAt || p.createdAt || "").slice(0, 10)) + "</p></div>" +
+                        '<div style="display:flex;gap:0.4rem;align-items:center"><span class="comm-tag">Community</span><span class="dash-status-pill ' + stCls + '">' + esc(p.status) + "</span></div>" +
+                      "</div>" +
+                      '<div class="comm-body">' + rendered + "</div>" +
+                      (p.url ? '<p class="form-note" style="margin:0">Link: ' + esc(p.url) + "</p>" : "") +
+                      '<div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;padding-top:0.65rem;border-top:1px solid var(--line)">' +
+                        '<input type="text" data-reason-for="' + esc(p.id) + '" placeholder="Optional rejection note…" style="flex:1;min-width:180px;padding:0.4rem 0.75rem;font-size:0.82rem" />' +
+                        '<button type="button" class="button primary" style="padding:0.38rem 0.9rem;font-size:0.8rem" data-mod-post="' + esc(p.id) + '" data-mod-act="approve">Approve</button>' +
+                        '<button type="button" class="button ghost" style="padding:0.38rem 0.9rem;font-size:0.8rem;border-color:#b91c1c;color:#b91c1c" data-mod-post="' + esc(p.id) + '" data-mod-act="reject">Reject</button>' +
+                      "</div></div>";
+                  }).join("")
+                : '<p class="form-note">No community posts submitted yet.</p>';
+            } else {
+              bodyHtml = subs.length
+                ? subs.map(function (s) {
+                    return '<div class="dash-card" style="margin-bottom:0.8rem">' +
+                      "<h3>" + esc(s.ref) + " — " + esc(s.name) + "</h3>" +
+                      '<p class="form-note">' + esc(s.url) + " &middot; " + esc(s.pathLabel || s.path) + " &middot; <strong>" + esc(s.status) + "</strong> &middot; launch " + esc(s.launchDate) + "<br>" + esc(s.email) + (s.username ? " (@" + esc(s.username) + ")" : "") + "</p>" +
+                      '<div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:0.5rem">' +
+                        ["approve", "whitelist", "launch", "feature", "reject"].map(function (act) {
+                          return '<button type="button" class="button ghost" style="padding:0.32rem 0.75rem;font-size:0.78rem" data-admin-ref="' + esc(s.ref) + '" data-admin-act="' + act + '">' + act + "</button>";
+                        }).join("") +
+                      "</div></div>";
+                  }).join("")
+                : '<p class="form-note">No tool submissions in Redis queue yet.</p>';
+            }
+
+            out.innerHTML = tabsHtml + bodyHtml;
+            out.querySelectorAll("[data-admin-tab]").forEach(function (t) {
+              t.addEventListener("click", function () { activeTab = t.getAttribute("data-admin-tab"); loadAdmin(); });
+            });
+            out.querySelectorAll("[data-mod-post]").forEach(function (btn) {
+              btn.addEventListener("click", function () {
+                var id = btn.getAttribute("data-mod-post");
+                var act = btn.getAttribute("data-mod-act");
+                var rInput = out.querySelector('[data-reason-for="' + id + '"]');
+                fetch("/api/admin", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json", "x-admin-password": pass },
+                  body: JSON.stringify({ type: "post", id: id, action: act, reason: rInput ? rInput.value.trim() : "" }),
+                }).then(loadAdmin);
+              });
+            });
             out.querySelectorAll("[data-admin-act]").forEach(function (btn) {
               btn.addEventListener("click", function () {
                 fetch("/api/admin", {

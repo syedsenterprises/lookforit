@@ -280,37 +280,68 @@
       );
     }
 
+    function postStatusPill(st) {
+      if (st === "approved") return '<span class="dash-status-pill is-ok">Approved &middot; Live</span>';
+      if (st === "rejected") return '<span class="dash-status-pill is-err">Rejected</span>';
+      if (st === "pending" || st === "published") return '<span class="dash-status-pill is-warn">Pending review</span>';
+      return '<span class="dash-status-pill">Draft</span>';
+    }
+
     function renderPostsPanel() {
+      var L = window.LookForItCode;
+      var editing = dState.editingPost || null;
       return (
         '<div class="dash-panel-head">' +
-          '<div><p class="eyebrow">Updates</p><h1>My Posts (' + dState.posts.length + ")</h1></div>" +
+          '<div><p class="eyebrow">Community &middot; Moderated</p><h1>My Posts (' + dState.posts.length + ")</h1></div>" +
+          '<a class="button ghost" href="/community/">View public feed &rarr;</a>' +
         "</div>" +
         '<form id="post-form" class="dash-card">' +
-          "<h3>Write a maker post or launch update</h3>" +
-          '<div class="row">' +
-            '<label>Title<input type="text" name="title" required maxlength="140" placeholder="e.g. Introducing v2.0 with faster exports" /></label>' +
-            '<label>Content<textarea name="body" rows="4" required maxlength="4000" placeholder="Share what shipped, lessons learned, or a link to your update…"></textarea></label>' +
-            '<label>External link (optional)<input type="url" name="url" placeholder="https://yourtool.com/blog/update" /></label>' +
-            '<label>Status<select name="status"><option value="published">Published</option><option value="draft">Draft</option></select></label>' +
+          '<div class="rail-card-head"><h3>' + (editing ? "Edit post (re-queued for review)" : "Write a community post") + '</h3>' +
+            '<span class="comm-tag">Text &amp; code only</span>' +
           "</div>" +
-          '<p style="margin:0.9rem 0 0"><button class="button primary" type="submit">Save post</button></p>' +
-          '<p id="post-result" class="form-note" role="status"></p>' +
+          '<p class="form-note" style="margin:0 0 0.75rem">No image or video uploads. Use triple backticks (<code>```js</code>) for syntax-highlighted code blocks. All posts go through admin review before appearing publicly.</p>' +
+          '<div class="row" style="max-width:100%">' +
+            '<label>Title<input type="text" name="title" required maxlength="140" value="' + esc(editing ? editing.title : "") + '" placeholder="e.g. Fast token estimator snippet for Node.js" /></label>' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:0.5rem;flex-wrap:wrap;gap:0.5rem">' +
+              '<label for="post-body-input" style="margin:0">Content (text &amp; code blocks)</label>' +
+              '<div style="display:flex;gap:0.45rem">' +
+                '<button type="button" id="insert-code-btn" class="button ghost" style="padding:0.25rem 0.7rem;font-size:0.76rem">+ Insert code block</button>' +
+                '<button type="button" id="preview-post-btn" class="button ghost" style="padding:0.25rem 0.7rem;font-size:0.76rem">Preview</button>' +
+              "</div>" +
+            "</div>" +
+            '<textarea id="post-body-input" name="body" rows="7" required maxlength="8000" placeholder="Share a useful snippet, lesson, or launch note…&#10;&#10;```js&#10;console.log(&quot;hello lookforit&quot;);&#10;```">' + esc(editing ? editing.body : "") + "</textarea>" +
+            '<div id="post-live-preview" class="comm-post-card" style="display:none;margin-top:0.5rem"></div>' +
+            '<label>Reference link (optional)<input type="url" name="url" value="' + esc(editing ? (editing.url || "") : "") + '" placeholder="https://github.com/..." /></label>' +
+            '<input type="hidden" name="id" value="' + esc(editing ? editing.id : "") + '" />' +
+          "</div>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;margin-top:1rem">' +
+            '<button class="button primary" type="submit" data-post-submit="pending">Submit for review &rarr;</button>' +
+            '<button class="button ghost" type="submit" data-post-submit="draft">Save draft</button>' +
+            (editing ? '<button class="button ghost" type="button" id="cancel-edit-post">Cancel edit</button>' : "") +
+          "</div>" +
+          '<p id="post-result" class="form-note" role="status" style="margin:0.65rem 0 0"></p>' +
         "</form>" +
         (dState.posts.length
           ? dState.posts.map(function (p) {
-              return '<article class="dash-card">' +
+              var bodyHtml = L ? L.renderBody(p.body) : esc(p.body);
+              return '<article class="comm-post-card">' +
                 '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.75rem;flex-wrap:wrap">' +
-                  "<div><h3>" + esc(p.title) + '</h3><p class="form-note" style="margin:0">' + esc((p.updatedAt || p.createdAt || "").slice(0, 10)) + "</p></div>" +
-                  '<span class="dash-status-pill ' + (p.status === "published" ? "is-ok" : "is-warn") + '">' + esc(p.status) + "</span>" +
+                  '<div><h3 style="margin:0;font-family:var(--serif);font-size:1.15rem">' + esc(p.title) + '</h3>' +
+                  '<p class="form-note" style="margin:0.2rem 0 0">' + esc((p.updatedAt || p.createdAt || "").slice(0, 10)) +
+                  (p.status === "approved" ? ' &middot; &#9650; ' + (p.upvotes || 0) + ' &middot; &#128172; ' + (p.commentCount || 0) : "") + "</p></div>" +
+                  '<div style="display:flex;gap:0.4rem;align-items:center"><span class="comm-tag">Community</span>' + postStatusPill(p.status) + "</div>" +
                 "</div>" +
-                '<p style="margin:0.65rem 0;white-space:pre-wrap;font-size:0.92rem">' + esc(p.body) + "</p>" +
-                '<div style="display:flex;gap:0.85rem;align-items:center;font-size:0.84rem">' +
-                  (p.url ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">Open link &#8599;</a>' : "") +
-                  '<button type="button" class="button ghost" style="padding:0.32rem 0.85rem;font-size:0.78rem" data-delete-post="' + esc(p.id) + '">Delete</button>' +
+                (p.status === "rejected" && p.moderationNote ? '<div class="key-box" style="margin:0.35rem 0;font-size:0.84rem"><strong>Moderator note:</strong> ' + esc(p.moderationNote) + "</div>" : "") +
+                '<div class="comm-body">' + bodyHtml + "</div>" +
+                '<div style="display:flex;gap:0.65rem;align-items:center;flex-wrap:wrap;padding-top:0.65rem;border-top:1px solid var(--line);font-size:0.84rem">' +
+                  (p.status === "approved" ? '<a class="feed-link" href="/community/#post-' + esc(p.id) + '">View live &rarr;</a>' : "") +
+                  (p.url ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">Reference &#8599;</a>' : "") +
+                  '<button type="button" class="button ghost" style="padding:0.3rem 0.8rem;font-size:0.78rem" data-edit-post="' + esc(p.id) + '">Edit</button>' +
+                  '<button type="button" class="button ghost" style="padding:0.3rem 0.8rem;font-size:0.78rem" data-delete-post="' + esc(p.id) + '">Delete</button>' +
                 "</div>" +
               "</article>";
             }).join("")
-          : '<div class="dash-card"><p class="form-note" style="margin:0">No posts saved yet. Drafts and published updates are stored in Upstash Redis under your account.</p></div>')
+          : '<div class="dash-card"><p class="form-note" style="margin:0">No posts saved yet. Submit a text + code post for moderation and it will appear on <strong>/community/</strong> and your public profile once approved.</p></div>')
       );
     }
 
@@ -498,22 +529,63 @@
 
       var postForm = document.getElementById("post-form");
       if (postForm) {
+        var submitMode = "pending";
+        postForm.querySelectorAll("[data-post-submit]").forEach(function (b) {
+          b.addEventListener("click", function () { submitMode = b.getAttribute("data-post-submit") || "pending"; });
+        });
+        var insertBtn = document.getElementById("insert-code-btn");
+        var bodyInput = document.getElementById("post-body-input");
+        if (insertBtn && bodyInput) {
+          insertBtn.addEventListener("click", function () {
+            var tpl = "\n```js\n// Paste your code snippet here\n```\n";
+            var start = bodyInput.selectionStart || bodyInput.value.length;
+            bodyInput.value = bodyInput.value.slice(0, start) + tpl + bodyInput.value.slice(start);
+            bodyInput.focus();
+          });
+        }
+        var previewBtn = document.getElementById("preview-post-btn");
+        var previewBox = document.getElementById("post-live-preview");
+        if (previewBtn && previewBox && bodyInput) {
+          previewBtn.addEventListener("click", function () {
+            var showing = previewBox.style.display !== "none";
+            if (showing) {
+              previewBox.style.display = "none";
+              previewBtn.textContent = "Preview";
+            } else {
+              var L = window.LookForItCode;
+              previewBox.innerHTML =
+                '<div class="rail-card-head" style="margin:0"><span class="comm-tag">Community</span><span class="feed-count">Live Preview</span></div>' +
+                '<h3 style="margin:0;font-family:var(--serif)">' + esc(postForm.elements.title.value || "Untitled post") + "</h3>" +
+                '<div class="comm-body">' + (L ? L.renderBody(bodyInput.value) : esc(bodyInput.value)) + "</div>";
+              previewBox.style.display = "flex";
+              previewBtn.textContent = "Hide preview";
+            }
+          });
+        }
+        var cancelEdit = document.getElementById("cancel-edit-post");
+        if (cancelEdit) {
+          cancelEdit.addEventListener("click", function () { dState.editingPost = null; renderDashboard(); });
+        }
         postForm.addEventListener("submit", function (e) {
           e.preventDefault();
           var f = postForm.elements;
           var out = document.getElementById("post-result");
-          out.textContent = "Saving post…";
+          out.textContent = submitMode === "draft" ? "Saving draft…" : "Submitting for moderation review…";
           api("/api/posts", {
             method: "POST",
             body: JSON.stringify({
+              id: f.id.value || undefined,
               title: f.title.value,
               body: f.body.value,
               url: f.url.value,
-              status: f.status.value,
+              status: submitMode,
             }),
           }).then(function (x) {
             if (x.ok && x.j.post) {
-              out.textContent = "Post saved ✓";
+              dState.editingPost = null;
+              out.textContent = submitMode === "draft"
+                ? "Draft saved ✓"
+                : "Submitted for review ✓ It will go live on /community/ once approved by an admin.";
               loadDashboardData();
             } else {
               out.textContent = x.j.error || "Save failed.";
@@ -522,11 +594,27 @@
         });
       }
 
+      dash.querySelectorAll("[data-edit-post]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var id = btn.getAttribute("data-edit-post");
+          var found = dState.posts.filter(function (p) { return p.id === id; })[0];
+          if (found) {
+            dState.editingPost = found;
+            renderDashboard();
+            var f = document.getElementById("post-form");
+            if (f) f.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+
       dash.querySelectorAll("[data-delete-post]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           var id = btn.getAttribute("data-delete-post");
           api("/api/posts?id=" + encodeURIComponent(id), { method: "DELETE" }).then(function (x) {
-            if (x.ok) loadDashboardData();
+            if (x.ok) {
+              if (dState.editingPost && dState.editingPost.id === id) dState.editingPost = null;
+              loadDashboardData();
+            }
           });
         });
       });
@@ -637,7 +725,23 @@
             ? '<div class="grid">' + x.j.products.map(function (s) {
                 return '<article class="card"><h3><a href="/p/' + encodeURIComponent(s.slug) + '">' + esc(s.name) + "</a></h3><p>" + esc(s.tagline) + '</p><p class="form-note">' + esc(s.status) + " &middot; Launch " + esc(s.launchDate) + "</p></article>";
               }).join("") + "</div>"
-            : '<p class="form-note">No launches yet.</p>');
+            : '<p class="form-note">No launches yet.</p>') +
+          '<h2 style="margin-top:2.2rem">Community Posts</h2>' +
+          ((x.j.posts || []).length
+            ? '<div style="display:flex;flex-direction:column;gap:0.9rem">' + (x.j.posts || []).map(function (cp) {
+                var L = window.LookForItCode;
+                return '<article class="comm-post-card">' +
+                  '<div class="comm-post-head">' +
+                    '<div class="comm-author"><span class="comm-avatar" aria-hidden="true">' + esc(initials(p.name, p.username)) + "</span>" +
+                    '<span><span class="comm-author-name">' + esc(p.name) + '</span><span class="comm-author-meta">@' + esc(p.username) + " &middot; " + esc((cp.approvedAt || cp.createdAt || "").slice(0, 10)) + "</span></span></div>" +
+                    '<span class="comm-tag">Community</span>' +
+                  "</div>" +
+                  '<h3 class="comm-post-title"><a href="/community/#post-' + esc(cp.id) + '">' + esc(cp.title) + "</a></h3>" +
+                  '<div class="comm-body">' + (L ? L.renderBody(cp.body) : esc(cp.body)) + "</div>" +
+                  '<div class="comm-post-actions"><span class="form-note" style="margin:0">&#9650; ' + (cp.upvotes || 0) + " &middot; &#128172; " + (cp.commentCount || 0) + '</span><a class="feed-link" style="margin-left:auto" href="/community/#post-' + esc(cp.id) + '">View &amp; discuss &rarr;</a></div>' +
+                "</article>";
+              }).join("") + "</div>"
+            : '<p class="form-note">No approved community posts yet.</p>');
       })
       .catch(function () { prof.innerHTML = '<p class="form-note">Profiles API unavailable on this host yet.</p>'; });
   }

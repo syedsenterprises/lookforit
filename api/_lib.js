@@ -54,6 +54,15 @@ function isSafeEqual(a, b) {
   return crypto.timingSafeEqual(ha, hb);
 }
 
+// Reject embedded image/video/iframe/data-URI media outside text + code intent
+function hasDisallowedMedia(text) {
+  const s = String(text || "");
+  if (/!\[[^\]]*\]\([^)]+\)/.test(s)) return true; // markdown image ![alt](url)
+  if (/<\s*(img|video|audio|source|picture|iframe|object|embed)\b/i.test(s)) return true;
+  if (/data\s*:\s*(image|video|audio)\//i.test(s)) return true;
+  return false;
+}
+
 /* ---------------- Submissions & Launch Queue ---------------- */
 async function saveSubmission(s) {
   if (!kvConfig()) return false;
@@ -102,20 +111,23 @@ async function listUserSubmissions(username) {
     const list = raws.map((raw) => safeParseJson(raw, null)).filter(Boolean);
     if (list.length) return list;
   }
-  // Fallback scan for older records saved before lfi:user_subs index existed
   const all = (await listSubmissions(200)) || [];
   return all.filter((s) => s.username === username);
 }
 
-/* ---------------- Maker Posts (Updates / Articles) ---------------- */
+/* ---------------- Community Posts (Moderated: Text + Code Only) ---------------- */
 async function savePost(post) {
   if (!kvConfig()) return false;
   await kv(["SET", "lfi:post:" + post.id, JSON.stringify(post)]);
   await kv(["LREM", "lfi:user_posts:" + post.username, 0, post.id]);
   await kv(["LPUSH", "lfi:user_posts:" + post.username, post.id]);
+  await kv(["LREM", "lfi:posts_all", 0, post.id]);
+  await kv(["LPUSH", "lfi:posts_all", post.id]);
+  await kv(["LREM", "lfi:community_feed", 0, post.id]);
+  // Legacy key cleanup
   await kv(["LREM", "lfi:posts", 0, post.id]);
-  if (post.status === "published") {
-    await kv(["LPUSH", "lfi:posts", post.id]);
+  if (post.status === "approved") {
+    await kv(["LPUSH", "lfi:community_feed", post.id]);
   }
   return true;
 }
@@ -125,20 +137,108 @@ async function getPost(id) {
   return safeParseJson(await kv(["GET", "lfi:post:" + id]), null);
 }
 
+async function batchGetPosts(ids) {
+  if (!kvConfig() || !ids.length) return [];
+  const seen = new Set();
+  const uniq = ids.filter((id) => {
+    if (!id || seen.has(id)) return false;
+    seen.add(id);
+    return true;
+  });
+  if (!uniq.length) return [];
+  const raws = (await kv(["MGET"].concat(uniq.map((id) => "lfi:post:" + id)))) || [];
+  return raws.map((raw) => safeParseJson(raw, null)).filter(Boolean);
+}
+
 async function listUserPosts(username) {
   if (!kvConfig() || !username) return [];
   const ids = (await kv(["LRANGE", "lfi:user_posts:" + username, 0, 99])) || [];
-  if (!ids.length) return [];
-  const raws = (await kv(["MGET"].concat(ids.map((id) => "lfi:post:" + id)))) || [];
-  return raws.map((raw) => safeParseJson(raw, null)).filter(Boolean);
+  return batchGetPosts(ids);
+}
+
+async function listAllPosts(limit) {
+  if (!kvConfig()) return [];
+  const max = Math.min(Math.max(Number(limit) || 150, 1), 300);
+  const ids = (await kv(["LRANGE", "lfi:posts_all", 0, max - 1])) || [];
+  const legacyIds = (await kv(["LRANGE", "lfi:posts", 0, 99])) || [];
+  return batchGetPosts(ids.concat(legacyIds));
+}
+
+async function listApprovedPosts(limit) {
+  if (!kvConfig()) return [];
+  const max = Math.min(Math.max(Number(limit) || 100, 1), 200);
+  const ids = (await kv(["LRANGE", "lfi:community_feed", 0, max - 1])) || [];
+  const posts = await batchGetPosts(ids);
+  // Defense-in-depth: strictly enforce approved status before public return
+  return posts.filter((p) => p && p.status === "approved");
 }
 
 async function deletePost(username, id) {
   if (!kvConfig() || !username || !id) return false;
-  await kv(["DEL", "lfi:post:" + id]);
+  await kv(["DEL", "lfi:post:" + id, "lfi:post_up:" + id, "lfi:post_comments:" + id]);
   await kv(["LREM", "lfi:user_posts:" + username, 0, id]);
+  await kv(["LREM", "lfi:posts_all", 0, id]);
+  await kv(["LREM", "lfi:community_feed", 0, id]);
   await kv(["LREM", "lfi:posts", 0, id]);
   return true;
+}
+
+async function enrichPosts(posts, viewerUsername) {
+  if (!posts.length || !kvConfig()) return [];
+  const cmds = [];
+  for (const p of posts) {
+    cmds.push(["SCARD", "lfi:post_up:" + p.id]);
+    cmds.push(["LLEN", "lfi:post_comments:" + p.id]);
+    cmds.push(["GET", "lfi:user:" + p.username]);
+    if (viewerUsername) cmds.push(["SISMEMBER", "lfi:post_up:" + p.id, viewerUsername]);
+  }
+  const stride = viewerUsername ? 4 : 3;
+  const res = await kvPipeline(cmds);
+  return posts.map((p, idx) => {
+    const base = idx * stride;
+    const upvotes = Number(res[base] || 0);
+    const commentCount = Number(res[base + 1] || 0);
+    const author = safeParseJson(res[base + 2], null);
+    const viewerUpvoted = viewerUsername ? Boolean(Number(res[base + 3] || 0)) : false;
+    return Object.assign({}, p, {
+      authorName: (author && author.name) || p.authorName || p.username,
+      upvotes,
+      commentCount,
+      viewerUpvoted,
+    });
+  });
+}
+
+async function togglePostUpvote(postId, username) {
+  const isMember = Number(await kv(["SISMEMBER", "lfi:post_up:" + postId, username])) === 1;
+  if (isMember) {
+    await kv(["SREM", "lfi:post_up:" + postId, username]);
+  } else {
+    await kv(["SADD", "lfi:post_up:" + postId, username]);
+  }
+  const upvotes = Number((await kv(["SCARD", "lfi:post_up:" + postId])) || 0);
+  return { upvoted: !isMember, upvotes };
+}
+
+async function listPostComments(postId, limit) {
+  if (!kvConfig() || !postId) return [];
+  const max = Math.min(Math.max(Number(limit) || 100, 1), 200);
+  const raws = (await kv(["LRANGE", "lfi:post_comments:" + postId, 0, max - 1])) || [];
+  return raws.map((r) => safeParseJson(r, null)).filter(Boolean).reverse();
+}
+
+async function addPostComment(postId, comment) {
+  if (!kvConfig() || !postId) return null;
+  const entry = {
+    id: "c_" + crypto.randomBytes(6).toString("hex"),
+    user: comment.user,
+    authorName: String(comment.authorName || comment.user).slice(0, 60),
+    text: String(comment.text || "").slice(0, 2000),
+    at: new Date().toISOString(),
+  };
+  await kv(["LPUSH", "lfi:post_comments:" + postId, JSON.stringify(entry)]);
+  await kv(["LTRIM", "lfi:post_comments:" + postId, 0, 199]);
+  return entry;
 }
 
 /* ---------------- Notifications ---------------- */
@@ -347,9 +447,10 @@ function stripPrivateUser(u) {
 }
 
 module.exports = {
-  kvConfig, kv, kvPipeline, safeParseJson, isSafeEqual,
+  kvConfig, kv, kvPipeline, safeParseJson, isSafeEqual, hasDisallowedMedia,
   saveSubmission, getSubmission, listSubmissions, listUserSubmissions,
-  savePost, getPost, listUserPosts, deletePost,
+  savePost, getPost, listUserPosts, listAllPosts, listApprovedPosts, deletePost,
+  enrichPosts, togglePostUpvote, listPostComments, addPostComment,
   pushNotification, listNotifications, markNotificationsRead,
   hashPassword, verifyPassword, getSessionToken, createSession,
   sessionUser, destroySession, destroyAllUserSessions,
