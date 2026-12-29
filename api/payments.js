@@ -6,7 +6,8 @@ const {
   MAX_FEATURED_SLOTS, PAYMENT_PLANS, paypalConfig, createPaypalOrder, capturePaypalOrder,
   verifyPaypalWebhook, savePayment, getPayment, listUserPayments,
   getFeaturedSlotStatus, addToFeaturedWaitlist,
-  applyUpgradeToSubmission, receiptNumber
+  applyUpgradeToSubmission, isSubmissionApprovedForPayment,
+  findOrderIdForPaypalEvent, revokePaymentAndUpgrade, receiptNumber
 } = require("./_payments");
 
 module.exports = async (req, res) => {
@@ -28,7 +29,13 @@ module.exports = async (req, res) => {
 
   const ppCfg = paypalConfig();
 
-  // Optional PayPal webhook (verified strictly via PayPal signature API!)
+  const REVOKE_WEBHOOK_EVENTS = new Set([
+    "PAYMENT.CAPTURE.REFUNDED",
+    "PAYMENT.CAPTURE.REVERSED",
+    "CUSTOMER.DISPUTE.CREATED",
+  ]);
+
+  // PayPal webhook (strictly signature-verified via PayPal API, idempotent)
   if (req.method === "POST" && isWebhook) {
     if (!ppCfg || !ppCfg.webhookId) {
       return json(res, 503, { error: "PayPal webhook verification is not configured." });
@@ -41,13 +48,57 @@ module.exports = async (req, res) => {
         await appendAudit({ action: "webhook_rejected", target: String(event.id || ""), ip: guard.ip, detail: "Invalid signature" });
         return json(res, 401, { error: "Invalid webhook signature." });
       }
+      const eventId = String(event.id || "").trim();
+      const eventType = String(event.event_type || "").toUpperCase().trim();
+      if (eventId) {
+        const claimed = await kv(["SET", "lfi:pp_evt:" + eventId, "1", "EX", 60 * 60 * 24 * 30, "NX"]);
+        if (!claimed) {
+          return json(res, 200, { ok: true, received: true, duplicate: true });
+        }
+      }
+
+      if (REVOKE_WEBHOOK_EVENTS.has(eventType)) {
+        const orderId = await findOrderIdForPaypalEvent(event);
+        if (!orderId) {
+          await appendAudit({
+            action: "webhook_unmatched",
+            target: eventId,
+            ip: guard.ip,
+            detail: eventType + " (no matching order)",
+          });
+          return json(res, 200, { ok: true, received: true, matched: false, eventType });
+        }
+        const reasonMap = {
+          "PAYMENT.CAPTURE.REFUNDED": "Refunded via PayPal webhook",
+          "PAYMENT.CAPTURE.REVERSED": "Payment reversed via PayPal webhook",
+          "CUSTOMER.DISPUTE.CREATED": "PayPal dispute opened — upgrade revoked pending resolution",
+        };
+        const out = await revokePaymentAndUpgrade({
+          orderId,
+          reason: reasonMap[eventType],
+          eventId,
+          ip: guard.ip,
+          appendAudit,
+          pushNotification,
+          getSubmission,
+        });
+        return json(res, 200, {
+          ok: true,
+          received: true,
+          eventType,
+          matched: out.found,
+          revoked: out.revoked,
+          alreadyRevoked: out.alreadyRevoked,
+        });
+      }
+
       await appendAudit({
         action: "webhook_verified",
-        target: String(event.id || ""),
+        target: eventId,
         ip: guard.ip,
-        detail: String(event.event_type || ""),
+        detail: eventType,
       });
-      return json(res, 200, { ok: true, received: true });
+      return json(res, 200, { ok: true, received: true, eventType });
     } catch (e) {
       return json(res, 500, { error: "Webhook processing failed." });
     }
@@ -150,6 +201,12 @@ module.exports = async (req, res) => {
       if (!s) return json(res, 404, { error: "Tool submission not found." });
       if (!s.username || s.username !== u) {
         return json(res, 403, { error: "You can only purchase upgrades for your own tools." });
+      }
+      if (!isSubmissionApprovedForPayment(s)) {
+        return json(res, 403, {
+          error: "This submission is awaiting manual approval. PayPal checkout opens only after approval.",
+          awaitingApproval: true,
+        });
       }
 
       // Strictly enforce maximum 5 Featured slots — NEVER take money for a non-existent slot!

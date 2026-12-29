@@ -22,7 +22,7 @@
 <meta name="twitter:title" content="Privacy Policy — LookForIt AI Tools Directory" />
 <meta name="twitter:description" content="DPDP Act 2023 privacy policy for LookForIt.xyz by Syeds Enterprises." />
 <link rel="stylesheet" href="/assets/css/style.css?v=7" />
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "LookForIt", "url": "https://lookforit.xyz/", "email": "syedsinterprises@gmail.com", "@id": "https://lookforit.xyz/#organization", "parentOrganization": {"@type": "Organization", "@id": "https://syedsenterprises.org/#organization", "name": "Syeds Enterprises", "url": "https://syedsenterprises.org/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "LookForIt", "url": "https://lookforit.xyz/", "email": "founder@syedsenterprises.org", "@id": "https://lookforit.xyz/#organization", "address": {"@type": "PostalAddress", "addressLocality": "Hyderabad", "addressCountry": "IN"}, "parentOrganization": {"@type": "Organization", "@id": "https://syedsenterprises.org/#organization", "name": "Syeds Enterprises", "url": "https://syedsenterprises.org/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://lookforit.xyz/"}, {"@type": "ListItem", "position": 2, "name": "Privacy Policy", "item": "https://lookforit.xyz/privacy-policy.html"}]}</script>
 </head>
 <body>
@@ -73,13 +73,13 @@
 <section>
 <p class="eyebrow">Legal &middot; DPDP Act, 2023</p>
 <h1>Privacy Policy</h1>
-<p class="lede">Last updated: 29 December 2026. Operated by <strong>Syeds Enterprises</strong> (Data Fiduciary).</p>
+<p class="lede">Last updated: 29 December 2026. Operated by <strong>Syeds Enterprises, Hyderabad, India</strong> (Data Fiduciary).</p>
 
 <h2>1. What personal data we collect and why</h2>
 <ul>
   <li><strong>Maker accounts (optional):</strong> username, display name, email address, salted <code>scrypt</code> password hash (never plain text), optional bio/website/social links, consent timestamp &amp; policy version. Purpose: authentication, profile display, notifications, and queue management.</li>
-  <li><strong>Tool submissions &amp; launch queue:</strong> product details, founder email, launch tier, and optional linked username. Purpose: manual editorial review, launch scheduling, and PayPal invoicing after approval.</li>
-  <li><strong>Community posts &amp; comments (text &amp; code only):</strong> post title, text/code content, upvotes, and comments. New/edited posts undergo manual moderation before going public. No image or video uploads are accepted.</li>
+  <li><strong>Tool submissions &amp; launch queue:</strong> product details, founder email, launch tier, DPDP consent timestamp, and optional linked username. Purpose: manual editorial review, launch scheduling, and post-approval PayPal checkout.</li>
+  <li><strong>Community posts, Q&amp;A &amp; product comments (text &amp; code only):</strong> title, text/code content, upvotes, and comments. New posts, Q&amp;A items, and product comments undergo manual moderation before going public. No image or video uploads are accepted.</li>
   <li><strong>Security &amp; anti-abuse data:</strong> IP addresses processed transiently in Redis for rate limiting, brute-force lockouts, IP blocking, and admin audit logs.</li>
   <li><strong>Local browser tools &amp; search:</strong> all 20 free utilities and catalog search run entirely inside your browser. Inputs are never transmitted to or stored on our servers.</li>
 </ul>
@@ -88,13 +88,18 @@
 <p>To operate LookForIt.xyz reliably and securely, data is processed by:</p>
 <ul>
   <li><strong>Vercel:</strong> hosting and serverless API execution.</li>
-  <li><strong>Upstash Redis:</strong> encrypted-in-transit REST database storing accounts, sessions, submissions, moderated posts, notifications, rate-limit counters, and audit logs.</li>
-  <li><strong>Cloudflare:</strong> DNS, TLS, and edge DDoS/firewall protection.</li>
-  <li><strong>Google Analytics 4 (G-WKN1GKE1SJ):</strong> loaded <em>only</em> after you click Accept on the cookie banner.</li>
-  <li><strong>Adsterra:</strong> serves optional banner ads inside <code>/ads/banner.html</code>; slots stay hidden at 0px if ads do not load or are declined/blocked.</li>
+  <li><strong>Upstash Redis:</strong> encrypted-in-transit REST database storing accounts, sessions, submissions, moderated posts/comments, notifications, rate-limit counters, and audit logs.</li>
+  <li><strong>Cloudflare:</strong> DNS, TLS, email routing, and edge DDoS/firewall protection.</li>
+  <li><strong>PayPal:</strong> server-verified checkout processing, receipts, and refund/dispute webhook notifications when you purchase an approved listing upgrade. We do not receive or store your card details.</li>
+  <li><strong>Resend:</strong> transactional and opt-in email delivery (double opt-in confirmation, weekly digest, and one-time launch reminders) with one-click unsubscribe headers.</li>
+  <li><strong>Google Analytics 4 (G-WKN1GKE1SJ):</strong> loaded <em>only</em> after you click Accept on the cookie banner. Never loaded before consent or after Decline.</li>
+  <li><strong>Adsterra:</strong> optional banner ads inside <code>/ads/banner.html</code>; iframes are injected and loaded <em>only</em> after you click Accept on the cookie banner. Never loaded before consent or after Decline.</li>
 </ul>
 
-<h2>3. Data retention</h2>
+<h2>3. Cross-border data transfers</h2>
+<p>LookForIt is operated by Syeds Enterprises in Hyderabad, India, and relies on cloud infrastructure and processors (Vercel, Upstash, Cloudflare, PayPal, Resend, Google Analytics, and Adsterra) that may process data on servers located outside India and the European Economic Area (including the United States and other jurisdictions), subject to each processor's security terms and applicable safeguards under India's DPDP Act, 2023 (Section 16) and GDPR where applicable.</p>
+
+<h2>4. Data retention</h2>
 <table>
   <thead><tr><th>Data type</th><th>Retention period</th></tr></thead>
   <tbody>
@@ -107,32 +112,32 @@
   </tbody>
 </table>
 
-<h2>4. Your rights under India's DPDP Act, 2023</h2>
+<h2>5. Your rights under India's DPDP Act, 2023</h2>
 <p>You have full control over your personal data:</p>
 <ul>
   <li><strong>Right to Access &amp; Portability (Download):</strong> Signed-in users can download a complete JSON copy of their profile, submissions, posts, and notifications from <a href="/dashboard/#settings">Dashboard &rarr; Settings &rarr; Download my data</a>.</li>
   <li><strong>Right to Correction:</strong> Edit your display name, bio, website, social handles, and email preferences anytime in <a href="/dashboard/#settings">Dashboard &rarr; Settings</a>.</li>
   <li><strong>Right to Erasure (Delete Account):</strong> Delete your account anytime in <a href="/dashboard/#settings">Dashboard &rarr; Settings &rarr; Delete Account</a>. This permanently deletes your profile, email index, active sessions, notifications, all community posts (including their comments &amp; upvotes), and pending submissions, and scrubs your personal email/username from previously launched public tool records.</li>
-  <li><strong>Right to Withdraw Consent:</strong> You may decline analytics cookies anytime by clearing site storage, or withdraw account consent by deleting your account.</li>
+  <li><strong>Right to Withdraw Consent:</strong> Change or withdraw analytics and advertising cookie consent anytime using the <strong>Cookie Settings</strong> button in the footer. Switching to Decline removes ad iframes and stops analytics. Withdraw account consent by deleting your account.</li>
 </ul>
 
-<h2>5. Cookies &amp; local storage</h2>
+<h2>6. Cookies &amp; local storage</h2>
 <ul>
   <li><strong>Essential session cookie (<code>lfi_session</code>):</strong> <code>HttpOnly</code>, <code>Secure</code>, <code>SameSite=Lax</code> cookie set only when you sign in.</li>
   <li><strong>Local storage:</strong> stores only your light/dark theme preference, cookie-banner choice, and optional last-used username for header UI state.</li>
-  <li><strong>Optional analytics/ads cookies:</strong> Google Analytics loads only after you accept the cookie banner.</li>
+  <li><strong>Optional analytics &amp; advertising cookies:</strong> both Google Analytics 4 and Adsterra (<code>/ads/banner.html</code>) load <em>only</em> after you click Accept on the cookie banner. Neither loads before consent or after Decline.</li>
 </ul>
 
-<h2>6. Security &amp; data breach notification</h2>
+<h2>7. Security &amp; data breach notification</h2>
 <p>We enforce salted <code>scrypt</code> password hashing, HTTPS/HSTS, strict Content-Security-Policy, CSRF Origin verification, IP &amp; per-user rate limiting, brute-force lockouts, XSS escaping, and admin audit logging. If a personal data breach ever occurs, Syeds Enterprises will follow our documented incident-response plan and notify affected users and the Data Protection Board of India without undue delay (targeting within <strong>72 hours</strong> of confirmation).</p>
 
-<h2>7. Children</h2>
+<h2>8. Children</h2>
 <p>LookForIt.xyz is not directed at anyone under 18. We do not knowingly collect personal data from children; contact us immediately if you believe a minor has registered an account.</p>
 
-<h2>8. Grievance Officer &amp; Contact</h2>
+<h2>9. Grievance Officer &amp; Contact</h2>
 <p>For any DPDP Act request, privacy concern, or grievance, contact our Grievance Officer:<br />
-<strong>Syed Shahed — Syeds Enterprises</strong><br />
-Email: <a href="#" class="js-email" data-email-user="syedsinterprises" data-email-domain="gmail.com">syedsinterprises [at] gmail.com</a> / <a href="mailto:founder@syedsenterprises.org">founder@syedsenterprises.org</a></p>
+<strong>Syed Shahed — Syeds Enterprises, Hyderabad, India</strong><br />
+Email: <a href="mailto:founder@syedsenterprises.org">founder@syedsenterprises.org</a> / <a href="#" class="js-email" data-email-user="syedsinterprises" data-email-domain="gmail.com">syedsinterprises [at] gmail.com</a></p>
 </section>
 </main>
 <footer class="site-footer">

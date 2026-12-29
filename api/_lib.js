@@ -123,14 +123,12 @@ function statKey(slug, metric, day) {
 }
 
 /* ---------------- CSRF & Security Guard ---------------- */
-function isAllowedOrigin(originStr, hostHeader) {
+function isAllowedOrigin(originStr) {
   if (!originStr) return true; // Non-browser clients without Origin (e.g. curl) still need auth/session cookie
   let parsed;
   try { parsed = new URL(originStr); } catch (e) { return false; }
   const origin = parsed.origin.toLowerCase();
   if (ALLOWED_ORIGINS.indexOf(origin) !== -1) return true;
-  if (hostHeader && parsed.host.toLowerCase() === String(hostHeader).toLowerCase()) return true;
-  if (/^https:\/\/[a-z0-9-]+(?:-[a-z0-9-]+)*\.vercel\.app$/i.test(origin) && process.env.VERCEL === "1") return true;
   if (process.env.VERCEL !== "1" && process.env.NODE_ENV !== "production") {
     if (parsed.hostname === "127.0.0.1" || parsed.hostname === "localhost") return true;
   }
@@ -281,6 +279,19 @@ async function saveSubmission(s) {
     await kv(["LPUSH", "lfi:user_subs:" + s.username, s.ref]);
   }
   return true;
+}
+
+async function saveSubmissionIfNew(s) {
+  if (!kvConfig()) return { stored: false, conflict: false };
+  const ok = await kv(["SET", "lfi:sub:" + s.ref, JSON.stringify(s), "NX"]);
+  if (!ok) return { stored: false, conflict: true };
+  await kv(["LREM", "lfi:queue", 0, s.ref]);
+  await kv(["LPUSH", "lfi:queue", s.ref]);
+  if (s.username) {
+    await kv(["LREM", "lfi:user_subs:" + s.username, 0, s.ref]);
+    await kv(["LPUSH", "lfi:user_subs:" + s.username, s.ref]);
+  }
+  return { stored: true, conflict: false };
 }
 
 async function getSubmission(ref) {
@@ -914,7 +925,7 @@ module.exports = {
   checkCsrf, securityGuard,
   isIpBlocked, blockIp, unblockIp, listBlockedIps,
   isLockedOut, recordFailure, clearFailures, appendAudit, listAuditLog,
-  saveSubmission, getSubmission, listSubmissions, listUserSubmissions,
+  saveSubmission, saveSubmissionIfNew, getSubmission, listSubmissions, listUserSubmissions,
   savePost, getPost, listUserPosts, listAllPosts, listApprovedPosts, deletePost,
   enrichPosts, togglePostUpvote, listPostComments, addPostComment,
   pushNotification, listNotifications, markNotificationsRead,

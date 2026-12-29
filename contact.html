@@ -33,8 +33,13 @@
   "@type": "Organization",
   "name": "LookForIt",
   "url": "https://lookforit.xyz/",
-  "email": "syedsinterprises@gmail.com",
+  "email": "founder@syedsenterprises.org",
   "@id": "https://lookforit.xyz/#organization",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Hyderabad",
+    "addressCountry": "IN"
+  },
   "logo": {
     "@type": "ImageObject",
     "url": "https://lookforit.xyz/assets/img/og-default.png",
@@ -310,8 +315,10 @@
   <p class="se-note">Replies come on WhatsApp — that is where Syed will message you back. No account, no spam, nothing stored on this site.</p>
 </div>
 <p class="form-note">Three quick taps — no long form. Your answers go straight to the site owner on WhatsApp.</p>
-<h2>Get in Touch Directly</h2>
-<p><a href="#" class="js-email" data-email-user="syedsinterprises" data-email-domain="gmail.com">syedsinterprises [at] gmail.com</a></p>
+<h2>Get in Touch Directly by Email</h2>
+<p><strong>Syeds Enterprises, Hyderabad, India</strong><br />
+Primary email: <a href="mailto:founder@syedsenterprises.org">founder@syedsenterprises.org</a><br />
+Alternate email: <a href="#" class="js-email" data-email-user="syedsinterprises" data-email-domain="gmail.com">syedsinterprises [at] gmail.com</a></p>
 <h3>What can you send?</h3>
 <ul>
 <li>Suggestions for new AI tools to review</li>
@@ -388,31 +395,16 @@
 
   // Per-site config. Change data-site on #se-contact to switch.
   var SITES = {
-    "estate-path":  { name: "Estate Path",
-      s1: ["Guest post", "Advertise", "Something else"],
-      q2: "How many posts?", s2: ["1 post", "2–3 posts", "4+ posts"] },
-    "lookforit":    { name: "LookForIt",
+    "lookforit": {
+      name: "LookForIt",
       s1: ["List my AI tool", "Guest post", "Something else"],
-      q2: "How many?", s2: ["Just one", "2–3", "4+"] },
-    "hub":          { name: "Syeds Enterprises",
-      s1: ["SEO or content service", "Guest post", "Something else"],
-      q2: "How big is the project?", s2: ["Small", "Medium", "Large"] },
-    "letusassume":  { name: "Let Us Assume",
-      s1: ["Work", "Collaboration", "Something else"],
-      q2: "How big is it?", s2: ["Small", "Medium", "Large"] },
-    "web3user-blog":{ name: "Web3User Blog",
-      s1: ["Web3User product", "Guest post", "Something else"],
-      q2: "How big is it?", s2: ["Small", "Medium", "Large"] },
-    "seoforge":     { name: "SEOForge",
-      s1: ["SEOForge help", "RaaS (backlinks)", "Something else"],
-      q2: "How many links?", s2: ["1 link", "2–4 links", "5+ links"] },
-    "web3user":     { name: "Web3User",
-      s1: ["Web3User product", "Partnership", "Something else"],
-      q2: "How big is it?", s2: ["Small", "Medium", "Large"] }
+      q2: "How many?",
+      s2: ["Just one", "2–3", "4+"]
+    }
   };
 
   var root = document.getElementById("se-contact");
-  var cfg = SITES[root.getAttribute("data-site")] || SITES["estate-path"];
+  var cfg = SITES["lookforit"];
   var ans = { need: "", size: "", detail: "", phone: "" };
 
   var bars = root.querySelectorAll(".se-progress i");

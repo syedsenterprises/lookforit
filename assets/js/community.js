@@ -117,7 +117,7 @@
       btn.addEventListener("click", function () {
         var id = btn.getAttribute("data-upvote-post");
         var msg = feedEl.querySelector('[data-msg-post="' + id + '"]');
-        api("/api/community", { method: "POST", body: JSON.stringify({ action: "upvote", id: id }) }).then(function (r) {
+        api("/api/community/", { method: "POST", body: JSON.stringify({ action: "upvote", id: id }) }).then(function (r) {
           if (r.status === 401) {
             if (msg) msg.innerHTML = '<a href="/login/">Sign in</a> to upvote.';
             return;
@@ -143,7 +143,7 @@
           return;
         }
         state.openComments[id] = true;
-        api("/api/community?id=" + encodeURIComponent(id)).then(function (r) {
+        api("/api/community/?id=" + encodeURIComponent(id)).then(function (r) {
           if (r.ok && r.j.comments) state.commentsByPost[id] = r.j.comments;
           render();
         });
@@ -158,7 +158,7 @@
         var status = form.querySelector(".comm-comment-status");
         if (!text) return;
         status.textContent = "Posting…";
-        api("/api/community", { method: "POST", body: JSON.stringify({ action: "comment", id: id, text: text }) }).then(function (r) {
+        api("/api/community/", { method: "POST", body: JSON.stringify({ action: "comment", id: id, text: text }) }).then(function (r) {
           if (!r.ok) {
             status.textContent = r.j.error || "Failed to post comment.";
             return;
@@ -175,7 +175,7 @@
 
   function load() {
     var params = "?sort=" + encodeURIComponent(state.sort) + (state.q ? "&q=" + encodeURIComponent(state.q) : "");
-    api("/api/community" + params)
+    api("/api/community/" + params)
       .then(function (r) {
         if (!r.ok || r.j.configured === false) {
           feedEl.innerHTML = '<div class="dash-card"><p class="form-note" style="margin:0">Community database is not configured on this host yet.</p></div>';
@@ -189,7 +189,7 @@
         if (hm && !state.openComments[hm[1]]) {
           var targetId = hm[1];
           state.openComments[targetId] = true;
-          api("/api/community?id=" + encodeURIComponent(targetId)).then(function (cr) {
+          api("/api/community/?id=" + encodeURIComponent(targetId)).then(function (cr) {
             if (cr.ok && cr.j.comments) state.commentsByPost[targetId] = cr.j.comments;
             render();
             var el = document.getElementById("post-" + targetId);

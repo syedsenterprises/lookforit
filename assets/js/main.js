@@ -114,8 +114,8 @@
     badge: "Badge Launch — $0 (Monday queue)",
     nobadge: "Standard Listing — $19 one-time",
     fast: "Skip the Queue — +$29 add-on",
-    featured: "Featured Slot — $49/month (Sponsored)",
-    verified: "Verified Listing — $9/month"
+    featured: "Featured Slot — $49/month (Sponsored — 30-day one-time, no auto-renewal)",
+    verified: "Verified Listing — $9/month (30-day one-time, no auto-renewal)"
   };
 
   var contactForm = document.getElementById("contact-form");
@@ -305,15 +305,25 @@
   });
 
   /* ------------------------------------------------------------------
-     8. Compact Non-Blocking Cookie Consent (never overlaps hero!)
+     8. Cookie Consent & Consent-Gated Adsterra Banner Slots
+        Neither GA4 nor Adsterra (/ads/banner.html) loads before Accept
+        or after Decline. Visitors can withdraw/change via footer button.
      ------------------------------------------------------------------ */
   var GA_ID = "G-WKN1GKE1SJ";
+  var consentBoundMsg = false;
+
   function loadGA(granted) {
-    if (window.__lfGALoaded) return;
+    if (window.__lfGALoaded) {
+      if (window.gtag) {
+        window.gtag("consent", "update", { analytics_storage: granted ? "granted" : "denied", ad_storage: "denied" });
+      }
+      return;
+    }
+    if (!granted) return;
     window.__lfGALoaded = true;
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
-    window.gtag("consent", "default", { analytics_storage: granted ? "granted" : "denied", ad_storage: "denied" });
+    window.gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied" });
     var sc = document.createElement("script");
     sc.async = true;
     sc.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
@@ -321,48 +331,21 @@
     window.gtag("js", new Date());
     window.gtag("config", GA_ID);
   }
-  function getConsent() {
-    try { return localStorage.getItem("lookforit-consent"); } catch (e) { return null; }
-  }
-  function initConsent() {
-    if (document.querySelector('script[src*="consent.js"]') || window.__lfConsentHandled) return;
-    var status = getConsent();
-    if (status === "accepted") { loadGA(true); return; }
-    if (status === "declined") return;
 
-    var bar = document.createElement("div");
-    bar.id = "lf-consent";
-    bar.setAttribute("role", "dialog");
-    bar.setAttribute("aria-label", "Cookie preferences");
-    bar.style.cssText = "position:fixed;right:16px;bottom:16px;z-index:90;max-width:340px;background:var(--surface);color:var(--ink-2);border:1px solid var(--line-strong);border-radius:14px;padding:12px 14px;font:13px/1.45 var(--sans);box-shadow:var(--shadow-lg);";
-    bar.innerHTML =
-      '<p style="margin:0 0 9px">We use cookies for analytics and ads (Adsterra). Decline to browse without them. <a href="/privacy-policy.html">Privacy Policy</a></p>' +
-      '<div style="display:flex;gap:8px;align-items:center">' +
-        '<button id="lf-consent-accept" type="button" style="cursor:pointer;border:0;border-radius:999px;padding:6px 14px;font:600 12px var(--sans);background:var(--accent);color:#fff">Accept</button>' +
-        '<button id="lf-consent-decline" type="button" style="cursor:pointer;border:1px solid var(--line-strong);border-radius:999px;padding:6px 14px;font:600 12px var(--sans);background:transparent;color:var(--ink)">Decline</button>' +
-      '</div>';
-    document.body.appendChild(bar);
-    document.getElementById("lf-consent-accept").addEventListener("click", function () {
-      try { localStorage.setItem("lookforit-consent", "accepted"); } catch (e) {}
-      bar.remove();
-      loadGA(true);
-    });
-    document.getElementById("lf-consent-decline").addEventListener("click", function () {
-      try { localStorage.setItem("lookforit-consent", "declined"); } catch (e) {}
-      bar.remove();
-    });
+  function removeAds() {
+    var topEl = document.getElementById("lf-ad-top");
+    var botEl = document.getElementById("lf-ad");
+    if (topEl && topEl.parentNode) topEl.parentNode.removeChild(topEl);
+    if (botEl && botEl.parentNode) botEl.parentNode.removeChild(botEl);
+    window.__lfiAdsStarted = false;
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initConsent);
-  else initConsent();
 
-  /* ------------------------------------------------------------------
-     9. Smart Collapsible Adsterra Banner Slots (#lf-ad-top & #lf-ad)
-        Stay strictly 0px hidden with NO "Advertisement" label unless
-        ads/banner.html confirms a real rendered ad creative via postMessage!
-     ------------------------------------------------------------------ */
-  (function initAds() {
+  function startAds() {
+    if (window.__lfiAdsStarted) return;
+    if (getConsent() !== "accepted") return;
     var path = location.pathname;
     if (/^\/(admin|dashboard|login|signup|submit|ads)(\/|$)/.test(path)) return;
+    window.__lfiAdsStarted = true;
 
     function createSlot(id, slotKey, width, height, insertFn) {
       if (document.getElementById(id)) return;
@@ -395,21 +378,97 @@
       });
     }
 
-    window.addEventListener("message", function (ev) {
-      if (ev.origin !== location.origin) return;
-      var data = ev.data;
-      if (!data || data.type !== "lf-ad-status") return;
-      var el = document.getElementById(data.slot === "top" ? "lf-ad-top" : "lf-ad");
-      if (!el) return;
-      if (data.filled && data.height > 0) {
-        var iframe = el.querySelector("iframe");
-        if (iframe) iframe.height = String(data.height);
-        el.classList.add("is-filled");
-      } else {
-        el.classList.remove("is-filled");
-      }
+    if (!consentBoundMsg) {
+      consentBoundMsg = true;
+      window.addEventListener("message", function (ev) {
+        if (ev.origin !== location.origin) return;
+        var data = ev.data;
+        if (!data || data.type !== "lf-ad-status") return;
+        var el = document.getElementById(data.slot === "top" ? "lf-ad-top" : "lf-ad");
+        if (!el) return;
+        if (data.filled && data.height > 0) {
+          var iframe = el.querySelector("iframe");
+          if (iframe) iframe.height = String(data.height);
+          el.classList.add("is-filled");
+        } else {
+          el.classList.remove("is-filled");
+        }
+      });
+    }
+  }
+
+  function getConsent() {
+    try { return localStorage.getItem("lookforit-consent"); } catch (e) { return null; }
+  }
+
+  function openConsentBanner() {
+    var existing = document.getElementById("lf-consent");
+    if (existing) existing.remove();
+
+    var current = getConsent();
+    var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    var bar = document.createElement("div");
+    bar.id = "lf-consent";
+    bar.setAttribute("role", "dialog");
+    bar.setAttribute("aria-label", "Cookie preferences");
+    bar.style.cssText = "position:fixed;right:16px;bottom:16px;z-index:90;max-width:340px;background:var(--surface);color:var(--ink-2);border:1px solid var(--line-strong);border-radius:14px;padding:12px 14px;font:13px/1.45 var(--sans);box-shadow:var(--shadow-lg);";
+    var btnInk = isDark ? "#161614" : "#fff";
+    var statusNote = current === "accepted"
+      ? " Current choice: Accepted."
+      : current === "declined"
+        ? " Current choice: Declined."
+        : "";
+    bar.innerHTML =
+      '<p style="margin:0 0 9px">We use cookies for analytics (GA4) and ads (Adsterra). Neither loads until you click Accept. Decline to browse without them.' + statusNote + ' <a href="/privacy-policy.html">Privacy Policy</a></p>' +
+      '<div style="display:flex;gap:8px;align-items:center">' +
+        '<button id="lf-consent-accept" type="button" style="cursor:pointer;border:0;border-radius:999px;padding:6px 14px;font:600 12px var(--sans);background:var(--accent);color:' + btnInk + '">Accept</button>' +
+        '<button id="lf-consent-decline" type="button" style="cursor:pointer;border:1px solid var(--line-strong);border-radius:999px;padding:6px 14px;font:600 12px var(--sans);background:transparent;color:var(--ink)">Decline</button>' +
+      '</div>';
+    document.body.appendChild(bar);
+    document.getElementById("lf-consent-accept").addEventListener("click", function () {
+      try { localStorage.setItem("lookforit-consent", "accepted"); } catch (e) {}
+      bar.remove();
+      loadGA(true);
+      startAds();
     });
-  })();
+    document.getElementById("lf-consent-decline").addEventListener("click", function () {
+      try { localStorage.setItem("lookforit-consent", "declined"); } catch (e) {}
+      bar.remove();
+      removeAds();
+      loadGA(false);
+    });
+  }
+
+  function injectCookieSettingsLink() {
+    var foot = document.querySelector(".site-footer .footer-bottom");
+    if (!foot || document.getElementById("lf-cookie-settings")) return;
+    var btn = document.createElement("button");
+    btn.id = "lf-cookie-settings";
+    btn.type = "button";
+    btn.textContent = "Cookie Settings";
+    btn.style.cssText = "background:none;border:0;padding:0;margin:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;";
+    btn.addEventListener("click", openConsentBanner);
+    foot.appendChild(btn);
+  }
+
+  window.__lfiOpenCookieSettings = openConsentBanner;
+
+  function initConsent() {
+    injectCookieSettingsLink();
+    var status = getConsent();
+    if (status === "accepted") {
+      loadGA(true);
+      startAds();
+      return;
+    }
+    if (status === "declined") {
+      removeAds();
+      return;
+    }
+    openConsentBanner();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initConsent);
+  else initConsent();
 
   /* ------------------------------------------------------------------
      10. Compact Header Auth Link (Sign in / Dashboard)
@@ -483,11 +542,11 @@
       try {
         if (navigator.sendBeacon) {
           var blob = new Blob([payload], { type: "application/json" });
-          if (navigator.sendBeacon("/api/track", blob)) return;
+          if (navigator.sendBeacon("/api/track/", blob)) return;
         }
       } catch (e) {}
       try {
-        fetch("/api/track", {
+        fetch("/api/track/", {
           method: "POST",
           credentials: "same-origin",
           keepalive: true,

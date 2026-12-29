@@ -1,7 +1,19 @@
+const crypto = require("crypto");
 const {
-  saveSubmission, kvConfig, sessionUser, securityGuard, isBotHoneypot,
-  safeUrl, pushNotification, json, readJson
+  CONSENT_VERSION, kv, kvConfig, getSubmission, saveSubmissionIfNew,
+  sessionUser, securityGuard, isBotHoneypot, safeUrl, pushNotification, json, readJson
 } = require("../_lib");
+
+const REF_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+
+function generateRef() {
+  const bytes = crypto.randomBytes(6);
+  let out = "LFI-";
+  for (let i = 0; i < 6; i++) {
+    out += REF_ALPHABET[bytes[i] % REF_ALPHABET.length];
+  }
+  return out;
+}
 
 module.exports = async (req, res) => {
   const guard = await securityGuard(req, res, { rateKey: "submit-ip", max: 12, windowSec: 3600 });
@@ -12,34 +24,76 @@ module.exports = async (req, res) => {
   try { b = await readJson(req); } catch (e) { return json(res, 400, { error: "Invalid JSON." }); }
   if (isBotHoneypot(b)) return json(res, 400, { error: "Request blocked." });
 
-  const reqFields = ["name", "url", "tagline", "description", "category", "pricing", "email", "path", "ref"];
-  for (const f of reqFields) {
-    if (!b[f] || String(b[f]).trim().length > 2000) {
-      return json(res, 400, { error: "Missing or invalid: " + f });
-    }
-  }
-  const cleanUrl = safeUrl(b.url, 300);
-  const cleanEmail = String(b.email).trim().toLowerCase();
-  const cleanRef = String(b.ref).trim().toUpperCase();
-  if (!cleanUrl) return json(res, 400, { error: "URL must be a valid http(s) address." });
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(cleanEmail)) return json(res, 400, { error: "Invalid email address." });
-  if (!/^LFI-[A-Z0-9]{6}$/.test(cleanRef)) return json(res, 400, { error: "Invalid reference code." });
-
   try {
     const authedUser = await sessionUser(req);
+
+    // Authenticated update path: requires signed-in owner, never overwrites status/billing fields.
+    if (String(b.action || "").toLowerCase() === "update") {
+      if (!authedUser) return json(res, 401, { error: "Sign in to update your submission." });
+      if (!kvConfig()) return json(res, 503, { error: "Database is not configured on this server." });
+      const ref = String(b.ref || "").trim().toUpperCase();
+      if (!/^LFI-[A-Z0-9]{6}$/.test(ref)) return json(res, 400, { error: "Valid reference code required." });
+      const existing = await getSubmission(ref);
+      if (!existing) return json(res, 404, { error: "Submission not found." });
+      if (!existing.username || existing.username !== authedUser) {
+        return json(res, 403, { error: "You can only update your own submissions." });
+      }
+      if (b.name) existing.name = String(b.name).trim().slice(0, 80);
+      if (b.url) {
+        const u = safeUrl(b.url, 300);
+        if (!u) return json(res, 400, { error: "URL must be a valid http(s) address." });
+        existing.url = u;
+      }
+      if (b.tagline) existing.tagline = String(b.tagline).trim().slice(0, 140);
+      if (b.description) existing.description = String(b.description).trim().slice(0, 1500);
+      if (b.category) existing.category = String(b.category).trim().slice(0, 60);
+      if (b.pricing) existing.pricing = String(b.pricing).trim().slice(0, 40);
+      if (b.logo !== undefined) existing.logo = safeUrl(b.logo, 300);
+      existing.updatedAt = new Date().toISOString();
+      await kv(["SET", "lfi:sub:" + existing.ref, JSON.stringify(existing)]);
+      return json(res, 200, { ok: true, ref: existing.ref, submission: existing });
+    }
+
+    // New submission path: DPDP consent required; client-supplied ref must NEVER overwrite an existing entry.
+    if (b.consent !== true) {
+      return json(res, 400, { error: "Please accept the Privacy Policy consent to submit your tool (DPDP Act, 2023)." });
+    }
+
+    const reqFields = ["name", "url", "tagline", "description", "category", "pricing", "email", "path"];
+    for (const f of reqFields) {
+      if (!b[f] || String(b[f]).trim().length > 2000) {
+        return json(res, 400, { error: "Missing or invalid: " + f });
+      }
+    }
+    const cleanUrl = safeUrl(b.url, 300);
+    const cleanEmail = String(b.email).trim().toLowerCase();
+    if (!cleanUrl) return json(res, 400, { error: "URL must be a valid http(s) address." });
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(cleanEmail)) return json(res, 400, { error: "Invalid email address." });
+
+    // Reject if a caller explicitly tries to submit with a ref that already exists.
+    if (b.ref !== undefined && b.ref !== null && String(b.ref).trim() !== "") {
+      const candidate = String(b.ref).trim().toUpperCase();
+      if (/^LFI-[A-Z0-9]{6}$/.test(candidate) && kvConfig()) {
+        const already = await getSubmission(candidate);
+        if (already) {
+          return json(res, 409, { error: "Submission reference already exists. New submissions receive a server-generated code." });
+        }
+      }
+      return json(res, 400, { error: "Reference codes are generated by the server and cannot be supplied by clients." });
+    }
+
     const safeLogo = safeUrl(b.logo, 300);
     const allowedPaths = {
       badge: "Free (badge — Monday queue)",
       nobadge: "$19 one-time (no badge)",
       "badge-fast": "+$29 fast-track (badge)",
       "nobadge-fast": "$48 ($19 + $29 fast-track)",
-      featured: "$49/month Featured (Sponsored)",
-      verified: "$9/month Verified listing add-on",
+      featured: "$49/month Featured (Sponsored — 30-day one-time, no auto-renewal)",
+      verified: "$9/month Verified listing add-on (30-day one-time, no auto-renewal)",
     };
     const pathKey = allowedPaths[b.path] ? b.path : "badge";
 
-    const s = {
-      ref: cleanRef,
+    const baseSubmission = {
       name: String(b.name).trim().slice(0, 80),
       url: cleanUrl,
       tagline: String(b.tagline).trim().slice(0, 140),
@@ -54,14 +108,47 @@ module.exports = async (req, res) => {
       username: authedUser || "",
       status: pathKey.indexOf("badge") === 0 ? "Whitelisted — verification pending" : "Waitlist — review pending",
       launchDate: /^\d{4}-\d{2}-\d{2}$/.test(String(b.launchDate || "")) ? String(b.launchDate) : "",
+      consent: { accepted: true, version: CONSENT_VERSION, at: new Date().toISOString() },
       submittedAt: new Date().toISOString(),
     };
 
-    const stored = await saveSubmission(s);
-    if (stored && s.username) {
-      await pushNotification(s.username, {
-        title: "Submission received: " + s.name,
-        body: "Ref " + s.ref + " — " + s.status + (s.launchDate ? " (Est. launch: " + s.launchDate + ")" : ""),
+    if (!kvConfig()) {
+      const ref = generateRef();
+      return json(res, 200, {
+        ok: true,
+        ref,
+        stored: false,
+        linkedToAccount: false,
+        storageConfigured: false,
+        note: "Database not configured yet. Email fallback available.",
+      });
+    }
+
+    let createdRef = "";
+    let collision = false;
+    for (let attempt = 0; attempt < 5; attempt++) {
+      const ref = generateRef();
+      const s = Object.assign({ ref }, baseSubmission);
+      const resSave = await saveSubmissionIfNew(s);
+      if (resSave.stored) {
+        createdRef = ref;
+        break;
+      }
+      if (resSave.conflict) collision = true;
+    }
+
+    if (!createdRef) {
+      return json(res, collision ? 409 : 503, {
+        error: collision
+          ? "Reference code collision occurred. Please try submitting again."
+          : "Could not save submission right now. Please try again.",
+      });
+    }
+
+    if (baseSubmission.username) {
+      await pushNotification(baseSubmission.username, {
+        title: "Submission received: " + baseSubmission.name,
+        body: "Ref " + createdRef + " — " + baseSubmission.status + (baseSubmission.launchDate ? " (Est. launch: " + baseSubmission.launchDate + ")" : ""),
         type: "submission",
         link: "/dashboard/#tools",
       });
@@ -69,13 +156,13 @@ module.exports = async (req, res) => {
 
     return json(res, 200, {
       ok: true,
-      ref: s.ref,
-      stored,
-      linkedToAccount: Boolean(stored && s.username),
-      storageConfigured: Boolean(kvConfig()),
-      note: stored
-        ? "Saved directly to the Upstash Redis launch queue."
-        : "Database not configured yet. Email fallback available.",
+      ref: createdRef,
+      status: baseSubmission.status,
+      launchDate: baseSubmission.launchDate,
+      stored: true,
+      linkedToAccount: Boolean(baseSubmission.username),
+      storageConfigured: true,
+      note: "Saved directly to the Upstash Redis launch queue.",
     });
   } catch (e) {
     return json(res, 500, { error: "Internal server error." });

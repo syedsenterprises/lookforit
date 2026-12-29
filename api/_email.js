@@ -156,7 +156,12 @@ async function listNewsletterStats() {
   };
 }
 
+function postalAddress() {
+  return String(process.env.EMAIL_POSTAL_ADDRESS || "").trim().slice(0, 300);
+}
+
 function renderEmailWrap(title, bodyInner, unsubscribeUrl) {
+  const addr = postalAddress();
   return `<!DOCTYPE html>
 <html lang="en"><body style="margin:0;padding:24px;background:#f6f4f0;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#161614;">
   <div style="max-width:600px;margin:0 auto;background:#ffffff;border:1px solid #e5e0d8;border-radius:14px;padding:26px;">
@@ -165,7 +170,8 @@ function renderEmailWrap(title, bodyInner, unsubscribeUrl) {
     ${bodyInner}
     <hr style="border:0;border-top:1px solid #e5e0d8;margin:22px 0 14px;" />
     <p style="margin:0;font-size:12px;color:#6b6a66;line-height:1.5;">
-      You received this email because you opted in on LookForIt.xyz (Syeds Enterprises).<br />
+      You received this email because you opted in on LookForIt.xyz (Syeds Enterprises, Hyderabad, India).<br />
+      ${addr ? `${escHtml(addr)}<br />` : ""}
       ${unsubscribeUrl ? `<a href="${escHtml(unsubscribeUrl)}" style="color:#c2410c;font-weight:600;">One-click unsubscribe</a> &middot; ` : ""}
       <a href="https://lookforit.xyz/privacy-policy.html" style="color:#6b6a66;">Privacy Policy</a>
     </p>
@@ -179,6 +185,7 @@ module.exports = {
   publicBaseUrl,
   escHtml,
   currentIsoWeekId,
+  postalAddress,
   sendEmail,
   getSubscriberByHash,
   saveSubscriber,
