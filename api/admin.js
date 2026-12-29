@@ -1,5 +1,6 @@
 const {
-  kv, kvConfig, listSubmissions, getSubmission, isSafeEqual, pushNotification, json, readJson
+  kv, kvConfig, listSubmissions, getSubmission, listAllPosts, getPost, savePost,
+  enrichPosts, isSafeEqual, pushNotification, json, readJson
 } = require("./_lib");
 
 module.exports = async (req, res) => {
@@ -18,6 +19,34 @@ module.exports = async (req, res) => {
   if (req.method === "POST") {
     let b;
     try { b = await readJson(req); } catch (e) { return json(res, 400, { error: "Invalid JSON" }); }
+
+    // Community post moderation (approve / reject)
+    if (b.type === "post") {
+      const post = await getPost(String(b.id || "").trim());
+      if (!post) return json(res, 404, { error: "Post not found." });
+      if (b.action !== "approve" && b.action !== "reject") {
+        return json(res, 400, { error: "Post action must be approve or reject." });
+      }
+      const note = String(b.reason || "").trim().slice(0, 300);
+      post.status = b.action === "approve" ? "approved" : "rejected";
+      post.moderationNote = note;
+      post.updatedAt = new Date().toISOString();
+      post.approvedAt = b.action === "approve" ? new Date().toISOString() : null;
+      await savePost(post);
+
+      await pushNotification(post.username, {
+        title: b.action === "approve" ? "Post approved & live: " + post.title : "Post not approved: " + post.title,
+        body: b.action === "approve"
+          ? "Your community post is now live on /community/ and your public profile."
+          : (note || "Your post did not pass moderation guidelines."),
+        type: b.action === "approve" ? "success" : "warning",
+        link: b.action === "approve" ? "/community/#post-" + post.id : "/dashboard/#posts",
+      });
+
+      return json(res, 200, { ok: true, id: post.id, status: post.status });
+    }
+
+    // Tool submission moderation
     const s = await getSubmission(String(b.ref || "").toUpperCase());
     if (!s) return json(res, 404, { error: "Submission not found." });
     const map = {
@@ -46,7 +75,22 @@ module.exports = async (req, res) => {
   }
 
   try {
-    return json(res, 200, { submissions: await listSubmissions(150) });
+    const [submissions, rawPosts] = await Promise.all([
+      listSubmissions(150),
+      listAllPosts(150),
+    ]);
+    const posts = await enrichPosts(rawPosts, null);
+    // Treat legacy Milestone 5 "published" posts as pending review
+    posts.forEach((p) => { if (p.status === "published") p.status = "pending"; });
+    posts.sort((a, b) => {
+      const rank = { pending: 0, approved: 1, rejected: 2, draft: 3 };
+      const ra = rank[a.status] !== undefined ? rank[a.status] : 4;
+      const rb = rank[b.status] !== undefined ? rank[b.status] : 4;
+      if (ra !== rb) return ra - rb;
+      return (b.updatedAt || b.createdAt || "").localeCompare(a.updatedAt || a.createdAt || "");
+    });
+    const pendingPostCount = posts.filter((p) => p.status === "pending").length;
+    return json(res, 200, { submissions, posts, pendingPostCount });
   } catch (e) {
     return json(res, 500, { error: "Storage error." });
   }

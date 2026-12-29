@@ -434,5 +434,25 @@
       dl.textContent = hasUser ? "Dashboard" : "Sign in";
       drawerCta.parentNode.insertBefore(dl, drawerCta);
     }
+
+    var nav = document.querySelector(".site-nav");
+    if (nav && !nav.querySelector('a[href="/community/"]')) {
+      var cLink = document.createElement("a");
+      cLink.href = "/community/";
+      cLink.textContent = "Community";
+      if (location.pathname.indexOf("/community") === 0) cLink.setAttribute("aria-current", "page");
+      var faq = nav.querySelector('a[href="/faq.html"]');
+      if (faq) nav.insertBefore(cLink, faq);
+      else nav.appendChild(cLink);
+    }
+    var drawer = document.getElementById("nav-drawer");
+    if (drawer && !drawer.querySelector('a[href="/community/"]')) {
+      var dc = document.createElement("a");
+      dc.href = "/community/";
+      dc.textContent = "Community";
+      var art = drawer.querySelector('a[href="/articles/"]');
+      if (art && art.nextSibling) drawer.insertBefore(dc, art.nextSibling);
+      else if (drawerCta) drawer.insertBefore(dc, drawerCta);
+    }
   })();
 })();

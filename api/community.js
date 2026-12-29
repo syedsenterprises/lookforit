@@ -1,0 +1,96 @@
+const {
+  kv, kvConfig, sessionUser, listApprovedPosts, getPost, enrichPosts,
+  togglePostUpvote, listPostComments, addPostComment, hasDisallowedMedia,
+  rateLimit, pushNotification, safeParseJson, json, readJson
+} = require("./_lib");
+
+module.exports = async (req, res) => {
+  if (!kvConfig()) {
+    return json(res, 200, { configured: false, posts: [], total: 0 });
+  }
+
+  const u = await sessionUser(req);
+  const url = new URL(req.url, "http://x");
+
+  if (req.method === "GET") {
+    const id = String(url.searchParams.get("id") || "").trim();
+    if (id) {
+      const post = await getPost(id);
+      if (!post || post.status !== "approved") {
+        return json(res, 404, { error: "Post not found." });
+      }
+      const [enriched] = await enrichPosts([post], u);
+      const comments = await listPostComments(id, 100);
+      return json(res, 200, { configured: true, post: enriched, comments });
+    }
+
+    const sort = url.searchParams.get("sort") === "top" ? "top" : "latest";
+    const q = String(url.searchParams.get("q") || "").trim().toLowerCase();
+    const approved = await listApprovedPosts(120);
+    let enriched = await enrichPosts(approved, u);
+
+    if (q) {
+      enriched = enriched.filter((p) => {
+        const hay = (p.title + " " + p.body + " " + p.authorName + " " + p.username).toLowerCase();
+        return hay.indexOf(q) !== -1;
+      });
+    }
+
+    if (sort === "top") {
+      enriched.sort((a, b) => (b.upvotes - a.upvotes) || (b.approvedAt || b.createdAt || "").localeCompare(a.approvedAt || a.createdAt || ""));
+    } else {
+      enriched.sort((a, b) => (b.approvedAt || b.createdAt || "").localeCompare(a.approvedAt || a.createdAt || ""));
+    }
+
+    return json(res, 200, { configured: true, posts: enriched, total: enriched.length, viewer: u || null });
+  }
+
+  if (req.method === "POST") {
+    if (!u) return json(res, 401, { error: "Sign in to upvote or comment." });
+    if (!(await rateLimit("community:" + u, 60, 3600))) {
+      return json(res, 429, { error: "Too many actions. Please wait a bit." });
+    }
+
+    let b;
+    try { b = await readJson(req); } catch (e) { return json(res, 400, { error: "Invalid JSON" }); }
+
+    const postId = String(b.id || "").trim();
+    const post = await getPost(postId);
+    if (!post || post.status !== "approved") {
+      return json(res, 404, { error: "Approved community post not found." });
+    }
+
+    if (b.action === "upvote") {
+      const result = await togglePostUpvote(postId, u);
+      return json(res, 200, { ok: true, id: postId, upvoted: result.upvoted, upvotes: result.upvotes });
+    }
+
+    if (b.action === "comment") {
+      const text = String(b.text || "").trim().slice(0, 2000);
+      if (!text) return json(res, 400, { error: "Comment cannot be empty." });
+      if (hasDisallowedMedia(text)) {
+        return json(res, 400, { error: "Comments support text and code blocks only — no image or video embeds." });
+      }
+      const userObj = safeParseJson(await kv(["GET", "lfi:user:" + u]), null);
+      const comment = await addPostComment(postId, {
+        user: u,
+        authorName: (userObj && userObj.name) || u,
+        text,
+      });
+      if (post.username && post.username !== u) {
+        await pushNotification(post.username, {
+          title: "New comment on: " + post.title,
+          body: "@" + u + ": " + text.slice(0, 120),
+          type: "comment",
+          link: "/community/#post-" + postId,
+        });
+      }
+      const comments = await listPostComments(postId, 100);
+      return json(res, 200, { ok: true, comment, comments, commentCount: comments.length });
+    }
+
+    return json(res, 400, { error: "Unknown action" });
+  }
+
+  return json(res, 405, { error: "Method not allowed" });
+};
