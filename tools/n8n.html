@@ -27,8 +27,9 @@
 <meta name="twitter:title" content="n8n — Automation AI Tool — LookForIt" />
 <meta name="twitter:description" content="Workflow automation platform for AI agents and integrations, with self-hosting and visual workflow building." />
 <link rel="stylesheet" href="/assets/css/style.css?v=13" />
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "n8n", "applicationCategory": "Automation", "url": "https://n8n.io", "description": "Workflow automation platform for AI agents and integrations, with self-hosting and visual workflow building.", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free self-hosted Community Edition; cloud plans from €20/month billed annually (Starter)"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "n8n", "applicationCategory": "Automation", "url": "https://n8n.io", "description": "Workflow automation platform for AI agents and integrations, with self-hosting and visual workflow building.", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "description": "Community self-hosted free; Starter \u20ac20/mo annual; Pro \u20ac50/mo annual; Business \u20ac667/mo annual (self-hosted)"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://lookforit.xyz/"}, {"@type": "ListItem", "position": 2, "name": "AI Tools", "item": "https://lookforit.xyz/tools/"}, {"@type": "ListItem", "position": 3, "name": "Automation", "item": "https://lookforit.xyz/tools/category/automation.html"}, {"@type": "ListItem", "position": 4, "name": "n8n", "item": "https://lookforit.xyz/tools/n8n.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is n8n free to self-host?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. n8n's Community Edition is available free to self-host from GitHub as verified on n8n.io/pricing/ on 29 December 2026. You supply your own hosting infrastructure and LLM API keys (BYOK), while paid Cloud plans (Starter \u20ac20/mo, Pro \u20ac50/mo annual) add managed EU hosting."}}, {"@type": "Question", "name": "How do n8n executions differ from Zapier tasks?", "acceptedAnswer": {"@type": "Answer", "text": "One n8n execution represents a complete run of an entire workflow\u2014no matter how many steps, loops, or data items it processes. As n8n documents on 29 December 2026, a single multi-step execution avoids the step-by-step task multipliers common on task-based automation tools."}}, {"@type": "Question", "name": "What currency and billing terms does n8n Cloud use?", "acceptedAnswer": {"@type": "Answer", "text": "On n8n.io/pricing/ checked on 29 December 2026, n8n lists Cloud prices in EUR: Starter at \u20ac20/month and Pro at \u20ac50/month when billed annually (17% discount vs. monthly). Monthly commitments can cancel before the next cycle, with no pro-rata refunds offered on annual terms."}}, {"@type": "Question", "name": "Is the n8n Business plan available on n8n Cloud?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet. Per n8n's official pricing FAQ checked on 29 December 2026, the \u20ac667/month (annual) Business plan with 40,000 executions, SSO/LDAP, and Git version control is self-hosted only. Teams wanting managed Cloud Business must join the waitlist or request Enterprise hosting."}}, {"@type": "Question", "name": "Does n8n support MCP and AI agent workflows?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Verified on 29 December 2026 across Starter, Pro, and Enterprise tiers, n8n includes AI Agent nodes, MCP Server Trigger, MCP Client, instance-level MCP, human approval for tool calls, and embedded chat\u2014plus monthly Assistant credits on Cloud or unlimited BYOK in self-hosted preview."}}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -78,67 +79,65 @@
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/tools/">AI Tools</a> › <a href="/tools/category/automation.html">Automation</a> › n8n</nav>
 <main id="main-content" class="page-wrap">
 <section class="reveal">
-<p class="eyebrow">AI Tool · Automation</p>
+<p class="eyebrow">AI Tool Listing &middot; Verified 29 December 2026</p>
 <h1>n8n</h1>
 <img class="tool-logo" src="/assets/img/logos/n8n.png" alt="n8n logo" width="60" height="60" />
 <p class="lede">Workflow automation platform for AI agents and integrations, with self-hosting and visual workflow building.</p>
-<p class="byline">By Syed Shahed · Updated December 2026</p>
+<p class="byline">By <a href="/author/syed-shahed/" rel="author">Syed Shahed</a> &middot; Last verified: 29 December 2026</p>
 <div class="key-box">
-<p><strong>Category:</strong> <a href="/tools/category/automation.html">Automation</a><br />
+<p style="margin:0"><strong>Category:</strong> <a href="/tools/category/automation.html">Automation</a><br />
 <strong>Official website:</strong> <a href="https://n8n.io" target="_blank" rel="noopener noreferrer">https://n8n.io</a><br />
-<strong>Pricing:</strong> Free self-hosted Community Edition; cloud plans from €20/month billed annually (Starter).</p>
+<strong>Pricing:</strong> Community Edition free (self-hosted on GitHub). Cloud annual EUR: Starter €20/mo (2.5k executions); Pro €50/mo (10k executions); Business €667/mo (self-hosted only, 40k executions); Enterprise custom. Unlimited users &amp; steps.<br />
+<strong>Official sources:</strong> <a href="https://n8n.io/pricing/" target="_blank" rel="noopener noreferrer">n8n Plans &amp; Pricing ↗</a></p>
 </div>
 <p><a class="button primary" href="https://n8n.io" target="_blank" rel="noopener noreferrer">Visit n8n ↗</a> <button id="copy-link-btn" class="button ghost">Copy link</button></p>
 </section>
 <section class="reveal">
-<h2>What it does</h2>
-<p>n8n is a fair-code workflow automation platform that combines a visual builder with the freedom to write code. Workflows are built on a node-based canvas: each node is a trigger, an action or a piece of logic, and you connect them into multi-step flows. With more than 400 built-in integrations — Slack, Google Sheets, GitHub, Notion, HubSpot, Stripe, OpenAI and hundreds more — plus an HTTP Request node that connects to any REST API, most automations need no custom code at all.</p>
-<p>Where n8n stands apart is that code is always available when the visual nodes are not enough. Any workflow can include custom JavaScript or Python nodes for edge cases, complex transformations and bespoke API calls. The same flexibility extends to AI: dedicated AI Agent nodes connect large language models to tools, memory and vector databases, so you can build agents, RAG pipelines and intelligent automations that act across all 400-plus integrations.</p>
-<p>n8n is also built around a different pricing idea. Instead of charging per step or per user, it charges only when a workflow runs from start to finish — and the Community Edition is free to self-host on your own server with no execution limits. n8n Cloud is the hosted option, with Starter at €20 a month billed annually and Pro at €50. Self-hosting keeps your data on your own infrastructure, which is why engineering-led teams with privacy requirements pick it.</p>
-<p class="form-note">LookForIt does not rate tools and does not invent prices or features. Descriptions are kept short and factual; the official site is the source of truth for the current feature set and pricing.</p>
+<h2>Execution-based workflow automation built for AI agents and code</h2>
+<p>n8n is a visual workflow automation platform built for technical builders and operations teams who outgrow rigid per-task pricing. Every plan includes unlimited users, unlimited active workflows, and every integration node—charging only for completed workflow executions regardless of how many steps, loops, or branches run inside.</p><p>Beyond classic API and webhook wiring, n8n ships native AI Agent nodes, MCP Server Trigger and MCP Client support, human-approval gates for tool calls, custom JavaScript/Python code nodes, LangSmith/OpenTelemetry tracing on self-hosted instances, and a full self-hosted Community Edition on GitHub.</p>
+<p class="form-note">LookForIt does not publish invented ratings, review counts, user counts, or benchmark claims. Every fact below reflects official documentation checked live on 29 December 2026.</p>
 </section>
 <section class="reveal">
+<h2>Who it is for</h2>
+<p>Developers, automation engineers, startups, and EU-privacy-conscious teams wanting predictable execution pricing, self-hosting ownership, custom JS/Python steps, and AI agent orchestration without paying per user seat or per individual action step.</p>
 <h2>Key features</h2>
 <ul>
-<li><strong>Visual workflow builder:</strong> a node-based canvas with 400+ pre-built integrations and real-time execution inspection.</li>
-<li><strong>AI Agent nodes:</strong> connect LLMs to tools, memory and vector databases to build agents and RAG pipelines.</li>
-<li><strong>Custom code nodes:</strong> write JavaScript or Python directly in any workflow when a built-in node is not enough.</li>
-<li><strong>Self-hosting:</strong> run n8n on your own server or cloud with Docker or Kubernetes — your data stays on your infrastructure.</li>
-<li><strong>Webhooks and error handling:</strong> trigger workflows by HTTP, with built-in retries, error branches and human-in-the-loop approvals.</li>
-<li><strong>Pay per completed run:</strong> n8n charges when a workflow runs from start to finish, not per step or per user.</li>
+<li>Execution-based metering: a 50-step looping workflow counts as 1 execution instead of 50+ billed operations.</li><li>Native AI Agent nodes, MCP Server Trigger &amp; Client, human-in-the-loop approvals, and Assistant credits (or BYOK self-hosted).</li><li>Custom JavaScript and Python code nodes, HTTP/GraphQL requests, cURL import, CLI/API control, and self-hosted bash/custom nodes.</li><li>EU Cloud hosting in Frankfurt, Germany—plus self-hosted Community, Business, and Enterprise deployments anywhere you run Docker.</li><li>Metric-based AI evaluations, execution search (Pro+), Git version control and multiple environments (Business/Enterprise).</li>
 </ul>
 </section>
 <section class="reveal">
-<h2>Who it&#x27;s for</h2>
-<p>Developers and technical teams, AI agent builders who need their agents to act across real tools and data, operations teams with strict data-privacy requirements, and startups automating at scale on a tight budget.</p>
+<h2>How pricing works</h2>
+<div style="overflow-x:auto;margin:0.85rem 0 0.5rem"><table class="lfi-price-table"><thead><tr><th>Plan</th><th>Price</th><th>Key limit</th></tr></thead><tbody>
+<tr><td><strong>Community Edition</strong></td><td>€0 (self-hosted)</td><td>Open source on GitHub; unlimited workflows; bring your own keys/infra</td></tr>
+<tr><td><strong>Starter (Cloud)</strong></td><td>€20/mo (billed annually)*</td><td>2,500 executions/mo, 1 shared project, 5 concurrent, 1,600 Assistant credits</td></tr>
+<tr><td><strong>Pro (Cloud)</strong></td><td>€50/mo (billed annually)*</td><td>10,000 executions/mo, 3 shared projects, up to 50 concurrent, up to 9,600 credits</td></tr>
+<tr><td><strong>Business (Self-hosted)</strong></td><td>€667/mo (billed annually)*</td><td>40,000 executions/mo, 6 shared projects, SSO/LDAP, Git, multiple environments</td></tr>
+<tr><td><strong>Enterprise</strong></td><td>Custom</td><td>Hosted or self-hosted, 200+ concurrent, 365d insights, SCIM, SLA &amp; invoices</td></tr>
+</tbody></table></div>
+<p class="form-note" style="margin:0.25rem 0 0.9rem">*EUR annual billing view (&#x27;Save 17%&#x27;) verified on n8n.io/pricing/ on 29 December 2026; monthly billing is higher. Cloud data hosted in Frankfurt, Germany (EU). Startup plan offers 50% off Business (&lt;20 employees).</p>
+<p>n8n bills in euros based strictly on monthly workflow executions, with unlimited users and steps on every tier. The self-hosted Community Edition is free on GitHub. Managed Cloud plans start with a no-card free trial (1,000 trial executions) before moving to Starter (€20/mo annual for 2,500 executions) or Pro (€50/mo annual for 10,000 executions). Notably, Business (€667/mo annual, 40,000 executions) is currently self-hosted only—hosted Business sits on a waitlist—and qualifying startups under 20 employees can apply for 50% off Business. Annual invoicing (Net 15) is available only on annual Business and Enterprise.</p>
 </section>
 <section class="reveal">
-<h2>What stands out / What to watch for</h2>
-<p><strong>What stands out:</strong> free self-hosting with no execution fees, code available exactly when the visual builder runs out, and AI-native nodes that turn every integration into a tool an agent can use — plus data that never has to leave your own server.</p>
-<p><strong>What to watch for:</strong> self-hosting means you own the maintenance: updates, security patches and infrastructure are your job. Cloud plans cap monthly executions (2,500 on Starter) and active workflows by tier, and the fair-code licence, while free to self-host, does not allow reselling n8n as a hosted service.</p>
+<h2>Honest pros and cons</h2>
+<h3>Pros</h3>
+<ul>
+<li>Free self-hosted Community Edition gives full developer ownership with zero monthly execution bill.</li><li>Charging per execution instead of per step saves dramatically on multi-branch AI agent workflows.</li><li>Unlimited user seats on all plans prevent seat-tax friction across small engineering and ops teams.</li><li>EU-hosted Cloud (Frankfurt) plus full MCP, JS/Python code nodes, and built-in retry handling.</li>
+</ul>
+<h3>Cons</h3>
+<ul>
+<li>Steeper learning curve than beginner no-code tools like Zapier AI for non-technical marketers.</li><li>Huge price jump from Cloud Pro (€50/mo annual) to self-hosted Business (€667/mo annual).</li><li>Business is self-hosted only today; managed Cloud Business requires joining a waitlist.</li><li>Self-hosted Business/Enterprise license keys ping n8n&#x27;s license server daily, and no pro-rata refunds apply.</li>
+</ul>
 </section>
 <section class="reveal">
 <h2>Frequently asked questions</h2>
-<h3>Is n8n really free?</h3>
-<p>Yes — the Community Edition is free to self-host, with unlimited workflows and executions. n8n Cloud is the paid hosted option, from €20 a month billed annually.</p>
-<h3>How is n8n different from Zapier?</h3>
-<p>It has a similar visual builder, but it is self-hostable, code-friendly, and priced per completed workflow run rather than per step.</p>
-<h3>Can n8n build AI agents?</h3>
-<p>Yes. AI Agent nodes connect LLMs to your tools and data, with memory and RAG support through vector database nodes.</p>
-<h3>What does fair-code mean?</h3>
-<p>The source is available and free to self-host and use commercially, but you cannot resell it as a hosted service.</p>
+<h3>Is n8n free to self-host?</h3><p>Yes. n8n&#x27;s Community Edition is available free to self-host from GitHub as verified on n8n.io/pricing/ on 29 December 2026. You supply your own hosting infrastructure and LLM API keys (BYOK), while paid Cloud plans (Starter €20/mo, Pro €50/mo annual) add managed EU hosting.</p><h3>How do n8n executions differ from Zapier tasks?</h3><p>One n8n execution represents a complete run of an entire workflow—no matter how many steps, loops, or data items it processes. As n8n documents on 29 December 2026, a single multi-step execution avoids the step-by-step task multipliers common on task-based automation tools.</p><h3>What currency and billing terms does n8n Cloud use?</h3><p>On n8n.io/pricing/ checked on 29 December 2026, n8n lists Cloud prices in EUR: Starter at €20/month and Pro at €50/month when billed annually (17% discount vs. monthly). Monthly commitments can cancel before the next cycle, with no pro-rata refunds offered on annual terms.</p><h3>Is the n8n Business plan available on n8n Cloud?</h3><p>Not yet. Per n8n&#x27;s official pricing FAQ checked on 29 December 2026, the €667/month (annual) Business plan with 40,000 executions, SSO/LDAP, and Git version control is self-hosted only. Teams wanting managed Cloud Business must join the waitlist or request Enterprise hosting.</p><h3>Does n8n support MCP and AI agent workflows?</h3><p>Yes. Verified on 29 December 2026 across Starter, Pro, and Enterprise tiers, n8n includes AI Agent nodes, MCP Server Trigger, MCP Client, instance-level MCP, human approval for tool calls, and embedded chat—plus monthly Assistant credits on Cloud or unlimited BYOK in self-hosted preview.</p>
 </section>
-<!-- lfi-seo-links:start -->
 <section class="reveal">
-<h2>Comparisons &amp; alternatives</h2>
-<div class="cat-links">
-<a href="/compare/n8n-vs-zapier-ai.html">n8n vs Zapier AI</a>
-</div>
-</section>
-<!-- lfi-seo-links:end -->
-<section class="reveal">
-<h2>Related tools</h2>
-<div class="grid"><article class="card"><span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></g></svg></span><h3><a href="/tools/make-com.html">Make.com</a></h3><p>No-code automation with AI modules for data enrichment.</p><p><a href="/tools/make-com.html">View listing →</a></p></article><article class="card"><span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></g></svg></span><h3><a href="/tools/zapier-ai.html">Zapier AI</a></h3><p>Automate workflows with AI steps and natural language triggers.</p><p><a href="/tools/zapier-ai.html">View listing →</a></p></article><article class="card"><span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></g></svg></span><h3><a href="/tools/anthropic-api.html">Anthropic API</a></h3><p>API access to Claude models for text and function calling.</p><p><a href="/tools/anthropic-api.html">View listing →</a></p></article><article class="card"><span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></g></svg></span><h3><a href="/tools/aws-bedrock.html">AWS Bedrock</a></h3><p>Managed foundation model APIs on AWS.</p><p><a href="/tools/aws-bedrock.html">View listing →</a></p></article><article class="card"><span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></g></svg></span><h3><a href="/tools/azure-openai.html">Azure OpenAI Service</a></h3><p>OpenAI models hosted on Azure with enterprise controls.</p><p><a href="/tools/azure-openai.html">View listing →</a></p></article><article class="card"><span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></g></svg></span><h3><a href="/tools/genspark.html">Genspark</a></h3><p>All-in-one AI workspace with a Super Agent that researches, writes, and builds slides, sheets, and docs from one request.</p><p><a href="/tools/genspark.html">View listing →</a></p></article></div>
+<h2>Category, alternatives &amp; guides</h2>
+<p><strong>Category:</strong> <a href="/tools/category/automation.html">Automation</a><br />
+<strong>Alternatives in directory:</strong> <a href="/tools/make-com.html">Make.com</a> &middot; <a href="/tools/zapier-ai.html">Zapier AI</a> &middot; <a href="/tools/lindy.html">Lindy</a><br />
+<strong>Related guides:</strong> <a href="/compare/n8n-vs-zapier-ai.html">n8n vs Zapier AI</a> &middot; <a href="/alternatives/zapier-ai-alternatives.html">Zapier AI Alternatives</a> &middot; <a href="/best/ai-tools-for-developers.html">Best AI Tools for Developers</a> &middot; <a href="/best/free-ai-tools.html">Best Free AI Tools</a><br />
+<strong>Pricing dataset:</strong> <a href="/reports/ai-tool-pricing-log/">AI Tool Pricing Log &rarr;</a></p>
 </section>
 </main>
 <footer class="site-footer">
@@ -146,7 +145,7 @@
     <div>
       <div class="footer-brand">LookForIt<span>.xyz</span></div>
       <p>Discover manually reviewed AI tools, 20 private browser utilities, and practical guides — curated for real work by <strong style="color:#fff;">Syeds Enterprises</strong>.</p>
-      <p><a href="#" class="js-email" data-email-user="syedsinterprises" data-email-domain="gmail.com">syedsinterprises [at] gmail.com</a></p>
+      <p><a href="mailto:founder@syedsenterprises.org">founder@syedsenterprises.org</a></p>
     </div>
     <div>
       <h3>Explore</h3>
