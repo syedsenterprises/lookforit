@@ -95,11 +95,33 @@ module.exports = async (req, res) => {
     .filter((s) => !s.isStatic && s.launchDate >= weekAgo && s.launchDate <= today && s.upvotes >= 1)
     .sort((a, b) => b.upvotes - a.upvotes);
 
+  const nowMs = now.getTime();
+  const isPaidFeaturedActive = (s) => {
+    if (s.isStatic || !(s.featured || s.sponsored)) return false;
+    if (!s.featuredUntil) return true;
+    const t = Date.parse(s.featuredUntil);
+    return Number.isFinite(t) && t > nowMs;
+  };
+  const isPaidVerifiedActive = (s) => {
+    if (s.isStatic || !s.verified) return false;
+    if (!s.verifiedUntil) return true;
+    const t = Date.parse(s.verifiedUntil);
+    return Number.isFinite(t) && t > nowMs;
+  };
+  const featuredActive = enriched
+    .filter(isPaidFeaturedActive)
+    .sort((a, b) => (b.upvotes || 0) - (a.upvotes || 0))
+    .slice(0, 5)
+    .map((s) => Object.assign({}, s, { verifiedActive: isPaidVerifiedActive(s) }));
+  const verifiedSlugs = enriched.filter(isPaidVerifiedActive).map((s) => s.slug).filter(Boolean);
+
   return json(res, 200, {
     configured,
     viewer: viewer || null,
     winnerDay: eligibleDay[0] || null,
     winnerWeek: eligibleWeek[0] || null,
+    featuredActive,
+    verifiedSlugs,
     today: enriched.filter((s) => s.launchDate === today).sort((a, b) => b.upvotes - a.upvotes),
     thisWeek: enriched.filter((s) => s.launchDate > today && s.launchDate <= weekEnd),
     upcoming: enriched
