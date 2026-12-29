@@ -1,10 +1,18 @@
 const {
-  kv, kvConfig, kvPipeline, listSubmissions, sessionUser, securityGuard, json
+  kv, kvConfig, kvPipeline, listSubmissionsPage, sessionUser, securityGuard, json
 } = require("../_lib");
 
 module.exports = async (req, res) => {
   const guard = await securityGuard(req, res, { rateKey: "board-ip", max: 60, windowSec: 60, csrf: false });
   if (!guard.ok) return;
+
+  const reqUrl = new URL(req.url || "/", "http://x");
+  const limitParam = Math.min(Math.max(parseInt(reqUrl.searchParams.get("limit") || "200", 10) || 200, 1), 200);
+  const pageParam = parseInt(reqUrl.searchParams.get("page") || "", 10);
+  const rawOffset = parseInt(reqUrl.searchParams.get("offset") || "", 10);
+  const offsetParam = Number.isFinite(rawOffset) && rawOffset >= 0
+    ? rawOffset
+    : (Number.isFinite(pageParam) && pageParam > 1 ? (pageParam - 1) * limitParam : 0);
 
   const scheduledStatic = [
     {
@@ -37,9 +45,18 @@ module.exports = async (req, res) => {
   const viewer = configured ? await sessionUser(req) : null;
 
   let dbItems = [];
+  let pagination = { total: 0, offset: offsetParam, limit: limitParam, nextOffset: null, hasMore: false };
   if (configured) {
     try {
-      dbItems = ((await listSubmissions(200)) || [])
+      const page = await listSubmissionsPage({ offset: offsetParam, limit: limitParam });
+      pagination = {
+        total: page.total,
+        offset: page.offset,
+        limit: page.limit,
+        nextOffset: page.nextOffset,
+        hasMore: page.hasMore,
+      };
+      dbItems = (page.items || [])
         .filter((s) => {
           const st = String((s && s.status) || "");
           if (/pending|waitlist|reject/i.test(st)) return false;
@@ -88,5 +105,6 @@ module.exports = async (req, res) => {
     upcoming: enriched
       .filter((s) => s.launchDate > weekEnd || !s.launchDate)
       .sort((a, b) => (a.launchDate || "9999").localeCompare(b.launchDate || "9999")),
+    pagination,
   });
 };

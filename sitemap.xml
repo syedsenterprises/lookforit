@@ -1068,4 +1068,16 @@
   <url><loc>https://lookforit.xyz/tools/wordtune.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://lookforit.xyz/tools/writer.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://lookforit.xyz/tools/writesonic.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url>
+    <loc>https://lookforit.xyz/author/syed-shahed/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://lookforit.xyz/reports/ai-tool-pricing-log/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

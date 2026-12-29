@@ -26,9 +26,10 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Azure OpenAI Service — Pricing &amp; Models — LookForIt" />
 <meta name="twitter:description" content="Enterprise OpenAI models inside Microsoft Foundry/Azure with EU/US Data Zones, PTUs, and Batch 50% off. Verified Global rates from $0.05/1M tokens." />
-<link rel="stylesheet" href="/assets/css/style.css?v=12" />
+<link rel="stylesheet" href="/assets/css/style.css?v=13" />
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Azure OpenAI Service", "applicationCategory": "Platform", "url": "https://azure.microsoft.com/en-us/products/ai-services/openai-service", "description": "Enterprise OpenAI models inside Microsoft Foundry/Azure with EU/US Data Zones, PTUs, and Batch 50% off. Verified Global rates from $0.05/1M tokens.", "operatingSystem": "Web, Azure API, SDKs", "offers": {"@type": "Offer", "price": "0.05", "priceCurrency": "USD", "description": "Pay-per-million tokens (Global USD estimates): GPT-5-nano $0.05/$0.40 up to GPT-6.3 Astra $8/$40 (short context); Data Zone +10%; Batch 50% off"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://lookforit.xyz/"}, {"@type": "ListItem", "position": 2, "name": "AI Tools", "item": "https://lookforit.xyz/tools/"}, {"@type": "ListItem", "position": 3, "name": "Platform", "item": "https://lookforit.xyz/tools/category/platform.html"}, {"@type": "ListItem", "position": 4, "name": "Azure OpenAI Service", "item": "https://lookforit.xyz/tools/azure-openai.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much extra does EU or US Data Zone residency cost?", "acceptedAnswer": {"@type": "Answer", "text": "For Azure OpenAI Service, across current GPT-6 series models listed on the pricing page, Data Zone SKUs carry a 10% premium over Global Standard (e.g., $8.80/$44 vs. $8/$40 on GPT-6.3 Astra). This reflects Azure OpenAI Service's official documentation and pricing page checked by LookForIt on 29 December 2026."}}, {"@type": "Question", "name": "Is Batch API available on Azure OpenAI?", "acceptedAnswer": {"@type": "Answer", "text": "For Azure OpenAI Service, yes\u2014supported language models return asynchronous completions within 24 hours at a 50% discount off Global Standard pricing. This reflects Azure OpenAI Service's official documentation and pricing page checked by LookForIt on 29 December 2026. Checked on 29 December 2026 against official docs; confirm current terms before subscribing."}}, {"@type": "Question", "name": "What is the difference between Standard and PTUs?", "acceptedAnswer": {"@type": "Answer", "text": "For Azure OpenAI Service, standard bills strictly per token consumed; Provisioned Throughput Units (PTUs) allocate reserved capacity with monthly or annual reservation discounts for predictable performance. This reflects Azure OpenAI Service's official documentation and pricing page checked by LookForIt on 29 December 2026."}}, {"@type": "Question", "name": "Are displayed Azure prices guaranteed quotes?", "acceptedAnswer": {"@type": "Answer", "text": "For Azure OpenAI Service, no\u2014Microsoft labels them estimates only; final charges vary by enterprise contract, region, purchase date, and exchange rates. This reflects Azure OpenAI Service's official documentation and pricing page checked by LookForIt on 29 December 2026. Checked on 29 December 2026 against official docs; confirm current terms before subscribing."}}, {"@type": "Question", "name": "Does Azure OpenAI include older GPT-4.1 and GPT-5 models?", "acceptedAnswer": {"@type": "Answer", "text": "For Azure OpenAI Service, yes\u2014pricing tables still list GPT-5 series (down to GPT-5-nano at $0.05/$0.40) and GPT-4.1 series alongside GPT-6.x models. This reflects Azure OpenAI Service's official documentation and pricing page checked by LookForIt on 29 December 2026. Checked on 29 December 2026 against official docs; confirm current terms before subscribing."}}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -110,6 +111,14 @@
 </section>
 <section class="reveal">
 <h2>Verified Global USD token rates (short context)</h2>
+<div style="overflow-x:auto;margin:0.85rem 0 0.5rem"><table class="lfi-price-table"><thead><tr><th>Plan</th><th>Price</th><th>Key limit</th></tr></thead><tbody>
+<tr><td><strong>GPT-5-nano (Global short context)</strong></td><td>$0.05 / $0.40 per 1M tokens</td><td>Input / output USD estimate; varies by region/agreement</td></tr>
+<tr><td><strong>GPT-6 Luna (Global short context)</strong></td><td>$0.10 / $0.50 per 1M tokens</td><td>Input / output USD estimate; Data Zone +10%</td></tr>
+<tr><td><strong>GPT-6.2 Sol (Global short context)</strong></td><td>$2 / $10 per 1M tokens</td><td>Input / output USD estimate; Data Zone +10%</td></tr>
+<tr><td><strong>GPT-6.3 Astra (Global short context)</strong></td><td>$8 / $40 per 1M tokens</td><td>Input / output USD estimate; Data Zone +10%</td></tr>
+</tbody></table></div>
+<p class="form-note" style="margin:0.25rem 0 0.9rem">Regional/Data Zone deployments add ~10%; rates vary by Azure region and Enterprise Agreement.</p>
+
 <p>Sample estimates from Microsoft's official pricing page (Data Zone EU/US adds ~10%; regional pricing &amp; enterprise discounts vary):</p>
 <ul>
 <li><strong>GPT-6.3 Astra &amp; GPT-6.2 Astra:</strong> $8 input / $40 output ($0.40 cached) Global; $8.80 / $44 Data Zone.</li>
@@ -129,15 +138,15 @@
 <section class="reveal">
 <h2>Frequently asked questions</h2>
 <h3>How much extra does EU or US Data Zone residency cost?</h3>
-<p>Across current GPT-6 series models listed on the pricing page, Data Zone SKUs carry a 10% premium over Global Standard (e.g., $8.80/$44 vs. $8/$40 on GPT-6.3 Astra).</p>
+<p>For Azure OpenAI Service, across current GPT-6 series models listed on the pricing page, Data Zone SKUs carry a 10% premium over Global Standard (e.g., $8.80/$44 vs. $8/$40 on GPT-6.3 Astra). This reflects Azure OpenAI Service&#x27;s official documentation and pricing page checked by LookForIt on 29 December 2026.</p>
 <h3>Is Batch API available on Azure OpenAI?</h3>
-<p>Yes—supported language models return asynchronous completions within 24 hours at a 50% discount off Global Standard pricing.</p>
+<p>For Azure OpenAI Service, yes—supported language models return asynchronous completions within 24 hours at a 50% discount off Global Standard pricing. This reflects Azure OpenAI Service&#x27;s official documentation and pricing page checked by LookForIt on 29 December 2026. Checked on 29 December 2026 against official docs; confirm current terms before subscribing.</p>
 <h3>What is the difference between Standard and PTUs?</h3>
-<p>Standard bills strictly per token consumed; Provisioned Throughput Units (PTUs) allocate reserved capacity with monthly or annual reservation discounts for predictable performance.</p>
+<p>For Azure OpenAI Service, standard bills strictly per token consumed; Provisioned Throughput Units (PTUs) allocate reserved capacity with monthly or annual reservation discounts for predictable performance. This reflects Azure OpenAI Service&#x27;s official documentation and pricing page checked by LookForIt on 29 December 2026.</p>
 <h3>Are displayed Azure prices guaranteed quotes?</h3>
-<p>No—Microsoft labels them estimates only; final charges vary by enterprise contract, region, purchase date, and exchange rates.</p>
+<p>For Azure OpenAI Service, no—Microsoft labels them estimates only; final charges vary by enterprise contract, region, purchase date, and exchange rates. This reflects Azure OpenAI Service&#x27;s official documentation and pricing page checked by LookForIt on 29 December 2026. Checked on 29 December 2026 against official docs; confirm current terms before subscribing.</p>
 <h3>Does Azure OpenAI include older GPT-4.1 and GPT-5 models?</h3>
-<p>Yes—pricing tables still list GPT-5 series (down to GPT-5-nano at $0.05/$0.40) and GPT-4.1 series alongside GPT-6.x models.</p>
+<p>For Azure OpenAI Service, yes—pricing tables still list GPT-5 series (down to GPT-5-nano at $0.05/$0.40) and GPT-4.1 series alongside GPT-6.x models. This reflects Azure OpenAI Service&#x27;s official documentation and pricing page checked by LookForIt on 29 December 2026. Checked on 29 December 2026 against official docs; confirm current terms before subscribing.</p>
 </section>
 <p class="form-note">Official source checked: <a href="https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/" target="_blank" rel="noopener noreferrer">Azure OpenAI Service Pricing</a>. Last verified: 29 December 2026.</p>
 <!-- lfi-seo-links:start -->
@@ -215,6 +224,6 @@
   </div>
 </footer>
 <button id="to-top" aria-label="Back to top">↑</button>
-<script src="/assets/js/main.js?v=12" defer></script>
+<script src="/assets/js/main.js?v=13" defer></script>
 </body>
 </html>

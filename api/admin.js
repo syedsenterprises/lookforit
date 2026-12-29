@@ -1,7 +1,7 @@
 const {
-  kv, kvConfig, listSubmissions, getSubmission, listAllPosts, getPost, savePost,
+  kv, kvConfig, listSubmissions, listSubmissionsPage, getSubmission, listAllPosts, getPost, savePost,
   listAllQuestions, getQuestion, saveQuestion, notifyFollowersOfLaunch,
-  enrichPosts, isSafeEqual, pushNotification, securityGuard,
+  enrichPosts, isSafeEqual, pushNotification, securityGuard, safeParseJson,
   isLockedOut, recordFailure, clearFailures, appendAudit, listAuditLog,
   blockIp, unblockIp, listBlockedIps, json, readJson
 } = require("./_lib");
@@ -10,8 +10,10 @@ const {
 } = require("./_payments");
 const {
   emailConfig, publicBaseUrl, escHtml, currentIsoWeekId, sendEmail,
-  getSubscriberByHash, isUnsubscribed, listNewsletterStats, renderEmailWrap
+  getSubscriberByHash, isUnsubscribed, isSuppressed, listNewsletterStats, renderEmailWrap
 } = require("./_email");
+
+const MAX_EMAIL_BATCH = 25;
 
 module.exports = async (req, res) => {
   const guard = await securityGuard(req, res, { rateKey: "admin-ip", max: 60, windowSec: 3600 });
@@ -147,6 +149,23 @@ module.exports = async (req, res) => {
 
         if (b.action === "send_digest") {
           const digestId = String(b.digestId || currentIsoWeekId()).replace(/[^A-Za-z0-9-]/g, "").slice(0, 24);
+          const batchSize = Math.min(Math.max(parseInt(b.batchSize || MAX_EMAIL_BATCH, 10) || MAX_EMAIL_BATCH, 1), MAX_EMAIL_BATCH);
+          const cursorKey = "lfi:nl:digest_cursor:" + digestId;
+          const targetsKey = "lfi:nl:digest_targets:" + digestId;
+
+          const rawCursor = b.cursor !== undefined ? parseInt(b.cursor, 10) : parseInt((await kv(["GET", cursorKey])) || "0", 10);
+          const cursor = Number.isFinite(rawCursor) && rawCursor >= 0 ? rawCursor : 0;
+
+          let targets = safeParseJson(await kv(["GET", targetsKey]), null);
+          if (!Array.isArray(targets) || (cursor === 0 && !b.resume)) {
+            const members = (await kv(["SMEMBERS", "lfi:nl:confirmed"])) || [];
+            targets = Array.isArray(members) ? Array.from(new Set(members)).sort() : [];
+            if (targets.length > batchSize) {
+              await kv(["SET", targetsKey, JSON.stringify(targets), "EX", 60 * 60 * 24 * 7]);
+            }
+          }
+          const slice = targets.slice(cursor, cursor + batchSize);
+
           const allSubs = (await listSubmissions(150)) || [];
           const recentLaunches = allSubs
             .filter((s) => /launched|approved|whitelist/i.test(s.status || ""))
@@ -154,11 +173,10 @@ module.exports = async (req, res) => {
           const customNote = String(b.note || "").trim().slice(0, 600);
           const subject = String(b.subject || ("LookForIt Weekly — Best New AI Tools & Launches (" + digestId + ")")).trim().slice(0, 140);
 
-          const hashes = (await kv(["SMEMBERS", "lfi:nl:confirmed"])) || [];
           let sent = 0, skipped = 0, failed = 0;
 
-          for (const eh of hashes) {
-            if (await isUnsubscribed(eh)) { skipped++; continue; }
+          for (const eh of slice) {
+            if ((await isSuppressed(eh)) || (await isUnsubscribed(eh))) { skipped++; continue; }
             const sub = await getSubscriberByHash(eh);
             if (!sub || sub.status !== "confirmed" || !sub.email) { skipped++; continue; }
 
@@ -198,23 +216,51 @@ module.exports = async (req, res) => {
             }
           }
 
-          const record = { digestId, subject, sent, skipped, failed, at: new Date().toISOString() };
+          const nextCursor = cursor + slice.length;
+          const hasMore = nextCursor < targets.length;
+          if (hasMore) {
+            await kv(["SET", cursorKey, String(nextCursor), "EX", 60 * 60 * 24 * 7]);
+          } else {
+            await kv(["DEL", cursorKey, targetsKey]);
+          }
+
+          const record = {
+            digestId, subject, sent, skipped, failed,
+            batchCount: slice.length, total: targets.length,
+            cursor, nextCursor: hasMore ? nextCursor : null, hasMore,
+            at: new Date().toISOString(),
+          };
           await kv(["LPUSH", "lfi:nl:digests", JSON.stringify(record)]);
           await kv(["LTRIM", "lfi:nl:digests", 0, 49]);
-          await appendAudit({ action: "newsletter_digest_sent", target: digestId, ip, detail: `sent=${sent} skipped=${skipped} failed=${failed}` });
+          await appendAudit({ action: "newsletter_digest_sent", target: digestId, ip, detail: `batch=${cursor}-${nextCursor}/${targets.length} sent=${sent} skipped=${skipped} failed=${failed}` });
           return json(res, 200, { ok: true, digest: record });
         }
 
         if (b.action === "send_reminders") {
           const slug = String(b.slug || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 80);
           if (!slug) return json(res, 400, { error: "Launch slug required." });
-          const hashes = (await kv(["SMEMBERS", "lfi:launch_notify:" + slug])) || [];
+          const batchSize = Math.min(Math.max(parseInt(b.batchSize || MAX_EMAIL_BATCH, 10) || MAX_EMAIL_BATCH, 1), MAX_EMAIL_BATCH);
+          const cursorKey = "lfi:nl:rem_cursor:" + slug;
+          const targetsKey = "lfi:nl:rem_targets:" + slug;
+
+          const rawCursor = b.cursor !== undefined ? parseInt(b.cursor, 10) : parseInt((await kv(["GET", cursorKey])) || "0", 10);
+          const cursor = Number.isFinite(rawCursor) && rawCursor >= 0 ? rawCursor : 0;
+
+          let targets = safeParseJson(await kv(["GET", targetsKey]), null);
+          if (!Array.isArray(targets) || (cursor === 0 && !b.resume)) {
+            const members = (await kv(["SMEMBERS", "lfi:launch_notify:" + slug])) || [];
+            targets = Array.isArray(members) ? Array.from(new Set(members)).sort() : [];
+            if (targets.length > batchSize) {
+              await kv(["SET", targetsKey, JSON.stringify(targets), "EX", 60 * 60 * 24 * 7]);
+            }
+          }
+          const slice = targets.slice(cursor, cursor + batchSize);
           let sent = 0, skipped = 0, failed = 0;
 
-          for (const eh of hashes) {
-            if (await isUnsubscribed(eh)) { skipped++; continue; }
+          for (const eh of slice) {
+            if ((await isSuppressed(eh)) || (await isUnsubscribed(eh))) { skipped++; continue; }
             const remKey = "lfi:nl:reminder:" + slug + ":" + eh;
-            const rem = JSON.parse((await kv(["GET", remKey])) || "null");
+            const rem = safeParseJson(await kv(["GET", remKey]), null);
             if (!rem || rem.unsubscribed || !rem.email) { skipped++; continue; }
 
             // Strictly ONE launch-day email per subscriber per launch!
@@ -249,8 +295,20 @@ module.exports = async (req, res) => {
             }
           }
 
-          await appendAudit({ action: "launch_reminders_sent", target: slug, ip, detail: `sent=${sent} skipped=${skipped} failed=${failed}` });
-          return json(res, 200, { ok: true, slug, sent, skipped, failed });
+          const nextCursor = cursor + slice.length;
+          const hasMore = nextCursor < targets.length;
+          if (hasMore) {
+            await kv(["SET", cursorKey, String(nextCursor), "EX", 60 * 60 * 24 * 7]);
+          } else {
+            await kv(["DEL", cursorKey, targetsKey]);
+          }
+
+          await appendAudit({ action: "launch_reminders_sent", target: slug, ip, detail: `batch=${cursor}-${nextCursor}/${targets.length} sent=${sent} skipped=${skipped} failed=${failed}` });
+          return json(res, 200, {
+            ok: true, slug, sent, skipped, failed,
+            batchCount: slice.length, total: targets.length,
+            cursor, nextCursor: hasMore ? nextCursor : null, hasMore,
+          });
         }
 
         return json(res, 400, { error: "Unknown newsletter action." });
@@ -429,8 +487,12 @@ module.exports = async (req, res) => {
       return json(res, 200, { ok: true, ref: s.ref, status: s.status, launchDate: s.launchDate, featuredUntil: s.featuredUntil || null, notifiedFollowers });
     }
 
-    const [submissions, rawPosts, questions, audit, blockedIps, payments, newsletter, featuredSlots] = await Promise.all([
-      listSubmissions(150),
+    const reqUrl = new URL(req.url || "/", "http://x");
+    const subsLimit = Math.min(Math.max(parseInt(reqUrl.searchParams.get("subsLimit") || "150", 10) || 150, 1), 250);
+    const subsOffset = Math.max(parseInt(reqUrl.searchParams.get("subsOffset") || "0", 10) || 0, 0);
+
+    const [subsPage, rawPosts, questions, audit, blockedIps, payments, newsletter, featuredSlots, pendCommentRaws] = await Promise.all([
+      listSubmissionsPage({ offset: subsOffset, limit: subsLimit }),
       listAllPosts(150),
       listAllQuestions(150),
       listAuditLog(100),
@@ -438,7 +500,20 @@ module.exports = async (req, res) => {
       listAllPayments(150),
       listNewsletterStats(),
       getFeaturedSlotStatus(),
+      kv(["LRANGE", "lfi:product_comments_pending", 0, 199]),
     ]);
+    const submissions = subsPage.items || [];
+    const submissionsPagination = {
+      total: subsPage.total,
+      offset: subsPage.offset,
+      limit: subsPage.limit,
+      nextOffset: subsPage.nextOffset,
+      hasMore: subsPage.hasMore,
+    };
+    const productCommentsPending = (Array.isArray(pendCommentRaws) ? pendCommentRaws : [])
+      .map((raw) => safeParseJson(raw, null))
+      .filter(Boolean);
+    const pendingProductCommentCount = productCommentsPending.length;
     const posts = await enrichPosts(rawPosts, null);
     posts.forEach((p) => { if (p.status === "published") p.status = "pending"; });
     posts.sort((a, b) => {
@@ -457,8 +532,10 @@ module.exports = async (req, res) => {
     });
     const pendingQaCount = questions.filter((q) => q.status === "pending" || q.answerStatus === "pending").length;
     return json(res, 200, {
-      submissions, posts, pendingPostCount,
+      submissions, submissionsPagination,
+      posts, pendingPostCount,
       questions, pendingQaCount,
+      productCommentsPending, pendingProductCommentCount,
       audit, blockedIps, payments, featuredSlots, newsletter,
     });
   } catch (e) {

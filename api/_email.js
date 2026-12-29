@@ -105,7 +105,89 @@ async function saveSubscriber(eh, rec) {
 
 async function isUnsubscribed(eh) {
   if (!kvConfig() || !eh) return false;
-  return Number(await kv(["SISMEMBER", "lfi:nl:unsubscribed", eh])) === 1;
+  const [unsub, supp] = await Promise.all([
+    kv(["SISMEMBER", "lfi:nl:unsubscribed", eh]),
+    kv(["SISMEMBER", "lfi:nl:suppressed", eh]),
+  ]);
+  return Number(unsub) === 1 || Number(supp) === 1;
+}
+
+async function isSuppressed(eh) {
+  if (!kvConfig() || !eh) return false;
+  return Number(await kv(["SISMEMBER", "lfi:nl:suppressed", eh])) === 1;
+}
+
+async function suppressEmail(eh, info) {
+  if (!kvConfig() || !eh) return false;
+  const meta = {
+    reason: String((info && info.reason) || "bounce_or_complaint").slice(0, 64),
+    eventType: String((info && info.eventType) || "").slice(0, 64),
+    at: String((info && info.at) || new Date().toISOString()),
+  };
+  await kv(["SADD", "lfi:nl:suppressed", eh]);
+  await kv(["SADD", "lfi:nl:unsubscribed", eh]);
+  await kv(["SREM", "lfi:nl:confirmed", eh]);
+  await kv(["SREM", "lfi:nl:pending", eh]);
+  await kv(["SET", "lfi:nl:suppressed_info:" + eh, JSON.stringify(meta)]);
+  const rec = await getSubscriberByHash(eh);
+  if (rec) {
+    rec.status = "suppressed";
+    rec.suppressedAt = meta.at;
+    rec.suppressedReason = meta.reason;
+    rec.unsubscribedAt = rec.unsubscribedAt || meta.at;
+    await kv(["SET", "lfi:nl:sub:" + eh, JSON.stringify(rec)]);
+  }
+  const slugs = (await kv(["SMEMBERS", "lfi:nl:reminder_slugs"])) || [];
+  for (const slug of slugs) {
+    const remKey = "lfi:nl:reminder:" + slug + ":" + eh;
+    const rem = safeParseJson(await kv(["GET", remKey]), null);
+    if (rem && !rem.unsubscribed) {
+      rem.unsubscribed = true;
+      rem.suppressed = true;
+      await kv(["SET", remKey, JSON.stringify(rem)]);
+    }
+  }
+  return true;
+}
+
+function verifyResendWebhookSignature(rawBody, headers, secret) {
+  if (!secret || typeof rawBody !== "string") return { ok: false, reason: "missing_secret_or_body" };
+  const h = headers || {};
+  const svixId = String(h["svix-id"] || "").trim();
+  const svixTs = String(h["svix-timestamp"] || "").trim();
+  const svixSig = String(h["svix-signature"] || "").trim();
+  if (!svixId || !svixTs || !svixSig) return { ok: false, reason: "missing_headers" };
+  if (!/^\d+$/.test(svixTs)) return { ok: false, reason: "invalid_timestamp" };
+  const tsNum = Number(svixTs);
+  const nowSec = Math.floor(Date.now() / 1000);
+  if (Math.abs(nowSec - tsNum) > 300) return { ok: false, reason: "timestamp_out_of_tolerance" };
+
+  const cleanSecret = String(secret).trim().replace(/^whsec_/, "");
+  let keyBytes;
+  try {
+    keyBytes = Buffer.from(cleanSecret, "base64");
+  } catch (e) {
+    return { ok: false, reason: "invalid_secret" };
+  }
+  if (!keyBytes.length) return { ok: false, reason: "empty_secret" };
+
+  const signedContent = `${svixId}.${svixTs}.${rawBody}`;
+  const expected = crypto.createHmac("sha256", keyBytes).update(signedContent, "utf8").digest("base64");
+  const expectedBuf = Buffer.from(expected, "utf8");
+
+  const candidates = svixSig.split(/\s+/).filter(Boolean);
+  for (const part of candidates) {
+    const idx = part.indexOf(",");
+    if (idx === -1) continue;
+    const version = part.slice(0, idx);
+    const sigVal = part.slice(idx + 1);
+    if (version !== "v1" || !sigVal) continue;
+    const candBuf = Buffer.from(sigVal, "utf8");
+    if (candBuf.length === expectedBuf.length && crypto.timingSafeEqual(candBuf, expectedBuf)) {
+      return { ok: true, id: svixId };
+    }
+  }
+  return { ok: false, reason: "signature_mismatch" };
 }
 
 async function listNewsletterStats() {
@@ -115,15 +197,17 @@ async function listNewsletterStats() {
       confirmedCount: 0,
       pendingCount: 0,
       unsubscribedCount: 0,
+      suppressedCount: 0,
       reminderCount: 0,
       reminderSlugs: [],
       recentDigests: [],
     };
   }
-  const [confirmedCount, pendingCount, unsubscribedCount, slugs, digestRaws] = await Promise.all([
+  const [confirmedCount, pendingCount, unsubscribedCount, suppressedCount, slugs, digestRaws] = await Promise.all([
     kv(["SCARD", "lfi:nl:confirmed"]),
     kv(["SCARD", "lfi:nl:pending"]),
     kv(["SCARD", "lfi:nl:unsubscribed"]),
+    kv(["SCARD", "lfi:nl:suppressed"]),
     kv(["SMEMBERS", "lfi:nl:reminder_slugs"]),
     kv(["LRANGE", "lfi:nl:digests", 0, 14]),
   ]);
@@ -150,6 +234,7 @@ async function listNewsletterStats() {
     confirmedCount: Number(confirmedCount || 0),
     pendingCount: Number(pendingCount || 0),
     unsubscribedCount: Number(unsubscribedCount || 0),
+    suppressedCount: Number(suppressedCount || 0),
     reminderCount,
     reminderSlugs,
     recentDigests,
@@ -190,6 +275,9 @@ module.exports = {
   getSubscriberByHash,
   saveSubscriber,
   isUnsubscribed,
+  isSuppressed,
+  suppressEmail,
+  verifyResendWebhookSignature,
   listNewsletterStats,
   renderEmailWrap,
 };

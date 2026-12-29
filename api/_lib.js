@@ -321,6 +321,44 @@ async function listSubmissions(limit) {
   return out;
 }
 
+async function listSubmissionsPage(opts) {
+  if (!kvConfig()) {
+    return { items: [], total: 0, offset: 0, limit: 100, nextOffset: null, hasMore: false };
+  }
+  const limit = Math.min(Math.max(parseInt((opts && opts.limit) || 100, 10) || 100, 1), MAX_QUEUE_SCAN);
+  const offset = Math.max(parseInt((opts && opts.offset) || 0, 10) || 0, 0);
+  const [totalRaw, refsRaw] = await Promise.all([
+    kv(["LLEN", "lfi:queue"]),
+    kv(["LRANGE", "lfi:queue", offset, offset + limit - 1]),
+  ]);
+  const refs = Array.isArray(refsRaw) ? refsRaw : [];
+  const total = Number.isFinite(Number(totalRaw)) ? Number(totalRaw) : refs.length;
+  const seen = new Set();
+  const uniq = refs.filter((ref) => {
+    if (!ref || seen.has(ref)) return false;
+    seen.add(ref);
+    return true;
+  });
+  let items = [];
+  if (uniq.length) {
+    const raws = (await kv(["MGET"].concat(uniq.map((ref) => "lfi:sub:" + ref)))) || [];
+    for (const raw of raws) {
+      const s = safeParseJson(raw, null);
+      if (s) items.push(s);
+    }
+  }
+  const nextOffset = offset + refs.length;
+  const hasMore = refs.length === limit && nextOffset < total;
+  return {
+    items,
+    total,
+    offset,
+    limit,
+    nextOffset: hasMore ? nextOffset : null,
+    hasMore,
+  };
+}
+
 async function listUserSubmissions(username) {
   if (!kvConfig() || !username) return [];
   const refs = (await kv(["LRANGE", "lfi:user_subs:" + username, 0, 99])) || [];
@@ -912,6 +950,18 @@ async function readJson(req) {
   return JSON.parse(Buffer.concat(chunks).toString("utf8") || "{}");
 }
 
+async function readRawBody(req, maxBytes) {
+  const cap = maxBytes || 128 * 1024;
+  const chunks = [];
+  let total = 0;
+  for await (const c of req) {
+    total += c.length;
+    if (total > cap) throw new Error("too large");
+    chunks.push(c);
+  }
+  return Buffer.concat(chunks).toString("utf8");
+}
+
 function stripPrivateUser(u) {
   if (!u) return null;
   const { passHash, passSalt, ...pub } = u;
@@ -925,7 +975,7 @@ module.exports = {
   checkCsrf, securityGuard,
   isIpBlocked, blockIp, unblockIp, listBlockedIps,
   isLockedOut, recordFailure, clearFailures, appendAudit, listAuditLog,
-  saveSubmission, saveSubmissionIfNew, getSubmission, listSubmissions, listUserSubmissions,
+  saveSubmission, saveSubmissionIfNew, getSubmission, listSubmissions, listSubmissionsPage, listUserSubmissions,
   savePost, getPost, listUserPosts, listAllPosts, listApprovedPosts, deletePost,
   enrichPosts, togglePostUpvote, listPostComments, addPostComment,
   pushNotification, listNotifications, markNotificationsRead,
@@ -935,5 +985,5 @@ module.exports = {
   hashPassword, verifyPassword, getSessionToken, createSession,
   sessionUser, destroySession, destroyAllUserSessions,
   setSessionCookie, clearSessionCookie, rateLimit,
-  safeFetchText, json, readJson, stripPrivateUser,
+  safeFetchText, json, readJson, readRawBody, stripPrivateUser,
 };

@@ -1,11 +1,12 @@
 const crypto = require("crypto");
 const {
   kv, kvConfig, CONSENT_VERSION, securityGuard, isBotHoneypot,
-  safeParseJson, json, readJson
+  safeParseJson, json, readJson, readRawBody
 } = require("./_lib");
 const {
   emailConfig, emailHash, publicBaseUrl, escHtml, sendEmail,
-  getSubscriberByHash, saveSubscriber, renderEmailWrap
+  getSubscriberByHash, saveSubscriber, isSuppressed, suppressEmail,
+  verifyResendWebhookSignature, renderEmailWrap
 } = require("./_email");
 
 function htmlPage(res, code, heading, message, extraHtml) {
@@ -20,7 +21,7 @@ function htmlPage(res, code, heading, message, extraHtml) {
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex, nofollow" />
 <title>${escHtml(heading)} — LookForIt</title>
-<link rel="stylesheet" href="/assets/css/style.css?v=9" />
+<link rel="stylesheet" href="/assets/css/style.css?v=13" />
 </head>
 <body>
 <main class="page-wrap" style="max-width:620px;margin:4rem auto;padding:0 1.25rem;">
@@ -50,12 +51,13 @@ module.exports = async (req, res) => {
   const action = String(u.searchParams.get("action") || "").toLowerCase().trim();
   const isGetTokenAction = req.method === "GET" && (action === "confirm" || action === "unsubscribe");
   const isOneClickPostUnsub = req.method === "POST" && action === "unsubscribe";
+  const isWebhook = req.method === "POST" && action === "webhook";
 
   const guard = await securityGuard(req, res, {
-    rateKey: isGetTokenAction ? "nl-tok-ip" : "nl-ip",
-    max: action === "notify" ? 20 : 15,
+    rateKey: isWebhook ? "nl-wh-ip" : (isGetTokenAction ? "nl-tok-ip" : "nl-ip"),
+    max: isWebhook ? 300 : (action === "notify" ? 20 : 15),
     windowSec: 3600,
-    csrf: !isGetTokenAction && !isOneClickPostUnsub,
+    csrf: !isGetTokenAction && !isOneClickPostUnsub && !isWebhook,
   });
   if (!guard.ok) return;
 
@@ -69,6 +71,62 @@ module.exports = async (req, res) => {
   const mailCfg = emailConfig();
 
   try {
+    // 0. Resend bounce & complaint webhook (Svix HMAC-SHA256 verified, idempotent)
+    if (isWebhook) {
+      const secret = String(process.env.RESEND_WEBHOOK_SECRET || "").trim();
+      if (!secret) {
+        return json(res, 503, { error: "Resend webhook secret is not configured on this server." });
+      }
+      let rawBody;
+      try { rawBody = await readRawBody(req, 128 * 1024); }
+      catch (e) { return json(res, 413, { error: "Webhook payload too large." }); }
+
+      const sig = verifyResendWebhookSignature(rawBody, req.headers || {}, secret);
+      if (!sig.ok) {
+        return json(res, 401, { error: "Invalid webhook signature.", reason: sig.reason });
+      }
+
+      const evt = safeParseJson(rawBody, null);
+      if (!evt || typeof evt !== "object") {
+        return json(res, 400, { error: "Invalid webhook JSON." });
+      }
+
+      const claimed = await kv(["SET", "lfi:nl:webhook_evt:" + sig.id, "1", "EX", 60 * 60 * 24 * 30, "NX"]);
+      if (!claimed) {
+        return json(res, 200, { ok: true, duplicate: true });
+      }
+
+      const eventType = String(evt.type || "").toLowerCase().trim();
+      if (eventType !== "email.bounced" && eventType !== "email.complained") {
+        return json(res, 200, { ok: true, ignored: true, type: eventType });
+      }
+
+      const data = evt.data && typeof evt.data === "object" ? evt.data : {};
+      // Soft/transient bounces are not permanently suppressed; hard/permanent bounces & complaints are.
+      if (eventType === "email.bounced") {
+        const bounceType = String((data.bounce && data.bounce.type) || "").toLowerCase();
+        if (bounceType === "transient" || bounceType === "soft") {
+          return json(res, 200, { ok: true, suppressed: 0, reason: "transient_bounce" });
+        }
+      }
+
+      const rawTo = Array.isArray(data.to) ? data.to : (data.to ? [data.to] : []);
+      const recipients = rawTo
+        .map((x) => String(x || "").trim().toLowerCase())
+        .filter((e) => isValidEmail(e));
+      if (!recipients.length) {
+        return json(res, 200, { ok: true, suppressed: 0, reason: "no_recipients" });
+      }
+
+      const reason = eventType === "email.complained" ? "complaint" : "hard_bounce";
+      const at = String(evt.created_at || new Date().toISOString());
+      for (const addr of recipients) {
+        const rHash = emailHash(addr);
+        await suppressEmail(rHash, { reason, eventType, at });
+      }
+      return json(res, 200, { ok: true, type: eventType, suppressed: recipients.length });
+    }
+
     // 1. Double opt-in confirmation link
     if (req.method === "GET" && action === "confirm") {
       const token = String(u.searchParams.get("token") || "").replace(/[^a-f0-9]/gi, "");
@@ -150,6 +208,9 @@ module.exports = async (req, res) => {
     }
 
     const eh = emailHash(email);
+    if (await isSuppressed(eh)) {
+      return json(res, 400, { error: "This email address cannot receive messages because it previously bounced or reported spam." });
+    }
 
     // 3. Weekly digest double opt-in signup
     if (action === "subscribe") {
