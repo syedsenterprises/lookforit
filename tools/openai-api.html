@@ -8,20 +8,27 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/site.webmanifest" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="robots" content="noindex, follow" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 <meta name="theme-color" content="#f6f4f0" />
-<meta name="description" content="API access to GPT, embeddings, vision, and tooling." />
+<meta name="description" content="Developer API for GPT-6 models, Responses &amp; Agents APIs, GPT-Live voice, embeddings, and tools. Verified per-million-token pricing." />
 <link rel="canonical" href="https://lookforit.xyz/tools/openai-api.html" />
 <meta property="og:title" content="OpenAI API — Platform AI Tool — LookForIt" />
-<meta property="og:description" content="API access to GPT, embeddings, vision, and tooling." />
+<meta property="og:description" content="Developer API for GPT-6 models, Responses &amp; Agents APIs, GPT-Live voice, embeddings, and tools. Verified per-million-token pricing." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://lookforit.xyz/tools/openai-api.html" />
-<meta property="og:site_name" content="Lookforit.xyz" />
-<meta name="twitter:card" content="summary" />
+<meta property="og:site_name" content="LookForIt" />
+<meta property="og:image" content="https://lookforit.xyz/assets/img/og-default.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="LookForIt — Find AI tools worth your time" />
+<meta name="twitter:image" content="https://lookforit.xyz/assets/img/og-default.png" />
+<meta name="twitter:image:alt" content="LookForIt — Find AI tools worth your time" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="OpenAI API — Platform AI Tool — LookForIt" />
-<meta name="twitter:description" content="API access to GPT, embeddings, vision, and tooling." />
+<meta name="twitter:description" content="Developer API for GPT-6 models, Responses &amp; Agents APIs, GPT-Live voice, embeddings, and tools. Verified per-million-token pricing." />
 <link rel="stylesheet" href="/assets/css/style.css?v=4" />
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenAI API", "applicationCategory": "Platform", "url": "https://platform.openai.com", "description": "API access to GPT, embeddings, vision, and tooling.", "operatingSystem": "Web"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenAI API", "applicationCategory": "Platform", "url": "https://platform.openai.com", "description": "Developer API for GPT-6 models, Responses & Agents APIs, GPT-Live voice, embeddings, and tools. Verified per-million-token pricing.", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0.10", "priceCurrency": "USD", "description": "Pay-as-you-go per 1M tokens (short context Standard): GPT-6 Luna from $0.10 input / $0.50 output up to GPT-6.3 Astra $8.00 input / $40.00 output"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://lookforit.xyz/"}, {"@type": "ListItem", "position": 2, "name": "AI Tools", "item": "https://lookforit.xyz/tools/"}, {"@type": "ListItem", "position": 3, "name": "Platform", "item": "https://lookforit.xyz/tools/category/platform.html"}, {"@type": "ListItem", "position": 4, "name": "OpenAI API", "item": "https://lookforit.xyz/tools/openai-api.html"}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -71,19 +78,79 @@
 <section class="reveal">
 <p class="eyebrow">AI Tool · Platform</p>
 <h1>OpenAI API</h1>
-<p class="lede">API access to GPT, embeddings, vision, and tooling.</p>
+<p class="lede">Pay-as-you-go developer platform providing programmatic access to OpenAI&#x27;s GPT-6 model family, Responses API, Agents SDK, voice, embeddings, and safety tooling.</p>
+<p class="byline">By Syed Shahed · Last verified: 29 December 2026</p>
 <div class="key-box">
 <p><strong>Category:</strong> <a href="/tools/category/platform.html">Platform</a><br />
 <strong>Official website:</strong> <a href="https://platform.openai.com" target="_blank" rel="noopener noreferrer">https://platform.openai.com</a><br />
-<strong>Pricing:</strong> Pricing not verified here — check the tool’s official site.</p>
+<strong>Pricing:</strong> Pay-as-you-go per 1M tokens (short context Standard): GPT-6 Luna $0.10/$0.50 up to GPT-6.3 Astra $8.00/$40.00 (input/output). No free monthly tier.<br />
+<strong>Official source:</strong> <a href="https://openai.com/api/" target="_blank" rel="noopener noreferrer">OpenAI API Platform</a> · <a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener noreferrer">OpenAI API Pricing</a></p>
 </div>
 <p><a class="button primary" href="https://platform.openai.com" target="_blank" rel="noopener noreferrer">Visit OpenAI API ↗</a> <button id="copy-link-btn" class="button ghost">Copy link</button></p>
 </section>
 <section class="reveal">
-<h2>What it does</h2>
-<p>API access to GPT, embeddings, vision, and tooling. Platforms in this category bundle models, tools, or infrastructure for building AI products. Check the official site for documentation and pricing.</p>
-<p class="form-note">LookForIt does not rate tools and does not invent prices or features. Descriptions are kept short and factual; the official site is the source of truth for the current feature set and pricing.</p>
+<h2>Building directly on OpenAI's platform</h2>
+<p>Unlike a flat ChatGPT subscription, the OpenAI API charges strictly per token, compute, or tool call. The late-2026 lineup centers on the 1.05M-context GPT-6 series—plus the Responses API, Agents API, Agents SDK, and real-time voice via GPT-Live-1.2.</p>
+<p>It acts as a complete AI backend rather than a bare text endpoint, bundling web search, file search, remote MCP connections, computer use, structured outputs, embeddings, moderation, and sandboxes.</p>
 </section>
+<section class="reveal">
+<h2>Who it is built for</h2>
+<p>Developers embedding AI into SaaS apps, mobile products, support flows, coding tools, and voice agents. Enterprises rely on SOC 2 Type 2, HIPAA BAAs, zero data retention by request, data residency, IP allowlists, mTLS, and RBAC.</p>
+<p>For open-weight self-hosting, try <a href="/tools/hugging-face.html">Hugging Face</a>. For competing frontier APIs, compare <a href="/tools/anthropic-api.html">Anthropic API</a>, or deploy OpenAI models under Microsoft billing via <a href="/tools/azure-openai.html">Azure OpenAI Service</a>.</p>
+</section>
+<section class="reveal">
+<h2>Platform highlights</h2>
+<ul>
+<li><strong>GPT-6 model tiers:</strong> Four flagship models with 1.05M context windows and up to 128K output tokens.</li>
+<li><strong>Responses API &amp; Agents SDK:</strong> Built-in conversation state, background tasks, persistent sessions, webhooks, and multi-agent orchestration.</li>
+<li><strong>Built-in tools &amp; MCP:</strong> Web search, file retrieval, code interpreter, computer use, and remote MCP servers.</li>
+<li><strong>Multimodal &amp; voice:</strong> Text, image, audio, and video understanding, plus low-latency Realtime API / GPT-Live over WebRTC, WebSockets, or SIP.</li>
+<li><strong>Throughput controls:</strong> Prompt caching (30m and 12h writes), Batch, Flex, Fast, and Ultrafast tiers.</li>
+</ul>
+</section>
+<section class="reveal">
+<h2>Verified token pricing (Standard, per 1M tokens)</h2>
+<p>Short-context rates (up to 272K input tokens). Above 272K, Long-context rates double input and raise output 1.5×:</p>
+<ul>
+<li><strong>GPT-6.3 Astra (<code>gpt-6.3-astra</code>):</strong> $8.00 in / $40.00 out / $0.40 cached (Long: $16.00 / $60.00).</li>
+<li><strong>GPT-6.2 Sol (<code>gpt-6.2-sol</code>):</strong> $2.00 in / $10.00 out / $0.10 cached (Long: $4.00 / $15.00).</li>
+<li><strong>GPT-6.1 Terra (<code>gpt-6.1-terra</code>):</strong> $1.00 in / $5.00 out / $0.05 cached (Long: $2.00 / $7.50).</li>
+<li><strong>GPT-6 Luna (<code>gpt-6-luna</code>):</strong> $0.10 in / $0.50 out / $0.01 cached (Long: $0.20 / $0.75).</li>
+</ul>
+<p>Fast mode runs at 2× Standard. Ultrafast (GPT-6.2 Astra/Sol) is promo 3× through Feb 28, 2027 (6× from Mar 1, 2027). Background requests save 30% (2-hr) or 40% (8-hr). API traffic is not used for training.</p>
+</section>
+<section class="reveal">
+<h2>Pros and cons</h2>
+<p><strong>Pros:</strong> 80× price spread from Luna to Astra, steep prompt-caching discounts, native agent/MCP/voice primitives, and AES-256 / TLS 1.2+ enterprise security.</p>
+<p><strong>Cons:</strong> Multiple speed tiers, cache windows, and the 272K context cliff make cost estimation tricky. Leaning on hosted tools raises lock-in, and non-developers are better served by <a href="/tools/chatgpt.html">ChatGPT</a>.</p>
+</section>
+<section class="reveal">
+<h2>Frequently asked questions</h2>
+<h3>Does ChatGPT Plus include free API usage?</h3>
+<p>No—API usage is billed separately per token, though OpenAI's docs outline credit eligibility for certain subscribers.</p>
+<h3>When do Long-context rates apply?</h3>
+<p>When a request exceeds 272,000 input tokens (including cached input), Long rates apply to the entire request.</p>
+<h3>Does OpenAI train models on API calls?</h3>
+<p>No. Data privacy docs confirm no training on API data, with zero data retention available by request.</p>
+<h3>How can I lower API bills?</h3>
+<p>Keep prompt prefixes stable for cached input rates, route simpler tasks to Luna or Terra, and use Batch/background modes for async work.</p>
+<h3>Can I buy OpenAI models through cloud providers?</h3>
+<p>Yes—docs cover Amazon Bedrock, Google Cloud, and Azure OpenAI Service.</p>
+</section>
+<p class="form-note">Official sources checked: <a href="https://openai.com/api/" target="_blank" rel="noopener noreferrer">OpenAI API Platform</a> and <a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener noreferrer">OpenAI API Pricing Docs</a>. Last verified: 29 December 2026.</p>
+<!-- lfi-seo-links:start -->
+<section class="reveal">
+<h2>Category, alternatives &amp; guides</h2>
+<div class="cat-links">
+<a href="/tools/category/platform.html">Browse all Platform tools</a>
+<a href="/compare/chatgpt-vs-claude.html">ChatGPT vs Claude</a>
+<a href="/best/ai-tools-for-developers.html">Best AI tools for developers</a>
+<a href="/tools/anthropic-api.html">Anthropic API</a>
+<a href="/tools/azure-openai.html">Azure OpenAI Service</a>
+<a href="/tools/hugging-face.html">Hugging Face</a>
+</div>
+</section>
+<!-- lfi-seo-links:end -->
 <section class="reveal">
 <h2>Related tools</h2>
 <div class="grid"><article class="card"><span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></g></svg></span><h3><a href="/tools/anthropic-api.html">Anthropic API</a></h3><p>API access to Claude models for text and function calling.</p><p><a href="/tools/anthropic-api.html">View listing →</a></p></article><article class="card"><span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></g></svg></span><h3><a href="/tools/aws-bedrock.html">AWS Bedrock</a></h3><p>Managed foundation model APIs on AWS.</p><p><a href="/tools/aws-bedrock.html">View listing →</a></p></article><article class="card"><span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></g></svg></span><h3><a href="/tools/azure-openai.html">Azure OpenAI Service</a></h3><p>OpenAI models hosted on Azure with enterprise controls.</p><p><a href="/tools/azure-openai.html">View listing →</a></p></article><article class="card"><span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></g></svg></span><h3><a href="/tools/genspark.html">Genspark</a></h3><p>All-in-one AI workspace with a Super Agent that researches, writes, and builds slides, sheets, and docs from one request.</p><p><a href="/tools/genspark.html">View listing →</a></p></article><article class="card"><span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></g></svg></span><h3><a href="/tools/hugging-face.html">Hugging Face</a></h3><p>Hub for models, datasets, and Spaces to build and deploy AI.</p><p><a href="/tools/hugging-face.html">View listing →</a></p></article><article class="card"><span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></g></svg></span><h3><a href="/tools/octoai.html">OctoAI</a></h3><p>Inference and model-serving platform for generative AI.</p><p><a href="/tools/octoai.html">View listing →</a></p></article></div>
