@@ -122,6 +122,7 @@
     tools: '<svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>',
     posts: '<svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>',
     analytics: '<svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-3"/></svg>',
+    billing: '<svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>',
     queue: '<svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
     notifications: '<svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>',
     settings: '<svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
@@ -136,13 +137,17 @@
       posts: [],
       analytics: { days: [], tools: [] },
       selectedAnalyticsSlug: "",
+      billing: { configured: false, mode: "unconfigured", plans: [], payments: [] },
+      selectedBillingRef: "",
+      billingMessage: "",
+      openReceiptId: "",
       board: { today: [], thisWeek: [], upcoming: [], winnerDay: null, winnerWeek: null },
       notifications: [],
       unreadCount: 0,
       section: (location.hash || "").replace(/^#/, "") || "dashboard",
     };
 
-    var VALID_SECTIONS = ["dashboard", "tools", "posts", "analytics", "queue", "notifications", "settings"];
+    var VALID_SECTIONS = ["dashboard", "tools", "posts", "analytics", "billing", "queue", "notifications", "settings"];
     if (VALID_SECTIONS.indexOf(dState.section) === -1) dState.section = "dashboard";
 
     function renderLoggedOut(unconfigured) {
@@ -155,7 +160,7 @@
             '<p class="lede" style="font-size:0.96rem">' +
               (unconfigured
                 ? "Connect Upstash Redis on Vercel (<code>UPSTASH_REDIS_REST_URL</code> and <code>UPSTASH_REDIS_REST_TOKEN</code>) to enable real accounts, posts, notifications, and queue storage."
-                : "Track your submitted AI tools, launch queue dates, maker posts, analytics, notifications, and Syeds Enterprises profile.") +
+                : "Track your submitted AI tools, launch queue dates, maker posts, analytics, billing, notifications, and Syeds Enterprises profile.") +
             "</p>" +
             '<div style="display:flex;gap:0.65rem;flex-wrap:wrap;margin-top:1.1rem">' +
               '<a class="button primary" href="/login/">Sign in</a>' +
@@ -173,6 +178,7 @@
         { id: "tools", label: "My Tools", badge: dState.stats.totalTools || 0 },
         { id: "posts", label: "My Posts", badge: dState.stats.totalPosts || 0 },
         { id: "analytics", label: "Analytics" },
+        { id: "billing", label: "Billing" },
         { id: "queue", label: "Launch Queue" },
         { id: "notifications", label: "Notifications", badge: dState.unreadCount || 0, highlight: dState.unreadCount > 0 },
         { id: "settings", label: "Settings" },
@@ -215,6 +221,7 @@
       else if (dState.section === "tools") mainHtml = renderToolsPanel();
       else if (dState.section === "posts") mainHtml = renderPostsPanel();
       else if (dState.section === "analytics") mainHtml = renderAnalyticsPanel();
+      else if (dState.section === "billing") mainHtml = renderBillingPanel();
       else if (dState.section === "queue") mainHtml = renderQueuePanel();
       else if (dState.section === "notifications") mainHtml = renderNotificationsPanel();
       else if (dState.section === "settings") mainHtml = renderSettingsPanel();
@@ -224,12 +231,18 @@
     }
 
     function toolRowCard(s) {
+      var badges =
+        (s.featured || s.sponsored ? '<span class="pill-featured">Sponsored</span>' : "") +
+        (s.verified ? '<span class="pill-verified">&#10003; Verified</span>' : "");
       return (
         '<article class="dash-card">' +
           '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:0.5rem">' +
             "<div>" +
-              '<h3><a href="/p/' + encodeURIComponent(s.slug || s.ref.toLowerCase()) + '">' + esc(s.name) + "</a></h3>" +
-              '<p style="margin:0;font-size:0.9rem;color:var(--ink-2)">' + esc(s.tagline) + "</p>" +
+              '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.4rem">' +
+                '<h3><a href="/p/' + encodeURIComponent(s.slug || s.ref.toLowerCase()) + '">' + esc(s.name) + "</a></h3>" +
+                badges +
+              "</div>" +
+              '<p style="margin:0.2rem 0 0;font-size:0.9rem;color:var(--ink-2)">' + esc(s.tagline) + "</p>" +
             "</div>" +
             '<span class="dash-status-pill ' + statusClass(s.status) + '">' + esc(s.status) + "</span>" +
           "</div>" +
@@ -239,10 +252,10 @@
             (s.queuePosition ? " &middot; Queue #" + s.queuePosition : "") +
             " &middot; Plan: " + esc(s.pathLabel || s.path) +
           "</p>" +
-          '<div style="display:flex;flex-wrap:wrap;gap:0.75rem;font-size:0.84rem;font-weight:600">' +
+          '<div style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;font-size:0.84rem;font-weight:600">' +
             '<a href="/badge/">Get launch badge</a>' +
             '<a href="/queue/">Check queue</a>' +
-            '<a href="mailto:founder@syedsenterprises.org?subject=' + encodeURIComponent("Upgrade " + s.ref + " — skip queue / featured") + '">Upgrade (+$29 skip / $49/mo Featured / $9/mo Verified)</a>' +
+            '<button type="button" class="button ghost" style="padding:0.26rem 0.78rem;font-size:0.78rem" data-upgrade-ref="' + esc(s.ref) + '">Upgrade / Pay &rarr;</button>' +
           "</div>" +
         "</article>"
       );
@@ -502,6 +515,99 @@
             { label: "Comments", color: "var(--teal)", values: s.comment || [] },
           ], "No upvotes or comments recorded in the last 30 days yet.") +
         "</div>"
+      );
+    }
+
+    function payStatusPill(st) {
+      if (st === "completed") return '<span class="dash-status-pill is-ok">Paid</span>';
+      if (st === "revoked") return '<span class="dash-status-pill is-err">Revoked / Refunded</span>';
+      if (st === "failed") return '<span class="dash-status-pill is-err">Failed</span>';
+      if (st === "cancelled") return '<span class="dash-status-pill">Cancelled</span>';
+      return '<span class="dash-status-pill is-warn">Pending</span>';
+    }
+
+    function renderBillingPanel() {
+      var bill = dState.billing || { configured: false, mode: "unconfigured", plans: [], payments: [] };
+      var subs = dState.submissions || [];
+      var plans = (bill.plans && bill.plans.length) ? bill.plans : [
+        { id: "featured", label: "Featured Slot (Sponsored)", amount: "49.00", currency: "USD", billing: "monthly", description: "Featured slot (always labelled Sponsored) for 30 days." },
+        { id: "verified", label: "Verified Listing Add-on", amount: "9.00", currency: "USD", billing: "monthly", description: "Verified badge displayed on your tool listing for 30 days." },
+        { id: "nobadge", label: "Standard Launch (no badge)", amount: "19.00", currency: "USD", billing: "one_time", description: "One-time launch fee without adding the LookForIt badge." },
+        { id: "fast", label: "Skip the Queue Add-on", amount: "29.00", currency: "USD", billing: "one_time", description: "Moves your launch date to within 48 hours after approval & payment." },
+      ];
+      var selectedRef = dState.selectedBillingRef || (subs[0] && subs[0].ref) || "";
+      dState.selectedBillingRef = selectedRef;
+      var payments = bill.payments || [];
+
+      var configBanner = bill.configured
+        ? '<div class="dash-card" style="padding:0.75rem 1rem"><p class="form-note" style="margin:0">Payments are verified server-side via <strong>PayPal (' + esc(bill.mode) + ')</strong>. Upgrades apply automatically only after PayPal confirms completion. If cancelled or failed, nothing changes.</p></div>'
+        : '<div class="key-box" style="margin:0"><p style="margin:0;font-size:0.88rem"><strong>PayPal setup pending:</strong> Add <code>PAYPAL_CLIENT_ID</code>, <code>PAYPAL_CLIENT_SECRET</code>, and <code>PAYPAL_MODE</code> (<code>sandbox</code> or <code>live</code>) in Vercel Environment Variables to activate live self-serve checkout. Exact prices below are locked server-side.</p></div>';
+
+      var msgBanner = dState.billingMessage
+        ? '<div class="key-box" role="status" style="margin:0">' + esc(dState.billingMessage) + "</div>"
+        : "";
+
+      var pickerHtml = subs.length
+        ? '<div class="dash-card">' +
+            '<div class="analytics-toolbar">' +
+              '<div><h3 style="margin:0">Select tool to upgrade</h3><p class="form-note" style="margin:0.15rem 0 0">Choose one of your submitted tools before starting PayPal checkout.</p></div>' +
+              '<select id="billing-tool-select" class="analytics-select" aria-label="Select tool">' +
+                subs.map(function (s) {
+                  return '<option value="' + esc(s.ref) + '"' + (s.ref === selectedRef ? " selected" : "") + ">" + esc(s.name) + " (" + esc(s.ref) + ")</option>";
+                }).join("") +
+              "</select>" +
+            "</div>" +
+          "</div>" +
+          '<div class="billing-grid">' +
+            plans.map(function (p) {
+              var priceText = "$" + p.amount.replace(/\.00$/, "") + (p.billing === "monthly" ? "/mo" : "");
+              if (p.id === "fast") priceText = "+$" + p.amount.replace(/\.00$/, "");
+              return '<article class="billing-plan-card">' +
+                '<div class="rail-card-head" style="margin:0"><h3>' + esc(p.label) + '</h3><strong class="billing-price">' + esc(priceText) + "</strong></div>" +
+                '<p class="form-note" style="margin:0;flex:1">' + esc(p.description || "") + "</p>" +
+                '<button type="button" class="button primary" style="width:100%" data-buy-plan="' + esc(p.id) + '"' + (bill.configured ? "" : " disabled") + '>' +
+                  (bill.configured ? "Pay " + esc(priceText) + " with PayPal &rarr;" : "PayPal not configured yet") +
+                "</button>" +
+              "</article>";
+            }).join("") +
+          "</div>"
+        : '<div class="dash-card"><h3>Submit a tool first</h3><p class="form-note">You need at least one tool submission under your account to purchase a listing upgrade or fast-track slot.</p><p><a class="button primary" href="/submit/">Submit a tool &rarr;</a></p></div>';
+
+      var historyHtml = '<div class="dash-card">' +
+        '<h3>Payment History &amp; Receipts</h3>' +
+        (payments.length
+          ? '<div style="overflow-x:auto"><table class="pay-table"><thead><tr><th>Receipt</th><th>Tool</th><th>Plan</th><th>Amount</th><th>Status</th><th>Date</th><th></th></tr></thead><tbody>' +
+              payments.map(function (r) {
+                var open = dState.openReceiptId === r.orderId;
+                return "<tr>" +
+                  "<td><code>" + esc(r.receiptNo || r.orderId) + "</code></td>" +
+                  "<td>" + esc(r.toolName || r.ref) + ' <span class="feed-count">(' + esc(r.ref) + ")</span></td>" +
+                  "<td>" + esc(r.planLabel || r.plan) + "</td>" +
+                  "<td>$" + esc(r.amount) + " " + esc(r.currency || "USD") + "</td>" +
+                  "<td>" + payStatusPill(r.status) + "</td>" +
+                  "<td>" + esc((r.completedAt || r.createdAt || "").slice(0, 10)) + "</td>" +
+                  '<td><button type="button" class="button ghost" style="padding:0.2rem 0.65rem;font-size:0.74rem" data-toggle-receipt="' + esc(r.orderId) + '">' + (open ? "Hide" : "Receipt") + "</button></td>" +
+                "</tr>" +
+                (open
+                  ? '<tr><td colspan="7"><div class="receipt-box">' +
+                      '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem"><strong>Syeds Enterprises &middot; LookForIt.xyz Receipt</strong><code>' + esc(r.receiptNo) + "</code></div>" +
+                      '<p class="form-note" style="margin:0.4rem 0 0">PayPal Order: <code>' + esc(r.orderId) + "</code>" + (r.captureId ? " &middot; Capture: <code>" + esc(r.captureId) + "</code>" : "") + "<br>" +
+                      "Tool: <strong>" + esc(r.toolName) + "</strong> (" + esc(r.ref) + ") &middot; Plan: " + esc(r.planLabel) + "<br>" +
+                      "Amount: <strong>$" + esc(r.amount) + " " + esc(r.currency || "USD") + "</strong> &middot; Status: <strong>" + esc(r.status) + "</strong>" +
+                      (r.revokeReason ? "<br>Revoke / Refund note: " + esc(r.revokeReason) : "") + "</p>" +
+                    "</div></td></tr>"
+                  : "");
+              }).join("") +
+            "</tbody></table></div>"
+          : '<p class="form-note" style="margin:0.35rem 0 0">No payments yet. Completed PayPal receipts appear here automatically.</p>') +
+      "</div>";
+
+      return (
+        '<div class="dash-panel-head">' +
+          '<div><p class="eyebrow">Self-Serve Upgrades &middot; PayPal</p><h1>Billing &amp; Receipts</h1></div>' +
+          '<span class="comm-tag">Syeds Enterprises</span>' +
+        "</div>" +
+        configBanner + msgBanner + pickerHtml + historyHtml
       );
     }
 
@@ -838,6 +944,88 @@
           }
         });
       }
+
+      dash.querySelectorAll("[data-upgrade-ref]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          dState.selectedBillingRef = btn.getAttribute("data-upgrade-ref") || "";
+          dState.billingMessage = "";
+          dState.section = "billing";
+          history.replaceState(null, "", "#billing");
+          renderDashboard();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      var bSelect = document.getElementById("billing-tool-select");
+      if (bSelect) {
+        bSelect.addEventListener("change", function () {
+          dState.selectedBillingRef = bSelect.value;
+        });
+      }
+
+      dash.querySelectorAll("[data-buy-plan]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var plan = btn.getAttribute("data-buy-plan");
+          var ref = dState.selectedBillingRef || (dState.submissions[0] && dState.submissions[0].ref) || "";
+          if (!ref) {
+            dState.billingMessage = "Please select one of your tools first.";
+            renderDashboard();
+            return;
+          }
+          btn.disabled = true;
+          dState.billingMessage = "Creating secure PayPal checkout session…";
+          api("/api/payments?action=create", {
+            method: "POST",
+            body: JSON.stringify({ plan: plan, ref: ref }),
+          }).then(function (x) {
+            if (x.ok && x.j && x.j.approveUrl) {
+              location.href = x.j.approveUrl;
+            } else {
+              btn.disabled = false;
+              dState.billingMessage = (x.j && x.j.error) || "Could not start PayPal checkout.";
+              renderDashboard();
+            }
+          }).catch(function () {
+            btn.disabled = false;
+            dState.billingMessage = "Payments API unreachable right now.";
+            renderDashboard();
+          });
+        });
+      });
+
+      dash.querySelectorAll("[data-toggle-receipt]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var id = btn.getAttribute("data-toggle-receipt");
+          dState.openReceiptId = dState.openReceiptId === id ? "" : id;
+          renderDashboard();
+        });
+      });
+    }
+
+    function handlePaypalReturnIfPresent() {
+      var sp;
+      try { sp = new URLSearchParams(location.search); } catch (e) { return Promise.resolve(); }
+      var ppStatus = (sp.get("paypal") || "").toLowerCase();
+      var token = sp.get("token") || "";
+      if (!ppStatus || !token) return Promise.resolve();
+      // Clean query params immediately so refresh won't re-submit capture
+      history.replaceState(null, "", location.pathname + "#billing");
+      dState.section = "billing";
+      if (ppStatus === "cancel") {
+        dState.billingMessage = "Payment cancelled — no charges made and nothing changed on your listing.";
+        return api("/api/payments?action=cancel", { method: "POST", body: JSON.stringify({ orderId: token }) });
+      }
+      if (ppStatus === "return") {
+        dState.billingMessage = "Verifying payment with PayPal on the server…";
+        return api("/api/payments?action=capture", { method: "POST", body: JSON.stringify({ orderId: token }) }).then(function (x) {
+          if (x.ok && x.j && x.j.payment) {
+            dState.billingMessage = "Payment verified ✓ " + x.j.payment.planLabel + " activated for " + x.j.payment.toolName + " (Receipt " + x.j.payment.receiptNo + ").";
+          } else {
+            dState.billingMessage = (x.j && x.j.error) || "Payment could not be verified. Nothing changed on your listing.";
+          }
+        });
+      }
+      return Promise.resolve();
     }
 
     function loadDashboardData() {
@@ -847,6 +1035,7 @@
         api("/api/board"),
         api("/api/notifications"),
         api("/api/analytics"),
+        api("/api/payments"),
       ]).then(function (res) {
         if (res[0].ok) {
           dState.submissions = res[0].j.submissions || [];
@@ -860,6 +1049,9 @@
         }
         if (res[4].ok && res[4].j) {
           dState.analytics = res[4].j;
+        }
+        if (res[5].ok && res[5].j) {
+          dState.billing = res[5].j;
         }
         renderDashboard();
       });
@@ -877,7 +1069,7 @@
         }
         dState.user = x.j.user;
         setStoredUsername(x.j.user.username);
-        loadDashboardData();
+        handlePaypalReturnIfPresent().finally(loadDashboardData);
       })
       .catch(function () {
         renderLoggedOut(true);
@@ -957,9 +1149,12 @@
           }
           var s = x.j.product;
           var isUp = Boolean(x.j.viewerUpvoted);
+          var upBadges =
+            (s.featured || s.sponsored ? ' <span class="pill-featured">Sponsored</span>' : "") +
+            (s.verified ? ' <span class="pill-verified">&#10003; Verified</span>' : "");
           prod.innerHTML =
             (s.logo ? '<p><img src="' + esc(s.logo) + '" alt="' + esc(s.name) + ' logo" style="max-height:72px;border-radius:12px"></p>' : "") +
-            "<h1>" + esc(s.name) + '</h1><p class="lede">' + esc(s.tagline) + "</p><p>" + esc(s.description) + "</p>" +
+            "<h1>" + esc(s.name) + upBadges + '</h1><p class="lede">' + esc(s.tagline) + "</p><p>" + esc(s.description) + "</p>" +
             '<p class="form-note">' + esc(s.category) + " &middot; " + esc(s.pricing) + " &middot; Launch " + esc(s.launchDate) + " &middot; " + esc(s.status) +
             (/whitelist|badge verified/i.test(s.status) ? " &middot; &#10003; Badge verified" : "") +
             (s.username ? ' &middot; Maker: <a href="/u/' + encodeURIComponent(s.username) + '">@' + esc(s.username) + "</a>" : "") + "</p>" +
@@ -1029,9 +1224,12 @@
                     var voteHtml = s.isStatic
                       ? '<span class="feed-count">Scheduled</span>'
                       : '<button type="button" class="vote-btn' + (s.viewerUpvoted ? " is-upvoted" : "") + '" aria-pressed="' + (s.viewerUpvoted ? "true" : "false") + '" data-board-vote="' + esc(s.slug || "") + '">&#9650; ' + Number(s.upvotes || 0) + "</button>";
+                    var uBadges =
+                      (s.featured || s.sponsored ? ' <span class="pill-featured">Sponsored</span>' : "") +
+                      (s.verified ? ' <span class="pill-verified">&#10003; Verified</span>' : "");
                     return '<article class="card">' +
                       '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.5rem">' +
-                        '<h3><a href="' + esc(href) + '">' + esc(s.name) + "</a></h3>" + voteHtml +
+                        '<h3><a href="' + esc(href) + '">' + esc(s.name) + "</a>" + uBadges + "</h3>" + voteHtml +
                       "</div>" +
                       "<p>" + esc(s.tagline) + '</p><p class="form-note">Launch ' + esc(s.launchDate) + " &middot; " + esc(s.status) + (s.username ? ' &middot; <a href="/u/' + encodeURIComponent(s.username) + '">@' + esc(s.username) + "</a>" : "") + "</p></article>";
                   }).join("") + "</div>"

@@ -1,0 +1,270 @@
+const {
+  kv, kvConfig, sessionUser, getSubmission, securityGuard, rateLimit,
+  appendAudit, pushNotification, json, readJson
+} = require("./_lib");
+const {
+  PAYMENT_PLANS, paypalConfig, createPaypalOrder, capturePaypalOrder,
+  verifyPaypalWebhook, savePayment, getPayment, listUserPayments,
+  applyUpgradeToSubmission, receiptNumber
+} = require("./_payments");
+
+module.exports = async (req, res) => {
+  const url = new URL(req.url, "http://x");
+  const action = String(url.searchParams.get("action") || "").toLowerCase();
+  const isWebhook = action === "webhook";
+
+  const guard = await securityGuard(req, res, {
+    rateKey: isWebhook ? "pay-webhook-ip" : "pay-ip",
+    max: isWebhook ? 60 : 40,
+    windowSec: 3600,
+    csrf: !isWebhook,
+  });
+  if (!guard.ok) return;
+
+  if (!kvConfig()) {
+    return json(res, 503, { error: "Database is not configured on this server." });
+  }
+
+  const ppCfg = paypalConfig();
+
+  // Optional PayPal webhook (verified strictly via PayPal signature API!)
+  if (req.method === "POST" && isWebhook) {
+    if (!ppCfg || !ppCfg.webhookId) {
+      return json(res, 503, { error: "PayPal webhook verification is not configured." });
+    }
+    let event;
+    try { event = await readJson(req); } catch (e) { return json(res, 400, { error: "Invalid JSON." }); }
+    try {
+      const valid = await verifyPaypalWebhook(ppCfg, req.headers || {}, event);
+      if (!valid) {
+        await appendAudit({ action: "webhook_rejected", target: String(event.id || ""), ip: guard.ip, detail: "Invalid signature" });
+        return json(res, 401, { error: "Invalid webhook signature." });
+      }
+      await appendAudit({
+        action: "webhook_verified",
+        target: String(event.id || ""),
+        ip: guard.ip,
+        detail: String(event.event_type || ""),
+      });
+      return json(res, 200, { ok: true, received: true });
+    } catch (e) {
+      return json(res, 500, { error: "Webhook processing failed." });
+    }
+  }
+
+  try {
+    const u = await sessionUser(req);
+    if (!u) return json(res, 401, { error: "Sign in first." });
+
+    // GET: Maker payment history & receipts + live plan catalog
+    if (req.method === "GET") {
+      const payments = await listUserPayments(u);
+      return json(res, 200, {
+        configured: Boolean(ppCfg),
+        mode: ppCfg ? ppCfg.mode : "unconfigured",
+        plans: Object.values(PAYMENT_PLANS),
+        payments,
+      });
+    }
+
+    if (req.method !== "POST") return json(res, 405, { error: "Method not allowed." });
+    let b;
+    try { b = await readJson(req); } catch (e) { return json(res, 400, { error: "Invalid JSON." }); }
+
+    // 1. Create PayPal order (server-side price ONLY — ignores any client amount!)
+    if (action === "create") {
+      if (!ppCfg) {
+        return json(res, 503, {
+          error: "PayPal is not configured yet. Set PAYPAL_CLIENT_ID, PAYPAL_CLIENT_SECRET, and PAYPAL_MODE on Vercel.",
+        });
+      }
+      if (!(await rateLimit("pay-create:" + u, 15, 3600))) {
+        return json(res, 429, { error: "Too many checkout attempts. Please try again later." });
+      }
+      const planId = String(b.plan || "").toLowerCase().trim();
+      const plan = PAYMENT_PLANS[planId];
+      if (!plan) return json(res, 400, { error: "Invalid plan selected." });
+
+      const ref = String(b.ref || "").toUpperCase().trim();
+      if (!/^LFI-[A-Z0-9]{6}$/.test(ref)) return json(res, 400, { error: "Valid tool reference code required." });
+      const s = await getSubmission(ref);
+      if (!s) return json(res, 404, { error: "Tool submission not found." });
+      if (!s.username || s.username !== u) {
+        return json(res, 403, { error: "You can only purchase upgrades for your own tools." });
+      }
+
+      const order = await createPaypalOrder(ppCfg, req, {
+        plan,
+        ref: s.ref,
+        username: u,
+        toolName: s.name,
+      });
+
+      const rec = {
+        orderId: order.orderId,
+        receiptNo: receiptNumber(order.orderId),
+        username: u,
+        ref: s.ref,
+        slug: s.slug || "",
+        toolName: s.name,
+        plan: plan.id,
+        planLabel: plan.label,
+        billing: plan.billing,
+        amount: plan.amount,
+        currency: plan.currency,
+        mode: ppCfg.mode,
+        status: "created",
+        captureId: "",
+        createdAt: new Date().toISOString(),
+        completedAt: null,
+        revokedAt: null,
+        revokeReason: "",
+      };
+      await savePayment(rec);
+      await appendAudit({
+        action: "payment_created",
+        target: rec.orderId,
+        ip: guard.ip,
+        detail: "@" + u + " | " + s.ref + " | " + plan.id + " ($" + plan.amount + ")",
+      });
+      return json(res, 200, {
+        ok: true,
+        orderId: rec.orderId,
+        approveUrl: order.approveUrl,
+        status: rec.status,
+        plan: plan.id,
+        amount: plan.amount,
+        currency: plan.currency,
+      });
+    }
+
+    // 2. Capture & strictly verify payment server-side (ZERO client-side trust!)
+    if (action === "capture") {
+      if (!ppCfg) {
+        return json(res, 503, { error: "PayPal is not configured yet on this server." });
+      }
+      const orderId = String(b.orderId || "").trim();
+      if (!/^[A-Z0-9-]{8,40}$/i.test(orderId)) {
+        return json(res, 400, { error: "Invalid PayPal order ID." });
+      }
+      const rec = await getPayment(orderId);
+      if (!rec) {
+        await appendAudit({ action: "payment_fake_claim", target: orderId, ip: guard.ip, detail: "@" + u + " unknown order" });
+        return json(res, 404, { error: "Payment order not found." });
+      }
+      if (rec.username !== u) {
+        await appendAudit({ action: "payment_cross_user", target: orderId, ip: guard.ip, detail: "@" + u + " tried order of @" + rec.username });
+        return json(res, 403, { error: "Forbidden payment order." });
+      }
+      if (rec.status === "completed") {
+        return json(res, 409, { error: "This payment has already been captured and applied." });
+      }
+      if (rec.status === "revoked") {
+        return json(res, 409, { error: "This payment was revoked or refunded." });
+      }
+
+      // Atomic concurrency lock prevents double-capture race conditions
+      const locked = await kv(["SET", "lfi:pay_lock:" + orderId, "1", "EX", 120, "NX"]);
+      if (!locked) {
+        return json(res, 409, { error: "Payment verification already in progress." });
+      }
+
+      try {
+        const capRes = await capturePaypalOrder(ppCfg, orderId);
+        const data = capRes.data || {};
+        const unit = Array.isArray(data.purchase_units) ? data.purchase_units[0] : null;
+        const capture = unit && unit.payments && Array.isArray(unit.payments.captures)
+          ? unit.payments.captures[0]
+          : null;
+
+        const expectedCustom = rec.ref + ":" + rec.plan + ":" + rec.username;
+        const capAmount = capture && capture.amount ? String(capture.amount.value || "") : "";
+        const capCurrency = capture && capture.amount ? String(capture.amount.currency_code || "") : "";
+        const capCustom = String((capture && capture.custom_id) || (unit && unit.custom_id) || "");
+        const capId = String((capture && capture.id) || "");
+
+        const isVerified =
+          capRes.ok &&
+          data.status === "COMPLETED" &&
+          capture &&
+          capture.status === "COMPLETED" &&
+          capAmount === rec.amount &&
+          capCurrency === rec.currency &&
+          capCustom === expectedCustom &&
+          Boolean(capId);
+
+        if (!isVerified) {
+          rec.status = "failed";
+          rec.failedAt = new Date().toISOString();
+          await savePayment(rec);
+          await appendAudit({
+            action: "payment_rejected",
+            target: orderId,
+            ip: guard.ip,
+            detail: "@" + u + " | status=" + String(data.status || "err") + " | amt=" + capAmount + " | cur=" + capCurrency,
+          });
+          return json(res, 402, {
+            error: "Payment could not be verified by PayPal. No upgrade was applied.",
+            status: "failed",
+          });
+        }
+
+        // Capture ID replay protection (prevents reusing a PayPal capture ID)
+        const claimed = await kv(["SET", "lfi:pay_cap:" + capId, orderId, "NX"]);
+        if (!claimed) {
+          await appendAudit({ action: "payment_replay", target: capId, ip: guard.ip, detail: "Duplicate capture on " + orderId });
+          return json(res, 409, { error: "Duplicate PayPal capture detected." });
+        }
+
+        const sub = await getSubmission(rec.ref);
+        if (!sub) {
+          return json(res, 404, { error: "Associated submission no longer exists." });
+        }
+
+        rec.status = "completed";
+        rec.captureId = capId;
+        rec.completedAt = new Date().toISOString();
+        await savePayment(rec);
+
+        applyUpgradeToSubmission(sub, rec.plan, rec.orderId);
+        await kv(["SET", "lfi:sub:" + sub.ref, JSON.stringify(sub)]);
+
+        await appendAudit({
+          action: "payment_completed",
+          target: rec.orderId,
+          ip: guard.ip,
+          detail: "@" + u + " | " + rec.ref + " | " + rec.plan + " | $" + rec.amount + " | cap=" + capId,
+        });
+
+        await pushNotification(u, {
+          title: "Upgrade activated: " + rec.planLabel,
+          body: rec.toolName + " (" + rec.ref + ") upgraded. Receipt " + rec.receiptNo + " ($" + rec.amount + " USD).",
+          type: "success",
+          link: "/dashboard/#billing",
+        });
+
+        return json(res, 200, { ok: true, payment: rec, submission: sub });
+      } finally {
+        await kv(["DEL", "lfi:pay_lock:" + orderId]);
+      }
+    }
+
+    // 3. Cancel pending checkout (changes NOTHING on the listing!)
+    if (action === "cancel") {
+      const orderId = String(b.orderId || "").trim();
+      const rec = await getPayment(orderId);
+      if (!rec || rec.username !== u) return json(res, 404, { error: "Order not found." });
+      if (rec.status === "created") {
+        rec.status = "cancelled";
+        rec.cancelledAt = new Date().toISOString();
+        await savePayment(rec);
+        await appendAudit({ action: "payment_cancelled", target: orderId, ip: guard.ip, detail: "@" + u + " | " + rec.ref });
+      }
+      return json(res, 200, { ok: true, status: rec.status });
+    }
+
+    return json(res, 400, { error: "Unknown payment action." });
+  } catch (e) {
+    return json(res, 500, { error: "Internal server error." });
+  }
+};

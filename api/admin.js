@@ -4,6 +4,9 @@ const {
   isLockedOut, recordFailure, clearFailures, appendAudit, listAuditLog,
   blockIp, unblockIp, listBlockedIps, json, readJson
 } = require("./_lib");
+const {
+  getPayment, savePayment, listAllPayments, revokeUpgradeFromSubmission
+} = require("./_payments");
 
 module.exports = async (req, res) => {
   const guard = await securityGuard(req, res, { rateKey: "admin-ip", max: 60, windowSec: 3600 });
@@ -91,6 +94,44 @@ module.exports = async (req, res) => {
         return json(res, 200, { ok: true, id: post.id, status: post.status });
       }
 
+      // Payment refund / upgrade revoke handling
+      if (b.type === "payment") {
+        const orderId = String(b.orderId || "").trim();
+        const rec = await getPayment(orderId);
+        if (!rec) return json(res, 404, { error: "Payment record not found." });
+        if (b.action !== "revoke") return json(res, 400, { error: "Unknown payment action." });
+        if (rec.status === "revoked") return json(res, 409, { error: "Payment already revoked." });
+        const reason = String(b.reason || "Refunded / revoked by admin").trim().slice(0, 240);
+
+        const sub = await getSubmission(rec.ref);
+        if (sub) {
+          revokeUpgradeFromSubmission(sub, rec.plan, rec.orderId);
+          await kv(["SET", "lfi:sub:" + sub.ref, JSON.stringify(sub)]);
+        }
+
+        rec.status = "revoked";
+        rec.revokedAt = new Date().toISOString();
+        rec.revokeReason = reason;
+        await savePayment(rec);
+
+        await appendAudit({
+          action: "payment_revoked",
+          target: rec.orderId,
+          ip,
+          detail: "@" + rec.username + " | " + rec.ref + " | " + rec.plan + " | " + reason,
+        });
+
+        if (rec.username && rec.username !== "erased_user") {
+          await pushNotification(rec.username, {
+            title: "Upgrade revoked / refunded: " + rec.planLabel,
+            body: rec.toolName + " (" + rec.ref + ") — " + reason + " (Receipt " + rec.receiptNo + ").",
+            type: "warning",
+            link: "/dashboard/#billing",
+          });
+        }
+        return json(res, 200, { ok: true, orderId: rec.orderId, status: rec.status, submission: sub || null });
+      }
+
       // Tool submission moderation
       const s = await getSubmission(String(b.ref || "").toUpperCase());
       if (!s) return json(res, 404, { error: "Submission not found." });
@@ -103,6 +144,10 @@ module.exports = async (req, res) => {
       };
       if (!map[b.action]) return json(res, 400, { error: "Unknown action." });
       s.status = map[b.action];
+      if (b.action === "feature") {
+        s.featured = true;
+        s.sponsored = true;
+      }
       if (b.launchDate && /^\d{4}-\d{2}-\d{2}$/.test(b.launchDate)) s.launchDate = b.launchDate;
       s.updatedAt = new Date().toISOString();
       await kv(["SET", "lfi:sub:" + s.ref, JSON.stringify(s)]);
@@ -123,11 +168,12 @@ module.exports = async (req, res) => {
       return json(res, 200, { ok: true, ref: s.ref, status: s.status, launchDate: s.launchDate });
     }
 
-    const [submissions, rawPosts, audit, blockedIps] = await Promise.all([
+    const [submissions, rawPosts, audit, blockedIps, payments] = await Promise.all([
       listSubmissions(150),
       listAllPosts(150),
       listAuditLog(100),
       listBlockedIps(),
+      listAllPayments(150),
     ]);
     const posts = await enrichPosts(rawPosts, null);
     posts.forEach((p) => { if (p.status === "published") p.status = "pending"; });
@@ -139,7 +185,7 @@ module.exports = async (req, res) => {
       return (b.updatedAt || b.createdAt || "").localeCompare(a.updatedAt || a.createdAt || "");
     });
     const pendingPostCount = posts.filter((p) => p.status === "pending").length;
-    return json(res, 200, { submissions, posts, pendingPostCount, audit, blockedIps });
+    return json(res, 200, { submissions, posts, pendingPostCount, audit, blockedIps, payments });
   } catch (e) {
     return json(res, 500, { error: "Internal server error." });
   }
