@@ -60,7 +60,7 @@
       var out = document.getElementById("verify-result"), url = form.elements.url.value.trim();
       if (!url) { out.textContent = "Enter your product URL first."; return; }
       out.textContent = "Checking your site for the badge link…";
-      fetch("/api/verify-badge", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url: url, slug: slugify(nameI.value) }) })
+      fetch("/api/verify-badge/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url: url, slug: slugify(nameI.value) }) })
         .then(function (r) { return r.json(); })
         .then(function (j) {
           out.textContent = j.verified
@@ -77,10 +77,10 @@
       ["name", "url", "tagline", "description", "category", "pricing", "email", "logo", "path"].forEach(function (k) {
         data[k] = form.elements[k].value.trim();
       });
+      data.consent = Boolean(form.elements.consent && form.elements.consent.checked);
       data.hp = form.elements.company_website_hp ? form.elements.company_website_hp.value : "";
       data.slug = slugify(data.name);
       try { data.username = localStorage.getItem("lfi-username") || ""; } catch (e) { data.username = ""; }
-      data.ref = refCode();
       var fast = data.path.indexOf("fast") > -1;
       data.launchDate = fast ? new Date(Date.now() + 48 * 3600 * 1000).toISOString().slice(0, 10) : nextLaunchDate().toISOString().slice(0, 10);
       data.status = data.path.indexOf("badge") === 0 ? "Whitelisted — verification pending" : "Waitlist — review pending";
@@ -91,45 +91,54 @@
         nobadge: "$19 one-time",
         "badge-fast": "+$29 fast-track",
         "nobadge-fast": "$48 ($19+$29)",
-        featured: "$49/month Featured (Sponsored)",
-        verified: "$9/month Verified add-on",
+        featured: "$49/month Featured (Sponsored — 30-day one-time, no auto-renewal)",
+        verified: "$9/month Verified add-on (30-day one-time, no auto-renewal)",
       };
-      var lines = [
-        "LookForIt launch submission " + data.ref,
-        "Product: " + data.name,
-        "URL: " + data.url,
-        "Tagline: " + data.tagline,
-        "Description: " + data.description,
-        "Category: " + data.category,
-        "Pricing model: " + data.pricing,
-        "Founder email: " + data.email,
-        "Logo: " + (data.logo || "-"),
-        "Path: " + data.path + " (" + fees[data.path] + ")",
-        "Status: " + data.status,
-        "Estimated launch date: " + data.launchDate,
-        "Listing slug: " + data.slug,
-      ];
-      var mailto = "mailto:founder@syedsenterprises.org?subject=" + encodeURIComponent("LookForIt submission " + data.ref + " — " + data.name) + "&body=" + encodeURIComponent(lines.join("\n"));
+      function makeMailto(refLabel) {
+        var lines = [
+          "LookForIt launch submission " + (refLabel || "(pending)"),
+          "Product: " + data.name,
+          "URL: " + data.url,
+          "Tagline: " + data.tagline,
+          "Description: " + data.description,
+          "Category: " + data.category,
+          "Pricing model: " + data.pricing,
+          "Founder email: " + data.email,
+          "Logo: " + (data.logo || "-"),
+          "Path: " + data.path + " (" + fees[data.path] + ")",
+          "Status: " + data.status,
+          "Estimated launch date: " + data.launchDate,
+          "Listing slug: " + data.slug,
+        ];
+        return "mailto:founder@syedsenterprises.org?subject=" + encodeURIComponent("LookForIt submission " + (refLabel || "") + " — " + data.name) + "&body=" + encodeURIComponent(lines.join("\n"));
+      }
       var result = document.getElementById("submit-result");
       result.innerHTML = '<p class="form-note">Saving submission to the launch queue…</p>';
 
-      fetch("/api/submit", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
+      fetch("/api/submit/", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
         .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
         .then(function (res) {
+          var serverRef = (res.j && res.j.ref) || "";
+          var mailto = makeMailto(serverRef);
           if (res.ok && res.j && res.j.stored) {
-            try { localStorage.setItem("lfi-submission-" + data.ref, JSON.stringify(data)); localStorage.setItem("lfi-last-ref", data.ref); } catch (e) {}
+            var saved = Object.assign({}, data, { ref: serverRef, status: res.j.status || data.status });
+            try { localStorage.setItem("lfi-submission-" + serverRef, JSON.stringify(saved)); localStorage.setItem("lfi-last-ref", serverRef); } catch (e) {}
             result.innerHTML =
-              '<div class="key-box"><h3>Saved to launch queue: ' + esc(data.ref) + "</h3>" +
-              "<p>Status: <strong>" + esc(data.status) + "</strong><br>" +
-              "Estimated launch date: <strong>" + esc(data.launchDate) + "</strong>" + (fast ? " (fast-track, within 48h after approval &amp; payment)" : " (Monday launch queue)") + "<br>" +
-              "Fee: <strong>" + esc(fees[data.path]) + "</strong> — invoiced via PayPal only after manual approval.</p>" +
+              '<div class="key-box"><h3>Saved to launch queue: ' + esc(serverRef) + "</h3>" +
+              "<p>Status: <strong>" + esc(saved.status) + "</strong><br>" +
+              "Estimated launch date: <strong>" + esc(saved.launchDate) + "</strong>" + (fast ? " (fast-track, within 48h after approval &amp; payment)" : " (Monday launch queue)") + "<br>" +
+              "Fee: <strong>" + esc(fees[data.path]) + "</strong> — PayPal checkout opens only after manual approval.</p>" +
               '<p style="display:flex;gap:0.5rem;flex-wrap:wrap">' +
                 (res.j.linkedToAccount ? '<a class="button primary" href="/dashboard/#tools">View in Dashboard</a>' : '<a class="button primary" href="/queue/">Check queue status</a>') +
                 '<a class="button ghost" href="' + mailto + '">Send optional email copy</a>' +
               "</p></div>";
+          } else if (!res.ok) {
+            result.innerHTML =
+              '<div class="key-box"><h3>Could not submit</h3>' +
+              "<p>" + esc((res.j && res.j.error) || "Please check all fields and consent checkbox, then try again.") + "</p></div>";
           } else {
             result.innerHTML =
-              '<div class="key-box"><h3>Queue entry prepared: ' + esc(data.ref) + "</h3>" +
+              '<div class="key-box"><h3>Queue entry prepared' + (serverRef ? ": " + esc(serverRef) : "") + "</h3>" +
               "<p>" + esc((res.j && res.j.note) || "Database not connected yet — send the prefilled email to complete submission.") + "</p>" +
               '<p><a class="button primary" href="' + mailto + '">Send confirmation email</a> <a class="button ghost" href="/queue/">Check status</a></p></div>';
           }
@@ -137,9 +146,9 @@
         })
         .catch(function () {
           result.innerHTML =
-            '<div class="key-box"><h3>Queue entry prepared: ' + esc(data.ref) + "</h3>" +
+            '<div class="key-box"><h3>Submission unavailable</h3>' +
             "<p>Server API unreachable — send the prefilled email to complete your submission.</p>" +
-            '<p><a class="button primary" href="' + mailto + '">Send confirmation email</a></p></div>';
+            '<p><a class="button primary" href="' + makeMailto("") + '">Send confirmation email</a></p></div>';
         });
     });
   }
@@ -162,7 +171,7 @@
       function show(d, src) {
         out.innerHTML = '<div class="key-box"><p><strong>' + esc(d.ref) + "</strong> — " + esc(d.name) + "<br>Status: <strong>" + esc(d.status) + "</strong><br>Estimated launch: <strong>" + esc(d.launchDate) + '</strong><br><span class="form-note">Source: ' + esc(src) + ".</span></p></div>";
       }
-      fetch("/api/status?ref=" + encodeURIComponent(ref)).then(function (r) { return r.json(); }).then(function (j) {
+      fetch("/api/status/?ref=" + encodeURIComponent(ref)).then(function (r) { return r.json(); }).then(function (j) {
         if (j && j.found) { show(j.submission, "Upstash Redis queue"); return; }
         throw new Error("notfound");
       }).catch(function () {
@@ -182,7 +191,7 @@
       var L = window.LookForItCode;
       out.textContent = "Loading queues from Upstash Redis…";
       function loadAdmin() {
-        fetch("/api/admin", { headers: { "x-admin-password": pass } })
+        fetch("/api/admin/", { headers: { "x-admin-password": pass } })
           .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
           .then(function (x) {
             if (!x.ok) { out.innerHTML = '<p class="form-note">' + esc(x.j.error || "Admin unavailable.") + "</p>"; return; }
@@ -379,7 +388,7 @@
                 var id = btn.getAttribute("data-mod-post");
                 var act = btn.getAttribute("data-mod-act");
                 var rInput = out.querySelector('[data-reason-for="' + id + '"]');
-                fetch("/api/admin", {
+                fetch("/api/admin/", {
                   method: "POST",
                   headers: { "Content-Type": "application/json", "x-admin-password": pass },
                   body: JSON.stringify({ type: "post", id: id, action: act, reason: rInput ? rInput.value.trim() : "" }),
@@ -391,7 +400,7 @@
                 var id = btn.getAttribute("data-mod-qa");
                 var act = btn.getAttribute("data-qa-act");
                 var rInput = out.querySelector('[data-qa-reason="' + id + '"]');
-                fetch("/api/admin", {
+                fetch("/api/admin/", {
                   method: "POST",
                   headers: { "Content-Type": "application/json", "x-admin-password": pass },
                   body: JSON.stringify({ type: "qa", id: id, action: act, reason: rInput ? rInput.value.trim() : "" }),
@@ -403,7 +412,7 @@
               blkBtn.addEventListener("click", function () {
                 var ipVal = (document.getElementById("block-ip-input").value || "").trim();
                 if (!ipVal) return;
-                fetch("/api/admin", {
+                fetch("/api/admin/", {
                   method: "POST",
                   headers: { "Content-Type": "application/json", "x-admin-password": pass },
                   body: JSON.stringify({ type: "ip", action: "block", ip: ipVal, reason: (document.getElementById("block-ip-reason").value || "").trim() }),
@@ -412,7 +421,7 @@
             }
             out.querySelectorAll("[data-unblock-ip]").forEach(function (btn) {
               btn.addEventListener("click", function () {
-                fetch("/api/admin", {
+                fetch("/api/admin/", {
                   method: "POST",
                   headers: { "Content-Type": "application/json", "x-admin-password": pass },
                   body: JSON.stringify({ type: "ip", action: "unblock", ip: btn.getAttribute("data-unblock-ip") }),
@@ -421,7 +430,7 @@
             });
             out.querySelectorAll("[data-admin-act]").forEach(function (btn) {
               btn.addEventListener("click", function () {
-                fetch("/api/admin", {
+                fetch("/api/admin/", {
                   method: "POST",
                   headers: { "Content-Type": "application/json", "x-admin-password": pass },
                   body: JSON.stringify({ ref: btn.getAttribute("data-admin-ref"), action: btn.getAttribute("data-admin-act") }),
@@ -433,7 +442,7 @@
                 var oid = btn.getAttribute("data-revoke-order");
                 if (!confirm("Revoke this upgrade and mark payment " + oid + " as refunded/revoked?")) return;
                 var rInp = out.querySelector('[data-revoke-reason="' + oid + '"]');
-                fetch("/api/admin", {
+                fetch("/api/admin/", {
                   method: "POST",
                   headers: { "Content-Type": "application/json", "x-admin-password": pass },
                   body: JSON.stringify({ type: "payment", orderId: oid, action: "revoke", reason: rInp ? rInp.value.trim() : "" }),
@@ -447,7 +456,7 @@
                 sendDigestBtn.disabled = true;
                 var stEl = document.getElementById("digest-status");
                 if (stEl) stEl.textContent = "Sending digest…";
-                fetch("/api/admin", {
+                fetch("/api/admin/", {
                   method: "POST",
                   headers: { "Content-Type": "application/json", "x-admin-password": pass },
                   body: JSON.stringify({
@@ -467,7 +476,7 @@
                 var slug = btn.getAttribute("data-send-reminders");
                 if (!confirm("Send one-time launch-day reminder emails for " + slug + "?")) return;
                 btn.disabled = true;
-                fetch("/api/admin", {
+                fetch("/api/admin/", {
                   method: "POST",
                   headers: { "Content-Type": "application/json", "x-admin-password": pass },
                   body: JSON.stringify({ type: "newsletter", action: "send_reminders", slug: slug }),
@@ -487,7 +496,7 @@
   var qv = document.getElementById("queue-voting");
   if (qw || qv) {
     function loadQueueBoard() {
-      fetch("/api/board", { credentials: "same-origin" })
+      fetch("/api/board/", { credentials: "same-origin" })
         .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
         .then(function (res) {
           if (!res.ok) throw new Error("board error");
@@ -579,7 +588,7 @@
                 ev.preventDefault();
                 var st = f.querySelector("[data-notify-status]");
                 if (st) st.textContent = "Saving…";
-                fetch("/api/newsletter?action=notify", {
+                fetch("/api/newsletter/?action=notify", {
                   method: "POST",
                   credentials: "same-origin",
                   headers: { "Content-Type": "application/json" },
@@ -606,7 +615,7 @@
                 var slug = btn.getAttribute("data-queue-vote");
                 var stEl = document.getElementById("queue-vote-status");
                 btn.disabled = true;
-                fetch("/api/product?slug=" + encodeURIComponent(slug), {
+                fetch("/api/product/?slug=" + encodeURIComponent(slug), {
                   method: "POST",
                   credentials: "same-origin",
                   headers: { "Content-Type": "application/json" },

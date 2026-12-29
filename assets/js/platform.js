@@ -1,9 +1,6 @@
 (function () {
   "use strict";
 
-  // Placeholder URL — replace once the exact Syeds Enterprises Trustpilot URL is confirmed.
-  var TRUSTPILOT_URL = "https://www.trustpilot.com/review/syedsenterprises.org";
-
   function esc(s) {
     return String(s || "").replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -54,7 +51,7 @@
       var btn = signup.querySelector('button[type="submit"]');
       if (btn) btn.disabled = true;
       out.innerHTML = '<p class="form-note">Creating your account…</p>';
-      api("/api/auth?action=signup", {
+      api("/api/auth/?action=signup", {
         method: "POST",
         body: JSON.stringify({
           username: f.username.value,
@@ -90,7 +87,7 @@
       var btn = login.querySelector('button[type="submit"]');
       if (btn) btn.disabled = true;
       out.innerHTML = '<p class="form-note">Signing in…</p>';
-      api("/api/auth?action=login", {
+      api("/api/auth/?action=login", {
         method: "POST",
         body: JSON.stringify({
           id: f.id.value,
@@ -239,9 +236,8 @@
             }).join("") +
           "</nav>" +
           '<div class="dash-review-card">' +
-            "<h3>Enjoying LookForIt?</h3>" +
-            "<p>Share your honest experience with Syeds Enterprises on Trustpilot.</p>" +
-            '<a class="dash-review-btn" href="' + esc(TRUSTPILOT_URL) + '" target="_blank" rel="noopener noreferrer" data-trustpilot-placeholder="true">Leave a Review &#8599;</a>' +
+            "<h3>Feedback</h3>" +
+            "<p>Verified maker reviews coming soon.</p>" +
           "</div>" +
           '<button type="button" id="dash-logout" class="dash-signout">Sign out</button>' +
         "</aside>";
@@ -585,20 +581,23 @@
       var bill = dState.billing || { configured: false, mode: "unconfigured", plans: [], payments: [] };
       var subs = dState.submissions || [];
       var plans = (bill.plans && bill.plans.length) ? bill.plans : [
-        { id: "featured", label: "Featured Slot (Sponsored)", amount: "49.00", currency: "USD", billing: "monthly", description: "Featured slot (always labelled Sponsored) for 30 days." },
-        { id: "verified", label: "Verified Listing Add-on", amount: "9.00", currency: "USD", billing: "monthly", description: "Verified badge displayed on your tool listing for 30 days." },
+        { id: "featured", label: "Featured Slot (Sponsored)", amount: "49.00", currency: "USD", billing: "one_time_30d", description: "Featured slot (always labelled Sponsored) — 30-day one-time payment, no auto-renewal." },
+        { id: "verified", label: "Verified Listing Add-on", amount: "9.00", currency: "USD", billing: "one_time_30d", description: "Verified badge displayed on your tool listing — 30-day one-time payment, no auto-renewal." },
         { id: "nobadge", label: "Standard Launch (no badge)", amount: "19.00", currency: "USD", billing: "one_time", description: "One-time launch fee without adding the LookForIt badge." },
         { id: "fast", label: "Skip the Queue Add-on", amount: "29.00", currency: "USD", billing: "one_time", description: "Moves your launch date to within 48 hours after approval & payment." },
       ];
       var selectedRef = dState.selectedBillingRef || (subs[0] && subs[0].ref) || "";
       dState.selectedBillingRef = selectedRef;
+      var selectedSub = subs.find(function (s) { return s.ref === selectedRef; }) || null;
+      var selectedSt = String((selectedSub && selectedSub.status) || "");
+      var isApprovedForPay = Boolean(selectedSub && !/reject|pending|waitlist/i.test(selectedSt) && /^(approved|launched|whitelisted — badge verified)\b/i.test(selectedSt));
       var payments = bill.payments || [];
 
       var slots = bill.featuredSlots || { max: 5, used: 0, available: 5, full: false, waitlistCount: 0, myWaitlistRefs: [] };
       var isWaitlisted = Array.isArray(slots.myWaitlistRefs) && slots.myWaitlistRefs.indexOf(selectedRef) !== -1;
 
       var configBanner = bill.configured
-        ? '<div class="dash-card" style="padding:0.75rem 1rem"><p class="form-note" style="margin:0">Payments are verified server-side via <strong>PayPal (' + esc(bill.mode) + ')</strong>. Upgrades apply automatically only after PayPal confirms completion. If cancelled or failed, nothing changes.</p></div>'
+        ? '<div class="dash-card" style="padding:0.75rem 1rem"><p class="form-note" style="margin:0">Payments are verified server-side via <strong>PayPal (' + esc(bill.mode) + ')</strong>. All plans (including 30-day Featured &amp; Verified) are <strong>one-time payments with no auto-renewal</strong>, unlocked only after manual approval. If cancelled or failed, nothing changes.</p></div>'
         : '<div class="key-box" style="margin:0"><p style="margin:0;font-size:0.88rem"><strong>PayPal setup pending:</strong> Add <code>PAYPAL_CLIENT_ID</code>, <code>PAYPAL_CLIENT_SECRET</code>, and <code>PAYPAL_MODE</code> (<code>sandbox</code> or <code>live</code>) in Vercel Environment Variables to activate live self-serve checkout. Exact prices below are locked server-side.</p></div>';
 
       var slotBanner =
@@ -623,7 +622,9 @@
       var pickerHtml = subs.length
         ? '<div class="dash-card">' +
             '<div class="analytics-toolbar">' +
-              '<div><h3 style="margin:0">Select tool to upgrade</h3><p class="form-note" style="margin:0.15rem 0 0">Choose one of your submitted tools before starting PayPal checkout.</p></div>' +
+              '<div><h3 style="margin:0">Select tool to upgrade</h3><p class="form-note" style="margin:0.15rem 0 0">' +
+                (isApprovedForPay ? "Choose one of your approved tools before starting PayPal checkout." : "This tool is awaiting manual approval — PayPal checkout opens after approval.") +
+              "</p></div>" +
               '<select id="billing-tool-select" class="analytics-select" aria-label="Select tool">' +
                 subs.map(function (s) {
                   return '<option value="' + esc(s.ref) + '"' + (s.ref === selectedRef ? " selected" : "") + ">" + esc(s.name) + " (" + esc(s.ref) + ")</option>";
@@ -633,16 +634,19 @@
           "</div>" +
           '<div class="billing-grid">' +
             plans.map(function (p) {
-              var priceText = "$" + p.amount.replace(/\.00$/, "") + (p.billing === "monthly" ? "/mo" : "");
+              var is30d = p.billing === "one_time_30d" || p.billing === "monthly";
+              var priceText = "$" + p.amount.replace(/\.00$/, "") + (is30d ? "/mo" : "");
               if (p.id === "fast") priceText = "+$" + p.amount.replace(/\.00$/, "");
               var isFeaturedFull = p.id === "featured" && slots.full;
               var ctaHtml = isFeaturedFull
                 ? (isWaitlisted
                     ? '<button type="button" class="button ghost" style="width:100%" disabled>On Featured Waiting List &#10003;</button>'
                     : '<button type="button" class="button ghost" style="width:100%" data-join-featured-waitlist="' + esc(selectedRef) + '">Join Featured Waiting List (no charge)</button>')
-                : '<button type="button" class="button primary" style="width:100%" data-buy-plan="' + esc(p.id) + '"' + (bill.configured ? "" : " disabled") + ">" +
-                    (bill.configured ? "Pay " + esc(priceText) + " with PayPal &rarr;" : "PayPal not configured yet") +
-                  "</button>";
+                : (!isApprovedForPay
+                    ? '<button type="button" class="button ghost" style="width:100%" disabled>Awaiting manual approval</button>'
+                    : '<button type="button" class="button primary" style="width:100%" data-buy-plan="' + esc(p.id) + '"' + (bill.configured ? "" : " disabled") + ">" +
+                        (bill.configured ? "Pay " + esc(priceText) + " with PayPal &rarr;" : "PayPal not configured yet") +
+                      "</button>");
               return '<article class="billing-plan-card">' +
                 '<div class="rail-card-head" style="margin:0"><h3>' + esc(p.label) + '</h3><strong class="billing-price">' + esc(priceText) + "</strong></div>" +
                 '<p class="form-note" style="margin:0;flex:1">' + esc(p.description || "") +
@@ -703,7 +707,7 @@
           '<div><p class="eyebrow">Schedule</p><h1>Launch Queue</h1></div>' +
           '<a class="button primary" href="/submit/">Reserve a slot &rarr;</a>' +
         "</div>" +
-        '<div class="dash-card"><p class="form-note" style="margin:0">Free badge launches run on Mondays. Add <strong>+$29</strong> fast-track to launch within 48 hours after approval and payment. Featured slots are <strong>$49/month</strong> (Sponsored) and Verified add-on is <strong>$9/month</strong>.</p></div>' +
+        '<div class="dash-card"><p class="form-note" style="margin:0">Free badge launches run on Mondays. Add <strong>+$29</strong> fast-track to launch within 48 hours after approval and payment. Featured slots are <strong>$49/month</strong> (Sponsored, max 5 active) and Verified add-on is <strong>$9/month</strong> — both 30-day one-time payments, no auto-renewal.</p></div>' +
         groups.map(function (g) {
           return '<div class="dash-card"><h3>' + g.title + "</h3>" +
             (g.items.length
@@ -776,7 +780,7 @@
         '<div class="dash-card">' +
           "<h3>Download My Data</h3>" +
           '<p class="form-note" style="margin:0 0 0.75rem">Export a complete JSON copy of your profile, tool submissions, community posts, Q&amp;A questions, follower graph, notifications, payment receipts, Featured waitlist entries, and newsletter status.</p>' +
-          '<a class="button primary" href="/api/auth?action=export" download>Download my data (JSON) &darr;</a>' +
+          '<a class="button primary" href="/api/auth/?action=export" download>Download my data (JSON) &darr;</a>' +
         "</div>" +
         '<form id="delete-account-form" class="dash-card dash-danger">' +
           "<h3>Delete My Data &amp; Account</h3>" +
@@ -844,7 +848,7 @@
       var lo = document.getElementById("dash-logout");
       if (lo) {
         lo.addEventListener("click", function () {
-          api("/api/auth?action=logout", { method: "POST", body: "{}" }).finally(function () {
+          api("/api/auth/?action=logout", { method: "POST", body: "{}" }).finally(function () {
             setStoredUsername(null);
             location.href = "/";
           });
@@ -858,7 +862,7 @@
           var f = pf.elements;
           var out = document.getElementById("profile-result");
           out.textContent = "Saving…";
-          api("/api/profile", {
+          api("/api/profile/", {
             method: "POST",
             body: JSON.stringify({
               name: f.name.value,
@@ -886,7 +890,7 @@
           var f = pwf.elements;
           var out = document.getElementById("password-result");
           out.textContent = "Updating password…";
-          api("/api/auth?action=change_password", {
+          api("/api/auth/?action=change_password", {
             method: "POST",
             body: JSON.stringify({ currentPassword: f.currentPassword.value, newPassword: f.newPassword.value }),
           }).then(function (x) {
@@ -902,7 +906,7 @@
           e.preventDefault();
           if (!confirm("Permanently delete your LookForIt maker account? This cannot be undone.")) return;
           var out = document.getElementById("delete-result");
-          api("/api/auth?action=delete_account", {
+          api("/api/auth/?action=delete_account", {
             method: "POST",
             body: JSON.stringify({ password: daf.elements.password.value }),
           }).then(function (x) {
@@ -960,7 +964,7 @@
           var f = postForm.elements;
           var out = document.getElementById("post-result");
           out.textContent = submitMode === "draft" ? "Saving draft…" : "Submitting for moderation review…";
-          api("/api/posts", {
+          api("/api/posts/", {
             method: "POST",
             body: JSON.stringify({
               id: f.id.value || undefined,
@@ -999,7 +1003,7 @@
       dash.querySelectorAll("[data-delete-post]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           var id = btn.getAttribute("data-delete-post");
-          api("/api/posts?id=" + encodeURIComponent(id), { method: "DELETE" }).then(function (x) {
+          api("/api/posts/?id=" + encodeURIComponent(id), { method: "DELETE" }).then(function (x) {
             if (x.ok) {
               if (dState.editingPost && dState.editingPost.id === id) dState.editingPost = null;
               loadDashboardData();
@@ -1011,7 +1015,7 @@
       var markAll = document.getElementById("mark-all-read");
       if (markAll) {
         markAll.addEventListener("click", function () {
-          api("/api/notifications", { method: "POST", body: JSON.stringify({ id: "all" }) }).then(function (x) {
+          api("/api/notifications/", { method: "POST", body: JSON.stringify({ id: "all" }) }).then(function (x) {
             if (x.ok) {
               dState.notifications = x.j.notifications || [];
               dState.unreadCount = x.j.unreadCount || 0;
@@ -1025,7 +1029,7 @@
       dash.querySelectorAll("[data-read-notif]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           var id = btn.getAttribute("data-read-notif");
-          api("/api/notifications", { method: "POST", body: JSON.stringify({ id: id }) }).then(function (x) {
+          api("/api/notifications/", { method: "POST", body: JSON.stringify({ id: id }) }).then(function (x) {
             if (x.ok) {
               dState.notifications = x.j.notifications || [];
               dState.unreadCount = x.j.unreadCount || 0;
@@ -1101,7 +1105,7 @@
           if (!ref) return;
           btn.disabled = true;
           dState.billingMessage = "Adding your tool to the Featured waiting list (no charge)…";
-          api("/api/payments?action=featured_waitlist", {
+          api("/api/payments/?action=featured_waitlist", {
             method: "POST",
             body: JSON.stringify({ ref: ref }),
           }).then(function (x) {
@@ -1131,7 +1135,7 @@
           }
           btn.disabled = true;
           dState.billingMessage = "Creating secure PayPal checkout session…";
-          api("/api/payments?action=create", {
+          api("/api/payments/?action=create", {
             method: "POST",
             body: JSON.stringify({ plan: plan, ref: ref }),
           }).then(function (x) {
@@ -1171,11 +1175,11 @@
       dState.section = "billing";
       if (ppStatus === "cancel") {
         dState.billingMessage = "Payment cancelled — no charges made and nothing changed on your listing.";
-        return api("/api/payments?action=cancel", { method: "POST", body: JSON.stringify({ orderId: token }) });
+        return api("/api/payments/?action=cancel", { method: "POST", body: JSON.stringify({ orderId: token }) });
       }
       if (ppStatus === "return") {
         dState.billingMessage = "Verifying payment with PayPal on the server…";
-        return api("/api/payments?action=capture", { method: "POST", body: JSON.stringify({ orderId: token }) }).then(function (x) {
+        return api("/api/payments/?action=capture", { method: "POST", body: JSON.stringify({ orderId: token }) }).then(function (x) {
           if (x.ok && x.j && x.j.payment) {
             dState.billingMessage = "Payment verified ✓ " + x.j.payment.planLabel + " activated for " + x.j.payment.toolName + " (Receipt " + x.j.payment.receiptNo + ").";
           } else {
@@ -1188,12 +1192,12 @@
 
     function loadDashboardData() {
       return Promise.all([
-        api("/api/my"),
-        api("/api/posts"),
-        api("/api/board"),
-        api("/api/notifications"),
-        api("/api/analytics"),
-        api("/api/payments"),
+        api("/api/my/"),
+        api("/api/posts/"),
+        api("/api/board/"),
+        api("/api/notifications/"),
+        api("/api/analytics/"),
+        api("/api/payments/"),
       ]).then(function (res) {
         if (res[0].ok) {
           dState.submissions = res[0].j.submissions || [];
@@ -1215,7 +1219,7 @@
       });
     }
 
-    api("/api/auth?action=me")
+    api("/api/auth/?action=me")
       .then(function (x) {
         if (x.j && x.j.storageConfigured === false) {
           renderLoggedOut(true);
@@ -1249,7 +1253,7 @@
   if (prof) {
     var username = (location.pathname.match(/\/u\/([a-z0-9_]+)/i) || [])[1] || new URLSearchParams(location.search).get("username") || "";
     function loadProfile() {
-      api("/api/profile?username=" + encodeURIComponent(username))
+      api("/api/profile/?username=" + encodeURIComponent(username))
         .then(function (x) {
           if (!x.ok) {
             prof.innerHTML = '<p class="form-note">' + esc(x.j.error || "Profile not found.") + "</p>";
@@ -1304,7 +1308,7 @@
             fBtn.addEventListener("click", function () {
               var st = document.getElementById("follow-status");
               fBtn.disabled = true;
-              api("/api/follow", {
+              api("/api/follow/", {
                 method: "POST",
                 body: JSON.stringify({ targetUsername: p.username }),
               }).then(function (y) {
@@ -1335,8 +1339,8 @@
     var slug = (location.pathname.match(/\/p\/([a-z0-9-]+)/i) || [])[1] || new URLSearchParams(location.search).get("slug") || "";
     function loadProduct() {
       Promise.all([
-        api("/api/product?slug=" + encodeURIComponent(slug)),
-        api("/api/qa?slug=" + encodeURIComponent(slug)),
+        api("/api/product/?slug=" + encodeURIComponent(slug)),
+        api("/api/qa/?slug=" + encodeURIComponent(slug)),
       ])
         .then(function (both) {
           var x = both[0];
@@ -1444,7 +1448,7 @@
                   return '<div class="search-result"><p><strong>@' + esc(c.user) + "</strong> &middot; " + esc((c.at || "").slice(0, 10)) + "</p><p>" + esc(c.text) + "</p></div>";
                 }).join("")
               : '<p class="form-note">No comments yet.</p>') +
-            '</div><form id="comment-form" class="tool-panel"><div class="row"><label>Comment (sign-in required)<textarea name="text" rows="3" maxlength="1000"></textarea></label></div><p><button class="button primary" type="submit">Post comment</button></p></form>';
+            '</div><form id="comment-form" class="tool-panel"><div class="row"><label>Comment (sign-in required; moderated before publishing)<textarea name="text" rows="3" maxlength="1000"></textarea></label><input type="text" name="company_website_hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;" aria-hidden="true" /></div><p><button class="button primary" type="submit">Post comment</button></p><p id="comment-status" class="form-note" role="status"></p></form>';
 
           var pnTog = document.getElementById("p-notify-toggle");
           var pnForm = document.getElementById("p-notify-form");
@@ -1456,7 +1460,7 @@
               ev.preventDefault();
               var st = document.getElementById("p-notify-status");
               if (st) st.textContent = "Saving…";
-              api("/api/newsletter?action=notify", {
+              api("/api/newsletter/?action=notify", {
                 method: "POST",
                 body: JSON.stringify({
                   slug: slug,
@@ -1478,7 +1482,7 @@
               ev.preventDefault();
               var st = document.getElementById("qa-ask-status");
               if (st) st.textContent = "Submitting for moderation…";
-              api("/api/qa?action=ask", {
+              api("/api/qa/?action=ask", {
                 method: "POST",
                 body: JSON.stringify({
                   slug: slug,
@@ -1501,7 +1505,7 @@
               ev.preventDefault();
               var st = af.querySelector("[data-answer-status]");
               if (st) st.textContent = "Submitting answer for moderation…";
-              api("/api/qa?action=answer", {
+              api("/api/qa/?action=answer", {
                 method: "POST",
                 body: JSON.stringify({
                   id: af.getAttribute("data-answer-q"),
@@ -1519,7 +1523,7 @@
             });
           });
           document.getElementById("upvote").addEventListener("click", function () {
-            api("/api/product?slug=" + encodeURIComponent(slug), { method: "POST", body: JSON.stringify({ action: "upvote" }) }).then(function (y) {
+            api("/api/product/?slug=" + encodeURIComponent(slug), { method: "POST", body: JSON.stringify({ action: "upvote" }) }).then(function (y) {
               var outEl = document.getElementById("upvote-result");
               if (y.ok) {
                 if (outEl) outEl.textContent = y.j.upvoted ? "Upvote recorded ✓" : "Upvote removed.";
@@ -1531,9 +1535,23 @@
           });
           document.getElementById("comment-form").addEventListener("submit", function (e) {
             e.preventDefault();
-            api("/api/product?slug=" + encodeURIComponent(slug), { method: "POST", body: JSON.stringify({ action: "comment", text: e.target.elements.text.value }) }).then(function (y) {
-              if (y.ok) loadProduct();
-              else alert(y.j.error || "Sign in to comment.");
+            var cs = document.getElementById("comment-status");
+            api("/api/product/?slug=" + encodeURIComponent(slug), {
+              method: "POST",
+              body: JSON.stringify({
+                action: "comment",
+                text: e.target.elements.text.value,
+                hp: e.target.elements.company_website_hp ? e.target.elements.company_website_hp.value : "",
+              }),
+            }).then(function (y) {
+              if (y.ok) {
+                e.target.reset();
+                if (cs) cs.textContent = (y.j && y.j.message) || "Comment submitted for moderation.";
+                else loadProduct();
+              } else {
+                if (cs) cs.textContent = (y.j && y.j.error) || "Sign in to comment.";
+                else alert((y.j && y.j.error) || "Sign in to comment.");
+              }
             });
           });
         })
@@ -1548,7 +1566,7 @@
   var board = document.getElementById("launch-board");
   if (board) {
     function loadLaunchBoard() {
-      api("/api/board")
+      api("/api/board/")
         .then(function (x) {
           var j = x.j || {};
           function winnerCard(label, item, isWeek) {
@@ -1598,7 +1616,7 @@
             btn.addEventListener("click", function () {
               var vSlug = btn.getAttribute("data-board-vote");
               var stEl = document.getElementById("board-vote-status");
-              api("/api/product?slug=" + encodeURIComponent(vSlug), { method: "POST", body: JSON.stringify({ action: "upvote" }) }).then(function (y) {
+              api("/api/product/?slug=" + encodeURIComponent(vSlug), { method: "POST", body: JSON.stringify({ action: "upvote" }) }).then(function (y) {
                 if (y.ok) {
                   if (stEl) stEl.textContent = y.j.upvoted ? "Vote recorded ✓" : "Vote removed.";
                   loadLaunchBoard();

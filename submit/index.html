@@ -72,13 +72,13 @@
 <h1>Submit your tool</h1>
 <p class="lede">Get in front of people looking for AI tools and useful websites. Free with our badge, or paid without it. Every submission is reviewed manually by Syeds Enterprises.</p>
 <h2>Launch pricing</h2>
-<p class="form-note">Updated 27 December 2026. No payment is taken on this page: after manual approval we email a PayPal invoice. If we reject a paid submission, the fee is refunded in full. A listing is never a guarantee of traffic, ranking or sales.</p>
+<p class="form-note">Updated 29 December 2026. No payment is taken on this page: PayPal checkout opens only after manual approval. If we reject a paid submission, the fee is refunded in full. A listing is never a guarantee of traffic, ranking or sales.</p>
 <div class="grid pricing-grid">
 <article class="card"><p class="eyebrow">Free</p><h3>Badge launch — $0</h3><p>Add the “Featured on LookForIt” badge to your site footer, verify it, and join the dated launch queue (whitelist). Launches run on Mondays.</p></article>
 <article class="card"><p class="eyebrow">No badge</p><h3>Submit without badge — $19</h3><p>One-time review and listing fee if you do not want to display the badge. Same manual review, same queue.</p></article>
 <article class="card"><p class="eyebrow">Fast-track</p><h3>Skip the queue — +$29</h3><p>Jump the waiting list: launch within 48 hours after approval and payment. Add to either path above.</p></article>
-<article class="card"><p class="eyebrow">Sponsored</p><h3>Featured slot — $49/month</h3><p>Limited homepage featured placement, always labelled “Sponsored”. Cancel anytime; no traffic guarantee.</p></article>
-<article class="card"><p class="eyebrow">Add-on</p><h3>Verified listing — $9/month</h3><p>Claimed/verified badge on your listing, priority edits and priority support.</p></article>
+<article class="card"><p class="eyebrow">Sponsored</p><h3>Featured slot — $49/month</h3><p>Limited homepage featured placement (max 5 active slots), always labelled “Sponsored”. 30-day one-time payment, no auto-renewal; no traffic guarantee.</p></article>
+<article class="card"><p class="eyebrow">Add-on</p><h3>Verified listing — $9/month</h3><p>Claimed/verified badge on your listing, priority edits and priority support. 30-day one-time payment, no auto-renewal.</p></article>
 </div>
 <h2>Submission form</h2>
 <form id="launch-form" class="tool-panel" novalidate>
@@ -96,8 +96,8 @@
 <option value="nobadge">No badge — $19 one-time</option>
 <option value="badge-fast">Badge + skip the queue — $29 fast-track</option>
 <option value="nobadge-fast">No badge + skip the queue — $19 + $29 = $48</option>
-<option value="featured">Featured sponsored slot — $49/month (after listing approval)</option>
-<option value="verified">Verified listing add-on — $9/month (after listing approval)</option>
+<option value="featured">Featured sponsored slot — $49/month (30-day one-time, no auto-renewal)</option>
+<option value="verified">Verified listing add-on — $9/month (30-day one-time, no auto-renewal)</option>
 </select></label>
 <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true">
 <label>Leave empty<input type="text" name="company_website_hp" tabindex="-1" autocomplete="off"></label>
@@ -112,8 +112,9 @@
 <button type="button" class="button ghost" id="verify-badge">Verify badge on my site</button></p>
 <p id="verify-result" class="form-note" role="status"></p>
 </div>
+<label class="nl-consent" style="margin:0.85rem 0"><input type="checkbox" name="consent" required style="width:auto;margin-top:0.2rem;flex-shrink:0" /><span>I consent to LookForIt (Syeds Enterprises, Hyderabad, India) storing my submission details and email to review and manage this listing under the <a href="/privacy-policy.html">Privacy Policy</a> (DPDP Act, 2023).</span></label>
 <p><button type="submit" class="button primary">Submit for review</button></p>
-<p class="form-note">Submitting saves your entry directly to our Upstash Redis launch queue (linked to your maker account if you are signed in). Email backup is available if needed. We never take card details here; paid paths are invoiced via PayPal only after manual approval.</p>
+<p class="form-note">Submitting saves your entry directly to our Upstash Redis launch queue (linked to your maker account if you are signed in). Email backup is available if needed. We never take card details here; PayPal checkout opens only after manual approval.</p>
 <div id="submit-result" role="status"></div>
 </form>
 <h2>Launch FAQ</h2>

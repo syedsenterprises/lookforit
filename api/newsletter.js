@@ -93,7 +93,7 @@ module.exports = async (req, res) => {
       rec.confirmedAt = new Date().toISOString();
       await saveSubscriber(eh, rec);
       await kv(["DEL", "lfi:nl:tok_confirm:" + token]);
-      const unsubUrl = publicBaseUrl(req) + "/api/newsletter?action=unsubscribe&token=" + encodeURIComponent(rec.unsubToken);
+      const unsubUrl = publicBaseUrl(req) + "/api/newsletter/?action=unsubscribe&token=" + encodeURIComponent(rec.unsubToken);
       return wantsJson(req)
         ? json(res, 200, { ok: true, status: "confirmed" })
         : htmlPage(res, 200, "Subscription confirmed", "You are confirmed for the weekly LookForIt digest — best new AI tools and this week's launches. No spam, unsubscribe anytime.", `<p class="form-note"><a href="${escHtml(unsubUrl)}">Unsubscribe anytime</a></p>`);
@@ -192,8 +192,8 @@ module.exports = async (req, res) => {
       }
 
       const base = publicBaseUrl(req);
-      const confirmUrl = base + "/api/newsletter?action=confirm&token=" + encodeURIComponent(confirmToken);
-      const unsubUrl = base + "/api/newsletter?action=unsubscribe&token=" + encodeURIComponent(unsubToken);
+      const confirmUrl = base + "/api/newsletter/?action=confirm&token=" + encodeURIComponent(confirmToken);
+      const unsubUrl = base + "/api/newsletter/?action=unsubscribe&token=" + encodeURIComponent(unsubToken);
       const sent = await sendEmail(mailCfg, {
         to: email,
         subject: "Confirm your LookForIt weekly digest subscription",

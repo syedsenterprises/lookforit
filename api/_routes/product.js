@@ -1,6 +1,7 @@
+const crypto = require("crypto");
 const {
   kv, kvConfig, sessionUser, listSubmissions, securityGuard,
-  rateLimit, hasDisallowedMedia, safeParseJson, todayUtc, statKey, json, readJson
+  isBotHoneypot, rateLimit, hasDisallowedMedia, safeParseJson, todayUtc, statKey, json, readJson
 } = require("../_lib");
 
 module.exports = async (req, res) => {
@@ -21,6 +22,7 @@ module.exports = async (req, res) => {
       if (!u) return json(res, 401, { error: "Sign in to upvote or comment." });
       let b;
       try { b = await readJson(req); } catch (e) { return json(res, 400, { error: "Invalid JSON." }); }
+      if (isBotHoneypot(b)) return json(res, 400, { error: "Request blocked." });
 
       if (b.action === "upvote") {
         // Anti-cheating: block self-vote farming + strict per-user vote rate limit
@@ -55,12 +57,27 @@ module.exports = async (req, res) => {
         if (hasDisallowedMedia(text)) {
           return json(res, 400, { error: "Comments support text and code only — no media embeds." });
         }
-        await kv(["LPUSH", "lfi:comments:" + slug, JSON.stringify({ user: u, text, at: new Date().toISOString() })]);
+        const comment = {
+          id: "pc_" + crypto.randomBytes(6).toString("hex"),
+          slug,
+          user: u,
+          text,
+          status: "pending",
+          at: new Date().toISOString(),
+        };
+        await kv(["LPUSH", "lfi:comments:" + slug, JSON.stringify(comment)]);
         await kv(["LTRIM", "lfi:comments:" + slug, 0, 199]);
+        await kv(["LPUSH", "lfi:product_comments_pending", JSON.stringify({ id: comment.id, slug, user: u, text, at: comment.at })]);
+        await kv(["LTRIM", "lfi:product_comments_pending", 0, 199]);
         const cKey = statKey(slug, "comment", todayUtc());
         const next = Number(await kv(["INCR", cKey]));
         if (next === 1) await kv(["EXPIRE", cKey, 60 * 60 * 24 * 45]);
-        return json(res, 200, { ok: true });
+        return json(res, 202, {
+          ok: true,
+          pending: true,
+          id: comment.id,
+          message: "Comment submitted for moderation. It will appear publicly once approved.",
+        });
       }
 
       return json(res, 400, { error: "Unknown action." });
@@ -70,7 +87,7 @@ module.exports = async (req, res) => {
     const viewerUpvoted = u ? Number(await kv(["SISMEMBER", "lfi:up:" + slug, u])) === 1 : false;
     const comments = ((await kv(["LRANGE", "lfi:comments:" + slug, 0, 49])) || [])
       .map((c) => safeParseJson(c, null))
-      .filter(Boolean);
+      .filter((c) => c && c.status === "approved");
     const { email, ...pub } = product;
     return json(res, 200, { product: pub, upvotes, viewerUpvoted, comments });
   } catch (e) {

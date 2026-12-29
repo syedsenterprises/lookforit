@@ -316,7 +316,7 @@
   // Hydrate real Launch Winners in sticky right sidebar (never fake winners!)
   var winnersBox = document.getElementById("rail-winners");
   if (winnersBox) {
-    fetch("/api/board", { credentials: "same-origin" })
+    fetch("/api/board/", { credentials: "same-origin" })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (b) {
         if (!b) return;
@@ -354,7 +354,7 @@
       var btn = nlForm.querySelector('button[type="submit"]');
       if (btn) btn.disabled = true;
       if (out) out.textContent = "Submitting…";
-      fetch("/api/newsletter?action=subscribe", {
+      fetch("/api/newsletter/?action=subscribe", {
         method: "POST",
         credentials: "same-origin",
         headers: { "Content-Type": "application/json" },

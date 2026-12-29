@@ -8,23 +8,21 @@ module.exports = async (req, res) => {
 
   const scheduledStatic = [
     {
-      ref: "QUEUE-LC",
       slug: "lobbyclip",
       name: "LobbyClip",
       tagline: "Turn two photos into short AI duo videos.",
       category: "Video",
-      status: "Whitelisted — badge verified",
+      status: "Scheduled — badge verified",
       launchDate: "2027-01-04",
       url: "/tools/lobbyclip.html",
       isStatic: true,
     },
     {
-      ref: "QUEUE-FG",
       slug: "freeai-go",
       name: "FreeAI Go",
       tagline: "Compare free AI tools with clear quotas and official links.",
       category: "Directory",
-      status: "Whitelisted — badge verified",
+      status: "Scheduled — badge verified",
       launchDate: "2027-01-11",
       url: "/tools/freeai-go.html",
       isStatic: true,
@@ -42,8 +40,12 @@ module.exports = async (req, res) => {
   if (configured) {
     try {
       dbItems = ((await listSubmissions(200)) || [])
-        .filter((s) => /approved|launched|whitelist|waitlist/i.test(s.status || ""))
-        .map(({ email, description, ...p }) => p);
+        .filter((s) => {
+          const st = String((s && s.status) || "");
+          if (/pending|waitlist|reject/i.test(st)) return false;
+          return /^(approved|launched)\b/i.test(st);
+        })
+        .map(({ email, description, ref, ...p }) => p);
     } catch (e) { dbItems = []; }
   }
 

@@ -166,7 +166,7 @@ module.exports = async (req, res) => {
             const claimed = await kv(["SET", "lfi:digest_sent:" + digestId + ":" + eh, "1", "EX", 60 * 60 * 24 * 90, "NX"]);
             if (!claimed) { skipped++; continue; }
 
-            const unsubUrl = base + "/api/newsletter?action=unsubscribe&token=" + encodeURIComponent(sub.unsubToken || "");
+            const unsubUrl = base + "/api/newsletter/?action=unsubscribe&token=" + encodeURIComponent(sub.unsubToken || "");
             const launchRowsHtml = recentLaunches.length
               ? recentLaunches.map((l) => {
                   const link = l.slug ? base + "/p/" + encodeURIComponent(l.slug) + "/" : base + "/queue/";
@@ -221,7 +221,7 @@ module.exports = async (req, res) => {
             const claimed = await kv(["SET", "lfi:notify_sent:" + slug + ":" + eh, "1", "EX", 60 * 60 * 24 * 180, "NX"]);
             if (!claimed) { skipped++; continue; }
 
-            const unsubUrl = base + "/api/newsletter?action=unsubscribe&token=" + encodeURIComponent(rem.unsubToken || "");
+            const unsubUrl = base + "/api/newsletter/?action=unsubscribe&token=" + encodeURIComponent(rem.unsubToken || "");
             const launchUrl = base + "/p/" + encodeURIComponent(slug) + "/";
             const tName = rem.toolName || slug;
             const r = await sendEmail(mailCfg, {
@@ -335,6 +335,43 @@ module.exports = async (req, res) => {
         return json(res, 400, { error: "Unknown Q&A action." });
       }
 
+      // Product page comment moderation
+      if (b.type === "product_comment") {
+        const slug = String(b.slug || "").toLowerCase().replace(/[^a-z0-9-]/g, "");
+        const cid = String(b.id || "").trim();
+        if (!slug || !cid) return json(res, 400, { error: "slug and comment id required." });
+        if (b.action !== "approve" && b.action !== "reject") {
+          return json(res, 400, { error: "Action must be approve or reject." });
+        }
+        const raws = (await kv(["LRANGE", "lfi:comments:" + slug, 0, 199])) || [];
+        let found = false;
+        const updated = raws.map((raw) => {
+          try {
+            const c = JSON.parse(raw);
+            if (c && c.id === cid) {
+              found = true;
+              c.status = b.action === "approve" ? "approved" : "rejected";
+              c.moderatedAt = new Date().toISOString();
+            }
+            return JSON.stringify(c);
+          } catch (e) { return raw; }
+        });
+        if (!found) return json(res, 404, { error: "Product comment not found." });
+        await kv(["DEL", "lfi:comments:" + slug]);
+        for (let i = updated.length - 1; i >= 0; i--) {
+          await kv(["LPUSH", "lfi:comments:" + slug, updated[i]]);
+        }
+        const pend = (await kv(["LRANGE", "lfi:product_comments_pending", 0, 199])) || [];
+        for (const pRaw of pend) {
+          try {
+            const p = JSON.parse(pRaw);
+            if (p && p.id === cid) await kv(["LREM", "lfi:product_comments_pending", 0, pRaw]);
+          } catch (e) {}
+        }
+        await appendAudit({ action: "product_comment_" + b.action, target: cid, ip, detail: slug });
+        return json(res, 200, { ok: true, id: cid, status: b.action === "approve" ? "approved" : "rejected" });
+      }
+
       // Tool submission moderation
       const s = await getSubmission(String(b.ref || "").toUpperCase());
       if (!s) return json(res, 404, { error: "Submission not found." });
@@ -346,11 +383,24 @@ module.exports = async (req, res) => {
         whitelist: "Whitelisted — badge verified",
       };
       if (!map[b.action]) return json(res, 400, { error: "Unknown action." });
-      s.status = map[b.action];
+
+      // Enforce 5-slot Featured cap even for manual admin actions!
       if (b.action === "feature") {
+        const slots = await getFeaturedSlotStatus(s.ref);
+        if (slots.full) {
+          return json(res, 409, {
+            error: "All 5 Featured slots are currently full. Revoke or wait for an active slot to expire before featuring another tool.",
+            featuredFull: true,
+          });
+        }
         s.featured = true;
         s.sponsored = true;
+        const nowIso = new Date().toISOString();
+        if (!s.featuredUntil || s.featuredUntil <= nowIso) {
+          s.featuredUntil = new Date(Date.now() + 30 * 864e5).toISOString();
+        }
       }
+      s.status = map[b.action];
       if (b.launchDate && /^\d{4}-\d{2}-\d{2}$/.test(b.launchDate)) s.launchDate = b.launchDate;
       s.updatedAt = new Date().toISOString();
 
@@ -376,7 +426,7 @@ module.exports = async (req, res) => {
           link: "/dashboard/#tools",
         });
       }
-      return json(res, 200, { ok: true, ref: s.ref, status: s.status, launchDate: s.launchDate, notifiedFollowers });
+      return json(res, 200, { ok: true, ref: s.ref, status: s.status, launchDate: s.launchDate, featuredUntil: s.featuredUntil || null, notifiedFollowers });
     }
 
     const [submissions, rawPosts, questions, audit, blockedIps, payments, newsletter, featuredSlots] = await Promise.all([

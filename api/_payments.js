@@ -18,9 +18,9 @@ const PAYMENT_PLANS = {
     shortLabel: "Featured",
     amount: "49.00",
     currency: "USD",
-    billing: "monthly",
+    billing: "one_time_30d",
     durationDays: 30,
-    description: "Featured homepage & queue slot (always labelled Sponsored) for 30 days.",
+    description: "Featured homepage & queue slot (always labelled Sponsored) — 30-day one-time payment, no auto-renewal.",
   },
   verified: {
     id: "verified",
@@ -28,9 +28,9 @@ const PAYMENT_PLANS = {
     shortLabel: "Verified",
     amount: "9.00",
     currency: "USD",
-    billing: "monthly",
+    billing: "one_time_30d",
     durationDays: 30,
-    description: "Verified badge displayed on your tool listing for 30 days.",
+    description: "Verified badge displayed on your tool listing — 30-day one-time payment, no auto-renewal.",
   },
   nobadge: {
     id: "nobadge",
@@ -364,6 +364,101 @@ async function getFeaturedSlotStatus(excludeRef) {
   };
 }
 
+function isSubmissionApprovedForPayment(s) {
+  if (!s) return false;
+  const st = String(s.status || "");
+  if (/reject|pending|waitlist/i.test(st)) return false;
+  return /^(approved|launched|whitelisted — badge verified)\b/i.test(st);
+}
+
+async function findOrderIdForPaypalEvent(event) {
+  if (!event || typeof event !== "object") return "";
+  const r = event.resource || {};
+  const candidateCapIds = [];
+  const candidateOrderIds = [];
+
+  // PAYMENT.CAPTURE.REVERSED or resource itself is a capture
+  if (r.id && /^PAYMENT\.CAPTURE\.REVERSED$/i.test(event.event_type || "")) {
+    candidateCapIds.push(String(r.id));
+  }
+  // PAYMENT.CAPTURE.REFUNDED: resource is a refund object; rel="up" link points to /v2/payments/captures/<id>
+  if (Array.isArray(r.links)) {
+    for (const l of r.links) {
+      if (l && l.rel === "up" && typeof l.href === "string") {
+        const m = l.href.match(/\/captures\/([A-Z0-9-]+)/i);
+        if (m) candidateCapIds.push(m[1]);
+      }
+    }
+  }
+  // Related IDs on capture/refund resources
+  if (r.supplementary_data && r.supplementary_data.related_ids) {
+    if (r.supplementary_data.related_ids.order_id) {
+      candidateOrderIds.push(String(r.supplementary_data.related_ids.order_id));
+    }
+    if (r.supplementary_data.related_ids.capture_id) {
+      candidateCapIds.push(String(r.supplementary_data.related_ids.capture_id));
+    }
+  }
+  // CUSTOMER.DISPUTE.CREATED: disputed_transactions[].seller_transaction_id is the capture ID
+  if (Array.isArray(r.disputed_transactions)) {
+    for (const tx of r.disputed_transactions) {
+      if (tx && tx.seller_transaction_id) candidateCapIds.push(String(tx.seller_transaction_id));
+    }
+  }
+  // Fallback: direct capture ID
+  if (r.id && /^PAYMENT\.CAPTURE\.REFUNDED$/i.test(event.event_type || "")) {
+    candidateCapIds.push(String(r.id));
+  }
+
+  for (const oid of candidateOrderIds) {
+    const rec = await getPayment(oid);
+    if (rec) return rec.orderId;
+  }
+  for (const cid of candidateCapIds) {
+    const mapped = await kv(["GET", "lfi:pay_cap:" + cid]);
+    if (mapped) return String(mapped);
+  }
+  return "";
+}
+
+async function revokePaymentAndUpgrade({ orderId, reason, eventId, ip, appendAudit, pushNotification, getSubmission }) {
+  const rec = await getPayment(orderId);
+  if (!rec) return { found: false, revoked: false, alreadyRevoked: false };
+  if (rec.status === "revoked") {
+    return { found: true, revoked: false, alreadyRevoked: true, orderId: rec.orderId };
+  }
+
+  const sub = await getSubmission(rec.ref);
+  if (sub) {
+    revokeUpgradeFromSubmission(sub, rec.plan, rec.orderId);
+    await kv(["SET", "lfi:sub:" + sub.ref, JSON.stringify(sub)]);
+  }
+
+  rec.status = "revoked";
+  rec.revokedAt = new Date().toISOString();
+  rec.revokeReason = String(reason || "Revoked via PayPal webhook").slice(0, 240);
+  if (eventId) rec.webhookEventId = String(eventId).slice(0, 80);
+  await savePayment(rec);
+
+  if (typeof appendAudit === "function") {
+    await appendAudit({
+      action: "payment_revoked_webhook",
+      target: rec.orderId,
+      ip: ip || "",
+      detail: "@" + rec.username + " | " + rec.ref + " | " + rec.plan + " | " + rec.revokeReason,
+    });
+  }
+  if (typeof pushNotification === "function" && rec.username && rec.username !== "erased_user") {
+    await pushNotification(rec.username, {
+      title: "Upgrade revoked: " + rec.planLabel,
+      body: rec.toolName + " (" + rec.ref + ") — " + rec.revokeReason + " (Receipt " + rec.receiptNo + ").",
+      type: "warning",
+      link: "/dashboard/#billing",
+    });
+  }
+  return { found: true, revoked: true, alreadyRevoked: false, orderId: rec.orderId, submission: sub || null };
+}
+
 module.exports = {
   MAX_FEATURED_SLOTS,
   PAYMENT_PLANS,
@@ -380,5 +475,8 @@ module.exports = {
   getFeaturedSlotStatus,
   applyUpgradeToSubmission,
   revokeUpgradeFromSubmission,
+  isSubmissionApprovedForPayment,
+  findOrderIdForPaypalEvent,
+  revokePaymentAndUpgrade,
   receiptNumber,
 };
