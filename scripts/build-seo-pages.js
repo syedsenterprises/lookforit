@@ -123,6 +123,8 @@ function layoutShell({ title, description, canonicalPath, breadcrumbs, jsonLd, b
 <script>(function(){document.documentElement.classList.add("js");try{var t=localStorage.getItem("lookforit-theme");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
 <title>${esc(title)}</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 <meta name="theme-color" content="#f6f4f0" />
@@ -202,7 +204,7 @@ ${bodyHtml}
       <p><a href="#" class="js-email" data-email-user="syedsinterprises" data-email-domain="gmail.com">syedsinterprises [at] gmail.com</a></p>
     </div>
     <div>
-      <h4>Explore</h4>
+      <h3>Explore</h3>
       <ul>
         <li><a href="/tools/">AI Tools</a></li>
         <li><a href="/compare/">Comparisons</a></li>
@@ -214,7 +216,7 @@ ${bodyHtml}
       </ul>
     </div>
     <div>
-      <h4>Makers &amp; Company</h4>
+      <h3>Makers &amp; Company</h3>
       <ul>
         <li><a href="/submit/">Submit Tool</a></li>
         <li><a href="/queue/">Launch Queue</a></li>
@@ -228,7 +230,7 @@ ${bodyHtml}
       </ul>
     </div>
     <div>
-      <h4>Legal &amp; Ventures</h4>
+      <h3>Legal &amp; Ventures</h3>
       <ul>
         <li><a href="/privacy-policy.html">Privacy Policy</a></li>
         <li><a href="/terms.html">Terms</a></li>
@@ -379,7 +381,7 @@ const BEST_GUIDES = [
   },
   {
     slug: "ai-tools-for-video-editing",
-    title: "Best AI Tools for Video Editing & Generation (2026)",
+    title: "Best AI Video Editing Tools (2026)",
     heading: "Best AI tools for video editing & generation",
     metaDesc: "Compare AI video generators, avatar presenters, and transcript-based editors with real pricing, credit models, and official links.",
     intro: "From text-based podcast/video editing to generative clips and AI presenters — each entry links to our manually reviewed listing with real free-plan and paid-tier details.",
@@ -395,7 +397,7 @@ const BEST_GUIDES = [
   },
   {
     slug: "free-ai-tools",
-    title: "Best Free AI Tools & Free-Tier Platforms (2026)",
+    title: "Best Free AI Tools (2026): Real Free Plans",
     heading: "Best free AI tools (real free plans)",
     metaDesc: "Honest directory of AI tools with genuine free tiers plus 20 private browser utilities that need zero sign-up or uploads.",
     intro: "Every tool below lists a genuine free plan or free open-source edition in our directory — always double-check usage limits on the official site before relying on a free tier.",
@@ -430,7 +432,8 @@ for (const c of COMPARISONS) {
   const A = loadTool(c.a);
   const B = loadTool(c.b);
   const canonicalPath = `/compare/${c.slug}.html`;
-  const title = `${A.name} vs ${B.name} (2026) — Features, Pricing & Key Differences | LookForIt`;
+  const baseCompTitle = `${A.name} vs ${B.name} (2026): Pricing & Features`;
+  const title = baseCompTitle.length <= 60 ? baseCompTitle : `${A.name} vs ${B.name} (2026) | LookForIt`;
   const description = `Honest comparison of ${A.name} vs ${B.name} based on real official pricing, features, and tradeoffs. No fake ratings — updated ${UPDATED_LABEL}.`;
   const breadcrumbs = [
     { name: "Home", url: "/" },
@@ -586,7 +589,7 @@ for (const c of COMPARISONS) {
   </div>
 </section>`;
   fs.writeFileSync(path.join(ROOT, "compare", "index.html"), layoutShell({
-    title: "AI Tool Comparisons (2026) — Side-by-Side Reviews | LookForIt",
+    title: "AI Tool Comparisons (2026) | LookForIt",
     description: "Compare top AI tools side by side on real pricing, features, and honest tradeoffs. Manually reviewed by Syeds Enterprises.",
     canonicalPath,
     breadcrumbs,
@@ -604,8 +607,9 @@ for (const a of ALTERNATIVES) {
   const T = loadTool(a.target);
   const alts = a.alts.map(loadTool);
   const canonicalPath = `/alternatives/${a.slug}.html`;
-  const title = `Best ${T.name} Alternatives (2026) — Free & Paid Options | LookForIt`;
-  const description = `Compare ${alts.length} real alternatives to ${T.name} (${alts.slice(0, 3).map((x) => x.name).join(", ")} and more) with official pricing, free tiers, and honest tradeoffs. Updated ${UPDATED_LABEL}.`;
+  const baseAltTitle = `${T.name} Alternatives (2026): Free & Paid | LookForIt`;
+  const title = baseAltTitle.length <= 60 ? baseAltTitle : `${T.name} Alternatives (2026) | LookForIt`;
+  const description = `Compare ${alts.length} real alternatives to ${T.name} (${alts.slice(0, 3).map((x) => x.name).join(", ")}) with official pricing and tradeoffs. Updated ${UPDATED_LABEL}.`;
   const breadcrumbs = [
     { name: "Home", url: "/" },
     { name: "Alternatives", url: "/alternatives/" },
@@ -762,7 +766,7 @@ for (const a of ALTERNATIVES) {
 for (const g of BEST_GUIDES) {
   const tools = g.tools.map(loadTool);
   const canonicalPath = `/best/${g.slug}.html`;
-  const title = `${g.title} — Honest Directory Picks | LookForIt`;
+  const title = `${g.title} | LookForIt`;
   const breadcrumbs = [
     { name: "Home", url: "/" },
     { name: "Best Guides", url: "/best/" },
