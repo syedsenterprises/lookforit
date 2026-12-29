@@ -77,6 +77,7 @@
       ["name", "url", "tagline", "description", "category", "pricing", "email", "logo", "path"].forEach(function (k) {
         data[k] = form.elements[k].value.trim();
       });
+      data.hp = form.elements.company_website_hp ? form.elements.company_website_hp.value : "";
       data.slug = slugify(data.name);
       try { data.username = localStorage.getItem("lfi-username") || ""; } catch (e) { data.username = ""; }
       data.ref = refCode();
@@ -187,12 +188,16 @@
             if (!x.ok) { out.innerHTML = '<p class="form-note">' + esc(x.j.error || "Admin unavailable.") + "</p>"; return; }
             var subs = x.j.submissions || [];
             var posts = x.j.posts || [];
+            var audit = x.j.audit || [];
+            var blocked = x.j.blockedIps || [];
             var pendingN = Number(x.j.pendingPostCount || 0);
 
             var tabsHtml =
-              '<div class="admin-tabs" role="group" aria-label="Moderation queues">' +
+              '<div class="admin-tabs" role="group" aria-label="Moderation queues" style="flex-wrap:wrap">' +
                 '<button type="button" class="admin-tab" data-admin-tab="posts" aria-pressed="' + (activeTab === "posts" ? "true" : "false") + '">Community Posts' + (pendingN ? " (" + pendingN + " pending)" : " (" + posts.length + ")") + "</button>" +
                 '<button type="button" class="admin-tab" data-admin-tab="subs" aria-pressed="' + (activeTab === "subs" ? "true" : "false") + '">Tool Submissions (' + subs.length + ")</button>" +
+                '<button type="button" class="admin-tab" data-admin-tab="ips" aria-pressed="' + (activeTab === "ips" ? "true" : "false") + '">Blocked IPs (' + blocked.length + ")</button>" +
+                '<button type="button" class="admin-tab" data-admin-tab="audit" aria-pressed="' + (activeTab === "audit" ? "true" : "false") + '">Audit Log (' + audit.length + ")</button>" +
               "</div>";
 
             var bodyHtml = "";
@@ -215,7 +220,7 @@
                       "</div></div>";
                   }).join("")
                 : '<p class="form-note">No community posts submitted yet.</p>';
-            } else {
+            } else if (activeTab === "subs") {
               bodyHtml = subs.length
                 ? subs.map(function (s) {
                     return '<div class="dash-card" style="margin-bottom:0.8rem">' +
@@ -228,6 +233,27 @@
                       "</div></div>";
                   }).join("")
                 : '<p class="form-note">No tool submissions in Redis queue yet.</p>';
+            } else if (activeTab === "ips") {
+              bodyHtml =
+                '<div class="dash-card" style="margin-bottom:0.85rem"><h3>Block an abusive IP</h3>' +
+                '<div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.5rem">' +
+                  '<input type="text" id="block-ip-input" placeholder="e.g. 203.0.113.42" style="flex:1;min-width:160px;padding:0.45rem 0.75rem;font-size:0.86rem" />' +
+                  '<input type="text" id="block-ip-reason" placeholder="Reason (optional)" style="flex:1;min-width:180px;padding:0.45rem 0.75rem;font-size:0.86rem" />' +
+                  '<button type="button" id="block-ip-btn" class="button primary" style="padding:0.42rem 0.95rem;font-size:0.82rem">Block IP</button>' +
+                "</div></div>" +
+                (blocked.length
+                  ? blocked.map(function (b) {
+                      return '<div class="dash-notif-item" style="margin-bottom:0.55rem"><div><strong>' + esc(b.ip) + '</strong><p>' + esc(b.reason) + " &middot; " + esc((b.at || "").slice(0, 16)) + '</p></div><button type="button" class="button ghost" style="padding:0.3rem 0.75rem;font-size:0.78rem" data-unblock-ip="' + esc(b.ip) + '">Unblock</button></div>';
+                    }).join("")
+                  : '<p class="form-note">No IPs currently blocked.</p>');
+            } else {
+              bodyHtml = audit.length
+                ? '<table><thead><tr><th>Time (UTC)</th><th>Action</th><th>Target</th><th>IP</th><th>Detail</th></tr></thead><tbody>' +
+                    audit.map(function (a) {
+                      return "<tr><td>" + esc((a.at || "").slice(0, 19).replace("T", " ")) + "</td><td><code>" + esc(a.action) + "</code></td><td>" + esc(a.target) + "</td><td>" + esc(a.ip) + "</td><td>" + esc(a.detail) + "</td></tr>";
+                    }).join("") +
+                  "</tbody></table>"
+                : '<p class="form-note">No admin audit entries yet.</p>';
             }
 
             out.innerHTML = tabsHtml + bodyHtml;
@@ -243,6 +269,27 @@
                   method: "POST",
                   headers: { "Content-Type": "application/json", "x-admin-password": pass },
                   body: JSON.stringify({ type: "post", id: id, action: act, reason: rInput ? rInput.value.trim() : "" }),
+                }).then(loadAdmin);
+              });
+            });
+            var blkBtn = document.getElementById("block-ip-btn");
+            if (blkBtn) {
+              blkBtn.addEventListener("click", function () {
+                var ipVal = (document.getElementById("block-ip-input").value || "").trim();
+                if (!ipVal) return;
+                fetch("/api/admin", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json", "x-admin-password": pass },
+                  body: JSON.stringify({ type: "ip", action: "block", ip: ipVal, reason: (document.getElementById("block-ip-reason").value || "").trim() }),
+                }).then(loadAdmin);
+              });
+            }
+            out.querySelectorAll("[data-unblock-ip]").forEach(function (btn) {
+              btn.addEventListener("click", function () {
+                fetch("/api/admin", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json", "x-admin-password": pass },
+                  body: JSON.stringify({ type: "ip", action: "unblock", ip: btn.getAttribute("data-unblock-ip") }),
                 }).then(loadAdmin);
               });
             });

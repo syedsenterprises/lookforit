@@ -61,6 +61,8 @@
           name: f.name.value,
           email: f.email.value,
           password: f.password.value,
+          consent: f.consent ? Boolean(f.consent.checked) : false,
+          hp: f.company_website_hp ? f.company_website_hp.value : "",
         }),
       })
         .then(function (x) {
@@ -90,7 +92,11 @@
       out.innerHTML = '<p class="form-note">Signing in…</p>';
       api("/api/auth?action=login", {
         method: "POST",
-        body: JSON.stringify({ id: f.id.value, password: f.password.value }),
+        body: JSON.stringify({
+          id: f.id.value,
+          password: f.password.value,
+          hp: f.company_website_hp ? f.company_website_hp.value : "",
+        }),
       })
         .then(function (x) {
           if (btn) btn.disabled = false;
@@ -428,13 +434,18 @@
           '<p style="margin:0.9rem 0 0"><button class="button primary" type="submit">Update password</button></p>' +
           '<p id="password-result" class="form-note" role="status"></p>' +
         "</form>" +
+        '<div class="dash-card">' +
+          "<h3>Your Data (DPDP Act, 2023)</h3>" +
+          '<p class="form-note" style="margin:0 0 0.75rem">Download a complete JSON copy of your profile, submissions, community posts, and notifications anytime. See our <a href="/privacy-policy.html">Privacy Policy</a>.</p>' +
+          '<a class="button ghost" href="/api/auth?action=export" download>Download my data (JSON) &darr;</a>' +
+        "</div>" +
         '<form id="delete-account-form" class="dash-card dash-danger">' +
-          "<h3>Delete Account</h3>" +
-          '<p class="form-note" style="margin:0 0 0.7rem">Permanently removes your maker profile, sessions, and notifications. Enter your password to confirm.</p>' +
+          "<h3>Delete Account &amp; All Data</h3>" +
+          '<p class="form-note" style="margin:0 0 0.7rem">Permanently deletes your profile, email lookup, active sessions, notifications, <strong>all community posts</strong> (with comments &amp; upvotes), and pending submissions, and scrubs your personal data from launched listings. Enter your password to confirm.</p>' +
           '<div class="row">' +
             '<label>Confirm password<input type="password" name="password" required autocomplete="current-password" /></label>' +
           "</div>" +
-          '<p style="margin:0.9rem 0 0"><button class="button ghost" style="border-color:#b91c1c;color:#b91c1c" type="submit">Delete my account</button></p>' +
+          '<p style="margin:0.9rem 0 0"><button class="button ghost" style="border-color:#b91c1c;color:#b91c1c" type="submit">Delete my account &amp; data</button></p>' +
           '<p id="delete-result" class="form-note" role="status"></p>' +
         "</form>"
       );

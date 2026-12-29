@@ -1,7 +1,9 @@
-const { kvConfig, listSubmissions, json } = require("./_lib");
+const { kvConfig, listSubmissions, securityGuard, json } = require("./_lib");
 
 module.exports = async (req, res) => {
-  // Always surface verified scheduled badge launches even when Redis is empty
+  const guard = await securityGuard(req, res, { rateKey: "board-ip", max: 60, windowSec: 60, csrf: false });
+  if (!guard.ok) return;
+
   const scheduledStatic = [
     {
       ref: "QUEUE-LC",

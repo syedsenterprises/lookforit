@@ -9,6 +9,12 @@ const net = require("net");
 
 const SESSION_TTL_SEC = 60 * 60 * 24 * 30; // 30 days
 const MAX_QUEUE_SCAN = 250;
+const AUDIT_MAX = 500;
+const CONSENT_VERSION = "2026-12-29";
+const ALLOWED_ORIGINS = [
+  "https://lookforit.xyz",
+  "https://www.lookforit.xyz",
+];
 
 function kvConfig() {
   const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
@@ -24,9 +30,9 @@ async function kv(cmd) {
     headers: { Authorization: "Bearer " + c.token, "Content-Type": "application/json" },
     body: JSON.stringify(cmd),
   });
-  if (!r.ok) throw new Error("kv " + r.status);
+  if (!r.ok) throw new Error("kv status " + r.status);
   const data = await r.json();
-  if (data && data.error) throw new Error("kv " + data.error);
+  if (data && data.error) throw new Error("kv command error");
   return data.result;
 }
 
@@ -38,7 +44,7 @@ async function kvPipeline(cmds) {
     headers: { Authorization: "Bearer " + c.token, "Content-Type": "application/json" },
     body: JSON.stringify(cmds),
   });
-  if (!r.ok) throw new Error("kv pipeline " + r.status);
+  if (!r.ok) throw new Error("kv pipeline status " + r.status);
   const rows = await r.json();
   return Array.isArray(rows) ? rows.map((row) => (row ? row.result : null)) : [];
 }
@@ -54,13 +60,184 @@ function isSafeEqual(a, b) {
   return crypto.timingSafeEqual(ha, hb);
 }
 
+function safeUrl(raw, maxLen) {
+  const s = String(raw || "").trim();
+  if (!s) return "";
+  try {
+    const u = new URL(s);
+    if (u.protocol !== "https:" && u.protocol !== "http:") return "";
+    return u.toString().slice(0, maxLen || 300);
+  } catch (e) {
+    return "";
+  }
+}
+
+function clientIp(req) {
+  const xri = req && req.headers && req.headers["x-real-ip"];
+  const xff = req && req.headers && req.headers["x-forwarded-for"];
+  const raw = String(xri || (xff ? xff.split(",")[0] : "") || (req && req.socket && req.socket.remoteAddress) || "unknown").trim();
+  return raw.replace(/[^a-fA-F0-9.:]/g, "").slice(0, 64) || "unknown";
+}
+
+function isBotHoneypot(body) {
+  if (!body || typeof body !== "object") return false;
+  if (String(body.hp || body.company_website_hp || "").trim().length > 0) return true;
+  return false;
+}
+
 // Reject embedded image/video/iframe/data-URI media outside text + code intent
 function hasDisallowedMedia(text) {
   const s = String(text || "");
-  if (/!\[[^\]]*\]\([^)]+\)/.test(s)) return true; // markdown image ![alt](url)
-  if (/<\s*(img|video|audio|source|picture|iframe|object|embed)\b/i.test(s)) return true;
-  if (/data\s*:\s*(image|video|audio)\//i.test(s)) return true;
+  if (/!\[[^\]]*\]\([^)]+\)/.test(s)) return true;
+  if (/<\s*(img|video|audio|source|picture|iframe|object|embed|script|style|svg)\b/i.test(s)) return true;
+  if (/data\s*:\s*(image|video|audio|text\/html)\b/i.test(s)) return true;
+  if (/javascript\s*:/i.test(s)) return true;
   return false;
+}
+
+/* ---------------- CSRF & Security Guard ---------------- */
+function isAllowedOrigin(originStr, hostHeader) {
+  if (!originStr) return true; // Non-browser clients without Origin (e.g. curl) still need auth/session cookie
+  let parsed;
+  try { parsed = new URL(originStr); } catch (e) { return false; }
+  const origin = parsed.origin.toLowerCase();
+  if (ALLOWED_ORIGINS.indexOf(origin) !== -1) return true;
+  if (hostHeader && parsed.host.toLowerCase() === String(hostHeader).toLowerCase()) return true;
+  if (/^https:\/\/[a-z0-9-]+(?:-[a-z0-9-]+)*\.vercel\.app$/i.test(origin) && process.env.VERCEL === "1") return true;
+  if (process.env.VERCEL !== "1" && process.env.NODE_ENV !== "production") {
+    if (parsed.hostname === "127.0.0.1" || parsed.hostname === "localhost") return true;
+  }
+  return false;
+}
+
+function checkCsrf(req) {
+  const method = String(req.method || "GET").toUpperCase();
+  if (method === "GET" || method === "HEAD" || method === "OPTIONS") return true;
+  const host = (req.headers && req.headers.host) || "";
+  const origin = req.headers && req.headers.origin;
+  if (origin) return isAllowedOrigin(origin, host);
+  const referer = req.headers && req.headers.referer;
+  if (referer) return isAllowedOrigin(referer, host);
+  return true;
+}
+
+async function securityGuard(req, res, opts) {
+  const o = opts || {};
+  const ip = clientIp(req);
+
+  if (o.csrf !== false && !checkCsrf(req)) {
+    json(res, 403, { error: "Cross-origin request blocked." });
+    return { ok: false, ip };
+  }
+
+  if (kvConfig()) {
+    try {
+      if (await isIpBlocked(ip)) {
+        json(res, 403, { error: "Access blocked from this network." });
+        return { ok: false, ip };
+      }
+      if (o.rateKey && o.max && o.windowSec) {
+        const ok = await rateLimit(o.rateKey + ":" + ip, o.max, o.windowSec);
+        if (!ok) {
+          res.setHeader("Retry-After", String(o.windowSec));
+          json(res, 429, { error: "Too many requests. Please slow down and try again shortly." });
+          return { ok: false, ip };
+        }
+      }
+    } catch (e) {
+      // Fail open on rate-limit Redis blip only for reads; never crash
+      if (req.method !== "GET") {
+        json(res, 503, { error: "Service temporarily unavailable. Please try again." });
+        return { ok: false, ip };
+      }
+    }
+  }
+  return { ok: true, ip };
+}
+
+/* ---------------- IP Blocklist ---------------- */
+async function isIpBlocked(ip) {
+  if (!kvConfig() || !ip || ip === "unknown") return false;
+  return Number(await kv(["SISMEMBER", "lfi:blocked_ips", ip])) === 1;
+}
+
+async function blockIp(ip, reason) {
+  if (!kvConfig() || !ip) return false;
+  const clean = String(ip).replace(/[^a-fA-F0-9.:]/g, "").slice(0, 64);
+  if (!clean) return false;
+  await kv(["SADD", "lfi:blocked_ips", clean]);
+  await kv(["SET", "lfi:blocked_ip_meta:" + clean, JSON.stringify({
+    ip: clean,
+    reason: String(reason || "Blocked by admin").slice(0, 200),
+    at: new Date().toISOString(),
+  })]);
+  return true;
+}
+
+async function unblockIp(ip) {
+  if (!kvConfig() || !ip) return false;
+  const clean = String(ip).replace(/[^a-fA-F0-9.:]/g, "").slice(0, 64);
+  await kv(["SREM", "lfi:blocked_ips", clean]);
+  await kv(["DEL", "lfi:blocked_ip_meta:" + clean]);
+  return true;
+}
+
+async function listBlockedIps() {
+  if (!kvConfig()) return [];
+  const ips = (await kv(["SMEMBERS", "lfi:blocked_ips"])) || [];
+  if (!ips.length) return [];
+  const raws = (await kv(["MGET"].concat(ips.map((ip) => "lfi:blocked_ip_meta:" + ip)))) || [];
+  return ips.map((ip, i) => safeParseJson(raws[i], { ip, reason: "Blocked", at: "" }));
+}
+
+/* ---------------- Brute-Force Lockout ---------------- */
+async function isLockedOut(key) {
+  if (!kvConfig() || !key) return false;
+  const v = await kv(["GET", "lfi:lock:" + key]);
+  return Boolean(v);
+}
+
+async function recordFailure(key, maxFails, windowSec, lockSec) {
+  if (!kvConfig() || !key) return { locked: false, attempts: 0 };
+  const failKey = "lfi:fail:" + key;
+  const n = Number(await kv(["INCR", failKey]));
+  if (n === 1) await kv(["EXPIRE", failKey, windowSec]);
+  if (n >= maxFails) {
+    await kv(["SET", "lfi:lock:" + key, "1", "EX", lockSec]);
+    await kv(["DEL", failKey]);
+    return { locked: true, attempts: n };
+  }
+  return { locked: false, attempts: n };
+}
+
+async function clearFailures(key) {
+  if (!kvConfig() || !key) return;
+  await kv(["DEL", "lfi:fail:" + key, "lfi:lock:" + key]);
+}
+
+/* ---------------- Admin Audit Log (no secrets ever!) ---------------- */
+async function appendAudit(entry) {
+  if (!kvConfig()) return false;
+  const rec = {
+    id: "a_" + crypto.randomBytes(4).toString("hex"),
+    at: new Date().toISOString(),
+    action: String(entry.action || "unknown").slice(0, 48),
+    target: String(entry.target || "").slice(0, 120),
+    ip: String(entry.ip || "").slice(0, 64),
+    detail: String(entry.detail || "").slice(0, 200),
+  };
+  try {
+    await kv(["LPUSH", "lfi:audit", JSON.stringify(rec)]);
+    await kv(["LTRIM", "lfi:audit", 0, AUDIT_MAX - 1]);
+    return true;
+  } catch (e) { return false; }
+}
+
+async function listAuditLog(limit) {
+  if (!kvConfig()) return [];
+  const max = Math.min(Math.max(Number(limit) || 100, 1), AUDIT_MAX);
+  const raws = (await kv(["LRANGE", "lfi:audit", 0, max - 1])) || [];
+  return raws.map((r) => safeParseJson(r, null)).filter(Boolean);
 }
 
 /* ---------------- Submissions & Launch Queue ---------------- */
@@ -124,7 +301,6 @@ async function savePost(post) {
   await kv(["LREM", "lfi:posts_all", 0, post.id]);
   await kv(["LPUSH", "lfi:posts_all", post.id]);
   await kv(["LREM", "lfi:community_feed", 0, post.id]);
-  // Legacy key cleanup
   await kv(["LREM", "lfi:posts", 0, post.id]);
   if (post.status === "approved") {
     await kv(["LPUSH", "lfi:community_feed", post.id]);
@@ -169,7 +345,6 @@ async function listApprovedPosts(limit) {
   const max = Math.min(Math.max(Number(limit) || 100, 1), 200);
   const ids = (await kv(["LRANGE", "lfi:community_feed", 0, max - 1])) || [];
   const posts = await batchGetPosts(ids);
-  // Defense-in-depth: strictly enforce approved status before public return
   return posts.filter((p) => p && p.status === "approved");
 }
 
@@ -211,11 +386,8 @@ async function enrichPosts(posts, viewerUsername) {
 
 async function togglePostUpvote(postId, username) {
   const isMember = Number(await kv(["SISMEMBER", "lfi:post_up:" + postId, username])) === 1;
-  if (isMember) {
-    await kv(["SREM", "lfi:post_up:" + postId, username]);
-  } else {
-    await kv(["SADD", "lfi:post_up:" + postId, username]);
-  }
+  if (isMember) await kv(["SREM", "lfi:post_up:" + postId, username]);
+  else await kv(["SADD", "lfi:post_up:" + postId, username]);
   const upvotes = Number((await kv(["SCARD", "lfi:post_up:" + postId])) || 0);
   return { upvoted: !isMember, upvotes };
 }
@@ -284,6 +456,56 @@ async function markNotificationsRead(username, targetId) {
   return changed;
 }
 
+/* ---------------- DPDP Act (India): Data Export & Full Erasure ---------------- */
+async function exportUserData(username) {
+  const user = safeParseJson(await kv(["GET", "lfi:user:" + username]), null);
+  if (!user) return null;
+  const [submissions, posts, notifications] = await Promise.all([
+    listUserSubmissions(username),
+    listUserPosts(username),
+    listNotifications(username),
+  ]);
+  return {
+    exportedAt: new Date().toISOString(),
+    dataFiduciary: "Syeds Enterprises (LookForIt.xyz)",
+    law: "Digital Personal Data Protection Act, 2023 (India)",
+    profile: stripPrivateUser(user),
+    submissions,
+    communityPosts: posts,
+    notifications,
+  };
+}
+
+async function eraseUserData(username, email) {
+  await destroyAllUserSessions(username);
+  // Delete all community posts (plus their comments & upvotes)
+  const posts = await listUserPosts(username);
+  for (const p of posts) {
+    if (p && p.id) await deletePost(username, p.id);
+  }
+  await kv(["DEL", "lfi:user_posts:" + username]);
+
+  // Scrub personal email & username from user's submissions (or remove unlaunched pending ones)
+  const subs = await listUserSubmissions(username);
+  for (const s of subs) {
+    if (!s || !s.ref) continue;
+    if (/launched/i.test(s.status || "")) {
+      s.email = "";
+      s.username = "";
+      s.erasedAt = new Date().toISOString();
+      await kv(["SET", "lfi:sub:" + s.ref, JSON.stringify(s)]);
+    } else {
+      await kv(["DEL", "lfi:sub:" + s.ref]);
+      await kv(["LREM", "lfi:queue", 0, s.ref]);
+    }
+  }
+  await kv(["DEL", "lfi:user_subs:" + username]);
+  await kv(["DEL", "lfi:notif:" + username]);
+  if (email) await kv(["DEL", "lfi:email:" + email]);
+  await kv(["DEL", "lfi:user:" + username]);
+  return { deletedPosts: posts.length, processedSubmissions: subs.length };
+}
+
 /* ---------------- Password Hashing & Sessions ---------------- */
 function hashPassword(pw, salt) {
   salt = salt || crypto.randomBytes(16).toString("hex");
@@ -301,7 +523,7 @@ function verifyPassword(pw, salt, expected) {
 }
 
 function getSessionToken(req) {
-  const cookie = req.headers.cookie || "";
+  const cookie = (req && req.headers && req.headers.cookie) || "";
   const m = cookie.match(/(?:^|;\s*)lfi_session=([a-f0-9]{64})(?:;|$)/);
   return m ? m[1] : null;
 }
@@ -426,6 +648,7 @@ function json(res, code, obj) {
   res.statusCode = code;
   res.setHeader("Content-Type", "application/json");
   res.setHeader("Cache-Control", "no-store");
+  res.setHeader("X-Content-Type-Options", "nosniff");
   res.end(JSON.stringify(obj));
 }
 
@@ -447,11 +670,15 @@ function stripPrivateUser(u) {
 }
 
 module.exports = {
-  kvConfig, kv, kvPipeline, safeParseJson, isSafeEqual, hasDisallowedMedia,
+  CONSENT_VERSION, kvConfig, kv, kvPipeline, safeParseJson, isSafeEqual, safeUrl,
+  clientIp, isBotHoneypot, hasDisallowedMedia, checkCsrf, securityGuard,
+  isIpBlocked, blockIp, unblockIp, listBlockedIps,
+  isLockedOut, recordFailure, clearFailures, appendAudit, listAuditLog,
   saveSubmission, getSubmission, listSubmissions, listUserSubmissions,
   savePost, getPost, listUserPosts, listAllPosts, listApprovedPosts, deletePost,
   enrichPosts, togglePostUpvote, listPostComments, addPostComment,
   pushNotification, listNotifications, markNotificationsRead,
+  exportUserData, eraseUserData,
   hashPassword, verifyPassword, getSessionToken, createSession,
   sessionUser, destroySession, destroyAllUserSessions,
   setSessionCookie, clearSessionCookie, rateLimit,
