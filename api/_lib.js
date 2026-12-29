@@ -490,11 +490,17 @@ async function markNotificationsRead(username, targetId) {
 async function exportUserData(username) {
   const user = safeParseJson(await kv(["GET", "lfi:user:" + username]), null);
   if (!user) return null;
-  const [submissions, posts, notifications] = await Promise.all([
+  const [submissions, posts, notifications, payIds] = await Promise.all([
     listUserSubmissions(username),
     listUserPosts(username),
     listNotifications(username),
+    kv(["LRANGE", "lfi:user_payments:" + username, 0, 99]),
   ]);
+  let payments = [];
+  if (Array.isArray(payIds) && payIds.length) {
+    const raws = (await kv(["MGET"].concat(payIds.map((id) => "lfi:pay:" + id)))) || [];
+    payments = raws.map((r) => safeParseJson(r, null)).filter(Boolean);
+  }
   return {
     exportedAt: new Date().toISOString(),
     dataFiduciary: "Syeds Enterprises (LookForIt.xyz)",
@@ -503,6 +509,7 @@ async function exportUserData(username) {
     submissions,
     communityPosts: posts,
     notifications,
+    payments,
   };
 }
 
@@ -529,11 +536,22 @@ async function eraseUserData(username, email) {
       await kv(["LREM", "lfi:queue", 0, s.ref]);
     }
   }
+  // Anonymize personal handle on payment records while preserving non-personal receipt ledger
+  const payIds = (await kv(["LRANGE", "lfi:user_payments:" + username, 0, 99])) || [];
+  for (const pid of payIds) {
+    const pRec = safeParseJson(await kv(["GET", "lfi:pay:" + pid]), null);
+    if (pRec) {
+      pRec.username = "erased_user";
+      pRec.erasedAt = new Date().toISOString();
+      await kv(["SET", "lfi:pay:" + pid, JSON.stringify(pRec)]);
+    }
+  }
+  await kv(["DEL", "lfi:user_payments:" + username]);
   await kv(["DEL", "lfi:user_subs:" + username]);
   await kv(["DEL", "lfi:notif:" + username]);
   if (email) await kv(["DEL", "lfi:email:" + email]);
   await kv(["DEL", "lfi:user:" + username]);
-  return { deletedPosts: posts.length, processedSubmissions: subs.length };
+  return { deletedPosts: posts.length, processedSubmissions: subs.length, anonymizedPayments: payIds.length };
 }
 
 /* ---------------- Password Hashing & Sessions ---------------- */

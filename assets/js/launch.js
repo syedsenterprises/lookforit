@@ -188,6 +188,7 @@
             if (!x.ok) { out.innerHTML = '<p class="form-note">' + esc(x.j.error || "Admin unavailable.") + "</p>"; return; }
             var subs = x.j.submissions || [];
             var posts = x.j.posts || [];
+            var payments = x.j.payments || [];
             var audit = x.j.audit || [];
             var blocked = x.j.blockedIps || [];
             var pendingN = Number(x.j.pendingPostCount || 0);
@@ -196,6 +197,7 @@
               '<div class="admin-tabs" role="group" aria-label="Moderation queues" style="flex-wrap:wrap">' +
                 '<button type="button" class="admin-tab" data-admin-tab="posts" aria-pressed="' + (activeTab === "posts" ? "true" : "false") + '">Community Posts' + (pendingN ? " (" + pendingN + " pending)" : " (" + posts.length + ")") + "</button>" +
                 '<button type="button" class="admin-tab" data-admin-tab="subs" aria-pressed="' + (activeTab === "subs" ? "true" : "false") + '">Tool Submissions (' + subs.length + ")</button>" +
+                '<button type="button" class="admin-tab" data-admin-tab="payments" aria-pressed="' + (activeTab === "payments" ? "true" : "false") + '">Payments (' + payments.length + ")</button>" +
                 '<button type="button" class="admin-tab" data-admin-tab="ips" aria-pressed="' + (activeTab === "ips" ? "true" : "false") + '">Blocked IPs (' + blocked.length + ")</button>" +
                 '<button type="button" class="admin-tab" data-admin-tab="audit" aria-pressed="' + (activeTab === "audit" ? "true" : "false") + '">Audit Log (' + audit.length + ")</button>" +
               "</div>";
@@ -224,7 +226,10 @@
               bodyHtml = subs.length
                 ? subs.map(function (s) {
                     return '<div class="dash-card" style="margin-bottom:0.8rem">' +
-                      "<h3>" + esc(s.ref) + " — " + esc(s.name) + "</h3>" +
+                      "<h3>" + esc(s.ref) + " — " + esc(s.name) +
+                        (s.featured || s.sponsored ? ' <span class="pill-featured">Sponsored</span>' : "") +
+                        (s.verified ? ' <span class="pill-verified">&#10003; Verified</span>' : "") +
+                      "</h3>" +
                       '<p class="form-note">' + esc(s.url) + " &middot; " + esc(s.pathLabel || s.path) + " &middot; <strong>" + esc(s.status) + "</strong> &middot; launch " + esc(s.launchDate) + "<br>" + esc(s.email) + (s.username ? " (@" + esc(s.username) + ")" : "") + "</p>" +
                       '<div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:0.5rem">' +
                         ["approve", "whitelist", "launch", "feature", "reject"].map(function (act) {
@@ -233,6 +238,25 @@
                       "</div></div>";
                   }).join("")
                 : '<p class="form-note">No tool submissions in Redis queue yet.</p>';
+            } else if (activeTab === "payments") {
+              bodyHtml = payments.length
+                ? payments.map(function (p) {
+                    var stCls = p.status === "completed" ? "is-ok" : (p.status === "revoked" || p.status === "failed") ? "is-err" : "is-warn";
+                    return '<div class="dash-card" style="margin-bottom:0.8rem">' +
+                      '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.5rem;flex-wrap:wrap">' +
+                        "<div><h3 style=\"margin:0\">" + esc(p.receiptNo || p.orderId) + " — $" + esc(p.amount) + " " + esc(p.currency || "USD") + '</h3>' +
+                        '<p class="form-note" style="margin:0.15rem 0 0">' + esc(p.planLabel || p.plan) + " &middot; <strong>" + esc(p.toolName || p.ref) + "</strong> (" + esc(p.ref) + ") &middot; @" + esc(p.username) + " &middot; Order <code>" + esc(p.orderId) + "</code>" + (p.captureId ? " &middot; Capture <code>" + esc(p.captureId) + "</code>" : "") + "</p></div>" +
+                        '<span class="dash-status-pill ' + stCls + '">' + esc(p.status) + "</span>" +
+                      "</div>" +
+                      (p.status === "completed"
+                        ? '<div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.6rem;align-items:center">' +
+                            '<input type="text" data-revoke-reason="' + esc(p.orderId) + '" placeholder="Refund / revoke reason (optional)" style="flex:1;min-width:180px;padding:0.38rem 0.7rem;font-size:0.8rem" />' +
+                            '<button type="button" class="button ghost" style="padding:0.32rem 0.85rem;font-size:0.78rem;border-color:#b91c1c;color:#b91c1c" data-revoke-order="' + esc(p.orderId) + '">Revoke / Refund</button>' +
+                          "</div>"
+                        : (p.revokeReason ? '<p class="form-note" style="margin:0.4rem 0 0">Note: ' + esc(p.revokeReason) + "</p>" : "")) +
+                    "</div>";
+                  }).join("")
+                : '<p class="form-note">No payments recorded yet.</p>';
             } else if (activeTab === "ips") {
               bodyHtml =
                 '<div class="dash-card" style="margin-bottom:0.85rem"><h3>Block an abusive IP</h3>' +
@@ -302,6 +326,18 @@
                 }).then(loadAdmin);
               });
             });
+            out.querySelectorAll("[data-revoke-order]").forEach(function (btn) {
+              btn.addEventListener("click", function () {
+                var oid = btn.getAttribute("data-revoke-order");
+                if (!confirm("Revoke this upgrade and mark payment " + oid + " as refunded/revoked?")) return;
+                var rInp = out.querySelector('[data-revoke-reason="' + oid + '"]');
+                fetch("/api/admin", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json", "x-admin-password": pass },
+                  body: JSON.stringify({ type: "payment", orderId: oid, action: "revoke", reason: rInp ? rInp.value.trim() : "" }),
+                }).then(loadAdmin);
+              });
+            });
           }).catch(function () { out.innerHTML = '<p class="form-note">Admin API unavailable on this host.</p>'; });
       }
       loadAdmin();
@@ -364,9 +400,12 @@
               var voteControl = s.isStatic
                 ? '<span class="rail-item-date">Scheduled</span>'
                 : '<button type="button" class="vote-btn' + (s.viewerUpvoted ? " is-upvoted" : "") + '" aria-pressed="' + (s.viewerUpvoted ? "true" : "false") + '" data-queue-vote="' + esc(s.slug || "") + '">&#9650; ' + Number(s.upvotes || 0) + "</button>";
+              var qBadges =
+                (s.featured || s.sponsored ? ' <span class="pill-featured">Sponsored</span>' : "") +
+                (s.verified ? ' <span class="pill-verified">&#10003; Verified</span>' : "");
               return '<div class="queue-vote-row">' +
                 '<div>' +
-                  '<a href="' + esc(href) + '" style="font-weight:700;color:var(--ink);text-decoration:none">' + esc(s.name) + "</a>" +
+                  '<a href="' + esc(href) + '" style="font-weight:700;color:var(--ink);text-decoration:none">' + esc(s.name) + "</a>" + qBadges +
                   '<p class="form-note" style="margin:0.2rem 0 0">' + esc(s.tagline || "") + " &middot; Launch <strong>" + esc(s.launchDate || "TBD") + "</strong> &middot; " + esc(s.status || "") + "</p>" +
                 "</div>" +
                 voteControl +
