@@ -93,6 +93,32 @@
       logo: null,
       monogram: "L",
       description: "Free $0 Monday launch queue for makers who place the Featured on LookForIt badge in their site footer. Manual review by Syeds Enterprises."
+    },
+    {
+      slotType: "house",
+      slug: "syeds-enterprises",
+      title: "Syeds Enterprises",
+      url: "https://syedsenterprises.org/",
+      external: true,
+      secondaryUrl: "https://syedsenterprises.org/",
+      secondaryLabel: "Visit studio hub ↗",
+      category: "Studio",
+      logo: null,
+      monogram: "SE",
+      description: "One-founder software studio in Hyderabad, India behind LookForIt, SEOForge, Fraud Checker, Web3User, and open-source projects built in public."
+    },
+    {
+      slotType: "house",
+      slug: "web3user",
+      title: "Web3User",
+      url: "https://web3user.tech/",
+      external: true,
+      secondaryUrl: "https://web3user.tech/",
+      secondaryLabel: "View preview ↗",
+      category: "Web3",
+      logo: null,
+      monogram: "W3",
+      description: "In development (21% production-ready — not for production yet). Off-chain policy checks for ERC-20 transfers using Ed25519-signed witnesses across EVM chains."
     }
   ];
 
