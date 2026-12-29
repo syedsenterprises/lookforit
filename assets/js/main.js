@@ -260,7 +260,7 @@
       '<div class="lfi-search-dialog">' +
         '<form class="lfi-search-bar" action="/search.html" method="get" role="search">' +
           '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--muted);flex-shrink:0"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>' +
-          '<input id="lfi-palette-input" type="search" name="q" placeholder="Search 153 AI tools, 20 free utilities, 43+ guides…" autocomplete="off" />' +
+          '<input id="lfi-palette-input" type="search" name="q" placeholder="Search 91 indexed AI tools, 20 free utilities, 57 guides…" autocomplete="off" />' +
           '<button type="button" id="lfi-palette-close">Esc</button>' +
         '</form>' +
         '<div id="lfi-palette-results" class="lfi-search-results"></div>' +

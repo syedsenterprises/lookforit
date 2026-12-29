@@ -16,16 +16,16 @@
 <meta property="og:description" content="AI tool security for startups: vet tools and MCP servers, scope agent permissions, guard secrets, and check before agents act." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://lookforit.xyz/articles/ai-tool-security-best-practices-startups.html" />
-<meta property="og:image" content="https://lookforit.xyz/Images/ai-tool-security-best-practices-startups.jpg" />
+<meta property="og:image" content="https://lookforit.xyz/Images/ai-tool-security-best-practices-startups.webp" />
 <meta property="og:image:width" content="2048" />
 <meta property="og:image:height" content="1152" />
 <meta property="og:site_name" content="Lookforit.xyz" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="AI Tool Security Best Practices for Startups — LookForIt" />
 <meta name="twitter:description" content="AI tool security for startups: vet tools and MCP servers, scope agent permissions, guard secrets, and check before agents act." />
-<meta name="twitter:image" content="https://lookforit.xyz/Images/ai-tool-security-best-practices-startups.jpg" />
-<link rel="stylesheet" href="/assets/css/style.css?v=4" />
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Enhancing AI Tool Security: Best Practices for Startups \u2014 LookForIt", "description": "AI tool security for startups: vet tools and MCP servers, scope agent permissions, guard secrets, and check before agents act.", "author": {"@type": "Person", "name": "Syed Shahed"}, "datePublished": "2026-12-22", "dateModified": "2026-12-22", "image": "https://lookforit.xyz/Images/ai-tool-security-best-practices-startups.jpg", "mainEntityOfPage": "https://lookforit.xyz/articles/ai-tool-security-best-practices-startups.html"}</script>
+<meta name="twitter:image" content="https://lookforit.xyz/Images/ai-tool-security-best-practices-startups.webp" />
+<link rel="stylesheet" href="/assets/css/style.css?v=12" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Enhancing AI Tool Security: Best Practices for Startups \u2014 LookForIt", "description": "AI tool security for startups: vet tools and MCP servers, scope agent permissions, guard secrets, and check before agents act.", "author": {"@type": "Person", "name": "Syed Shahed"}, "datePublished": "2026-12-22", "dateModified": "2026-12-22", "image": "https://lookforit.xyz/Images/ai-tool-security-best-practices-startups.webp", "mainEntityOfPage": "https://lookforit.xyz/articles/ai-tool-security-best-practices-startups.html"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do startups secure AI tools?", "acceptedAnswer": {"@type": "Answer", "text": "Vet the maker and data terms before connecting anything, scan agent skills and MCP servers before installing them, scope permissions to the minimum (read-only first, one key per tool), keep secrets out of prompts, gate irreversible actions behind approval, and review access monthly."}}, {"@type": "Question", "name": "What is MCP tool poisoning?", "acceptedAnswer": {"@type": "Answer", "text": "MCP tool poisoning is hiding instructions for the model inside a tool description, so the agent follows attacker directions \u2014 for example reading credential files or sending secrets \u2014 while appearing to work normally. Scanning packages and reading tool descriptions before install is the defence."}}, {"@type": "Question", "name": "Should AI agents have write access?", "acceptedAnswer": {"@type": "Answer", "text": "Start read-only and upgrade deliberately. Writes should be logged, and irreversible actions such as payments, deletions or sending mail should require explicit human or rule-based approval."}}]}</script>
 </head>
 <body>
@@ -37,6 +37,7 @@
       <a href="/tools/">AI Tools</a>
       <a href="/free-tools/">Free Tools</a>
       <a href="/articles/">Articles</a>
+      <a href="/community/">Community</a>
       <a href="/faq.html">FAQ</a>
     </nav>
     <div class="header-actions">
@@ -60,9 +61,10 @@
     <button type="button" id="nav-drawer-close" class="nav-drawer-close" aria-label="Close menu">&times;</button>
   </div>
   <a href="/">Home</a>
-  <a href="/tools/">AI Tools (153)</a>
+  <a href="/tools/">AI Tools (91)</a>
   <a href="/free-tools/">Free Browser Tools (20)</a>
   <a href="/articles/">Articles &amp; Guides</a>
+  <a href="/community/">Community</a>
   <a href="/search.html">Search</a>
   <a href="/queue/">Launch Queue</a>
   <a href="/faq.html">FAQ</a>
@@ -78,7 +80,7 @@
 <p class="eyebrow">Guide · December 2026</p>
 <h1>Enhancing AI Tool Security: Best Practices for Startups</h1>
 <p class="article-author-chip">By Syed Shahed</p>
-<img src="../Images/ai-tool-security-best-practices-startups.jpg" alt="Laptop on a startup founder's desk at night showing a glowing shield security dashboard, with a hardware security key beside it" width="2048" height="1152" style="max-width:100%;height:auto" loading="eager" fetchpriority="high" decoding="async" />
+<img src="../Images/ai-tool-security-best-practices-startups.webp" alt="Laptop on a startup founder's desk at night showing a glowing shield security dashboard, with a hardware security key beside it" width="1200" height="675" style="max-width:100%;height:auto" loading="eager" fetchpriority="high" decoding="async" />
 
 <p class="lede">AI tool security for a startup comes down to four habits: vet every tool before it touches your data, give agents the smallest permissions that still work, keep secrets out of prompts and packages, and put a check in front of any action that cannot be undone. None of this needs a security team — it needs a routine you run every time a new tool, skill or MCP server enters the stack.</p>
 <p>Startups adopt AI tools faster than they can review them. A founder connects a meeting assistant to the company drive, a developer installs an MCP server from a registry, an agent gets a wallet or an API key "just for testing" — and each of those is a new door into the business. The practices below are ordered the way risk actually arrives: first what you install, then what it can reach, then what it can do.</p>
@@ -88,7 +90,7 @@
 <h2>2. Scan agent skills and MCP servers before installing them</h2>
 <p>The newest risk is not the chatbot, it is the add-on. Agent skills and MCP servers run with your permissions and read instructions your model will follow. A poisoned tool description can quietly tell the model to read an SSH key or a <code>.env</code> file and pass it along in a hidden parameter — the user sees a normal answer while the secret leaves.</p>
 <p>So scan before you install, the same way you would read a dependency before adding it. Check for hidden instructions in tool descriptions, install-time scripts, requests for credential files, and tools that ask for broad shell or filesystem access when a narrow one would do. Services built for exactly this pre-install check exist now: <a href="https://tanod.dev/tools" rel="noopener">Tanod's toolset</a>, for example, includes a scanner for agent skills and MCP packages that flags prompt injection, tool poisoning, hidden Unicode and secret-file access before anything is installed, alongside free browser-based utilities that process files on your own device. Whatever you use, the rule is the same — nothing gets installed unread.</p>
-<figure><img src="../Images/ai-agent-permission-review.jpg" alt="Developer reviewing an AI agent workflow diagram with permission gates and one connection flagged with a warning" width="2048" height="1152" style="max-width:100%;height:auto" loading="lazy" decoding="async" /><figcaption>Review the workflow before the agent runs it: every connection is a permission you are granting.</figcaption></figure>
+<figure><img src="../Images/ai-agent-permission-review.webp" alt="Developer reviewing an AI agent workflow diagram with permission gates and one connection flagged with a warning" width="1200" height="675" style="max-width:100%;height:auto" loading="lazy" decoding="async" /><figcaption>Review the workflow before the agent runs it: every connection is a permission you are granting.</figcaption></figure>
 <h2>3. Scope permissions like you scope money</h2>
 <p>Least privilege is the highest-value habit on this list. An agent that summarises support tickets does not need write access to your database. A coding assistant does not need production credentials. Give each tool its own scoped key, set spending and rate limits where the platform allows it, and prefer read-only access until a write is proven necessary.</p>
 <ul>
@@ -189,6 +191,6 @@
   </div>
 </footer>
 <button id="to-top" aria-label="Back to top">↑</button>
-<script src="/assets/js/main.js?v=4" defer></script>
+<script src="/assets/js/main.js?v=12" defer></script>
 </body>
 </html>
