@@ -237,7 +237,7 @@
           "</nav>" +
           '<div class="dash-review-card">' +
             "<h3>Feedback</h3>" +
-            "<p>Verified maker reviews coming soon.</p>" +
+            '<p>No reviews yet &mdash; share honest feedback: <a href="https://www.trustpilot.com/review/syedsenterprises.org" target="_blank" rel="noopener noreferrer">Review us on Trustpilot</a></p>' +
           "</div>" +
           '<button type="button" id="dash-logout" class="dash-signout">Sign out</button>' +
         "</aside>";
