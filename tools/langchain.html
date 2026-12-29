@@ -8,20 +8,27 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/site.webmanifest" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="robots" content="noindex, follow" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 <meta name="theme-color" content="#f6f4f0" />
-<meta name="description" content="Framework for building LLM-powered apps with chaining and tooling." />
+<meta name="description" content="Open-source agent frameworks (LangChain, LangGraph, Deep Agents) plus LangSmith observability, evals, and runtime. Verified 2026 pricing." />
 <link rel="canonical" href="https://lookforit.xyz/tools/langchain.html" />
 <meta property="og:title" content="LangChain — Developer Tools — LookForIt" />
-<meta property="og:description" content="Framework for building LLM-powered apps with chaining and tooling." />
+<meta property="og:description" content="Open-source agent frameworks (LangChain, LangGraph, Deep Agents) plus LangSmith observability, evals, and runtime. Verified 2026 pricing." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://lookforit.xyz/tools/langchain.html" />
-<meta property="og:site_name" content="Lookforit.xyz" />
-<meta name="twitter:card" content="summary" />
+<meta property="og:site_name" content="LookForIt" />
+<meta property="og:image" content="https://lookforit.xyz/assets/img/og-default.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="LookForIt — Find AI tools worth your time" />
+<meta name="twitter:image" content="https://lookforit.xyz/assets/img/og-default.png" />
+<meta name="twitter:image:alt" content="LookForIt — Find AI tools worth your time" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="LangChain — Developer Tools — LookForIt" />
-<meta name="twitter:description" content="Framework for building LLM-powered apps with chaining and tooling." />
+<meta name="twitter:description" content="Open-source agent frameworks (LangChain, LangGraph, Deep Agents) plus LangSmith observability, evals, and runtime. Verified 2026 pricing." />
 <link rel="stylesheet" href="/assets/css/style.css?v=4" />
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "LangChain", "applicationCategory": "Developer Tools", "url": "https://www.langchain.com", "description": "Framework for building LLM-powered apps with chaining and tooling.", "operatingSystem": "Web"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "LangChain", "applicationCategory": "Developer Tools", "url": "https://www.langchain.com", "description": "Open-source agent frameworks (LangChain, LangGraph, Deep Agents) plus LangSmith observability, evals, and runtime. Verified 2026 pricing.", "operatingSystem": "Cross-platform", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Open-source frameworks free; LangSmith Developer $0/seat/mo (5k base traces/mo); Plus $39/seat/mo (10k base traces/mo) plus usage-based LSUs ($1.00/LSU); Enterprise custom"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://lookforit.xyz/"}, {"@type": "ListItem", "position": 2, "name": "AI Tools", "item": "https://lookforit.xyz/tools/"}, {"@type": "ListItem", "position": 3, "name": "Developer Tools", "item": "https://lookforit.xyz/tools/category/developer-tools.html"}, {"@type": "ListItem", "position": 4, "name": "LangChain", "item": "https://lookforit.xyz/tools/langchain.html"}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -71,19 +78,78 @@
 <section class="reveal">
 <p class="eyebrow">AI Tool · Developer Tools</p>
 <h1>LangChain</h1>
-<p class="lede">Framework for building LLM-powered apps with chaining and tooling.</p>
+<p class="lede">Open-source agent frameworks paired with LangSmith for tracing, evaluations, sandboxes, LLM gateway governance, and managed agent hosting.</p>
+<p class="byline">By Syed Shahed · Last verified: 29 December 2026</p>
 <div class="key-box">
 <p><strong>Category:</strong> <a href="/tools/category/developer-tools.html">Developer Tools</a><br />
 <strong>Official website:</strong> <a href="https://www.langchain.com" target="_blank" rel="noopener noreferrer">https://www.langchain.com</a><br />
-<strong>Pricing:</strong> Pricing not verified here — check the tool’s official site.</p>
+<strong>Pricing:</strong> Open-source frameworks free; LangSmith Developer $0/seat/mo (5k traces); Plus $39/seat/mo (10k traces) + LSU usage ($1/LSU); Enterprise custom.<br />
+<strong>Official source:</strong> <a href="https://www.langchain.com/" target="_blank" rel="noopener noreferrer">LangChain Platform</a> · <a href="https://www.langchain.com/pricing" target="_blank" rel="noopener noreferrer">LangSmith Pricing</a></p>
 </div>
 <p><a class="button primary" href="https://www.langchain.com" target="_blank" rel="noopener noreferrer">Visit LangChain ↗</a> <button id="copy-link-btn" class="button ghost">Copy link</button></p>
 </section>
 <section class="reveal">
-<h2>What it does</h2>
-<p>Framework for building LLM-powered apps with chaining and tooling. Developer tools in this category help write, review, or ship code. Most plug into an editor or repository, so check the official site for setup requirements.</p>
-<p class="form-note">LookForIt does not rate tools and does not invent prices or features. Descriptions are kept short and factual; the official site is the source of truth for the current feature set and pricing.</p>
+<h2>More than prompt chaining today</h2>
+<p>LangChain started as a library for chaining prompt templates and retrieval calls. Today it separates cleanly into two halves: three free open-source frameworks—<strong>langchain</strong> (quick-start model-agnostic agents), <strong>langgraph</strong> (deterministic stateful orchestration), and <strong>deepagents</strong> (long-running autonomous workflows)—and the commercial <strong>LangSmith</strong> platform for running, evaluating, and governing agents in production.</p>
+<p>You never have to pay for LangSmith just to use LangChain or LangGraph locally, and LangSmith can trace apps built with or without them.</p>
 </section>
+<section class="reveal">
+<h2>Who should reach for LangChain</h2>
+<p>Backend engineers and AI teams building multi-step agents, tool-calling pipelines, or retrieval apps that need to swap model providers cleanly. Teams moving to production adopt LangGraph and LangSmith when hallucinations, loops, and runaway token spend start hurting users.</p>
+<p>For visual SaaS automations, <a href="/tools/make-com.html">Make.com</a> or <a href="/tools/n8n.html">n8n</a> is simpler. For a thin wrapper over one vendor, calling <a href="/tools/openai-api.html">OpenAI API</a> or <a href="/tools/anthropic-api.html">Anthropic API</a> directly removes an abstraction layer.</p>
+</section>
+<section class="reveal">
+<h2>What the ecosystem includes</h2>
+<ul>
+<li><strong>Open-source frameworks:</strong> <code>langchain</code> for rapid starts, <code>langgraph</code> for explicit state and approval checkpoints, and <code>deepagents</code> for autonomous tasks.</li>
+<li><strong>Observability &amp; Evaluation:</strong> Step-by-step tracing, datasets, annotation queues, prompt playground, and online/offline evals.</li>
+<li><strong>Agent Server &amp; Sandboxes:</strong> 30+ API endpoints, cron scheduling, MCP server exposure, scale-to-zero hosting, and isolated ephemeral sandboxes with TTLs.</li>
+<li><strong>Engine &amp; Fleet:</strong> Engine diagnoses trace failures and suggests fixes; Fleet lets non-coders build template agents in plain English.</li>
+<li><strong>LLM Gateway:</strong> Cost limits, rate limits, provider fallbacks, and PII/secrets redaction.</li>
+</ul>
+</section>
+<section class="reveal">
+<h2>Pricing explained (seats + LSUs)</h2>
+<p>Open-source packages are free to self-host. Hosted <strong>LangSmith</strong> combines seats with <strong>LangChain Standard Units (LSUs)</strong> at <strong>$1.00 / LSU</strong>:</p>
+<ul>
+<li><strong>Developer ($0/seat/mo):</strong> 1 seat max, 5,000 base traces/mo (14-day retention), 7 Fleet LSUs, and 8 Sandbox LSUs.</li>
+<li><strong>Plus ($39/seat/mo):</strong> Unlimited seats, 10,000 base traces/mo (0.005 LSU/extra trace), 1 small serverless Agent Server included, 37 Fleet LSUs, 8 Sandbox LSUs, plus metered Engine and extra deployments.</li>
+<li><strong>Enterprise (custom):</strong> Annual invoicing; Cloud, Hybrid, or self-hosted VPC; custom SSO/ABAC/RBAC; SLA.</li>
+</ul>
+<p>Customer traces, prompts, and outputs are not used to train models. VC-backed startups can apply for credits.</p>
+</section>
+<section class="reveal">
+<h2>Advantages and drawbacks</h2>
+<p><strong>Advantages:</strong> Free open-source frameworks with no vendor lock-in, clean provider portability, mature step-level trace/eval tooling, and Hybrid or VPC Enterprise hosting options for regulated teams.</p>
+<p><strong>Drawbacks:</strong> Heavy abstractions for simple single-call LLM features—many teams find native SDK calls easier to read and debug early on. Also, LSU metering spreads across extra traces, extended 180-day retention, Agent Server compute and memory, Sandboxes, Engine runs, and Fleet, so monitor billing dashboards early.</p>
+</section>
+<section class="reveal">
+<h2>Frequently asked questions</h2>
+<h3>Is LangChain free in commercial apps?</h3>
+<p>Yes. The open-source frameworks (langchain, langgraph, and deepagents) are free to run and self-host in production; only hosted LangSmith platform services carry seat and usage fees.</p>
+<h3>What is an LSU on LangSmith pricing?</h3>
+<p>A LangChain Standard Unit equal to $1.00. It unifies pay-as-you-go metering across extra traces, Agent Server vCPU/RAM, Sandboxes, Fleet, and automated Engine analyses.</p>
+<h3>Does LangSmith train on my data?</h3>
+<p>No. LangChain states explicitly on its pricing page that traces, prompts, and outputs remain private to your organization and are never used to train models.</p>
+<h3>What is the difference between base and extended traces?</h3>
+<p>Base traces keep 14 days of retention for short-term debugging. Extended traces retain data for 180 days at an added fee for evaluation datasets and feedback loops.</p>
+<h3>When should I choose LangGraph over LangChain?</h3>
+<p>Start with base LangChain for standard agent templates and prototypes. Move to LangGraph when production workflows need deterministic branching, loops, persistent state, or human approval checkpoints.</p>
+</section>
+<p class="form-note">Official sources checked: <a href="https://www.langchain.com/" target="_blank" rel="noopener noreferrer">LangChain</a> and <a href="https://www.langchain.com/pricing" target="_blank" rel="noopener noreferrer">LangSmith Pricing</a>. Last verified: 29 December 2026.</p>
+<!-- lfi-seo-links:start -->
+<section class="reveal">
+<h2>Category, alternatives &amp; guides</h2>
+<div class="cat-links">
+<a href="/tools/category/developer-tools.html">Browse all Developer Tools</a>
+<a href="/articles/ai-agents-explained-2026.html">AI agents explained</a>
+<a href="/best/ai-tools-for-developers.html">Best AI tools for developers</a>
+<a href="/tools/langsmith.html">LangSmith</a>
+<a href="/tools/n8n.html">n8n</a>
+<a href="/tools/openai-api.html">OpenAI API</a>
+</div>
+</section>
+<!-- lfi-seo-links:end -->
 <section class="reveal">
 <h2>Related tools</h2>
 <div class="grid"><article class="card"><span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M13 4l-2 16"/></g></svg></span><h3><a href="/tools/blackbox-ai.html">Blackbox AI</a></h3><p>AI coding helper for snippets, autocomplete, and code search.</p><p><a href="/tools/blackbox-ai.html">View listing →</a></p></article><article class="card"><span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M13 4l-2 16"/></g></svg></span><h3><a href="/tools/bolt-new.html">Bolt.new</a></h3><p>Prompt-driven app builder that generates and runs full-stack projects.</p><p><a href="/tools/bolt-new.html">View listing →</a></p></article><article class="card"><span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M13 4l-2 16"/></g></svg></span><h3><a href="/tools/codeium.html">Codeium</a></h3><p>Free AI coding assistant with autocomplete and chat for developers.</p><p><a href="/tools/codeium.html">View listing →</a></p></article><article class="card"><span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M13 4l-2 16"/></g></svg></span><h3><a href="/tools/cursor.html">Cursor</a></h3><p>AI-first code editor with multi-file context and smart refactoring.</p><p><a href="/tools/cursor.html">View listing →</a></p></article><article class="card"><span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M13 4l-2 16"/></g></svg></span><h3><a href="/tools/github-copilot.html">GitHub Copilot</a></h3><p>AI pair programmer for code completion and suggestions.</p><p><a href="/tools/github-copilot.html">View listing →</a></p></article><article class="card"><span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M13 4l-2 16"/></g></svg></span><h3><a href="/tools/lovable.html">Lovable</a></h3><p>AI app creation platform focused on fast product MVP development.</p><p><a href="/tools/lovable.html">View listing →</a></p></article></div>
