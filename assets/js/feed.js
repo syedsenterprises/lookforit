@@ -1,6 +1,6 @@
 /* ==========================================================================
    LookForIt.xyz — Concept C Discovery Feed Controller
-   Reads the real /search-index.json (154 tools + 48 articles) and real logos.
+   Reads the real /search-index.json (91 indexed tools + 57 articles) and real logos.
    ========================================================================== */
 (function () {
   "use strict";
@@ -310,7 +310,7 @@
       renderStream();
     })
     .catch(function () {
-      streamEl.innerHTML = '<div class="empty-state"><p>Explore our <a href="/tools/">153 AI tools directory</a> or <a href="/free-tools/">20 free browser utilities</a>.</p></div>';
+      streamEl.innerHTML = '<div class="empty-state"><p>Explore our <a href="/tools/">91 indexed AI tools directory</a> or <a href="/free-tools/">20 free browser utilities</a>.</p></div>';
     });
 
   // Hydrate real Launch Winners in sticky right sidebar (never fake winners!)

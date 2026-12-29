@@ -172,10 +172,10 @@ module.exports = async (req, res) => {
                   const link = l.slug ? base + "/p/" + encodeURIComponent(l.slug) + "/" : base + "/queue/";
                   return `<li style="margin:6px 0;"><a href="${escHtml(link)}" style="color:#161614;font-weight:700;text-decoration:none;">${escHtml(l.name)}</a> — ${escHtml(l.tagline || l.category || "")}</li>`;
                 }).join("")
-              : "<li>Explore 153 verified AI tools and 20 free browser utilities on LookForIt.xyz.</li>";
+              : "<li>Explore 91 indexed AI tools and 20 free browser utilities on LookForIt.xyz.</li>";
             const launchRowsText = recentLaunches.length
               ? recentLaunches.map((l) => `- ${l.name}: ${l.tagline || ""} (${l.slug ? base + "/p/" + l.slug + "/" : base + "/queue/"})`).join("\n")
-              : `- Explore 153 verified AI tools at ${base}/tools/`;
+              : `- Explore 91 indexed AI tools at ${base}/tools/`;
 
             const r = await sendEmail(mailCfg, {
               to: sub.email,

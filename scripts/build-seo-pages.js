@@ -178,7 +178,7 @@ ${ldTags}
     <button type="button" id="nav-drawer-close" class="nav-drawer-close" aria-label="Close menu">&times;</button>
   </div>
   <a href="/">Home</a>
-  <a href="/tools/">AI Tools (153)</a>
+  <a href="/tools/">AI Tools (91)</a>
   <a href="/free-tools/">Free Browser Tools (20)</a>
   <a href="/compare/">Comparisons</a>
   <a href="/alternatives/">Alternatives</a>
@@ -551,7 +551,7 @@ for (const c of COMPARISONS) {
     ${altLinks.map((x) => `<a href="/alternatives/${esc(x.slug)}.html">${esc(loadTool(x.target).name)} alternatives</a>`).join("")}
     ${relatedComps.map((x) => `<a href="/compare/${esc(x.slug)}.html">${esc(loadTool(x.a).name)} vs ${esc(loadTool(x.b).name)}</a>`).join("")}
     <a href="${esc(A.categoryUrl)}">More ${esc(A.category)} tools</a>
-    <a href="/tools/">All 153 AI tools</a>
+    <a href="/tools/">All 91 indexed AI tools</a>
   </div>
 </section>`;
 
@@ -584,7 +584,7 @@ for (const c of COMPARISONS) {
   <div class="cat-links">
     <a href="/alternatives/">Tool Alternatives</a>
     <a href="/best/">Best AI Tools by Use Case</a>
-    <a href="/tools/">Full 153 AI Tools Directory</a>
+    <a href="/tools/">Full 91 AI Tools Directory</a>
     <a href="/free-tools/">20 Free Browser Utilities</a>
   </div>
 </section>`;
@@ -745,7 +745,7 @@ for (const a of ALTERNATIVES) {
   <div class="cat-links">
     <a href="/compare/">Tool Comparisons</a>
     <a href="/best/">Best AI Tools by Use Case</a>
-    <a href="/tools/">Full 153 AI Tools Directory</a>
+    <a href="/tools/">Full 91 AI Tools Directory</a>
   </div>
 </section>`;
   fs.writeFileSync(path.join(ROOT, "alternatives", "index.html"), layoutShell({
@@ -843,7 +843,7 @@ ${g.freeUtils && g.freeUtils.length ? `<section class="reveal">
     }).join("")}
     ${(g.articles || []).filter((ar) => fs.existsSync(path.join(ROOT, ar.url.replace(/^\//, "")))).map((ar) => `<a href="${esc(ar.url)}">${esc(ar.title)}</a>`).join("")}
     <a href="/best/">All best-tools guides</a>
-    <a href="/tools/">All 153 AI tools</a>
+    <a href="/tools/">All 91 indexed AI tools</a>
   </div>
 </section>`;
 
@@ -873,7 +873,7 @@ ${g.freeUtils && g.freeUtils.length ? `<section class="reveal">
   <div class="cat-links">
     <a href="/compare/">Tool Comparisons</a>
     <a href="/alternatives/">Tool Alternatives</a>
-    <a href="/tools/">Full 153 AI Tools Directory</a>
+    <a href="/tools/">Full 91 AI Tools Directory</a>
     <a href="/free-tools/">20 Free Browser Utilities</a>
   </div>
 </section>`;
