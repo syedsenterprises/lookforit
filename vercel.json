@@ -58,7 +58,7 @@
       ]
     },
     {
-      "source": "/(dashboard|admin|login|signup)/(.*)",
+      "source": "/(dashboard|admin|login|signup|verify)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

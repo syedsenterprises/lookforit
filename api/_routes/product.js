@@ -1,6 +1,7 @@
 const crypto = require("crypto");
 const {
-  kv, kvConfig, sessionUser, listSubmissions, securityGuard,
+  kv, kvConfig, sessionUser, requireVerifiedUser, founderMapForUsernames,
+  listSubmissions, securityGuard,
   isBotHoneypot, rateLimit, hasDisallowedMedia, safeParseJson, todayUtc, statKey, json, readJson
 } = require("../_lib");
 
@@ -19,17 +20,18 @@ module.exports = async (req, res) => {
     const u = await sessionUser(req);
 
     if (req.method === "POST") {
-      if (!u) return json(res, 401, { error: "Sign in to upvote or comment." });
+      const auth = await requireVerifiedUser(req, res);
+      if (!auth.ok) return;
       let b;
       try { b = await readJson(req); } catch (e) { return json(res, 400, { error: "Invalid JSON." }); }
       if (isBotHoneypot(b)) return json(res, 400, { error: "Request blocked." });
 
       if (b.action === "upvote") {
-        // Anti-cheating: block self-vote farming + strict per-user vote rate limit
+        // Anti-cheating: block self-vote farming + strict per-user vote rate limit (founder exempt from rate limit)
         if (product.username && product.username === u) {
           return json(res, 403, { error: "Makers cannot upvote their own launch." });
         }
-        if (!(await rateLimit("launch-vote:" + u, 30, 3600))) {
+        if (!auth.isFounder && !(await rateLimit("launch-vote:" + u, 30, 3600))) {
           return json(res, 429, { error: "Vote rate limit reached. Please try again later." });
         }
         const isMember = Number(await kv(["SISMEMBER", "lfi:up:" + slug, u])) === 1;
@@ -49,7 +51,7 @@ module.exports = async (req, res) => {
       }
 
       if (b.action === "comment") {
-        if (!(await rateLimit("product-act:" + u, 30, 3600))) {
+        if (!auth.isFounder && !(await rateLimit("product-act:" + u, 30, 3600))) {
           return json(res, 429, { error: "Comment limit reached. Please wait a bit." });
         }
         const text = String(b.text || "").trim().slice(0, 1000);
@@ -85,10 +87,17 @@ module.exports = async (req, res) => {
 
     const upvotes = Number((await kv(["SCARD", "lfi:up:" + slug])) || 0);
     const viewerUpvoted = u ? Number(await kv(["SISMEMBER", "lfi:up:" + slug, u])) === 1 : false;
-    const comments = ((await kv(["LRANGE", "lfi:comments:" + slug, 0, 49])) || [])
+    const rawComments = ((await kv(["LRANGE", "lfi:comments:" + slug, 0, 49])) || [])
       .map((c) => safeParseJson(c, null))
       .filter((c) => c && c.status === "approved");
+    const usernames = rawComments.map((c) => c.user);
+    if (product.username) usernames.push(product.username);
+    const fMap = await founderMapForUsernames(usernames);
+    const comments = rawComments.map((c) => Object.assign({}, c, {
+      authorIsFounder: Boolean(fMap[c.user]),
+    }));
     const { email, ...pub } = product;
+    pub.makerIsFounder = Boolean(product.username && fMap[product.username]);
     return json(res, 200, { product: pub, upvotes, viewerUpvoted, comments });
   } catch (e) {
     return json(res, 500, { error: "Internal server error." });

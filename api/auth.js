@@ -4,8 +4,11 @@ const {
   setSessionCookie, clearSessionCookie, rateLimit, securityGuard,
   isLockedOut, recordFailure, clearFailures, isBotHoneypot,
   pushNotification, exportUserData, eraseUserData,
+  isFounder, isEmailVerified, getUserByUsername,
+  createEmailVerifyToken, consumeEmailVerifyToken,
   stripPrivateUser, safeParseJson, json, readJson
 } = require("./_lib");
+const { sendVerificationEmail } = require("./_email");
 
 module.exports = async (req, res) => {
   const action = new URL(req.url, "http://x").searchParams.get("action");
@@ -31,7 +34,8 @@ module.exports = async (req, res) => {
     if (action === "export") {
       const u = await sessionUser(req);
       if (!u) return json(res, 401, { error: "Sign in first." });
-      if (!(await rateLimit("export:" + u, 10, 3600))) {
+      const uObj = await getUserByUsername(u);
+      if (!isFounder(uObj) && !(await rateLimit("export:" + u, 10, 3600))) {
         return json(res, 429, { error: "Too many export requests. Please try again later." });
       }
       const data = await exportUserData(u);
@@ -79,9 +83,13 @@ module.exports = async (req, res) => {
       if (await kv(["GET", "lfi:email:" + email])) return json(res, 409, { error: "Email is already registered." });
 
       const { salt, hash } = hashPassword(password);
+      // Security: role is ALWAYS hardcoded to "user" on signup — never self-assignable!
       const user = {
         username,
         email,
+        emailVerified: false,
+        emailVerifiedAt: null,
+        pendingEmail: "",
         name: String(b.name || username).trim().slice(0, 60) || username,
         bio: "",
         website: "",
@@ -95,17 +103,168 @@ module.exports = async (req, res) => {
       };
       await kv(["SET", "lfi:user:" + username, JSON.stringify(user)]);
       await kv(["SET", "lfi:email:" + email, username]);
+      await kv(["SADD", "lfi:users", username]);
+
+      // Send signed 24h single-use verification email (never log token or fail signup if provider is down)
+      let verificationSent = false;
+      try {
+        const verifyTok = await createEmailVerifyToken(username, email, "signup");
+        if (verifyTok) {
+          const mailRes = await sendVerificationEmail(req, {
+            to: email,
+            name: user.name,
+            token: verifyTok,
+            purpose: "signup",
+          });
+          verificationSent = Boolean(mailRes && mailRes.ok);
+        }
+      } catch (e) {
+        verificationSent = false;
+      }
+
       await pushNotification(username, {
-        title: "Welcome to LookForIt",
-        body: "Your maker account is active. You can export or delete all your data anytime from Settings.",
+        title: "Verify your email to unlock submissions",
+        body: verificationSent
+          ? "We sent a 24-hour verification link to " + email + ". Verify to submit tools, post, comment, upvote, and buy upgrades."
+          : "Please verify your email from the dashboard banner to unlock tool submissions and community actions.",
         type: "welcome",
-        link: "/dashboard/#settings",
+        link: "/dashboard/",
       });
       // Session fixation protection: destroy any pre-existing session cookie
       await destroySession(req);
       const token = await createSession(username);
       setSessionCookie(res, token, req);
-      return json(res, 200, { ok: true, user: stripPrivateUser(user) });
+      return json(res, 200, { ok: true, user: stripPrivateUser(user), verificationSent });
+    }
+
+    if (action === "verify_email") {
+      const consumed = await consumeEmailVerifyToken(b.token);
+      if (!consumed.ok) {
+        return json(res, 400, { error: consumed.error, expired: Boolean(consumed.expired) });
+      }
+      const rec = consumed.rec;
+      const user = await getUserByUsername(rec.username);
+      if (!user) {
+        return json(res, 404, { error: "Account not found for this verification link." });
+      }
+
+      const nowIso = new Date().toISOString();
+      if (rec.purpose === "email_change") {
+        const newEmail = String(rec.email || "").toLowerCase().trim();
+        const ownerOfNew = await kv(["GET", "lfi:email:" + newEmail]);
+        if (ownerOfNew && ownerOfNew !== user.username) {
+          return json(res, 409, { error: "That email address is already registered to another account." });
+        }
+        if (user.pendingEmail && user.pendingEmail.toLowerCase() !== newEmail) {
+          return json(res, 400, { error: "This verification link was superseded by a newer email change request." });
+        }
+        const oldEmail = String(user.email || "").toLowerCase().trim();
+        if (oldEmail && oldEmail !== newEmail) {
+          await kv(["DEL", "lfi:email:" + oldEmail]);
+        }
+        await kv(["SET", "lfi:email:" + newEmail, user.username]);
+        user.email = newEmail;
+        user.pendingEmail = "";
+        user.emailVerified = true;
+        user.emailVerifiedAt = nowIso;
+        user.updatedAt = nowIso;
+        await kv(["SET", "lfi:user:" + user.username, JSON.stringify(user)]);
+        await pushNotification(user.username, {
+          title: "Email address updated",
+          body: "Your new email (" + newEmail + ") is now verified and active on your account.",
+          type: "security",
+          link: "/dashboard/#settings",
+        });
+        return json(res, 200, {
+          ok: true,
+          purpose: "email_change",
+          emailVerified: true,
+          message: "Your new email address is verified and now active.",
+        });
+      }
+
+      // Standard signup verification
+      if (String(user.email || "").toLowerCase().trim() !== String(rec.email || "").toLowerCase().trim()) {
+        return json(res, 400, { error: "This verification link does not match the current email on the account." });
+      }
+      user.emailVerified = true;
+      user.emailVerifiedAt = nowIso;
+      user.updatedAt = nowIso;
+      await kv(["SET", "lfi:user:" + user.username, JSON.stringify(user)]);
+      await pushNotification(user.username, {
+        title: "Email verified",
+        body: "Your account is verified. Tool submissions, community posts, comments, upvotes, and upgrades are now unlocked.",
+        type: "success",
+        link: "/dashboard/",
+      });
+      return json(res, 200, {
+        ok: true,
+        purpose: "signup",
+        emailVerified: true,
+        message: "Email verified! Submissions and community actions are now unlocked.",
+      });
+    }
+
+    if (action === "resend_verification") {
+      const authedUsername = await sessionUser(req);
+      let user = null;
+      if (authedUsername) {
+        user = await getUserByUsername(authedUsername);
+      } else {
+        const lookupEmail = String(b.email || "").toLowerCase().trim();
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(lookupEmail)) {
+          return json(res, 400, { error: "Please enter a valid email address." });
+        }
+        const uname = await kv(["GET", "lfi:email:" + lookupEmail]);
+        if (uname) user = await getUserByUsername(uname);
+        // Also support resending for a pending email change without enumerating users
+        if (!user) {
+          if (!(await rateLimit("verify-resend-ip:" + ip, 10, 3600))) {
+            res.setHeader("Retry-After", "3600");
+            return json(res, 429, { error: "Too many verification email requests. Please try again in an hour." });
+          }
+          return json(res, 200, {
+            ok: true,
+            message: "If an unverified account exists for that email, a fresh verification link has been sent.",
+          });
+        }
+      }
+
+      if (!user) return json(res, 401, { error: "Sign in first." });
+
+      const hasPendingChange = Boolean(user.pendingEmail && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(user.pendingEmail));
+      if (isEmailVerified(user) && !hasPendingChange) {
+        return json(res, 200, { ok: true, alreadyVerified: true, message: "Your email is already verified." });
+      }
+
+      // Max 3 verification emails per hour per account (exempt for founder)
+      if (!isFounder(user) && !(await rateLimit("verify-resend:" + user.username, 3, 3600))) {
+        res.setHeader("Retry-After", "3600");
+        return json(res, 429, { error: "Resend limit reached (max 3 per hour). Please check your inbox and spam folder, or try again later." });
+      }
+
+      const targetEmail = hasPendingChange ? user.pendingEmail : user.email;
+      const purpose = hasPendingChange ? "email_change" : "signup";
+      const verifyTok = await createEmailVerifyToken(user.username, targetEmail, purpose);
+      const mailRes = await sendVerificationEmail(req, {
+        to: targetEmail,
+        name: user.name,
+        token: verifyTok,
+        purpose,
+      });
+      if (!mailRes.ok) {
+        return json(res, mailRes.configured === false ? 503 : 502, {
+          error: mailRes.configured === false
+            ? "Email sending is not configured on this server yet."
+            : "Could not send verification email right now. Please try again shortly.",
+        });
+      }
+      return json(res, 200, {
+        ok: true,
+        sent: true,
+        purpose,
+        message: "Verification email sent. Check your inbox (and spam folder) for a fresh 24-hour link.",
+      });
     }
 
     if (action === "login") {
@@ -139,7 +298,9 @@ module.exports = async (req, res) => {
     if (action === "change_password") {
       const u = await sessionUser(req);
       if (!u) return json(res, 401, { error: "Sign in first." });
-      if (!(await rateLimit("pw:" + u, 10, 3600))) {
+      const user = safeParseJson(await kv(["GET", "lfi:user:" + u]), null);
+      if (!user) return json(res, 401, { error: "Sign in first." });
+      if (!isFounder(user) && !(await rateLimit("pw:" + u, 10, 3600))) {
         return json(res, 429, { error: "Too many password change attempts. Try again later." });
       }
       const current = String(b.currentPassword || "");
@@ -147,8 +308,7 @@ module.exports = async (req, res) => {
       if (next.length < 8 || next.length > 200) {
         return json(res, 400, { error: "New password must be 8–200 characters." });
       }
-      const user = safeParseJson(await kv(["GET", "lfi:user:" + u]), null);
-      if (!user || !verifyPassword(current, user.passSalt, user.passHash)) {
+      if (!verifyPassword(current, user.passSalt, user.passHash)) {
         return json(res, 401, { error: "Current password is incorrect." });
       }
       const { salt, hash } = hashPassword(next);

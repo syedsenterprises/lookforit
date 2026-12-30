@@ -1,7 +1,8 @@
 const {
-  kv, kvConfig, listSubmissions, listSubmissionsPage, getSubmission, listAllPosts, getPost, savePost,
+  kv, kvPipeline, kvConfig, listSubmissions, listSubmissionsPage, getSubmission, listAllPosts, getPost, savePost,
   listAllQuestions, getQuestion, saveQuestion, notifyFollowersOfLaunch,
   enrichPosts, isSafeEqual, pushNotification, securityGuard, safeParseJson,
+  getUserByUsername, isEmailVerified, isFounder, stripPrivateUser,
   isLockedOut, recordFailure, clearFailures, appendAudit, listAuditLog,
   blockIp, unblockIp, listBlockedIps, json, readJson
 } = require("./_lib");
@@ -50,6 +51,58 @@ module.exports = async (req, res) => {
     if (req.method === "POST") {
       let b;
       try { b = await readJson(req); } catch (e) { return json(res, 400, { error: "Invalid JSON." }); }
+
+      // User role & verification management (ONLY way to assign founder role outside DB seed)
+      if (b.type === "user") {
+        const targetUsername = String(b.username || "").toLowerCase().trim();
+        if (!/^[a-z0-9_]{3,24}$/.test(targetUsername)) {
+          return json(res, 400, { error: "Valid username required." });
+        }
+        const targetUser = await getUserByUsername(targetUsername);
+        if (!targetUser) return json(res, 404, { error: "User not found." });
+
+        if (b.action === "set_role") {
+          const nextRole = b.role === "founder" ? "founder" : b.role === "user" ? "user" : "";
+          if (!nextRole) return json(res, 400, { error: "Role must be founder or user." });
+          targetUser.role = nextRole;
+          targetUser.updatedAt = new Date().toISOString();
+          await kv(["SET", "lfi:user:" + targetUsername, JSON.stringify(targetUser)]);
+          await kv(["SADD", "lfi:users", targetUsername]);
+          await appendAudit({
+            action: "user_role_updated",
+            target: "@" + targetUsername,
+            ip,
+            detail: "role=" + nextRole,
+          });
+          await pushNotification(targetUsername, {
+            title: nextRole === "founder" ? "Founder role enabled" : "Account role updated",
+            body: nextRole === "founder"
+              ? "Your account now displays the Founder badge and is exempt from verification and rate-limit blocks."
+              : "Your account role was updated to standard maker.",
+            type: "info",
+            link: "/u/" + encodeURIComponent(targetUsername) + "/",
+          });
+          return json(res, 200, { ok: true, username: targetUsername, role: nextRole, isFounder: nextRole === "founder" });
+        }
+
+        if (b.action === "set_verified") {
+          const nextVerified = Boolean(b.verified);
+          targetUser.emailVerified = nextVerified;
+          targetUser.emailVerifiedAt = nextVerified ? new Date().toISOString() : null;
+          targetUser.updatedAt = new Date().toISOString();
+          await kv(["SET", "lfi:user:" + targetUsername, JSON.stringify(targetUser)]);
+          await kv(["SADD", "lfi:users", targetUsername]);
+          await appendAudit({
+            action: "user_verified_updated",
+            target: "@" + targetUsername,
+            ip,
+            detail: "emailVerified=" + nextVerified,
+          });
+          return json(res, 200, { ok: true, username: targetUsername, emailVerified: isEmailVerified(targetUser) });
+        }
+
+        return json(res, 400, { error: "Unknown user action." });
+      }
 
       // IP blocking / unblocking
       if (b.type === "ip") {
@@ -491,7 +544,7 @@ module.exports = async (req, res) => {
     const subsLimit = Math.min(Math.max(parseInt(reqUrl.searchParams.get("subsLimit") || "150", 10) || 150, 1), 250);
     const subsOffset = Math.max(parseInt(reqUrl.searchParams.get("subsOffset") || "0", 10) || 0, 0);
 
-    const [subsPage, rawPosts, questions, audit, blockedIps, payments, newsletter, featuredSlots, pendCommentRaws] = await Promise.all([
+    const [subsPage, rawPosts, questions, audit, blockedIps, payments, newsletter, featuredSlots, pendCommentRaws, indexedUsers] = await Promise.all([
       listSubmissionsPage({ offset: subsOffset, limit: subsLimit }),
       listAllPosts(150),
       listAllQuestions(150),
@@ -501,8 +554,37 @@ module.exports = async (req, res) => {
       listNewsletterStats(),
       getFeaturedSlotStatus(),
       kv(["LRANGE", "lfi:product_comments_pending", 0, 199]),
+      kv(["SMEMBERS", "lfi:users"]),
     ]);
     const submissions = subsPage.items || [];
+    const userNamesSet = new Set(Array.isArray(indexedUsers) ? indexedUsers : []);
+    userNamesSet.add("syedsenterprises");
+    for (const s of submissions) { if (s && s.username) userNamesSet.add(s.username); }
+    for (const p of rawPosts) { if (p && p.username) userNamesSet.add(p.username); }
+    for (const q of questions) { if (q && q.askedBy) userNamesSet.add(q.askedBy); }
+    const candidateUsernames = Array.from(userNamesSet).filter((un) => /^[a-z0-9_]{3,24}$/.test(un)).slice(0, 200);
+    let users = [];
+    if (candidateUsernames.length) {
+      const userRaws = (await kvPipeline(candidateUsernames.map((un) => ["GET", "lfi:user:" + un]))) || [];
+      users = userRaws
+        .map((r) => safeParseJson(r, null))
+        .filter(Boolean)
+        .map((u) => {
+          const safe = stripPrivateUser(u);
+          return {
+            username: safe.username,
+            name: safe.name,
+            email: safe.email || "",
+            pendingEmail: safe.pendingEmail || "",
+            role: safe.role || "user",
+            isFounder: isFounder(u),
+            emailVerified: isEmailVerified(u),
+            grandfathered: u.emailVerified === undefined,
+            createdAt: safe.createdAt || "",
+          };
+        })
+        .sort((a, b) => (b.isFounder ? 1 : 0) - (a.isFounder ? 1 : 0) || a.username.localeCompare(b.username));
+    }
     const submissionsPagination = {
       total: subsPage.total,
       offset: subsPage.offset,
@@ -536,6 +618,7 @@ module.exports = async (req, res) => {
       posts, pendingPostCount,
       questions, pendingQaCount,
       productCommentsPending, pendingProductCommentCount,
+      users,
       audit, blockedIps, payments, featuredSlots, newsletter,
     });
   } catch (e) {

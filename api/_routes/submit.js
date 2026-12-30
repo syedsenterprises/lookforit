@@ -1,7 +1,8 @@
 const crypto = require("crypto");
 const {
   CONSENT_VERSION, kv, kvConfig, getSubmission, saveSubmissionIfNew,
-  sessionUser, securityGuard, isBotHoneypot, safeUrl, pushNotification, json, readJson
+  sessionUser, getUserByUsername, isEmailVerified, securityGuard,
+  isBotHoneypot, safeUrl, pushNotification, json, readJson
 } = require("../_lib");
 
 const REF_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
@@ -26,6 +27,15 @@ module.exports = async (req, res) => {
 
   try {
     const authedUser = await sessionUser(req);
+    if (authedUser && kvConfig()) {
+      const userObj = await getUserByUsername(authedUser);
+      if (userObj && !isEmailVerified(userObj)) {
+        return json(res, 403, {
+          error: "Verify your email to unlock submissions.",
+          emailVerificationRequired: true,
+        });
+      }
+    }
 
     // Authenticated update path: requires signed-in owner, never overwrites status/billing fields.
     if (String(b.action || "").toLowerCase() === "update") {

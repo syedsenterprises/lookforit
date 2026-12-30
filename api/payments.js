@@ -1,5 +1,6 @@
 const {
-  kv, kvConfig, sessionUser, getSubmission, securityGuard, rateLimit,
+  kv, kvConfig, sessionUser, getUserByUsername, isEmailVerified, isFounder,
+  getSubmission, securityGuard, rateLimit,
   appendAudit, pushNotification, json, readJson
 } = require("./_lib");
 const {
@@ -134,10 +135,18 @@ module.exports = async (req, res) => {
     if (req.method !== "POST") return json(res, 405, { error: "Method not allowed." });
     let b;
     try { b = await readJson(req); } catch (e) { return json(res, 400, { error: "Invalid JSON." }); }
+    const userObj = await getUserByUsername(u);
+    const founderUser = isFounder(userObj);
 
     // 0. Join Featured Waiting List (when all 5 slots are full — zero charge!)
     if (action === "featured_waitlist") {
-      if (!(await rateLimit("feat-waitlist:" + u, 15, 3600))) {
+      if (userObj && !isEmailVerified(userObj)) {
+        return json(res, 403, {
+          error: "Verify your email before joining the Featured waiting list.",
+          emailVerificationRequired: true,
+        });
+      }
+      if (!founderUser && !(await rateLimit("feat-waitlist:" + u, 15, 3600))) {
         return json(res, 429, { error: "Too many waitlist requests. Please try again later." });
       }
       const ref = String(b.ref || "").toUpperCase().trim();
@@ -183,12 +192,18 @@ module.exports = async (req, res) => {
 
     // 1. Create PayPal order (server-side price ONLY — ignores any client amount!)
     if (action === "create") {
+      if (userObj && !isEmailVerified(userObj)) {
+        return json(res, 403, {
+          error: "Verify your email before purchasing upgrades.",
+          emailVerificationRequired: true,
+        });
+      }
       if (!ppCfg) {
         return json(res, 503, {
           error: "PayPal is not configured yet. Set PAYPAL_CLIENT_ID, PAYPAL_CLIENT_SECRET, and PAYPAL_MODE on Vercel.",
         });
       }
-      if (!(await rateLimit("pay-create:" + u, 15, 3600))) {
+      if (!founderUser && !(await rateLimit("pay-create:" + u, 15, 3600))) {
         return json(res, 429, { error: "Too many checkout attempts. Please try again later." });
       }
       const planId = String(b.plan || "").toLowerCase().trim();
