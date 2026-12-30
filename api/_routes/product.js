@@ -4,6 +4,7 @@ const {
   listSubmissions, securityGuard,
   isBotHoneypot, rateLimit, hasDisallowedMedia, safeParseJson, todayUtc, statKey, json, readJson
 } = require("../_lib");
+const { resolveBadgesForUsers } = require("../_badges");
 
 module.exports = async (req, res) => {
   const guard = await securityGuard(req, res, { rateKey: "product-ip", max: 90, windowSec: 60 });
@@ -92,12 +93,17 @@ module.exports = async (req, res) => {
       .filter((c) => c && c.status === "approved");
     const usernames = rawComments.map((c) => c.user);
     if (product.username) usernames.push(product.username);
-    const fMap = await founderMapForUsernames(usernames);
+    const [fMap, bMap] = await Promise.all([
+      founderMapForUsernames(usernames),
+      resolveBadgesForUsers(usernames),
+    ]);
     const comments = rawComments.map((c) => Object.assign({}, c, {
       authorIsFounder: Boolean(fMap[c.user]),
+      authorBadges: bMap[c.user] || [],
     }));
     const { email, ...pub } = product;
     pub.makerIsFounder = Boolean(product.username && fMap[product.username]);
+    pub.makerBadges = product.username ? (bMap[product.username] || []) : [];
     return json(res, 200, { product: pub, upvotes, viewerUpvoted, comments });
   } catch (e) {
     return json(res, 500, { error: "Internal server error." });

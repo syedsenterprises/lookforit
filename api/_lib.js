@@ -800,6 +800,7 @@ async function eraseUserData(username, email) {
   const prevVerifyHash = await kv(["GET", "lfi:everify_user:" + username]);
   if (prevVerifyHash) await kv(["DEL", "lfi:everify:" + prevVerifyHash]);
   await kv(["DEL", "lfi:everify_user:" + username]);
+  await kv(["SREM", "lfi:badge:early_makers", username]);
   await kv(["SREM", "lfi:users", username]);
   await kv(["DEL", "lfi:user:" + username]);
   return {

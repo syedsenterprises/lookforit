@@ -581,4 +581,99 @@
       } catch (e) {}
     }, { passive: true });
   })();
+
+  /* ------------------------------------------------------------------
+     12. Milestone 13 Maker Badges (Icon Chips + Tooltips)
+         System-granted only; rendered from live API payloads.
+     ------------------------------------------------------------------ */
+  (function initBadgeHelpers() {
+    var ICONS = {
+      founder: '<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L4 5.5v5.6c0 5.1 3.4 9.7 8 10.9 4.6-1.2 8-5.8 8-10.9V5.5L12 2zm0 5.4l1.9 3.6 3.6-2.1-.9 5.3H7.4l-.9-5.3 3.6 2.1L12 7.4z"/></svg>',
+      featured: '<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.4l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.2l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.4z"/></svg>',
+      verified: '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
+      winner_week: '<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3h12v2h3v3a4 4 0 0 1-3.3 3.9A6 6 0 0 1 13 16.8V19h4v2H7v-2h4v-2.2a6 6 0 0 1-4.7-4.9A4 4 0 0 1 3 8V5h3V3zm-1 4v1a2 2 0 0 0 1.2 1.8V7H5zm14 0h-1.2v2.8A2 2 0 0 0 19 8V7z"/></svg>',
+      winner_day: '<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3h12v2h3v3a4 4 0 0 1-3.3 3.9A6 6 0 0 1 13 16.8V19h4v2H7v-2h4v-2.2a6 6 0 0 1-4.7-4.9A4 4 0 0 1 3 8V5h3V3zm-1 4v1a2 2 0 0 0 1.2 1.8V7H5zm14 0h-1.2v2.8A2 2 0 0 0 19 8V7z"/></svg>',
+      early: '<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c3.8 3.2 5.5 7.4 5.5 11.4l2.1 2.1-3.2 1.1-.9 2.4-2.1-1.3c-.9.2-1.9.2-2.8 0L8.5 19l-.9-2.4-3.2-1.1 2.1-2.1C6.5 9.4 8.2 5.2 12 2zm0 6.2a2.1 2.1 0 1 0 0 4.2 2.1 2.1 0 0 0 0-4.2zM10.5 19.6l1.5 2.4 1.5-2.4c-1 .2-2 .2-3 0z"/></svg>',
+      contributor: '<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.7 2.2c.6 2.8-.6 4.9-2.2 6.6-1.2 1.2-2 2.4-2 4.1 0 2 1.5 3.6 3.5 3.6s3.5-1.6 3.5-3.6c0-1.1-.5-2.2-1.2-3 2.5 1.3 4.2 3.8 4.2 6.8A6.5 6.5 0 0 1 12 23a6.5 6.5 0 0 1-6.5-6.5c0-4 2.5-6.8 4.6-9.1 1.1-1.2 2.1-2.8 2.6-5.2z"/></svg>',
+    };
+
+    var FALLBACK_FOUNDER = {
+      id: "founder",
+      label: "Founder",
+      tone: "founder",
+      priority: 1,
+      desc: "Platform founder of LookForIt.xyz (Syeds Enterprises).",
+    };
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+
+    function normalizeList(badges, fallbackIsFounder) {
+      var list = Array.isArray(badges) ? badges.filter(Boolean) : [];
+      if (!list.length && fallbackIsFounder) list = [FALLBACK_FOUNDER];
+      return list;
+    }
+
+    function shortLabel(b) {
+      if (b.id === "featured") return "Featured";
+      if (b.id === "verified") return "Verified";
+      if (b.id === "winner_week") return "Week Winner";
+      if (b.id === "winner_day") return "Day Winner";
+      if (b.id === "early") return "Early Maker";
+      if (b.id === "contributor") return "Top Contributor";
+      return b.label || b.id;
+    }
+
+    function renderChips(badges, fallbackIsFounder, opts) {
+      var list = normalizeList(badges, fallbackIsFounder);
+      if (!list.length) return "";
+      var compact = opts && opts.compact;
+      return '<span class="lfi-badge-row">' + list.map(function (b) {
+        var id = String(b.id || "").toLowerCase();
+        var tone = String(b.tone || id).replace(/[^a-z_]/g, "");
+        var icon = ICONS[id] || ICONS.verified;
+        var label = compact ? shortLabel(b) : (b.label || shortLabel(b));
+        var desc = b.desc || label;
+        var isFounder = id === "founder";
+        var cls = isFounder ? "badge-chip badge-founder" : "badge-chip is-" + tone;
+        return '<span class="' + cls + '" tabindex="0" title="' + esc(desc) + '" data-tip="' + esc(desc) + '" aria-label="' + esc(b.label || label) + ": " + esc(desc) + '">' +
+          '<span class="badge-chip-icon">' + icon + "</span>" +
+          '<span class="badge-chip-text">' + esc(label) + "</span>" +
+        "</span>";
+      }).join("") + "</span>";
+    }
+
+    function renderShowcase(badges, fallbackIsFounder) {
+      var list = normalizeList(badges, fallbackIsFounder);
+      if (!list.length) return "";
+      return '<div class="profile-badges-section" aria-label="Earned badges">' +
+        '<div class="profile-badges-head">Earned Badges (' + list.length + ")</div>" +
+        '<div class="profile-badges-grid">' + list.map(function (b) {
+          var id = String(b.id || "").toLowerCase();
+          var tone = String(b.tone || id).replace(/[^a-z_]/g, "");
+          var icon = ICONS[id] || ICONS.verified;
+          var isFounder = id === "founder";
+          var cls = isFounder ? "badge-chip badge-founder is-lg" : "badge-chip is-" + tone + " is-lg";
+          return '<div class="profile-badge-card" tabindex="0" title="' + esc(b.desc || b.label) + '" data-tip="' + esc(b.desc || b.label) + '">' +
+            '<span class="' + cls + '">' +
+              '<span class="badge-chip-icon">' + icon + "</span>" +
+              '<span class="badge-chip-text">' + esc(b.label) + "</span>" +
+            "</span>" +
+            '<p class="profile-badge-desc">' + esc(b.desc || "") + "</p>" +
+          "</div>";
+        }).join("") + "</div>" +
+      "</div>";
+    }
+
+    window.LookForItBadges = {
+      renderChips: renderChips,
+      renderShowcase: renderShowcase,
+      founderChip: function (isFounder) {
+        return isFounder ? renderChips([FALLBACK_FOUNDER], true) : "";
+      },
+    };
+  })();
 })();

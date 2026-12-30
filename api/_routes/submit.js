@@ -4,6 +4,7 @@ const {
   sessionUser, getUserByUsername, isEmailVerified, securityGuard,
   isBotHoneypot, safeUrl, pushNotification, json, readJson
 } = require("../_lib");
+const { grantEarlyMakerIfEligible } = require("../_badges");
 
 const REF_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 
@@ -156,6 +157,7 @@ module.exports = async (req, res) => {
     }
 
     if (baseSubmission.username) {
+      await grantEarlyMakerIfEligible(baseSubmission.username);
       await pushNotification(baseSubmission.username, {
         title: "Submission received: " + baseSubmission.name,
         body: "Ref " + createdRef + " — " + baseSubmission.status + (baseSubmission.launchDate ? " (Est. launch: " + baseSubmission.launchDate + ")" : ""),

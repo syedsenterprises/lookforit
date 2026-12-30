@@ -4,12 +4,26 @@ const {
   togglePostUpvote, listPostComments, addPostComment, hasDisallowedMedia,
   securityGuard, isBotHoneypot, rateLimit, pushNotification, safeParseJson, json, readJson
 } = require("../_lib");
+const { resolveBadgesForUsers } = require("../_badges");
 
 async function enrichComments(comments) {
   if (!comments.length) return [];
-  const fMap = await founderMapForUsernames(comments.map((c) => c.user));
+  const names = comments.map((c) => c.user);
+  const [fMap, bMap] = await Promise.all([
+    founderMapForUsernames(names),
+    resolveBadgesForUsers(names),
+  ]);
   return comments.map((c) => Object.assign({}, c, {
     authorIsFounder: Boolean(fMap[c.user]),
+    authorBadges: bMap[c.user] || [],
+  }));
+}
+
+async function attachPostBadges(posts) {
+  if (!posts.length) return [];
+  const bMap = await resolveBadgesForUsers(posts.map((p) => p.username));
+  return posts.map((p) => Object.assign({}, p, {
+    authorBadges: bMap[p.username] || [],
   }));
 }
 
@@ -31,15 +45,18 @@ module.exports = async (req, res) => {
       if (id) {
         const post = await getPost(id);
         if (!post || post.status !== "approved") return json(res, 404, { error: "Post not found." });
-        const [enriched] = await enrichPosts([post], u);
-        const comments = await enrichComments(await listPostComments(id, 100));
+        const [enrichedBase] = await enrichPosts([post], u);
+        const [[enriched], comments] = await Promise.all([
+          attachPostBadges([enrichedBase]),
+          listPostComments(id, 100).then(enrichComments),
+        ]);
         return json(res, 200, { configured: true, post: enriched, comments });
       }
 
       const sort = url.searchParams.get("sort") === "top" ? "top" : "latest";
       const q = String(url.searchParams.get("q") || "").trim().toLowerCase().slice(0, 100);
       const approved = await listApprovedPosts(120);
-      let enriched = await enrichPosts(approved, u);
+      let enriched = await attachPostBadges(await enrichPosts(approved, u));
 
       if (q) {
         enriched = enriched.filter((p) => {
@@ -102,9 +119,13 @@ module.exports = async (req, res) => {
           });
         }
         const comments = await enrichComments(await listPostComments(postId, 100));
+        const myBadges = comments.find((c) => c.id === comment.id);
         return json(res, 200, {
           ok: true,
-          comment: Object.assign({}, comment, { authorIsFounder: auth.isFounder }),
+          comment: Object.assign({}, comment, {
+            authorIsFounder: auth.isFounder,
+            authorBadges: (myBadges && myBadges.authorBadges) || [],
+          }),
           comments,
           commentCount: comments.length,
         });

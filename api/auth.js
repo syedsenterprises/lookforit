@@ -9,6 +9,7 @@ const {
   stripPrivateUser, safeParseJson, json, readJson
 } = require("./_lib");
 const { sendVerificationEmail } = require("./_email");
+const { resolveBadgesForUser } = require("./_badges");
 
 module.exports = async (req, res) => {
   const action = new URL(req.url, "http://x").searchParams.get("action");
@@ -27,7 +28,9 @@ module.exports = async (req, res) => {
       if (!u) return json(res, 200, { user: null, storageConfigured: true });
       const user = safeParseJson(await kv(["GET", "lfi:user:" + u]), null);
       if (!user) return json(res, 200, { user: null, storageConfigured: true });
-      return json(res, 200, { user: stripPrivateUser(user), storageConfigured: true });
+      const pub = stripPrivateUser(user);
+      pub.badges = await resolveBadgesForUser(u);
+      return json(res, 200, { user: pub, storageConfigured: true });
     }
 
     // DPDP Act (India): Right to Access / Data Portability
