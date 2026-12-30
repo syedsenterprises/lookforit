@@ -5,6 +5,7 @@ const {
   isBotHoneypot, rateLimit, hasDisallowedMedia, safeParseJson, todayUtc, statKey, json, readJson
 } = require("../_lib");
 const { resolveBadgesForUsers } = require("../_badges");
+const { getHouseListingBySlug, HOUSE_LOGO_BY_SLUG } = require("../_house");
 
 module.exports = async (req, res) => {
   const guard = await securityGuard(req, res, { rateKey: "product-ip", max: 90, windowSec: 60 });
@@ -15,7 +16,12 @@ module.exports = async (req, res) => {
     const slug = String(new URL(req.url, "http://x").searchParams.get("slug") || "").toLowerCase().replace(/[^a-z0-9-]/g, "");
     if (!slug) return json(res, 400, { error: "Invalid product slug." });
     const all = (await listSubmissions(200)) || [];
-    const product = all.find((s) => s.slug === slug);
+    let product = all.find((s) => s.slug === slug);
+    if (!product) {
+      product = getHouseListingBySlug(slug);
+    } else if (!product.logo && HOUSE_LOGO_BY_SLUG[slug]) {
+      product = Object.assign({}, product, { logo: HOUSE_LOGO_BY_SLUG[slug] });
+    }
     if (!product) return json(res, 404, { error: "Product not found." });
 
     const u = await sessionUser(req);
