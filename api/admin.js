@@ -11,12 +11,14 @@ const {
 } = require("./_payments");
 const {
   emailConfig, publicBaseUrl, escHtml, currentIsoWeekId, sendEmail,
+  sendTwoFactorResetEmail,
   getSubscriberByHash, isUnsubscribed, isSuppressed, listNewsletterStats, renderEmailWrap
 } = require("./_email");
 const {
   ADMIN_SESSION_TTL_SEC, getTotpKey, verifyTotp, createAdminToken, verifyAdminToken,
   getAdminCookieToken, setAdminSessionCookie, clearAdminSessionCookie, isMatchingAdminUiPath
 } = require("./_admin_auth");
+const { isUserTwoFactorEnabled, deletePendingTwoFactorSecret } = require("./_user_2fa");
 const { ADMIN_UI_HTML } = require("./_admin_ui");
 
 const MAX_EMAIL_BATCH = 25;
@@ -323,6 +325,39 @@ module.exports = async (req, res) => {
             detail: "emailVerified=" + nextVerified,
           });
           return json(res, 200, { ok: true, username: targetUsername, emailVerified: isEmailVerified(targetUser) });
+        }
+
+        if (b.action === "reset_2fa") {
+          const had2fa = isUserTwoFactorEnabled(targetUser);
+          delete targetUser.twoFactor;
+          targetUser.updatedAt = new Date().toISOString();
+          await kv(["SET", "lfi:user:" + targetUsername, JSON.stringify(targetUser)]);
+          await deletePendingTwoFactorSecret(targetUsername);
+          await appendAudit({
+            action: "user_2fa_reset",
+            target: "@" + targetUsername,
+            ip,
+            detail: had2fa ? "2fa_reset_by_admin" : "2fa_pending_cleared",
+          });
+          await pushNotification(targetUsername, {
+            title: "Two-factor authentication reset",
+            body: "An administrator reset authenticator 2FA and invalidated old backup codes on your account. You can re-enable 2FA anytime in Settings.",
+            type: "security",
+            link: "/dashboard/#settings",
+          });
+          let emailSent = false;
+          if (targetUser.email) {
+            try {
+              const mailRes = await sendTwoFactorResetEmail(req, {
+                to: targetUser.email,
+                name: targetUser.name || targetUsername,
+              });
+              emailSent = Boolean(mailRes && mailRes.ok);
+            } catch (e) {
+              emailSent = false;
+            }
+          }
+          return json(res, 200, { ok: true, username: targetUsername, twoFactorEnabled: false, emailSent });
         }
 
         return json(res, 400, { error: "Unknown user action." });
@@ -803,6 +838,7 @@ module.exports = async (req, res) => {
             role: safe.role || "user",
             isFounder: isFounder(u),
             emailVerified: isEmailVerified(u),
+            twoFactorEnabled: isUserTwoFactorEnabled(u),
             grandfathered: u.emailVerified === undefined,
             createdAt: safe.createdAt || "",
           };

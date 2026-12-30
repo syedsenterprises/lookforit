@@ -6,6 +6,7 @@ const {
 } = require("../_lib");
 const { sendVerificationEmail } = require("../_email");
 const { resolveBadgesForUser } = require("../_badges");
+const { isUserTwoFactorEnabled, verifyUserSecondFactor } = require("../_user_2fa");
 
 module.exports = async (req, res) => {
   const guard = await securityGuard(req, res, { rateKey: "profile-ip", max: 60, windowSec: 60 });
@@ -24,7 +25,7 @@ module.exports = async (req, res) => {
       let b;
       try { b = await readJson(req); } catch (e) { return json(res, 400, { error: "Invalid JSON." }); }
 
-      // Security: NEVER allow clients to modify role, isFounder, emailVerified, or badges via profile edit!
+      // Security: NEVER allow clients to modify role, isFounder, emailVerified, twoFactor, or badges via profile edit!
       user.name = String(b.name || user.name).trim().slice(0, 60) || user.username;
       user.bio = String(b.bio || "").trim().slice(0, 500);
       user.website = safeUrl(b.website, 200);
@@ -49,6 +50,18 @@ module.exports = async (req, res) => {
           const existingOwner = await kv(["GET", "lfi:email:" + nextEmail]);
           if (existingOwner && existingOwner !== u) {
             return json(res, 409, { error: "That email address is already registered to another account." });
+          }
+          // Milestone 15: changing email requires TOTP or backup code when 2FA is enabled
+          if (isUserTwoFactorEnabled(user)) {
+            const v2 = await verifyUserSecondFactor(u, user, b.totp || b.code || "");
+            if (!v2.ok) {
+              return json(res, 401, {
+                error: v2.reason === "missing_code"
+                  ? "Enter your 6-digit authenticator code (or backup code) to change your email address."
+                  : "Invalid or expired authenticator code.",
+                twoFactorRequired: true,
+              });
+            }
           }
           user.pendingEmail = nextEmail;
           emailChangeRequested = true;

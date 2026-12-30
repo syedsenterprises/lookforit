@@ -189,11 +189,50 @@
 
   var login = document.getElementById("login-form");
   if (login) {
+    var pendingChallenge = "";
     login.addEventListener("submit", function (e) {
       e.preventDefault();
       var f = login.elements;
       var out = document.getElementById("auth-result");
       var btn = login.querySelector('button[type="submit"]');
+      if (pendingChallenge) {
+        var codeInp = document.getElementById("login-2fa-code");
+        var codeVal = codeInp ? codeInp.value.trim() : "";
+        if (!codeVal) {
+          out.innerHTML = '<p class="key-box" style="margin:0.75rem 0 0">Enter your 6-digit authenticator code or 8-character backup code.</p>';
+          return;
+        }
+        if (btn) btn.disabled = true;
+        out.innerHTML = '<p class="form-note">Verifying 2FA code…</p>';
+        api("/api/auth/?action=login_2fa", {
+          method: "POST",
+          body: JSON.stringify({ challengeToken: pendingChallenge, code: codeVal }),
+        })
+          .then(function (x) {
+            if (btn) btn.disabled = false;
+            if (x.ok && x.j.user) {
+              pendingChallenge = "";
+              setStoredUsername(x.j.user.username);
+              location.href = "/dashboard/";
+            } else {
+              out.innerHTML = '<p class="key-box" style="margin:0.75rem 0 0">' + esc((x.j && x.j.error) || "Invalid 2FA code.") + "</p>";
+              if (x.status === 429 || (x.j && /expired/i.test(x.j.error || ""))) {
+                pendingChallenge = "";
+                var stepWrap = document.getElementById("login-2fa-wrap");
+                if (stepWrap) stepWrap.remove();
+                var creds = login.querySelectorAll('input[name="id"], input[name="password"]');
+                creds.forEach(function (el) { el.closest("label").style.display = ""; el.required = true; });
+                if (btn) btn.textContent = "Sign in \u2192";
+              }
+            }
+          })
+          .catch(function () {
+            if (btn) btn.disabled = false;
+            out.innerHTML = '<p class="form-note">Accounts API unavailable on this host yet.</p>';
+          });
+        return;
+      }
+
       if (btn) btn.disabled = true;
       out.innerHTML = '<p class="form-note">Signing in…</p>';
       api("/api/auth/?action=login", {
@@ -206,7 +245,41 @@
       })
         .then(function (x) {
           if (btn) btn.disabled = false;
-          if (x.ok && x.j.user) {
+          if (x.ok && x.j.twoFactorRequired && x.j.challengeToken) {
+            pendingChallenge = x.j.challengeToken;
+            var idLabel = f.id.closest("label");
+            var pwLabel = f.password.closest("label");
+            if (idLabel) idLabel.style.display = "none";
+            if (pwLabel) pwLabel.style.display = "none";
+            f.id.required = false;
+            f.password.required = false;
+            f.password.value = "";
+            var wrap = document.createElement("div");
+            wrap.id = "login-2fa-wrap";
+            wrap.innerHTML =
+              '<label>Authenticator or backup code *<input type="text" id="login-2fa-code" inputmode="text" autocomplete="one-time-code" maxlength="16" placeholder="123456 or ABCD-EFGH" required /></label>' +
+              '<p class="form-note" style="margin:0.3rem 0 0">Enter the 6-digit code from your authenticator app or one unused 8-character backup code.</p>' +
+              '<p style="margin:0.45rem 0 0"><button type="button" class="button ghost" id="login-2fa-back" style="padding:0.3rem 0.7rem;font-size:0.8rem">&larr; Back to password</button></p>';
+            var row = login.querySelector(".row");
+            if (row) row.appendChild(wrap);
+            if (btn) btn.textContent = "Verify & sign in \u2192";
+            out.innerHTML = "";
+            var ci = document.getElementById("login-2fa-code");
+            if (ci) ci.focus();
+            var back = document.getElementById("login-2fa-back");
+            if (back) {
+              back.addEventListener("click", function () {
+                pendingChallenge = "";
+                wrap.remove();
+                if (idLabel) idLabel.style.display = "";
+                if (pwLabel) pwLabel.style.display = "";
+                f.id.required = true;
+                f.password.required = true;
+                if (btn) btn.textContent = "Sign in \u2192";
+                out.innerHTML = "";
+              });
+            }
+          } else if (x.ok && x.j.user) {
             setStoredUsername(x.j.user.username);
             location.href = "/dashboard/";
           } else {
@@ -933,6 +1006,80 @@
     function renderSettingsPanel() {
       var u = dState.user;
       var emailUpdates = !u.prefs || u.prefs.emailUpdates !== false;
+      var tf = u.twoFactor || { enabled: Boolean(u.twoFactorEnabled), backupCodesRemaining: 0 };
+      var tfEnabled = Boolean(tf.enabled || u.twoFactorEnabled);
+      var tfHtml = "";
+
+      if (dState.newBackupCodes && dState.newBackupCodes.length) {
+        tfHtml +=
+          '<div class="key-box" style="margin:0 0 0.85rem;border-color:var(--accent)">' +
+            '<p style="margin:0 0 0.4rem"><strong>Save your 8 one-time backup codes now</strong></p>' +
+            '<p class="form-note" style="margin:0 0 0.55rem">Each code works once if you lose your phone. They are stored hashed and <strong>will not be shown again</strong>.</p>' +
+            '<pre id="tfa-backup-pre" style="margin:0 0 0.6rem;padding:0.65rem 0.8rem;border-radius:8px;background:var(--surface-alt);font-family:var(--mono);font-size:0.86rem;line-height:1.65;user-select:all">' + esc(dState.newBackupCodes.join("\n")) + "</pre>" +
+            '<div style="display:flex;flex-wrap:wrap;gap:0.5rem">' +
+              '<button type="button" class="button primary" id="tfa-copy-backups" style="padding:0.35rem 0.85rem;font-size:0.82rem">Copy codes</button>' +
+              '<button type="button" class="button ghost" id="tfa-dl-backups" style="padding:0.35rem 0.85rem;font-size:0.82rem">Download .txt</button>' +
+              '<button type="button" class="button ghost" id="tfa-dismiss-backups" style="padding:0.35rem 0.85rem;font-size:0.82rem">I saved them</button>' +
+            "</div>" +
+          "</div>";
+      }
+
+      if (!tfEnabled) {
+        if (dState.pendingTotpSetup) {
+          var st = dState.pendingTotpSetup;
+          tfHtml +=
+            '<div style="margin:0.5rem 0 0.85rem">' +
+              '<p class="form-note" style="margin:0 0 0.6rem">1. Scan this QR code (generated locally — never sent to any external service) in Google Authenticator, 1Password, Authy, Bitwarden, or Apple Passwords, or enter the setup key manually:</p>' +
+              '<div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin:0 0 0.75rem">' +
+                '<div style="padding:8px;background:#ffffff;border:1px solid var(--line);border-radius:10px;line-height:0">' + st.qrSvg + "</div>" +
+                '<div style="min-width:200px;flex:1">' +
+                  '<p class="form-note" style="margin:0 0 0.25rem">Manual setup key:</p>' +
+                  '<code id="tfa-setup-secret" style="display:inline-block;padding:0.4rem 0.6rem;border-radius:6px;background:var(--surface-alt);font-size:0.82rem;word-break:break-all;user-select:all">' + esc(st.secret) + "</code>" +
+                  '<p style="margin:0.45rem 0 0"><button type="button" class="button ghost" id="tfa-copy-secret" style="padding:0.25rem 0.65rem;font-size:0.78rem">Copy setup key</button></p>' +
+                "</div>" +
+              "</div>" +
+              '<form id="tfa-confirm-form">' +
+                '<label>2. Enter the 6-digit code from your app to confirm<input type="text" name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="000000" required /></label>' +
+                '<p style="margin:0.65rem 0 0;display:flex;flex-wrap:wrap;gap:0.5rem">' +
+                  '<button type="submit" class="button primary">Confirm &amp; Enable 2FA</button>' +
+                  '<button type="button" class="button ghost" id="tfa-cancel-setup">Cancel</button>' +
+                "</p>" +
+                '<p id="tfa-status" class="form-note" role="status"></p>' +
+              "</form>" +
+            "</div>";
+        } else {
+          tfHtml +=
+            '<p class="form-note" style="margin:0 0 0.75rem">Optional extra protection for your account. Email verification is already required; enabling an authenticator app (TOTP) adds a 6-digit code step on sign-in, password changes, and email changes.</p>' +
+            '<p style="margin:0"><button type="button" class="button primary" id="tfa-start-btn">Enable authenticator 2FA</button></p>' +
+            '<p id="tfa-status" class="form-note" role="status"></p>';
+        }
+      } else {
+        tfHtml +=
+          '<p class="form-note" style="margin:0 0 0.75rem">Authenticator 2FA is <strong>active</strong>. Unused one-time backup codes remaining: <strong>' + Number(tf.backupCodesRemaining || 0) + ' / 8</strong>.</p>' +
+          '<details style="margin:0 0 0.75rem"><summary style="cursor:pointer;font-weight:600;font-size:0.88rem">Regenerate backup codes</summary>' +
+            '<form id="tfa-regen-form" style="margin-top:0.6rem">' +
+              '<p class="form-note" style="margin:0 0 0.5rem">Generates 8 fresh codes and immediately invalidates all old ones.</p>' +
+              '<div class="row">' +
+                '<label>Current password<input type="password" name="password" required autocomplete="current-password" /></label>' +
+                '<label>Current 6-digit code (or backup code)<input type="text" name="code" required autocomplete="one-time-code" placeholder="123456 or ABCD-EFGH" /></label>' +
+              "</div>" +
+              '<p style="margin:0.6rem 0 0"><button type="submit" class="button ghost">Generate 8 new codes</button></p>' +
+              '<p id="tfa-regen-status" class="form-note" role="status"></p>' +
+            "</form>" +
+          "</details>" +
+          '<details><summary style="cursor:pointer;font-weight:600;font-size:0.88rem;color:#b91c1c">Disable authenticator 2FA</summary>' +
+            '<form id="tfa-disable-form" style="margin-top:0.6rem">' +
+              '<div class="row">' +
+                '<label>Current password<input type="password" name="password" required autocomplete="current-password" /></label>' +
+                '<label>Current 6-digit code (or backup code)<input type="text" name="code" required autocomplete="one-time-code" placeholder="123456 or ABCD-EFGH" /></label>' +
+              "</div>" +
+              '<p style="margin:0.6rem 0 0"><button type="submit" class="button ghost" style="border-color:#b91c1c;color:#b91c1c">Disable 2FA</button></p>' +
+              '<p id="tfa-disable-status" class="form-note" role="status"></p>' +
+            "</form>" +
+          "</details>" +
+          '<p class="form-note" style="margin:0.75rem 0 0">Lost your phone and backup codes? Email <a href="mailto:founder@syedsenterprises.org">founder@syedsenterprises.org</a> for a verified admin 2FA reset.</p>';
+      }
+
       return (
         '<div class="dash-panel-head">' +
           '<div><p class="eyebrow">Account</p><h1>Settings</h1></div>' +
@@ -948,6 +1095,9 @@
                 ? "Pending change to <strong>" + esc(u.pendingEmail) + "</strong> — click the link sent to the new address. Your current email stays active until verified."
                 : "Changing your email requires verifying the new address before it replaces the current one.") +
             "</p>" +
+            (tfEnabled
+              ? '<label>Authenticator or backup code (only needed to change email)<input type="text" name="totp" maxlength="16" autocomplete="one-time-code" placeholder="123456 or ABCD-EFGH" /></label>'
+              : "") +
             '<label>Bio<textarea name="bio" rows="3" maxlength="500">' + esc(u.bio || "") + "</textarea></label>" +
             '<label>Website<input type="url" name="website" placeholder="https://" value="' + esc(u.website || "") + '" /></label>' +
             '<label>X handle<input type="text" name="x" placeholder="@handle" value="' + esc((u.socials || {}).x || "") + '" /></label>' +
@@ -957,19 +1107,29 @@
           '<p style="margin:0.9rem 0 0"><button class="button primary" type="submit">Save profile</button></p>' +
           '<p id="profile-result" class="form-note" role="status"></p>' +
         "</form>" +
+        '<div class="dash-card" id="settings-security">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.45rem">' +
+            '<h3 style="margin:0">Security &mdash; Two-Factor Authentication</h3>' +
+            '<span class="dash-status-pill ' + (tfEnabled ? "is-ok" : "is-warn") + '">' + (tfEnabled ? "Enabled" : "Optional &middot; Off") + "</span>" +
+          "</div>" +
+          tfHtml +
+        "</div>" +
         '<form id="password-form" class="dash-card">' +
           "<h3>Change Password</h3>" +
           '<p class="form-note" style="margin:0 0 0.7rem">Passwords are salted and scrypt-hashed server-side. Updating signs out other sessions.</p>' +
           '<div class="row">' +
             '<label>Current password<input type="password" name="currentPassword" required autocomplete="current-password" /></label>' +
             '<label>New password (min 8 chars)<input type="password" name="newPassword" required minlength="8" autocomplete="new-password" /></label>' +
+            (tfEnabled
+              ? '<label>Authenticator or backup code *<input type="text" name="totp" required maxlength="16" autocomplete="one-time-code" placeholder="123456 or ABCD-EFGH" /></label>'
+              : "") +
           "</div>" +
           '<p style="margin:0.9rem 0 0"><button class="button primary" type="submit">Update password</button></p>' +
           '<p id="password-result" class="form-note" role="status"></p>' +
         "</form>" +
         '<div class="dash-card">' +
           "<h3>Your Data (DPDP Act, 2023)</h3>" +
-          '<p class="form-note" style="margin:0 0 0.75rem">See exactly what personal data LookForIt stores about you, download a JSON export, or permanently delete your account with password confirmation on the <strong>My Data</strong> page.</p>' +
+          '<p class="form-note" style="margin:0 0 0.75rem">See exactly what personal data LookForIt stores about you, download a JSON export, or permanently delete your account (including any 2FA secret and backup codes) with password confirmation on the <strong>My Data</strong> page.</p>' +
           '<button type="button" class="button ghost" data-dash-nav="data">Open My Data &amp; Privacy &rarr;</button>' +
         "</div>"
       );
@@ -1032,6 +1192,7 @@
             body: JSON.stringify({
               name: f.name.value,
               email: f.email ? f.email.value : undefined,
+              totp: f.totp ? f.totp.value.trim() : undefined,
               bio: f.bio.value,
               website: f.website.value,
               emailUpdates: f.emailUpdates.checked,
@@ -1055,6 +1216,149 @@
         });
       }
 
+      var tfaStartBtn = document.getElementById("tfa-start-btn");
+      if (tfaStartBtn) {
+        tfaStartBtn.addEventListener("click", function () {
+          var stEl = document.getElementById("tfa-status");
+          tfaStartBtn.disabled = true;
+          if (stEl) stEl.textContent = "Generating secret & QR code locally…";
+          api("/api/auth/?action=totp_setup", { method: "POST", body: "{}" }).then(function (x) {
+            tfaStartBtn.disabled = false;
+            if (x.ok && x.j.secret && x.j.qrSvg) {
+              dState.pendingTotpSetup = { secret: x.j.secret, qrSvg: x.j.qrSvg };
+              renderDashboard();
+            } else if (stEl) {
+              stEl.textContent = (x.j && x.j.error) || "Could not start 2FA setup.";
+            }
+          }).catch(function () {
+            tfaStartBtn.disabled = false;
+            if (stEl) stEl.textContent = "2FA setup unavailable right now.";
+          });
+        });
+      }
+
+      var tfaCopySecret = document.getElementById("tfa-copy-secret");
+      if (tfaCopySecret && dState.pendingTotpSetup) {
+        tfaCopySecret.addEventListener("click", function () {
+          if (navigator.clipboard) navigator.clipboard.writeText(dState.pendingTotpSetup.secret).catch(function () {});
+          tfaCopySecret.textContent = "Copied ✓";
+          setTimeout(function () { tfaCopySecret.textContent = "Copy setup key"; }, 1800);
+        });
+      }
+
+      var tfaCancelSetup = document.getElementById("tfa-cancel-setup");
+      if (tfaCancelSetup) {
+        tfaCancelSetup.addEventListener("click", function () {
+          dState.pendingTotpSetup = null;
+          renderDashboard();
+        });
+      }
+
+      var tfaConfirmForm = document.getElementById("tfa-confirm-form");
+      if (tfaConfirmForm) {
+        tfaConfirmForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var stEl = document.getElementById("tfa-status");
+          var code = tfaConfirmForm.elements.code.value.replace(/\s+/g, "");
+          if (stEl) stEl.textContent = "Verifying 6-digit code…";
+          api("/api/auth/?action=totp_enable", {
+            method: "POST",
+            body: JSON.stringify({ code: code }),
+          }).then(function (x) {
+            if (x.ok && x.j.user) {
+              dState.user = x.j.user;
+              dState.pendingTotpSetup = null;
+              dState.newBackupCodes = Array.isArray(x.j.backupCodes) ? x.j.backupCodes : [];
+              renderDashboard();
+            } else if (stEl) {
+              stEl.textContent = (x.j && x.j.error) || "Invalid 6-digit code.";
+            }
+          });
+        });
+      }
+
+      var tfaCopyBackups = document.getElementById("tfa-copy-backups");
+      if (tfaCopyBackups && dState.newBackupCodes) {
+        tfaCopyBackups.addEventListener("click", function () {
+          if (navigator.clipboard) navigator.clipboard.writeText(dState.newBackupCodes.join("\n")).catch(function () {});
+          tfaCopyBackups.textContent = "Copied ✓";
+          setTimeout(function () { tfaCopyBackups.textContent = "Copy codes"; }, 1800);
+        });
+      }
+
+      var tfaDlBackups = document.getElementById("tfa-dl-backups");
+      if (tfaDlBackups && dState.newBackupCodes) {
+        tfaDlBackups.addEventListener("click", function () {
+          var blob = new Blob(
+            ["LookForIt.xyz — One-time 2FA backup codes (@" + dState.user.username + ")\n\n" + dState.newBackupCodes.join("\n") + "\n\nEach code works once. Keep this file private.\n"],
+            { type: "text/plain;charset=utf-8" }
+          );
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "lookforit-2fa-backup-codes.txt";
+          a.click();
+          setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+        });
+      }
+
+      var tfaDismissBackups = document.getElementById("tfa-dismiss-backups");
+      if (tfaDismissBackups) {
+        tfaDismissBackups.addEventListener("click", function () {
+          dState.newBackupCodes = null;
+          renderDashboard();
+        });
+      }
+
+      var tfaRegenForm = document.getElementById("tfa-regen-form");
+      if (tfaRegenForm) {
+        tfaRegenForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var stEl = document.getElementById("tfa-regen-status");
+          if (stEl) stEl.textContent = "Regenerating codes…";
+          api("/api/auth/?action=totp_regenerate_backups", {
+            method: "POST",
+            body: JSON.stringify({
+              password: tfaRegenForm.elements.password.value,
+              code: tfaRegenForm.elements.code.value.trim(),
+            }),
+          }).then(function (x) {
+            if (x.ok && x.j.user) {
+              dState.user = x.j.user;
+              dState.newBackupCodes = Array.isArray(x.j.backupCodes) ? x.j.backupCodes : [];
+              renderDashboard();
+            } else if (stEl) {
+              stEl.textContent = (x.j && x.j.error) || "Could not regenerate backup codes.";
+            }
+          });
+        });
+      }
+
+      var tfaDisableForm = document.getElementById("tfa-disable-form");
+      if (tfaDisableForm) {
+        tfaDisableForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          if (!confirm("Disable authenticator 2FA and delete all backup codes from your account?")) return;
+          var stEl = document.getElementById("tfa-disable-status");
+          if (stEl) stEl.textContent = "Disabling 2FA…";
+          api("/api/auth/?action=totp_disable", {
+            method: "POST",
+            body: JSON.stringify({
+              password: tfaDisableForm.elements.password.value,
+              code: tfaDisableForm.elements.code.value.trim(),
+            }),
+          }).then(function (x) {
+            if (x.ok && x.j.user) {
+              dState.user = x.j.user;
+              dState.newBackupCodes = null;
+              dState.pendingTotpSetup = null;
+              renderDashboard();
+            } else if (stEl) {
+              stEl.textContent = (x.j && x.j.error) || "Could not disable 2FA.";
+            }
+          });
+        });
+      }
+
       var pwf = document.getElementById("password-form");
       if (pwf) {
         pwf.addEventListener("submit", function (e) {
@@ -1064,7 +1368,11 @@
           out.textContent = "Updating password…";
           api("/api/auth/?action=change_password", {
             method: "POST",
-            body: JSON.stringify({ currentPassword: f.currentPassword.value, newPassword: f.newPassword.value }),
+            body: JSON.stringify({
+              currentPassword: f.currentPassword.value,
+              newPassword: f.newPassword.value,
+              totp: f.totp ? f.totp.value.trim() : undefined,
+            }),
           }).then(function (x) {
             out.textContent = x.ok ? "Password updated ✓ Other sessions signed out." : (x.j.error || "Update failed.");
             if (x.ok) pwf.reset();

@@ -800,6 +800,7 @@ async function eraseUserData(username, email) {
   const prevVerifyHash = await kv(["GET", "lfi:everify_user:" + username]);
   if (prevVerifyHash) await kv(["DEL", "lfi:everify:" + prevVerifyHash]);
   await kv(["DEL", "lfi:everify_user:" + username]);
+  await kv(["DEL", "lfi:2fa_pending:" + username]);
   await kv(["SREM", "lfi:badge:early_makers", username]);
   await kv(["SREM", "lfi:users", username]);
   await kv(["DEL", "lfi:user:" + username]);
@@ -1112,10 +1113,21 @@ async function consumeEmailVerifyToken(token) {
 
 function stripPrivateUser(u) {
   if (!u) return null;
-  const { passHash, passSalt, ...pub } = u;
+  const { passHash, passSalt, twoFactor, ...pub } = u;
   pub.role = pub.role || "user";
   pub.isFounder = isFounder(u);
   pub.emailVerified = isEmailVerified(u);
+  const tfEnabled = Boolean(twoFactor && twoFactor.enabled && twoFactor.secretEnc);
+  pub.twoFactorEnabled = tfEnabled;
+  pub.twoFactor = tfEnabled
+    ? {
+        enabled: true,
+        enabledAt: twoFactor.enabledAt || null,
+        backupCodesRemaining: Array.isArray(twoFactor.backupCodeHashes)
+          ? twoFactor.backupCodeHashes.filter((c) => c && c.hash && !c.usedAt).length
+          : 0,
+      }
+    : { enabled: false, enabledAt: null, backupCodesRemaining: 0 };
   return pub;
 }
 
