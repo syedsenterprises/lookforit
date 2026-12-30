@@ -971,7 +971,7 @@
       return (
         '<div class="dash-panel-head">' +
           '<div><p class="eyebrow">DPDP Act, 2023 &middot; Syeds Enterprises</p><h1>My Data &amp; Privacy</h1></div>' +
-          '<a class="button ghost" href="/privacy-policy.html">Privacy Policy &rarr;</a>' +
+          '<a class="button ghost" href="/privacy-policy/">Privacy Policy &rarr;</a>' +
         "</div>" +
         '<div class="dash-card">' +
           '<h3>What data LookForIt keeps about you</h3>' +

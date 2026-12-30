@@ -631,8 +631,8 @@ async function main() {
     const verifyHtml = fs.readFileSync(path.join(ROOT, "verify/index.html"), "utf8");
     assert.ok(verifyHtml.includes('noindex, nofollow'), "verify page must have noindex");
     assert.ok(verifyHtml.includes("Syeds Enterprises"));
-    const lobbyHtml = fs.readFileSync(path.join(ROOT, "tools/lobbyclip.html"), "utf8");
-    const freeaiHtml = fs.readFileSync(path.join(ROOT, "tools/freeai-go.html"), "utf8");
+    const lobbyHtml = fs.readFileSync(path.join(ROOT, "tools/lobbyclip/index.html"), "utf8");
+    const freeaiHtml = fs.readFileSync(path.join(ROOT, "tools/freeai-go/index.html"), "utf8");
     assert.ok(lobbyHtml.includes("noindex, follow"));
     assert.ok(freeaiHtml.includes("noindex, follow"));
     ok("Function count=9, verify noindex, badge pages noindex, Syeds Enterprises branding intact");

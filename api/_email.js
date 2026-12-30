@@ -258,7 +258,7 @@ function renderEmailWrap(title, bodyInner, unsubscribeUrl) {
       You received this email because you opted in on LookForIt.xyz (Syeds Enterprises, Hyderabad, India).<br />
       ${addr ? `${escHtml(addr)}<br />` : ""}
       ${unsubscribeUrl ? `<a href="${escHtml(unsubscribeUrl)}" style="color:#c2410c;font-weight:600;">One-click unsubscribe</a> &middot; ` : ""}
-      <a href="https://lookforit.xyz/privacy-policy.html" style="color:#6b6a66;">Privacy Policy</a>
+      <a href="https://lookforit.xyz/privacy-policy/" style="color:#6b6a66;">Privacy Policy</a>
     </p>
   </div>
 </body></html>`;

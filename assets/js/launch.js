@@ -4,7 +4,7 @@
     return (s || "").toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "your-tool";
   }
   function badgeCode(slug, variant) {
-    return '<a href="https://lookforit.xyz/tools/' + slug + '.html?ref=badge" target="_blank" rel="noopener"><img src="https://lookforit.xyz/assets/badge-' + (variant || "dark") + '.svg" alt="Featured on LookForIt" width="220" height="48" loading="lazy"></a>';
+    return '<a href="https://lookforit.xyz/tools/' + slug + '/?ref=badge" target="_blank" rel="noopener"><img src="https://lookforit.xyz/assets/badge-' + (variant || "dark") + '.svg" alt="Featured on LookForIt" width="220" height="48" loading="lazy"></a>';
   }
   var BOOKED_MONDAYS = ["2027-01-04", "2027-01-11"];
   function isoDay(d) {

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<script>(function(){document.documentElement.classList.add("js");try{var t=localStorage.getItem("lookforit-theme");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
+<title>Claude — AI Assistant Tool — LookForIt</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="theme-color" content="#f6f4f0" />
+<meta name="description" content="AI assistant for analysis, writing, reasoning, and coding help. Manually reviewed on LookForIt — no invented ratings or prices." />
+<link rel="canonical" href="https://lookforit.xyz/tools/claude/" />
+<meta property="og:title" content="Claude — AI Assistant Tool — LookForIt" />
+<meta property="og:description" content="AI assistant for analysis, writing, reasoning, and coding help. Manually reviewed on LookForIt — no invented ratings or prices." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://lookforit.xyz/tools/claude/" />
+<meta property="og:site_name" content="LookForIt" />
+<meta property="og:image" content="https://lookforit.xyz/assets/img/og-default.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="LookForIt — Find AI tools worth your time" />
+<meta name="twitter:image" content="https://lookforit.xyz/assets/img/og-default.png" />
+<meta name="twitter:image:alt" content="LookForIt — Find AI tools worth your time" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Claude — AI Assistant Tool — LookForIt" />
+<meta name="twitter:description" content="AI assistant for analysis, writing, reasoning, and coding help. Manually reviewed on LookForIt — no invented ratings or prices." />
+<link rel="stylesheet" href="/assets/css/style.css?v=13" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Claude", "applicationCategory": "AI Assistant", "url": "https://claude.ai", "description": "AI assistant for analysis, writing, reasoning, and coding help. Manually reviewed on LookForIt \u2014 no invented ratings or prices.", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free $0; Pro $17/mo annual ($20 monthly); Max $100/mo; Ultra $200/mo; Team from $20/seat/mo annual"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://lookforit.xyz/"}, {"@type": "ListItem", "position": 2, "name": "AI Tools", "item": "https://lookforit.xyz/tools/"}, {"@type": "ListItem", "position": 3, "name": "AI Assistant", "item": "https://lookforit.xyz/tools/category/ai-assistant/"}, {"@type": "ListItem", "position": 4, "name": "Claude", "item": "https://lookforit.xyz/tools/claude/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does Claude Pro cost monthly versus annually?", "acceptedAnswer": {"@type": "Answer", "text": "On Anthropic's official pricing page checked on 29 December 2026, Claude Pro costs $17 per month billed annually ($200 upfront) or $20 per month billed monthly, excluding applicable tax. Pro unlocks Opus, Claude Code, Research, scheduled tasks, and Microsoft 365/Chrome integrations beyond the Free plan."}}, {"@type": "Question", "name": "What is included with Claude Max and Claude Ultra?", "acceptedAnswer": {"@type": "Answer", "text": "As verified on 29 December 2026, Claude Max ($100/month) offers 5x Pro usage every 5 hours and weekly, Fable up to 50% of weekly limits, and $100/month in API credits. Claude Ultra ($200/month) delivers 10x weekly Pro usage, removes the 5-hour cap for verified accounts, and includes $200/month in API credits."}}, {"@type": "Question", "name": "Is Claude Code available on the Free Claude plan?", "acceptedAnswer": {"@type": "Answer", "text": "No. Per Anthropic's pricing comparison verified on 29 December 2026, Claude Code requires a paid Claude plan (Pro, Max, Ultra, Team, or Enterprise) or an Anthropic Console API account. Third-party providers are also supported inside the terminal CLI, VS Code, and JetBrains extensions."}}, {"@type": "Question", "name": "Does Anthropic train models on Claude Team or Enterprise content?", "acceptedAnswer": {"@type": "Answer", "text": "No by default. Anthropic's pricing page checked on 29 December 2026 states that Team ($20/$100 per seat/month annual) and Enterprise plans do not train models on your organization's content by default. Individual Free, Pro, Max, and Ultra accounts provide an opt-out setting instead."}}, {"@type": "Question", "name": "How does Claude Enterprise pricing work compared with Team?", "acceptedAnswer": {"@type": "Answer", "text": "Claude Team serves 2 to 150 seats at flat annual rates ($20 Standard or $100 Premium per seat/month). Claude Enterprise starts at US$20 per seat/month billed annually (20-seat minimum) plus actual usage billed at API rates, adding SCIM, RBAC, audit logs, IP allowlisting, and HIPAA-ready options."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="/" aria-label="LookForIt.xyz Home"><span class="logo-mark" aria-hidden="true">L</span><span>LookForIt<span class="logo-tld">.xyz</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/tools/">AI Tools</a>
+      <a href="/free-tools/">Free Tools</a>
+      <a href="/articles/">Articles</a>
+      <a href="/community/">Community</a>
+      <a href="/faq/">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" id="open-search-btn" class="header-search-trigger" aria-label="Search tools and articles">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span class="search-label">Search</span>
+        <kbd>&#8984;K</kbd>
+      </button>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false"></button>
+      <a class="header-submit" href="/submit/">Submit Tool</a>
+      <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div id="nav-drawer-backdrop" class="nav-drawer-backdrop"></div>
+<aside id="nav-drawer" class="nav-drawer" aria-hidden="true" aria-label="Mobile menu">
+  <div class="nav-drawer-head">
+    <span class="logo"><span class="logo-mark" aria-hidden="true">L</span><span>LookForIt<span class="logo-tld">.xyz</span></span></span>
+    <button type="button" id="nav-drawer-close" class="nav-drawer-close" aria-label="Close menu">&times;</button>
+  </div>
+  <a href="/">Home</a>
+  <a href="/tools/">AI Tools (91)</a>
+  <a href="/free-tools/">Free Browser Tools (20)</a>
+  <a href="/articles/">Articles &amp; Guides</a>
+  <a href="/community/">Community</a>
+  <a href="/search/">Search</a>
+  <a href="/queue/">Launch Queue</a>
+  <a href="/faq/">FAQ</a>
+  <a href="/about/">About</a>
+  <a href="/contact/">Contact</a>
+  <a class="drawer-cta" href="/submit/">Submit Your Tool — $0+</a>
+  <div class="nav-drawer-foot">A publication of <strong>Syeds Enterprises</strong></div>
+</aside>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/tools/">AI Tools</a> › <a href="/tools/category/ai-assistant/">AI Assistant</a> › Claude</nav>
+<main id="main-content" class="page-wrap">
+<section class="reveal">
+<p class="eyebrow">AI Tool Listing &middot; Verified 29 December 2026</p>
+<h1>Claude</h1>
+<img class="tool-logo" src="/assets/img/logos/claude.png" alt="Claude logo" width="48" height="48" />
+<p class="lede">AI assistant for analysis, writing, reasoning, and coding help.</p>
+<p class="byline">By <a href="/author/syed-shahed/" rel="author">Syed Shahed</a> &middot; Last verified: 29 December 2026</p>
+<div class="key-box">
+<p style="margin:0"><strong>Category:</strong> <a href="/tools/category/ai-assistant/">AI Assistant</a><br />
+<strong>Official website:</strong> <a href="https://claude.ai" target="_blank" rel="noopener noreferrer">https://claude.ai</a><br />
+<strong>Pricing:</strong> Free $0; Pro $20/mo ($17/mo annual, $200 upfront); Max $100/mo (5x Pro); Ultra $200/mo (10x weekly, no 5-hr cap); Team Standard $20/seat/mo annual ($25 monthly), Premium $100/seat/mo annual ($125 monthly); Enterprise from $20/seat/mo + API usage.<br />
+<strong>Official sources:</strong> <a href="https://www.anthropic.com/pricing" target="_blank" rel="noopener noreferrer">Anthropic Plans &amp; Pricing ↗</a> &middot; <a href="https://docs.anthropic.com/en/docs/claude-code/overview" target="_blank" rel="noopener noreferrer">Claude Code Official Docs ↗</a></p>
+</div>
+<p><a class="button primary" href="https://claude.ai" target="_blank" rel="noopener noreferrer">Visit Claude ↗</a> <button id="copy-link-btn" class="button ghost">Copy link</button></p>
+</section>
+<section class="reveal">
+<h2>Structured writing, Artifacts, and agentic coding with Claude Code</h2>
+<p>Claude is Anthropic&#x27;s AI assistant across web, iOS, Android, desktop, and terminal—built around careful reasoning, long-context document analysis (up to 1M tokens depending on model), and structured drafting. Rather than cramming every output into chat bubbles, Artifacts open editable side panels for Docs, Sheets, Slides, Whiteboards, Design, code, and interactive previews.</p><p>On paid plans, Claude pairs everyday chat with Claude Code (an agentic coding tool available in your terminal, VS Code, JetBrains, desktop app, and browser), Research mode, scheduled tasks, and extensions for Chrome, Microsoft 365, and Google Workspace (beta). The model lineup spans Haiku, Sonnet, Opus, and Mythos/Fable.</p>
+<p class="form-note">LookForIt does not publish invented ratings, review counts, user counts, or benchmark claims. Every fact below reflects official documentation checked live on 29 December 2026.</p>
+</section>
+<section class="reveal">
+<h2>Who it is for</h2>
+<p>Writers, editors, and analysts reviewing lengthy PDFs or contracts; software engineers running multi-file agentic refactors through Claude Code; researchers organizing persistent reference files inside Projects; and 2–150 person teams wanting centralized billing, SSO, and default non-training privacy.</p>
+<h2>Key features</h2>
+<ul>
+<li>Artifacts &amp; workspace canvases: Claude Design, Docs, Sheets, Slides, and Whiteboards available directly from Free upward.</li><li>Projects with persistent instructions and reference files (up to 5 on Free; expanded on Pro, Max, Ultra, Team, and Enterprise).</li><li>Claude Code across CLI, VS Code, JetBrains, desktop, and web—supports CLAUDE.md memory, MCP servers, hooks, and GitHub PR workflows.</li><li>Bundled monthly Claude Platform API credits on Max ($100/month) and Ultra ($200/month) alongside usage-credit overflow options.</li><li>Team and Enterprise security: SSO, SCIM, role-based access, audit logs, Compliance API, custom retention, and no training on team content by default.</li>
+</ul>
+</section>
+<section class="reveal">
+<h2>How pricing works</h2>
+<div style="overflow-x:auto;margin:0.85rem 0 0.5rem"><table class="lfi-price-table"><thead><tr><th>Plan</th><th>Price</th><th>Key limit</th></tr></thead><tbody>
+<tr><td><strong>Free</strong></td><td>$0</td><td>Limited 5-hr &amp; weekly usage; Sonnet/Haiku; up to 5 Projects; Artifacts</td></tr>
+<tr><td><strong>Pro</strong></td><td>$17/mo annual ($200/yr) / $20 monthly</td><td>1x paid quota; Opus, Claude Code, Research, Microsoft 365 &amp; Chrome; Fable via credits</td></tr>
+<tr><td><strong>Max</strong></td><td>$100/mo (monthly only)</td><td>5x Pro usage (5-hr &amp; weekly); Fable up to 50% weekly; $100/mo API credits</td></tr>
+<tr><td><strong>Ultra</strong></td><td>$200/mo (monthly only)</td><td>10x Pro weekly usage; no 5-hr limit (verified accounts); $200/mo API credits</td></tr>
+<tr><td><strong>Team (2–150 seats)</strong></td><td>$20 Std / $100 Prem per seat/mo annual</td><td>Monthly $25 Std / $125 Prem; SSO, central billing, no training by default</td></tr>
+<tr><td><strong>Enterprise</strong></td><td>US$20/seat/mo annual (20-seat min) + API</td><td>SCIM, RBAC, audit logs, Compliance API, IP allowlisting, HIPAA-ready option</td></tr>
+</tbody></table></div>
+<p class="form-note" style="margin:0.25rem 0 0.9rem">Prices exclude applicable tax; verified live on anthropic.com/pricing on 29 December 2026. Team &amp; Enterprise include up to $500/mo pooled API credits where eligible.</p>
+<p>Anthropic separates individual plans by rolling 5-hour and weekly usage multipliers rather than hard daily message counts. Free covers Sonnet, Haiku, web search, memory, and Artifacts with tight limits. Pro ($17/mo annual or $20/mo monthly) unlocks Opus, Claude Code, Research, and browser/Office extensions. Max ($100/mo) scales to 5× Pro and includes $100/mo in API credits, while Ultra ($200/mo) jumps to 10× weekly Pro usage, removes the 5-hour cap for verified accounts, and raises included API credits to $200/mo. Note that Enterprise bills a $20/seat/mo platform fee (20-seat minimum) plus usage at API rates.</p>
+</section>
+<section class="reveal">
+<h2>Honest pros and cons</h2>
+<h3>Pros</h3>
+<ul>
+<li>Strong free tier with Artifacts, web search, voice mode, memory, code execution, and Docs/Slides/Sheets.</li><li>Claude Code integrates natively across terminal, VS Code, JetBrains, desktop, and cloud repos.</li><li>Included monthly API credits on Max ($100/mo) and Ultra ($200/mo) add tangible value for developers.</li><li>Transparent published Enterprise floor ($20/seat/mo + API usage) and clear team non-training defaults.</li>
+</ul>
+<h3>Cons</h3>
+<ul>
+<li>Opus, Claude Code, and Research are locked out of Free, and Fable draws usage credits on Pro.</li><li>Dynamic 5-hour and weekly multipliers make exact message capacity difficult to predict during crunch weeks.</li><li>Max and Ultra are billed monthly only with no annual discount option.</li><li>Claude Duet availability depends on billing country, and listed prices exclude applicable taxes.</li>
+</ul>
+</section>
+<section class="reveal">
+<h2>Frequently asked questions</h2>
+<h3>How much does Claude Pro cost monthly versus annually?</h3><p>On Anthropic&#x27;s official pricing page checked on 29 December 2026, Claude Pro costs $17 per month billed annually ($200 upfront) or $20 per month billed monthly, excluding applicable tax. Pro unlocks Opus, Claude Code, Research, scheduled tasks, and Microsoft 365/Chrome integrations beyond the Free plan.</p><h3>What is included with Claude Max and Claude Ultra?</h3><p>As verified on 29 December 2026, Claude Max ($100/month) offers 5x Pro usage every 5 hours and weekly, Fable up to 50% of weekly limits, and $100/month in API credits. Claude Ultra ($200/month) delivers 10x weekly Pro usage, removes the 5-hour cap for verified accounts, and includes $200/month in API credits.</p><h3>Is Claude Code available on the Free Claude plan?</h3><p>No. Per Anthropic&#x27;s pricing comparison verified on 29 December 2026, Claude Code requires a paid Claude plan (Pro, Max, Ultra, Team, or Enterprise) or an Anthropic Console API account. Third-party providers are also supported inside the terminal CLI, VS Code, and JetBrains extensions.</p><h3>Does Anthropic train models on Claude Team or Enterprise content?</h3><p>No by default. Anthropic&#x27;s pricing page checked on 29 December 2026 states that Team ($20/$100 per seat/month annual) and Enterprise plans do not train models on your organization&#x27;s content by default. Individual Free, Pro, Max, and Ultra accounts provide an opt-out setting instead.</p><h3>How does Claude Enterprise pricing work compared with Team?</h3><p>Claude Team serves 2 to 150 seats at flat annual rates ($20 Standard or $100 Premium per seat/month). Claude Enterprise starts at US$20 per seat/month billed annually (20-seat minimum) plus actual usage billed at API rates, adding SCIM, RBAC, audit logs, IP allowlisting, and HIPAA-ready options.</p>
+</section>
+<section class="reveal">
+<h2>Category, alternatives &amp; guides</h2>
+<p><strong>Category:</strong> <a href="/tools/category/ai-assistant/">AI Assistant</a><br />
+<strong>Alternatives in directory:</strong> <a href="/tools/chatgpt/">ChatGPT</a> &middot; <a href="/tools/google-gemini/">Google Gemini</a> &middot; <a href="/tools/perplexity/">Perplexity</a><br />
+<strong>Related guides:</strong> <a href="/compare/chatgpt-vs-claude/">ChatGPT vs Claude</a> &middot; <a href="/compare/claude-vs-google-gemini/">Claude vs Google Gemini</a> &middot; <a href="/alternatives/claude-alternatives/">Claude Alternatives</a> &middot; <a href="/best/free-ai-tools/">Best Free AI Tools</a><br />
+<strong>Pricing dataset:</strong> <a href="/reports/ai-tool-pricing-log/">AI Tool Pricing Log &rarr;</a></p>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">LookForIt<span>.xyz</span></div>
+      <p>Discover manually reviewed AI tools, 20 private browser utilities, and practical guides — curated for real work by <strong style="color:#fff;">Syeds Enterprises</strong>.</p>
+      <p><a href="mailto:founder@syedsenterprises.org">founder@syedsenterprises.org</a></p>
+    </div>
+    <div>
+      <h3>Explore</h3>
+      <ul>
+        <li><a href="/tools/">AI Tools</a></li>
+        <li><a href="/free-tools/">Free Tools</a></li>
+        <li><a href="/articles/">Articles</a></li>
+        <li><a href="/search/">Search</a></li>
+        <li><a href="/earn-online/">Earn Online</a></li>
+        <li><a href="/resources/">Resources</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Makers &amp; Company</h3>
+      <ul>
+        <li><a href="/submit/">Submit Tool</a></li>
+        <li><a href="/queue/">Launch Queue</a></li>
+        <li><a href="/badge/">Launch Badge</a></li>
+        <li><a href="/launches/">Launch Board</a></li>
+        <li><a href="/signup/">Maker Profile</a></li>
+        <li><a href="/guest-post/">Guest Post</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/faq/">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Legal &amp; Ventures</h3>
+      <ul>
+        <li><a href="/privacy-policy/">Privacy Policy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+        <li><a href="/refund/">Refund Policy</a></li>
+        <li><a href="/disclaimer/">Disclaimer</a></li>
+        <li><a href="/dmca/">DMCA</a></li>
+      </ul>
+      <div class="footer-ventures">
+        <strong>Syeds Enterprises</strong>
+        <a href="https://syedsenterprises.org">Syeds Enterprises</a> &middot;
+        <a href="https://www.estatepath.online">Estate Path</a> &middot;
+        <a href="https://seoforge.syedsenterprises.org/">SEOForge</a> &middot;
+        <a href="https://www.letusassume.in">Let Us Assume</a> &middot;
+        <a href="https://github.com/syedsenterprises">GitHub</a> &middot;
+        <a href="https://www.trustpilot.com/review/syedsenterprises.org" target="_blank" rel="noopener noreferrer">Trustpilot</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 LookForIt.xyz &middot; Syeds Enterprises. All rights reserved.</span>
+    <span>Updated December 2026</span>
+  </div>
+</footer>
+<button id="to-top" aria-label="Back to top">↑</button>
+<script src="/assets/js/main.js?v=15" defer></script>
+</body>
+</html>

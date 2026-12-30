@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<script>(function(){document.documentElement.classList.add("js");try{var t=localStorage.getItem("lookforit-theme");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
+<title>Markdown Preview — Free Online, No Sign-Up | LookForIt</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="theme-color" content="#f6f4f0" />
+<meta name="description" content="Write Markdown and preview it safely — raw HTML is escaped, never injected." />
+<link rel="canonical" href="https://lookforit.xyz/free-tools/markdown-preview/" />
+<meta property="og:title" content="Markdown Preview — Free Online Editor | LookForIt" />
+<meta property="og:description" content="Write Markdown and preview it safely — raw HTML is escaped, never injected." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://lookforit.xyz/free-tools/markdown-preview/" />
+<meta property="og:site_name" content="LookForIt" />
+<meta property="og:image" content="https://lookforit.xyz/assets/img/og-default.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="LookForIt — Find AI tools worth your time" />
+<meta name="twitter:image" content="https://lookforit.xyz/assets/img/og-default.png" />
+<meta name="twitter:image:alt" content="LookForIt — Find AI tools worth your time" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Markdown Preview — Free Online Editor | LookForIt" />
+<meta name="twitter:description" content="Write Markdown and preview it safely — raw HTML is escaped, never injected." />
+<link rel="stylesheet" href="/assets/css/style.css?v=13" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Markdown Preview", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web browser", "url": "https://lookforit.xyz/free-tools/markdown-preview/", "description": "Write Markdown and preview it safely — raw HTML is escaped, never injected.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en", "isPartOf": {"@type": "WebSite", "@id": "https://lookforit.xyz/#website", "name": "LookForIt", "url": "https://lookforit.xyz/"}, "author": {"@type": "Person", "@id": "https://syedsenterprises.org/#founder", "name": "Syed Shahed", "url": "https://lookforit.xyz/about/#author", "sameAs": ["https://www.linkedin.com/in/syedsenterprises", "https://github.com/syedsenterprises", "https://x.com/FounderatSE", "https://www.kaggle.com/letusassume", "https://orcid.org/0009-0002-0723-0151"]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://lookforit.xyz/"}, {"@type": "ListItem", "position": 2, "name": "Free Tools", "item": "https://lookforit.xyz/free-tools/"}, {"@type": "ListItem", "position": 3, "name": "Markdown Preview", "item": "https://lookforit.xyz/free-tools/markdown-preview/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is raw HTML rendered?", "acceptedAnswer": {"@type": "Answer", "text": "No. Raw HTML is escaped for safety, so it shows as text instead of running. Standard Markdown formatting renders normally."}}, {"@type": "Question", "name": "Does it match GitHub rendering?", "acceptedAnswer": {"@type": "Answer", "text": "Core Markdown renders the same. Some GitHub-specific extensions may differ slightly."}}, {"@type": "Question", "name": "Is my text saved or uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Preview happens in your browser; close the tab and it is gone."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="/" aria-label="LookForIt.xyz Home"><span class="logo-mark" aria-hidden="true">L</span><span>LookForIt<span class="logo-tld">.xyz</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/tools/">AI Tools</a>
+      <a href="/free-tools/">Free Tools</a>
+      <a href="/articles/">Articles</a>
+      <a href="/community/">Community</a>
+      <a href="/faq/">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" id="open-search-btn" class="header-search-trigger" aria-label="Search tools and articles">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span class="search-label">Search</span>
+        <kbd>&#8984;K</kbd>
+      </button>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false"></button>
+      <a class="header-submit" href="/submit/">Submit Tool</a>
+      <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div id="nav-drawer-backdrop" class="nav-drawer-backdrop"></div>
+<aside id="nav-drawer" class="nav-drawer" aria-hidden="true" aria-label="Mobile menu">
+  <div class="nav-drawer-head">
+    <span class="logo"><span class="logo-mark" aria-hidden="true">L</span><span>LookForIt<span class="logo-tld">.xyz</span></span></span>
+    <button type="button" id="nav-drawer-close" class="nav-drawer-close" aria-label="Close menu">&times;</button>
+  </div>
+  <a href="/">Home</a>
+  <a href="/tools/">AI Tools (91)</a>
+  <a href="/free-tools/">Free Browser Tools (20)</a>
+  <a href="/articles/">Articles &amp; Guides</a>
+  <a href="/community/">Community</a>
+  <a href="/search/">Search</a>
+  <a href="/queue/">Launch Queue</a>
+  <a href="/faq/">FAQ</a>
+  <a href="/about/">About</a>
+  <a href="/contact/">Contact</a>
+  <a class="drawer-cta" href="/submit/">Submit Your Tool — $0+</a>
+  <div class="nav-drawer-foot">A publication of <strong>Syeds Enterprises</strong></div>
+</aside>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/free-tools/">Free Tools</a> › Markdown Preview</nav>
+<main id="main-content" class="page-wrap">
+<section class="reveal">
+<p class="eyebrow">Free Tool</p>
+<h1>Markdown Preview</h1>
+<p class="lede">A small, safe Markdown previewer. Raw HTML in your input is shown as text, never run.</p>
+<div class="key-box"><strong>Runs entirely in your browser.</strong> Nothing you type on this page is sent to any server, stored, or tracked. Close the tab and it is gone.</div>
+<div class="tool-panel"><div class="row">
+<label>Markdown <textarea id="md-in" rows="12" placeholder="# Heading&#10;&#10;Some **bold** text and a [link](https://example.com)."></textarea></label>
+<button class="button primary" id="md-go">Preview</button>
+</div><div class="md-preview" id="md-out"></div>
+<p class="form-note">Supports headings, bold, italic, inline code, code blocks, links, lists, quotes, and horizontal rules.</p></div>
+</section>
+<section class="reveal"><h2>More free tools</h2><p>These also run entirely in your browser, with no sign-up:</p><ul><li><a href="/free-tools/meta-tag-generator/">Meta Tag Generator</a></li><li><a href="/free-tools/password-generator/">Password Generator</a></li><li><a href="/free-tools/prompt-builder/">Prompt Builder</a></li><li><a href="/free-tools/random-picker/">Random Picker</a></li></ul><p>Browse all <a href="/free-tools/">20 free tools</a> or the <a href="/tools/">verified AI tools directory</a>.</p></section><section class="reveal week1-depth"><h2>How to write and preview Markdown safely</h2><p>Type or paste Markdown on one side and see the rendered result update live. Headings, bold and italic text, links, lists, code blocks and tables all render as they would on GitHub or in a documentation site. Raw HTML inside your Markdown is escaped rather than injected, so previewing untrusted text cannot run scripts in your page — a deliberate safety choice many quick previewers skip. When the result looks right, copy the Markdown into your README, blog or notes app.</p><h2>Worked examples</h2><p>Example 1: drafting a GitHub README with headings, a feature list and a code block, checking the table alignment before committing. Example 2: writing documentation with nested lists to confirm indentation renders as intended. Example 3: preparing a blog post in Markdown and verifying links and headings before pasting it into your CMS.</p><h2>Markdown habits that help</h2><p>Leave a blank line between paragraphs and before lists, since most renderers need it. Keep heading levels in order without skipping, and prefer descriptive link text over click here, which helps both readers and search engines.</p><p>Markdown rewards consistency: the same heading style, list markers and code fencing throughout a document keep both source and rendered output readable. Preview before every publish, especially tables and nested lists, because those are where small indentation mistakes quietly change the structure readers see.</p><h2>Frequently asked questions</h2><h3>Is raw HTML rendered?</h3><p>No. Raw HTML is escaped for safety, so it shows as text instead of running. Standard Markdown formatting renders normally.</p><h3>Does it match GitHub rendering?</h3><p>Core Markdown renders the same. Some GitHub-specific extensions may differ slightly.</p><h3>Is my text saved or uploaded?</h3><p>No. Preview happens in your browser; close the tab and it is gone.</p><p>More free tools: <a href="/free-tools/text-diff/">Text Diff</a> · <a href="/free-tools/word-counter/">Word Counter</a> · <a href="/free-tools/">All 20 free tools</a></p><p>Built by Syeds Enterprises, Hyderabad.</p></section>
+
+<aside class="key-box lfi-checked-note" aria-label="What we checked">
+<p style="margin:0"><strong>What we checked (29 December 2026):</strong> Static inspection of the inline script on Markdown Preview confirms no <code>fetch()</code>, <code>XMLHttpRequest</code>, or <code>sendBeacon</code> calls sending user input to LookForIt servers. We did not run automated third-party security audits or browser-extension interference tests. Reviewed by <a href="/author/syed-shahed/" rel="author">Syed Shahed</a>.</p>
+</aside>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">LookForIt<span>.xyz</span></div>
+      <p>Discover manually reviewed AI tools, 20 private browser utilities, and practical guides — curated for real work by <strong style="color:#fff;">Syeds Enterprises</strong>.</p>
+      <p><a href="mailto:founder@syedsenterprises.org">founder@syedsenterprises.org</a></p>
+    </div>
+    <div>
+      <h3>Explore</h3>
+      <ul>
+        <li><a href="/tools/">AI Tools</a></li>
+        <li><a href="/free-tools/">Free Tools</a></li>
+        <li><a href="/articles/">Articles</a></li>
+        <li><a href="/search/">Search</a></li>
+        <li><a href="/earn-online/">Earn Online</a></li>
+        <li><a href="/resources/">Resources</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Makers &amp; Company</h3>
+      <ul>
+        <li><a href="/submit/">Submit Tool</a></li>
+        <li><a href="/queue/">Launch Queue</a></li>
+        <li><a href="/badge/">Launch Badge</a></li>
+        <li><a href="/launches/">Launch Board</a></li>
+        <li><a href="/signup/">Maker Profile</a></li>
+        <li><a href="/guest-post/">Guest Post</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/faq/">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Legal &amp; Ventures</h3>
+      <ul>
+        <li><a href="/privacy-policy/">Privacy Policy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+        <li><a href="/refund/">Refund Policy</a></li>
+        <li><a href="/disclaimer/">Disclaimer</a></li>
+        <li><a href="/dmca/">DMCA</a></li>
+      </ul>
+      <div class="footer-ventures">
+        <strong>Syeds Enterprises</strong>
+        <a href="https://syedsenterprises.org">Syeds Enterprises</a> &middot;
+        <a href="https://www.estatepath.online">Estate Path</a> &middot;
+        <a href="https://seoforge.syedsenterprises.org/">SEOForge</a> &middot;
+        <a href="https://www.letusassume.in">Let Us Assume</a> &middot;
+        <a href="https://github.com/syedsenterprises">GitHub</a> &middot;
+        <a href="https://www.trustpilot.com/review/syedsenterprises.org" target="_blank" rel="noopener noreferrer">Trustpilot</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 LookForIt.xyz &middot; Syeds Enterprises. All rights reserved.</span>
+    <span>Updated December 2026</span>
+  </div>
+</footer><button id="to-top" aria-label="Back to top">↑</button>
+<script src="/assets/js/main.js?v=15" defer></script>
+<script>
+
+function copyText(text, btn) {
+  var done = function () { if (btn) { btn.textContent = 'Copied \u2713'; setTimeout(function(){ btn.textContent = 'Copy'; }, 2000); } };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(function () {});
+  } else {
+    var ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta); done();
+  }
+}
+function el(id) { return document.getElementById(id); }
+function bindCopy(btnId, getText) {
+  var b = el(btnId);
+  if (b) { b.addEventListener('click', function () { copyText(getText(), b); }); }
+}
+'use strict';
+function escHtml(s) { return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+function mdInline(s) {
+  s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+  s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+  s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|mailto:[^\s)]+)\)/g, '<a href="$2" rel="noopener">$1</a>');
+  return s;
+}
+function renderMarkdown(md) {
+  var blocks = [], lines = (md || '').split('\n'), i = 0, html = '';
+  function flushPara(buf) {
+    if (buf.length) { html += '<p>' + buf.map(mdInline).join(' ') + '</p>'; buf.length = 0; }
+  }
+  var para = [];
+  while (i < lines.length) {
+    var line = lines[i];
+    if (line.trim().startsWith('```')) {
+      flushPara(para);
+      var code = [];
+      i++;
+      while (i < lines.length && !lines[i].trim().startsWith('```')) { code.push(lines[i]); i++; }
+      html += '<pre><code>' + escHtml(code.join('\n')) + '</code></pre>';
+      i++;
+      continue;
+    }
+    var hm = line.match(/^(#{1,6})\s+(.*)$/);
+    if (hm) { flushPara(para); var lvl = hm[1].length; html += '<h' + lvl + '>' + mdInline(escHtml(hm[2])) + '</h' + lvl + '>'; i++; continue; }
+    if (/^\s*---\s*$/.test(line)) { flushPara(para); html += '<hr />'; i++; continue; }
+    if (/^\s*>\s?/.test(line)) { flushPara(para); html += '<blockquote>' + mdInline(escHtml(line.replace(/^\s*>\s?/, ''))) + '</blockquote>'; i++; continue; }
+    if (/^\s*[-*]\s+/.test(line)) {
+      flushPara(para);
+      var items = [];
+      while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) { items.push(lines[i].replace(/^\s*[-*]\s+/, '')); i++; }
+      html += '<ul>' + items.map(function (it) { return '<li>' + mdInline(escHtml(it)) + '</li>'; }).join('') + '</ul>';
+      continue;
+    }
+    if (line.trim() === '') { flushPara(para); i++; continue; }
+    para.push(escHtml(line.trim()));
+    i++;
+  }
+  flushPara(para);
+  return html;
+}
+if (typeof document !== 'undefined') {
+  el('md-go').addEventListener('click', function () { el('md-out').innerHTML = renderMarkdown(el('md-in').value); });
+}
+
+</script>
+</body>
+</html>

@@ -155,14 +155,14 @@
   }
 
   /* ------------------------------------------------------------------
-     6. Global Hero Search Redirect (uses real /search.html?q= results!)
+     6. Global Hero Search Redirect (uses real /search/?q= results!)
      ------------------------------------------------------------------ */
   var heroSearch = document.getElementById("hero-search");
   if (heroSearch && !heroSearch.hasAttribute("data-feed-bound")) {
     heroSearch.addEventListener("submit", function (e) {
       e.preventDefault();
       var q = ((document.getElementById("hero-search-input") || {}).value || "").trim();
-      window.location.href = q ? "/search.html?q=" + encodeURIComponent(q) : "/tools/";
+      window.location.href = q ? "/search/?q=" + encodeURIComponent(q) : "/tools/";
     });
   }
 
@@ -190,18 +190,18 @@
   }
 
   var FREE_UTILS = [
-    { title: "AI Cost Calculator", url: "/free-tools/ai-cost-calculator.html", cat: "Free Tool" },
-    { title: "Prompt Builder", url: "/free-tools/prompt-builder.html", cat: "Free Tool" },
-    { title: "Word Counter & Readability", url: "/free-tools/word-counter.html", cat: "Free Tool" },
-    { title: "JSON Formatter & Validator", url: "/free-tools/json-formatter.html", cat: "Free Tool" },
-    { title: "Password Generator", url: "/free-tools/password-generator.html", cat: "Free Tool" },
-    { title: "Meta Tag Generator", url: "/free-tools/meta-tag-generator.html", cat: "Free Tool" },
-    { title: "Color Contrast Checker", url: "/free-tools/contrast-checker.html", cat: "Free Tool" },
-    { title: "CSV to JSON Converter", url: "/free-tools/csv-to-json.html", cat: "Free Tool" },
-    { title: "Regex Tester", url: "/free-tools/regex-tester.html", cat: "Free Tool" },
-    { title: "Text Diff", url: "/free-tools/text-diff.html", cat: "Free Tool" },
-    { title: "UUID Generator", url: "/free-tools/uuid-generator.html", cat: "Free Tool" },
-    { title: "Base64 Encoder & Decoder", url: "/free-tools/base64-encoder.html", cat: "Free Tool" }
+    { title: "AI Cost Calculator", url: "/free-tools/ai-cost-calculator/", cat: "Free Tool" },
+    { title: "Prompt Builder", url: "/free-tools/prompt-builder/", cat: "Free Tool" },
+    { title: "Word Counter & Readability", url: "/free-tools/word-counter/", cat: "Free Tool" },
+    { title: "JSON Formatter & Validator", url: "/free-tools/json-formatter/", cat: "Free Tool" },
+    { title: "Password Generator", url: "/free-tools/password-generator/", cat: "Free Tool" },
+    { title: "Meta Tag Generator", url: "/free-tools/meta-tag-generator/", cat: "Free Tool" },
+    { title: "Color Contrast Checker", url: "/free-tools/contrast-checker/", cat: "Free Tool" },
+    { title: "CSV to JSON Converter", url: "/free-tools/csv-to-json/", cat: "Free Tool" },
+    { title: "Regex Tester", url: "/free-tools/regex-tester/", cat: "Free Tool" },
+    { title: "Text Diff", url: "/free-tools/text-diff/", cat: "Free Tool" },
+    { title: "UUID Generator", url: "/free-tools/uuid-generator/", cat: "Free Tool" },
+    { title: "Base64 Encoder & Decoder", url: "/free-tools/base64-encoder/", cat: "Free Tool" }
   ];
 
   function renderPalette(q) {
@@ -246,7 +246,7 @@
     }
     box.innerHTML = html;
     var fullLink = document.getElementById("lfi-palette-full");
-    if (fullLink) fullLink.href = needle ? "/search.html?q=" + encodeURIComponent(q.trim()) : "/search.html";
+    if (fullLink) fullLink.href = needle ? "/search/?q=" + encodeURIComponent(q.trim()) : "/search/";
   }
 
   function ensurePalette() {
@@ -258,7 +258,7 @@
     modalEl.setAttribute("aria-label", "Search LookForIt");
     modalEl.innerHTML =
       '<div class="lfi-search-dialog">' +
-        '<form class="lfi-search-bar" action="/search.html" method="get" role="search">' +
+        '<form class="lfi-search-bar" action="/search/" method="get" role="search">' +
           '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--muted);flex-shrink:0"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>' +
           '<input id="lfi-palette-input" type="search" name="q" placeholder="Search 91 indexed AI tools, 20 free utilities, 57 guides…" autocomplete="off" />' +
           '<button type="button" id="lfi-palette-close">Esc</button>' +
@@ -266,7 +266,7 @@
         '<div id="lfi-palette-results" class="lfi-search-results"></div>' +
         '<div class="lfi-search-footer">' +
           '<span>Instant local search</span>' +
-          '<a id="lfi-palette-full" href="/search.html">Open full search page &rarr;</a>' +
+          '<a id="lfi-palette-full" href="/search/">Open full search page &rarr;</a>' +
         '</div>' +
       '</div>';
     document.body.appendChild(modalEl);
@@ -340,11 +340,17 @@
     window.__lfiAdsStarted = false;
   }
 
+  // Adsterra banners appear ONLY on consumer content pages — never on B2B, maker, auth,
+  // submission, checkout/billing, community, or admin routes. Consent gating stays intact.
+  function isConsumerAdRoute(pathname) {
+    var p = String(pathname || "/");
+    return /^\/(articles|free-tools|earn-online|compare|alternatives|best|resources|reports|tools)(\/|$|\.html$)/.test(p);
+  }
+
   function startAds() {
     if (window.__lfiAdsStarted) return;
     if (getConsent() !== "accepted") return;
-    var path = location.pathname;
-    if (/^\/(admin|dashboard|login|signup|submit|ads)(\/|$)/.test(path)) return;
+    if (!isConsumerAdRoute(location.pathname)) return;
     window.__lfiAdsStarted = true;
 
     function createSlot(id, slotKey, width, height, insertFn) {
@@ -419,7 +425,7 @@
         ? " Current choice: Declined."
         : "";
     bar.innerHTML =
-      '<p style="margin:0 0 9px">We use cookies for analytics (GA4) and ads (Adsterra). Neither loads until you click Accept. Decline to browse without them.' + statusNote + ' <a href="/privacy-policy.html">Privacy Policy</a></p>' +
+      '<p style="margin:0 0 9px">We use cookies for analytics (GA4) and ads (Adsterra). Neither loads until you click Accept. Decline to browse without them.' + statusNote + ' <a href="/privacy-policy/">Privacy Policy</a></p>' +
       '<div style="display:flex;gap:8px;align-items:center">' +
         '<button id="lf-consent-accept" type="button" style="cursor:pointer;border:0;border-radius:999px;padding:6px 14px;font:600 12px var(--sans);background:var(--accent);color:' + btnInk + '">Accept</button>' +
         '<button id="lf-consent-decline" type="button" style="cursor:pointer;border:1px solid var(--line-strong);border-radius:999px;padding:6px 14px;font:600 12px var(--sans);background:transparent;color:var(--ink)">Decline</button>' +
@@ -500,7 +506,7 @@
       cLink.href = "/community/";
       cLink.textContent = "Community";
       if (location.pathname.indexOf("/community") === 0) cLink.setAttribute("aria-current", "page");
-      var faq = nav.querySelector('a[href="/faq.html"]');
+      var faq = nav.querySelector('a[href="/faq/"]');
       if (faq) nav.insertBefore(cLink, faq);
       else nav.appendChild(cLink);
     }
@@ -519,11 +525,11 @@
      11. Privacy-Safe Maker Analytics (no visitor personal data stored!)
          Counts daily views, badge referral traffic (?ref=badge or
          ?utm_source=badge), and outbound official-site clicks on
-         /tools/<slug>.html and /p/<slug>.
+         /tools/<slug>/ and /p/<slug>/.
      ------------------------------------------------------------------ */
   (function initPrivacySafeAnalytics() {
     var path = location.pathname || "";
-    var toolMatch = path.match(/^\/tools\/([a-z0-9-]+)\.html$/i);
+    var toolMatch = path.match(/^\/tools\/([a-z0-9-]+)(?:\.html)?\/?$/i);
     var pMatch = path.match(/^\/p\/([a-z0-9-]+)\/?$/i);
     var slug = "";
     if (toolMatch && toolMatch[1].toLowerCase() !== "index") {
