@@ -5,6 +5,7 @@ const {
   isBotHoneypot, safeUrl, pushNotification, json, readJson
 } = require("../_lib");
 const { grantEarlyMakerIfEligible } = require("../_badges");
+const { sendReviewAlert } = require("../_email");
 
 const REF_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 
@@ -165,6 +166,19 @@ module.exports = async (req, res) => {
         link: "/dashboard/#tools",
       });
     }
+
+    await sendReviewAlert("submission", {
+      ref: createdRef,
+      name: baseSubmission.name,
+      url: baseSubmission.url,
+      launchDate: baseSubmission.launchDate,
+      email: baseSubmission.email,
+      username: baseSubmission.username,
+      category: baseSubmission.category,
+      path: baseSubmission.path,
+      pathLabel: baseSubmission.pathLabel,
+      status: baseSubmission.status,
+    });
 
     return json(res, 200, {
       ok: true,

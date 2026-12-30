@@ -10,6 +10,7 @@ const {
   applyUpgradeToSubmission, isSubmissionApprovedForPayment,
   findOrderIdForPaypalEvent, revokePaymentAndUpgrade, receiptNumber
 } = require("./_payments");
+const { sendReviewAlert } = require("./_email");
 
 module.exports = async (req, res) => {
   const url = new URL(req.url, "http://x");
@@ -416,6 +417,21 @@ module.exports = async (req, res) => {
           body: rec.toolName + " (" + rec.ref + ") upgraded. Receipt " + rec.receiptNo + " ($" + rec.amount + " USD).",
           type: "success",
           link: "/dashboard/#billing",
+        });
+
+        await sendReviewAlert("payment", {
+          toolName: rec.toolName || sub.name,
+          ref: rec.ref,
+          url: sub.url,
+          launchDate: sub.launchDate,
+          plan: rec.plan,
+          planLabel: rec.planLabel,
+          amount: rec.amount,
+          currency: rec.currency,
+          receiptNo: rec.receiptNo,
+          email: (userObj && userObj.email) || sub.email || "",
+          username: rec.username,
+          mode: rec.mode,
         });
 
         return json(res, 200, { ok: true, payment: rec, submission: sub });
