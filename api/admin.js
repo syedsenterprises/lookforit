@@ -4,7 +4,7 @@ const {
   enrichPosts, isSafeEqual, pushNotification, securityGuard, safeParseJson,
   getUserByUsername, isEmailVerified, isFounder, stripPrivateUser,
   isLockedOut, recordFailure, clearFailures, appendAudit, listAuditLog,
-  blockIp, unblockIp, listBlockedIps, json, readJson
+  blockIp, unblockIp, listBlockedIps, rateLimit, json, readJson
 } = require("./_lib");
 const {
   getPayment, savePayment, listAllPayments, getFeaturedSlotStatus, revokeUpgradeFromSubmission
@@ -13,44 +13,268 @@ const {
   emailConfig, publicBaseUrl, escHtml, currentIsoWeekId, sendEmail,
   getSubscriberByHash, isUnsubscribed, isSuppressed, listNewsletterStats, renderEmailWrap
 } = require("./_email");
+const {
+  ADMIN_SESSION_TTL_SEC, getTotpKey, verifyTotp, createAdminToken, verifyAdminToken,
+  getAdminCookieToken, setAdminSessionCookie, clearAdminSessionCookie, isMatchingAdminUiPath
+} = require("./_admin_auth");
+const { ADMIN_UI_HTML } = require("./_admin_ui");
 
 const MAX_EMAIL_BATCH = 25;
+const ADMIN_LOCK_MAX = 5;
+const ADMIN_LOCK_WINDOW_SEC = 900; // 15 min
+const ADMIN_LOGIN_RL_MAX = 10; // Hard rate limit: 10 login attempts per 15 min per IP
+const ADMIN_LOGIN_RL_WINDOW_SEC = 900;
+
+function sendPlain404(res) {
+  res.statusCode = 404;
+  res.setHeader("Content-Type", "text/plain; charset=utf-8");
+  res.setHeader("Cache-Control", "no-store, private");
+  res.setHeader("X-Robots-Tag", "noindex, nofollow");
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.end("Not Found");
+}
+
+function sendAdminHtml(res) {
+  res.statusCode = 200;
+  res.setHeader("Content-Type", "text/html; charset=utf-8");
+  res.setHeader("Cache-Control", "no-store, private");
+  res.setHeader("X-Robots-Tag", "noindex, nofollow, noarchive, nosnippet");
+  res.setHeader("X-Frame-Options", "DENY");
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.end(ADMIN_UI_HTML);
+}
+
+async function getActiveCookieSession(req) {
+  const tok = getAdminCookieToken(req);
+  if (!tok) return { tokenPresent: false, session: null };
+  const payload = verifyAdminToken(tok);
+  if (!payload) return { tokenPresent: true, session: null };
+  if (!kvConfig()) return { tokenPresent: true, session: null };
+  const alive = await kv(["GET", "lfi:admin:sess:" + payload.sid]);
+  if (!alive) return { tokenPresent: true, session: null };
+  return { tokenPresent: true, session: payload };
+}
+
+async function verifyPasswordAndTotp(res, ip, lockKey, password, totp) {
+  // Hard rate limit specifically on credential verification attempts
+  const rlOk = await rateLimit("admin-login:" + ip, ADMIN_LOGIN_RL_MAX, ADMIN_LOGIN_RL_WINDOW_SEC);
+  if (!rlOk) {
+    res.setHeader("Retry-After", String(ADMIN_LOGIN_RL_WINDOW_SEC));
+    json(res, 429, { error: "Too many admin login attempts. Please wait 15 minutes and try again." });
+    return { ok: false };
+  }
+
+  if (await isLockedOut(lockKey)) {
+    res.setHeader("Retry-After", String(ADMIN_LOCK_WINDOW_SEC));
+    json(res, 429, { error: "Too many failed admin attempts. Locked for 15 minutes." });
+    return { ok: false };
+  }
+
+  const pass = process.env.ADMIN_PASSWORD;
+  if (!password || !isSafeEqual(password, pass)) {
+    const f = await recordFailure(lockKey, ADMIN_LOCK_MAX, ADMIN_LOCK_WINDOW_SEC, ADMIN_LOCK_WINDOW_SEC);
+    await appendAudit({
+      action: f.locked ? "admin_lockout" : "admin_login_failed",
+      target: "admin",
+      ip,
+      detail: "reason=invalid_password attempt=" + f.attempts,
+    });
+    if (f.locked) {
+      res.setHeader("Retry-After", String(ADMIN_LOCK_WINDOW_SEC));
+      json(res, 429, { error: "Too many failed admin attempts. Locked for 15 minutes." });
+    } else {
+      json(res, 401, { error: "Invalid admin credentials." });
+    }
+    return { ok: false };
+  }
+
+  const cleanTotp = String(totp || "").replace(/\s+/g, "");
+  if (!cleanTotp) {
+    const f = await recordFailure(lockKey, ADMIN_LOCK_MAX, ADMIN_LOCK_WINDOW_SEC, ADMIN_LOCK_WINDOW_SEC);
+    await appendAudit({
+      action: f.locked ? "admin_lockout" : "admin_2fa_failed",
+      target: "admin",
+      ip,
+      detail: "reason=missing_totp attempt=" + f.attempts,
+    });
+    if (f.locked) {
+      res.setHeader("Retry-After", String(ADMIN_LOCK_WINDOW_SEC));
+      json(res, 429, { error: "Too many failed admin attempts. Locked for 15 minutes." });
+    } else {
+      json(res, 401, { error: "6-digit authenticator code required." });
+    }
+    return { ok: false };
+  }
+
+  const tv = verifyTotp(cleanTotp);
+  if (!tv.configured) {
+    json(res, 503, { error: "Admin 2FA (ADMIN_TOTP_SECRET) is not configured on this server. Admin login is disabled until 2FA is enabled." });
+    return { ok: false };
+  }
+  if (!tv.ok) {
+    const f = await recordFailure(lockKey, ADMIN_LOCK_MAX, ADMIN_LOCK_WINDOW_SEC, ADMIN_LOCK_WINDOW_SEC);
+    await appendAudit({
+      action: f.locked ? "admin_lockout" : "admin_2fa_failed",
+      target: "admin",
+      ip,
+      detail: "reason=invalid_totp attempt=" + f.attempts,
+    });
+    if (f.locked) {
+      res.setHeader("Retry-After", String(ADMIN_LOCK_WINDOW_SEC));
+      json(res, 429, { error: "Too many failed admin attempts. Locked for 15 minutes." });
+    } else {
+      json(res, 401, { error: "Invalid or expired authenticator code." });
+    }
+    return { ok: false };
+  }
+
+  // Prevent replay of the same TOTP step within the acceptance window
+  const replayOk = await kv(["SET", "lfi:admin:totp_used:" + tv.step, "1", "EX", 120, "NX"]);
+  if (!replayOk) {
+    const f = await recordFailure(lockKey, ADMIN_LOCK_MAX, ADMIN_LOCK_WINDOW_SEC, ADMIN_LOCK_WINDOW_SEC);
+    await appendAudit({
+      action: f.locked ? "admin_lockout" : "admin_2fa_replay",
+      target: "admin",
+      ip,
+      detail: "reason=totp_replayed attempt=" + f.attempts,
+    });
+    if (f.locked) {
+      res.setHeader("Retry-After", String(ADMIN_LOCK_WINDOW_SEC));
+      json(res, 429, { error: "Too many failed admin attempts. Locked for 15 minutes." });
+    } else {
+      json(res, 401, { error: "Authenticator code already used. Wait for the next 30-second code." });
+    }
+    return { ok: false };
+  }
+
+  return { ok: true };
+}
 
 module.exports = async (req, res) => {
+  const reqUrl = new URL(req.url || "/", "http://x");
+
+  // Explicit plain 404 for legacy /admin/ path
+  if (reqUrl.searchParams.get("__denied") === "1") {
+    return sendPlain404(res);
+  }
+
+  // Serve admin UI HTML ONLY on exact constant-time match of ADMIN_PATH
+  if (reqUrl.searchParams.has("__ui")) {
+    if (req.method !== "GET" && req.method !== "HEAD") return sendPlain404(res);
+    const uiParam = reqUrl.searchParams.get("__ui") || "";
+    if (!isMatchingAdminUiPath("/" + uiParam + "/")) {
+      return sendPlain404(res);
+    }
+    return sendAdminHtml(res);
+  }
+
+  res.setHeader("Cache-Control", "no-store, private");
+  res.setHeader("X-Robots-Tag", "noindex, nofollow");
+
   const guard = await securityGuard(req, res, { rateKey: "admin-ip", max: 60, windowSec: 3600 });
   if (!guard.ok) return;
   const ip = guard.ip;
 
   const pass = process.env.ADMIN_PASSWORD;
+  const totpKey = getTotpKey();
+  const lockKey = "admin-lock:" + ip;
+
+  // Read JSON body once for POST requests so logout/login/actions share it cleanly
+  let b = null;
+  if (req.method === "POST") {
+    try { b = await readJson(req); } catch (e) { return json(res, 400, { error: "Invalid JSON." }); }
+  }
+
+  // Logout always clears cookie and revokes server-side session token if present
+  if (req.method === "POST" && b && b.action === "logout") {
+    const cookieTok = getAdminCookieToken(req);
+    const payload = verifyAdminToken(cookieTok);
+    if (payload && kvConfig()) {
+      await kv(["DEL", "lfi:admin:sess:" + payload.sid]);
+      await appendAudit({ action: "admin_logout", target: "admin", ip, detail: "session_revoked" });
+    }
+    clearAdminSessionCookie(req, res);
+    return json(res, 200, { ok: true });
+  }
+
+  // Session probe for admin UI (never triggers failure/lockout or leaks secrets)
+  if (req.method === "GET" && reqUrl.searchParams.get("action") === "session") {
+    const configured = Boolean(pass && totpKey && kvConfig());
+    if (!configured) {
+      return json(res, 200, {
+        ok: true,
+        authenticated: false,
+        configured: false,
+        error: !pass
+          ? "Admin panel is not configured on this server."
+          : !totpKey
+            ? "Admin 2FA (ADMIN_TOTP_SECRET) is not configured on this server. Admin login is disabled until 2FA is enabled."
+            : "Database is not configured on this server.",
+      });
+    }
+    const { session } = await getActiveCookieSession(req);
+    if (!session) return json(res, 200, { ok: true, authenticated: false, configured: true });
+    return json(res, 200, {
+      ok: true,
+      authenticated: true,
+      configured: true,
+      expiresAt: new Date(session.exp * 1000).toISOString(),
+    });
+  }
+
+  // Fail closed when password, TOTP secret, or DB is missing (no password-only fallback)
   if (!pass) {
     return json(res, 503, { error: "Admin panel is not configured on this server." });
   }
-
-  const lockKey = "admin-lock:" + ip;
-  if (kvConfig() && (await isLockedOut(lockKey))) {
-    res.setHeader("Retry-After", "900");
-    return json(res, 429, { error: "Too many failed admin attempts. Locked for 15 minutes." });
+  if (!totpKey) {
+    return json(res, 503, { error: "Admin 2FA (ADMIN_TOTP_SECRET) is not configured on this server. Admin login is disabled until 2FA is enabled." });
   }
-
-  const provided = req.headers["x-admin-password"] || "";
-  if (!provided || !isSafeEqual(provided, pass)) {
-    if (kvConfig()) {
-      const f = await recordFailure(lockKey, 5, 900, 900);
-      await appendAudit({ action: f.locked ? "admin_lockout" : "admin_login_failed", target: "admin", ip, detail: "Attempt " + f.attempts });
-    }
-    return json(res, 401, { error: "Invalid admin credentials." });
-  }
-
   if (!kvConfig()) {
     return json(res, 503, { error: "Database is not configured on this server." });
   }
 
   try {
-    await clearFailures(lockKey);
+    // Explicit login endpoint: exchanges password + TOTP for 2-hour signed HttpOnly SameSite=Strict cookie
+    if (req.method === "POST" && b && b.action === "login") {
+      const loginPass = String(b.password !== undefined ? b.password : (req.headers["x-admin-password"] || ""));
+      const loginTotp = String(b.totp !== undefined ? b.totp : (req.headers["x-admin-totp"] || ""));
+      const verified = await verifyPasswordAndTotp(res, ip, lockKey, loginPass, loginTotp);
+      if (!verified.ok) return;
+
+      await clearFailures(lockKey);
+      const sess = createAdminToken();
+      await kv(["SET", "lfi:admin:sess:" + sess.sid, "1", "EX", ADMIN_SESSION_TTL_SEC]);
+      setAdminSessionCookie(req, res, sess.token);
+      await appendAudit({ action: "admin_login_ok", target: "admin", ip, detail: "session_issued ttl=" + ADMIN_SESSION_TTL_SEC + "s" });
+      return json(res, 200, { ok: true, authenticated: true, expiresAt: sess.expiresAt, ttlSec: ADMIN_SESSION_TTL_SEC });
+    }
+
+    // All other admin GET/POST endpoints require either:
+    //  (a) a valid, non-expired, non-revoked signed admin session cookie, OR
+    //  (b) both x-admin-password AND x-admin-totp headers (password-only is always rejected + counted toward lockout).
+    const cookieCheck = await getActiveCookieSession(req);
+    if (!cookieCheck.session) {
+      const hasPassHeader = req.headers["x-admin-password"] !== undefined;
+      const hasTotpHeader = req.headers["x-admin-totp"] !== undefined;
+      if (!hasPassHeader && !hasTotpHeader) {
+        return json(res, 401, {
+          error: cookieCheck.tokenPresent
+            ? "Admin session expired or invalid. Please sign in again with password + 2FA."
+            : "Admin authentication required (password + 6-digit authenticator code).",
+        });
+      }
+      const verified = await verifyPasswordAndTotp(
+        res,
+        ip,
+        lockKey,
+        String(req.headers["x-admin-password"] || ""),
+        String(req.headers["x-admin-totp"] || "")
+      );
+      if (!verified.ok) return;
+      await clearFailures(lockKey);
+    }
 
     if (req.method === "POST") {
-      let b;
-      try { b = await readJson(req); } catch (e) { return json(res, 400, { error: "Invalid JSON." }); }
 
       // User role & verification management (ONLY way to assign founder role outside DB seed)
       if (b.type === "user") {

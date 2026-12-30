@@ -186,17 +186,99 @@
     var activeTab = "posts";
     var subsOffset = 0;
     var subsLimit = 150;
+    var out = document.getElementById("admin-result");
+    var sessBar = document.getElementById("admin-session-bar");
+    var sessMeta = document.getElementById("admin-session-meta");
+    var logoutBtn = document.getElementById("admin-logout-btn");
+    var passInput = document.getElementById("admin-pass");
+    var totpInput = document.getElementById("admin-totp");
+    var L = window.LookForItCode;
+
+    function showLoginView(msg) {
+      af.style.display = "";
+      if (sessBar) sessBar.style.display = "none";
+      if (out) out.innerHTML = msg ? '<p class="form-note">' + esc(msg) + "</p>" : "";
+    }
+
+    function showSignedInView(expiresAt) {
+      af.style.display = "none";
+      if (sessBar) sessBar.style.display = "flex";
+      if (sessMeta) {
+        var expLabel = "";
+        if (expiresAt) {
+          var d = new Date(expiresAt);
+          if (!isNaN(d.getTime())) expLabel = " · expires " + d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        }
+        sessMeta.textContent = "Signed in with 2FA (2-hour HttpOnly session" + expLabel + ").";
+      }
+    }
+
+    function adminPost(payload) {
+      return fetch("/api/admin/", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      }).then(function (r) {
+        return r.json().then(function (j) { return { status: r.status, ok: r.ok, j: j }; });
+      });
+    }
+
+    function handlePostResult(res) {
+      if (res.status === 401) {
+        showLoginView((res.j && res.j.error) || "Session expired. Please sign in again.");
+        return;
+      }
+      if (!res.ok) {
+        alert((res.j && res.j.error) || "Action failed.");
+      }
+      loadAdmin();
+    }
+
+    if (logoutBtn) {
+      logoutBtn.addEventListener("click", function () {
+        logoutBtn.disabled = true;
+        adminPost({ action: "logout" }).then(function () {
+          logoutBtn.disabled = false;
+          showLoginView("Signed out. Your admin session has been revoked.");
+        }).catch(function () {
+          logoutBtn.disabled = false;
+          showLoginView("Signed out locally.");
+        });
+      });
+    }
+
     af.addEventListener("submit", function (ev) {
       ev.preventDefault();
-      var out = document.getElementById("admin-result");
-      var pass = document.getElementById("admin-pass").value;
-      var L = window.LookForItCode;
+      var password = passInput ? passInput.value : "";
+      var totp = totpInput ? totpInput.value.replace(/\s+/g, "") : "";
+      if (passInput) passInput.value = "";
+      if (totpInput) totpInput.value = "";
+      out.textContent = "Verifying password and 2FA code…";
+      adminPost({ action: "login", password: password, totp: totp })
+        .then(function (res) {
+          if (!res.ok) {
+            showLoginView((res.j && res.j.error) || "Admin login failed.");
+            return;
+          }
+          showSignedInView(res.j && res.j.expiresAt);
+          loadAdmin();
+        })
+        .catch(function () {
+          showLoginView("Admin API unavailable on this host.");
+        });
+    });
+
+    function loadAdmin() {
       out.textContent = "Loading queues from Upstash Redis…";
-      function loadAdmin() {
-        fetch("/api/admin/?subsOffset=" + subsOffset + "&subsLimit=" + subsLimit, { headers: { "x-admin-password": pass } })
-          .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
-          .then(function (x) {
-            if (!x.ok) { out.innerHTML = '<p class="form-note">' + esc(x.j.error || "Admin unavailable.") + "</p>"; return; }
+      fetch("/api/admin/?subsOffset=" + subsOffset + "&subsLimit=" + subsLimit, { credentials: "same-origin" })
+        .then(function (r) { return r.json().then(function (j) { return { status: r.status, ok: r.ok, j: j }; }); })
+        .then(function (x) {
+          if (x.status === 401) {
+            showLoginView((x.j && x.j.error) || "Session expired. Please sign in again.");
+            return;
+          }
+          if (!x.ok) { out.innerHTML = '<p class="form-note">' + esc((x.j && x.j.error) || "Admin unavailable.") + "</p>"; return; }
             var subs = x.j.submissions || [];
             var subsPag = x.j.submissionsPagination || { total: subs.length, offset: subsOffset, limit: subsLimit, nextOffset: null, hasMore: false };
             var posts = x.j.posts || [];
@@ -444,11 +526,7 @@
                 var id = btn.getAttribute("data-mod-post");
                 var act = btn.getAttribute("data-mod-act");
                 var rInput = out.querySelector('[data-reason-for="' + id + '"]');
-                fetch("/api/admin/", {
-                  method: "POST",
-                  headers: { "Content-Type": "application/json", "x-admin-password": pass },
-                  body: JSON.stringify({ type: "post", id: id, action: act, reason: rInput ? rInput.value.trim() : "" }),
-                }).then(loadAdmin);
+                adminPost({ type: "post", id: id, action: act, reason: rInput ? rInput.value.trim() : "" }).then(handlePostResult);
               });
             });
             out.querySelectorAll("[data-mod-qa]").forEach(function (btn) {
@@ -456,26 +534,18 @@
                 var id = btn.getAttribute("data-mod-qa");
                 var act = btn.getAttribute("data-qa-act");
                 var rInput = out.querySelector('[data-qa-reason="' + id + '"]');
-                fetch("/api/admin/", {
-                  method: "POST",
-                  headers: { "Content-Type": "application/json", "x-admin-password": pass },
-                  body: JSON.stringify({ type: "qa", id: id, action: act, reason: rInput ? rInput.value.trim() : "" }),
-                }).then(loadAdmin);
+                adminPost({ type: "qa", id: id, action: act, reason: rInput ? rInput.value.trim() : "" }).then(handlePostResult);
               });
             });
             out.querySelectorAll("[data-mod-pc-id]").forEach(function (btn) {
               btn.addEventListener("click", function () {
                 btn.disabled = true;
-                fetch("/api/admin/", {
-                  method: "POST",
-                  headers: { "Content-Type": "application/json", "x-admin-password": pass },
-                  body: JSON.stringify({
-                    type: "product_comment",
-                    slug: btn.getAttribute("data-mod-pc-slug"),
-                    id: btn.getAttribute("data-mod-pc-id"),
-                    action: btn.getAttribute("data-mod-pc-act"),
-                  }),
-                }).then(loadAdmin);
+                adminPost({
+                  type: "product_comment",
+                  slug: btn.getAttribute("data-mod-pc-slug"),
+                  id: btn.getAttribute("data-mod-pc-id"),
+                  action: btn.getAttribute("data-mod-pc-act"),
+                }).then(handlePostResult);
               });
             });
             var prevBtn = document.getElementById("subs-prev-btn");
@@ -497,20 +567,12 @@
               blkBtn.addEventListener("click", function () {
                 var ipVal = (document.getElementById("block-ip-input").value || "").trim();
                 if (!ipVal) return;
-                fetch("/api/admin/", {
-                  method: "POST",
-                  headers: { "Content-Type": "application/json", "x-admin-password": pass },
-                  body: JSON.stringify({ type: "ip", action: "block", ip: ipVal, reason: (document.getElementById("block-ip-reason").value || "").trim() }),
-                }).then(loadAdmin);
+                adminPost({ type: "ip", action: "block", ip: ipVal, reason: (document.getElementById("block-ip-reason").value || "").trim() }).then(handlePostResult);
               });
             }
             out.querySelectorAll("[data-unblock-ip]").forEach(function (btn) {
               btn.addEventListener("click", function () {
-                fetch("/api/admin/", {
-                  method: "POST",
-                  headers: { "Content-Type": "application/json", "x-admin-password": pass },
-                  body: JSON.stringify({ type: "ip", action: "unblock", ip: btn.getAttribute("data-unblock-ip") }),
-                }).then(loadAdmin);
+                adminPost({ type: "ip", action: "unblock", ip: btn.getAttribute("data-unblock-ip") }).then(handlePostResult);
               });
             });
             out.querySelectorAll("[data-user-role]").forEach(function (btn) {
@@ -518,31 +580,19 @@
                 var uname = btn.getAttribute("data-user-role");
                 var role = btn.getAttribute("data-next-role");
                 btn.disabled = true;
-                fetch("/api/admin/", {
-                  method: "POST",
-                  headers: { "Content-Type": "application/json", "x-admin-password": pass },
-                  body: JSON.stringify({ type: "user", action: "set_role", username: uname, role: role }),
-                }).then(loadAdmin);
+                adminPost({ type: "user", action: "set_role", username: uname, role: role }).then(handlePostResult);
               });
             });
             out.querySelectorAll("[data-user-verify]").forEach(function (btn) {
               btn.addEventListener("click", function () {
                 var uname = btn.getAttribute("data-user-verify");
                 btn.disabled = true;
-                fetch("/api/admin/", {
-                  method: "POST",
-                  headers: { "Content-Type": "application/json", "x-admin-password": pass },
-                  body: JSON.stringify({ type: "user", action: "set_verified", username: uname, verified: true }),
-                }).then(loadAdmin);
+                adminPost({ type: "user", action: "set_verified", username: uname, verified: true }).then(handlePostResult);
               });
             });
             out.querySelectorAll("[data-admin-act]").forEach(function (btn) {
               btn.addEventListener("click", function () {
-                fetch("/api/admin/", {
-                  method: "POST",
-                  headers: { "Content-Type": "application/json", "x-admin-password": pass },
-                  body: JSON.stringify({ ref: btn.getAttribute("data-admin-ref"), action: btn.getAttribute("data-admin-act") }),
-                }).then(loadAdmin);
+                adminPost({ ref: btn.getAttribute("data-admin-ref"), action: btn.getAttribute("data-admin-act") }).then(handlePostResult);
               });
             });
             out.querySelectorAll("[data-revoke-order]").forEach(function (btn) {
@@ -550,11 +600,7 @@
                 var oid = btn.getAttribute("data-revoke-order");
                 if (!confirm("Revoke this upgrade and mark payment " + oid + " as refunded/revoked?")) return;
                 var rInp = out.querySelector('[data-revoke-reason="' + oid + '"]');
-                fetch("/api/admin/", {
-                  method: "POST",
-                  headers: { "Content-Type": "application/json", "x-admin-password": pass },
-                  body: JSON.stringify({ type: "payment", orderId: oid, action: "revoke", reason: rInp ? rInp.value.trim() : "" }),
-                }).then(loadAdmin);
+                adminPost({ type: "payment", orderId: oid, action: "revoke", reason: rInp ? rInp.value.trim() : "" }).then(handlePostResult);
               });
             });
             var sendDigestBtn = document.getElementById("send-digest-btn");
@@ -564,17 +610,17 @@
                 sendDigestBtn.disabled = true;
                 var stEl = document.getElementById("digest-status");
                 if (stEl) stEl.textContent = "Sending digest batch…";
-                fetch("/api/admin/", {
-                  method: "POST",
-                  headers: { "Content-Type": "application/json", "x-admin-password": pass },
-                  body: JSON.stringify({
-                    type: "newsletter",
-                    action: "send_digest",
-                    subject: (document.getElementById("digest-subject") || {}).value || "",
-                    note: (document.getElementById("digest-note") || {}).value || "",
-                    resume: true,
-                  }),
-                }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); }).then(function (res) {
+                adminPost({
+                  type: "newsletter",
+                  action: "send_digest",
+                  subject: (document.getElementById("digest-subject") || {}).value || "",
+                  note: (document.getElementById("digest-note") || {}).value || "",
+                  resume: true,
+                }).then(function (res) {
+                  if (res.status === 401) {
+                    showLoginView((res.j && res.j.error) || "Session expired. Please sign in again.");
+                    return;
+                  }
                   if (stEl) {
                     if (res.ok && res.j.digest) {
                       var dg = res.j.digest;
@@ -593,17 +639,27 @@
                 var slug = btn.getAttribute("data-send-reminders");
                 if (!confirm("Send one-time launch-day reminder batch (up to 25 recipients) for " + slug + "?")) return;
                 btn.disabled = true;
-                fetch("/api/admin/", {
-                  method: "POST",
-                  headers: { "Content-Type": "application/json", "x-admin-password": pass },
-                  body: JSON.stringify({ type: "newsletter", action: "send_reminders", slug: slug, resume: true }),
-                }).then(loadAdmin);
+                adminPost({ type: "newsletter", action: "send_reminders", slug: slug, resume: true }).then(handlePostResult);
               });
             });
           }).catch(function () { out.innerHTML = '<p class="form-note">Admin API unavailable on this host.</p>'; });
-      }
-      loadAdmin();
-    });
+    }
+
+    // Check existing 2-hour admin session cookie (or server config) without triggering lockout
+    fetch("/api/admin/?action=session", { credentials: "same-origin" })
+      .then(function (r) { return r.json(); })
+      .then(function (s) {
+        if (s && s.configured === false) {
+          af.style.display = "none";
+          out.innerHTML = '<p class="form-note">' + esc(s.error || "Admin panel is not configured on this server.") + "</p>";
+          return;
+        }
+        if (s && s.authenticated) {
+          showSignedInView(s.expiresAt);
+          loadAdmin();
+        }
+      })
+      .catch(function () {});
   }
 
   /* ------------------------------------------------------------------

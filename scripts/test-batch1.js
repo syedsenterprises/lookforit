@@ -445,9 +445,19 @@ async function main() {
     }));
     runRedisCmd(["LPUSH", "lfi:queue", r]);
   }
+  process.env.ADMIN_TOTP_SECRET = "JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP";
+  const { generateTotp } = require("../api/_admin_auth");
   const admBlocked = makeRes();
   await adminHandler(
-    makeReq({ method: "POST", url: "/api/admin/", headers: { "x-admin-password": "mock-admin-password-test" }, body: { ref: "LFI-APPR01", action: "feature" } }),
+    makeReq({
+      method: "POST",
+      url: "/api/admin/",
+      headers: {
+        "x-admin-password": "mock-admin-password-test",
+        "x-admin-totp": generateTotp(process.env.ADMIN_TOTP_SECRET),
+      },
+      body: { ref: "LFI-APPR01", action: "feature" },
+    }),
     admBlocked
   );
   assert.strictEqual(admBlocked.statusCode, 409);
