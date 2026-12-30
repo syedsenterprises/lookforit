@@ -61,7 +61,7 @@
       title: "SEOForge",
       url: "https://seoforge.syedsenterprises.org/",
       external: true,
-      secondaryUrl: "/tools/seoforge.html",
+      secondaryUrl: "/tools/seoforge/",
       secondaryLabel: "View listing →",
       category: "SEO",
       logo: "/assets/img/logos/seoforge.png",
@@ -136,7 +136,7 @@
   }
 
   function slugFromUrl(url) {
-    var m = String(url || "").match(/\/tools\/([^/]+)\.html$/);
+    var m = String(url || "").match(/\/tools\/([^/]+?)(?:\.html)?\/?$/);
     return m ? m[1] : "";
   }
 

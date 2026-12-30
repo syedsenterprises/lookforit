@@ -10,6 +10,13 @@ const {
 } = require("./_lib");
 const { sendVerificationEmail } = require("./_email");
 const { resolveBadgesForUser } = require("./_badges");
+const {
+  generateBase32Secret, encryptSecret, generateBackupCodes, buildOtpauthUri,
+  isUserTwoFactorEnabled, savePendingTwoFactorSecret, getPendingTwoFactorSecret,
+  deletePendingTwoFactorSecret, verifyUserTotpWithReplay, verifyUserSecondFactor,
+  createLoginChallenge, getLoginChallenge, deleteLoginChallenge,
+} = require("./_user_2fa");
+const { renderQrSvg } = require("./_qr");
 
 module.exports = async (req, res) => {
   const action = new URL(req.url, "http://x").searchParams.get("action");
@@ -290,12 +297,275 @@ module.exports = async (req, res) => {
         return json(res, 401, { error: "Invalid username/email or password." });
       }
 
+      // Milestone 15: if user enabled authenticator 2FA, require valid TOTP or backup code before issuing session
+      if (isUserTwoFactorEnabled(user)) {
+        const inlineCode = b.totp !== undefined ? b.totp : b.code;
+        if (inlineCode !== undefined && String(inlineCode).trim() !== "") {
+          const v2 = await verifyUserSecondFactor(user.username, user, inlineCode);
+          if (!v2.ok) {
+            const f = await recordFailure(lockAccountKey, 5, 900, 900);
+            await recordFailure(lockIpKey, 15, 900, 900);
+            if (f.locked) {
+              res.setHeader("Retry-After", "900");
+              return json(res, 429, { error: "Account temporarily locked due to repeated failed attempts. Try again in 15 minutes." });
+            }
+            return json(res, 401, {
+              error: v2.reason === "replayed_totp"
+                ? "Authenticator code already used. Wait for the next 30-second code."
+                : "Invalid or expired authenticator code (or backup code).",
+            });
+          }
+          if (v2.backupCodeUsed) {
+            await kv(["SET", "lfi:user:" + user.username, JSON.stringify(user)]);
+            await pushNotification(user.username, {
+              title: "Backup code used to sign in",
+              body: "A one-time backup code was used (" + v2.backupCodesRemaining + " remaining). Regenerate codes in Settings if running low.",
+              type: "security",
+              link: "/dashboard/#settings",
+            });
+          }
+          await clearFailures(lockAccountKey);
+          await destroySession(req);
+          const token = await createSession(user.username);
+          setSessionCookie(res, token, req);
+          return json(res, 200, {
+            ok: true,
+            user: stripPrivateUser(user),
+            usedBackupCode: Boolean(v2.backupCodeUsed),
+          });
+        }
+        // Standard 2-step flow: return short-lived challenge token; NO session cookie yet!
+        const challengeToken = await createLoginChallenge(user.username, id);
+        return json(res, 200, {
+          ok: true,
+          twoFactorRequired: true,
+          challengeToken,
+          message: "Enter the 6-digit code from your authenticator app or an 8-character backup code.",
+        });
+      }
+
       await clearFailures(lockAccountKey);
       // Session fixation protection: revoke any pre-existing session before creating a fresh token
       await destroySession(req);
       const token = await createSession(user.username);
       setSessionCookie(res, token, req);
       return json(res, 200, { ok: true, user: stripPrivateUser(user) });
+    }
+
+    if (action === "login_2fa") {
+      const challengeToken = String(b.challengeToken || "").trim();
+      const code = String(b.code !== undefined ? b.code : (b.totp || "")).trim();
+      if (!challengeToken || !code) {
+        return json(res, 400, { error: "Verification challenge and 2FA code are required." });
+      }
+      const chal = await getLoginChallenge(challengeToken);
+      if (!chal || !chal.username) {
+        return json(res, 401, { error: "2FA login session expired. Please sign in again with your password." });
+      }
+      const lockAccountKey = "login-acct:" + (chal.loginId || chal.username);
+      const lockIpKey = "login-ip:" + ip;
+      if ((await isLockedOut(lockAccountKey)) || (await isLockedOut(lockIpKey))) {
+        await deleteLoginChallenge(challengeToken);
+        res.setHeader("Retry-After", "900");
+        return json(res, 429, { error: "Account temporarily locked due to repeated failed attempts. Try again in 15 minutes." });
+      }
+      const user = await getUserByUsername(chal.username);
+      if (!user || !isUserTwoFactorEnabled(user)) {
+        await deleteLoginChallenge(challengeToken);
+        return json(res, 401, { error: "2FA login session is no longer valid. Please sign in again." });
+      }
+
+      const v2 = await verifyUserSecondFactor(user.username, user, code);
+      if (!v2.ok) {
+        const f = await recordFailure(lockAccountKey, 5, 900, 900);
+        await recordFailure(lockIpKey, 15, 900, 900);
+        if (f.locked) {
+          await deleteLoginChallenge(challengeToken);
+          res.setHeader("Retry-After", "900");
+          return json(res, 429, { error: "Account temporarily locked due to repeated failed attempts. Try again in 15 minutes." });
+        }
+        return json(res, 401, {
+          error: v2.reason === "replayed_totp"
+            ? "Authenticator code already used. Wait for the next 30-second code."
+            : "Invalid or expired authenticator code (or backup code).",
+        });
+      }
+
+      await deleteLoginChallenge(challengeToken);
+      if (v2.backupCodeUsed) {
+        await kv(["SET", "lfi:user:" + user.username, JSON.stringify(user)]);
+        await pushNotification(user.username, {
+          title: "Backup code used to sign in",
+          body: "A one-time backup code was used (" + v2.backupCodesRemaining + " remaining). Regenerate codes in Settings if running low.",
+          type: "security",
+          link: "/dashboard/#settings",
+        });
+      }
+      await clearFailures(lockAccountKey);
+      await destroySession(req);
+      const token = await createSession(user.username);
+      setSessionCookie(res, token, req);
+      return json(res, 200, {
+        ok: true,
+        user: stripPrivateUser(user),
+        usedBackupCode: Boolean(v2.backupCodeUsed),
+      });
+    }
+
+    if (action === "totp_setup") {
+      const u = await sessionUser(req);
+      if (!u) return json(res, 401, { error: "Sign in first." });
+      const user = await getUserByUsername(u);
+      if (!user) return json(res, 401, { error: "Sign in first." });
+      if (isUserTwoFactorEnabled(user)) {
+        return json(res, 409, { error: "Authenticator 2FA is already enabled on your account." });
+      }
+      if (!isFounder(user) && !(await rateLimit("2fa-setup:" + u, 10, 3600))) {
+        return json(res, 429, { error: "Too many 2FA setup requests. Please try again later." });
+      }
+      const secret = generateBase32Secret(20);
+      await savePendingTwoFactorSecret(u, secret);
+      const otpauthUri = buildOtpauthUri(u, secret);
+      const qrSvg = renderQrSvg(otpauthUri, { size: 200, margin: 4 });
+      return json(res, 200, {
+        ok: true,
+        secret,
+        otpauthUri,
+        qrSvg,
+        expiresInSec: 600,
+      });
+    }
+
+    if (action === "totp_enable") {
+      const u = await sessionUser(req);
+      if (!u) return json(res, 401, { error: "Sign in first." });
+      const user = await getUserByUsername(u);
+      if (!user) return json(res, 401, { error: "Sign in first." });
+      if (isUserTwoFactorEnabled(user)) {
+        return json(res, 409, { error: "Authenticator 2FA is already enabled." });
+      }
+      const lockKey = "2fa-op:" + u;
+      if (await isLockedOut(lockKey)) {
+        res.setHeader("Retry-After", "900");
+        return json(res, 429, { error: "Too many failed 2FA attempts. Locked for 15 minutes." });
+      }
+      const pendingSecret = await getPendingTwoFactorSecret(u);
+      if (!pendingSecret) {
+        return json(res, 400, { error: "No pending 2FA setup found (or it expired). Click Enable authenticator 2FA again." });
+      }
+      const code = String(b.code || b.totp || "").replace(/\s+/g, "");
+      const tv = await verifyUserTotpWithReplay(u, pendingSecret, code);
+      if (!tv.ok) {
+        const f = await recordFailure(lockKey, 5, 900, 900);
+        if (f.locked) {
+          res.setHeader("Retry-After", "900");
+          return json(res, 429, { error: "Too many failed 2FA attempts. Locked for 15 minutes." });
+        }
+        return json(res, 401, { error: "Invalid or expired 6-digit authenticator code. Double-check your device clock and try again." });
+      }
+
+      const { plaintext, hashed } = generateBackupCodes(8);
+      user.twoFactor = {
+        enabled: true,
+        secretEnc: encryptSecret(pendingSecret),
+        enabledAt: new Date().toISOString(),
+        backupCodeHashes: hashed,
+      };
+      user.updatedAt = new Date().toISOString();
+      await kv(["SET", "lfi:user:" + u, JSON.stringify(user)]);
+      await deletePendingTwoFactorSecret(u);
+      await clearFailures(lockKey);
+      await pushNotification(u, {
+        title: "Authenticator 2FA enabled",
+        body: "Two-factor authentication is now active on your account. Save your 8 one-time backup codes securely.",
+        type: "security",
+        link: "/dashboard/#settings",
+      });
+      return json(res, 200, {
+        ok: true,
+        backupCodes: plaintext,
+        user: stripPrivateUser(user),
+      });
+    }
+
+    if (action === "totp_disable") {
+      const u = await sessionUser(req);
+      if (!u) return json(res, 401, { error: "Sign in first." });
+      const user = await getUserByUsername(u);
+      if (!user) return json(res, 401, { error: "Sign in first." });
+      if (!isUserTwoFactorEnabled(user)) {
+        return json(res, 400, { error: "Authenticator 2FA is not currently enabled." });
+      }
+      const lockKey = "2fa-op:" + u;
+      if (await isLockedOut(lockKey)) {
+        res.setHeader("Retry-After", "900");
+        return json(res, 429, { error: "Too many failed 2FA attempts. Locked for 15 minutes." });
+      }
+      const password = String(b.password || "");
+      const code = String(b.code || b.totp || "").trim();
+      if (!verifyPassword(password, user.passSalt, user.passHash)) {
+        const f = await recordFailure(lockKey, 5, 900, 900);
+        if (f.locked) { res.setHeader("Retry-After", "900"); return json(res, 429, { error: "Too many failed attempts. Locked for 15 minutes." }); }
+        return json(res, 401, { error: "Password is incorrect." });
+      }
+      const v2 = await verifyUserSecondFactor(u, user, code);
+      if (!v2.ok) {
+        const f = await recordFailure(lockKey, 5, 900, 900);
+        if (f.locked) { res.setHeader("Retry-After", "900"); return json(res, 429, { error: "Too many failed attempts. Locked for 15 minutes." }); }
+        return json(res, 401, { error: "Valid authenticator code or unused backup code required to disable 2FA." });
+      }
+      delete user.twoFactor;
+      user.updatedAt = new Date().toISOString();
+      await kv(["SET", "lfi:user:" + u, JSON.stringify(user)]);
+      await deletePendingTwoFactorSecret(u);
+      await clearFailures(lockKey);
+      await pushNotification(u, {
+        title: "Authenticator 2FA disabled",
+        body: "Two-factor authentication and old backup codes were removed from your account.",
+        type: "security",
+        link: "/dashboard/#settings",
+      });
+      return json(res, 200, { ok: true, user: stripPrivateUser(user) });
+    }
+
+    if (action === "totp_regenerate_backups") {
+      const u = await sessionUser(req);
+      if (!u) return json(res, 401, { error: "Sign in first." });
+      const user = await getUserByUsername(u);
+      if (!user) return json(res, 401, { error: "Sign in first." });
+      if (!isUserTwoFactorEnabled(user)) {
+        return json(res, 400, { error: "Enable authenticator 2FA first." });
+      }
+      const lockKey = "2fa-op:" + u;
+      if (await isLockedOut(lockKey)) {
+        res.setHeader("Retry-After", "900");
+        return json(res, 429, { error: "Too many failed 2FA attempts. Locked for 15 minutes." });
+      }
+      const password = String(b.password || "");
+      const code = String(b.code || b.totp || "").trim();
+      if (!verifyPassword(password, user.passSalt, user.passHash)) {
+        const f = await recordFailure(lockKey, 5, 900, 900);
+        if (f.locked) { res.setHeader("Retry-After", "900"); return json(res, 429, { error: "Too many failed attempts. Locked for 15 minutes." }); }
+        return json(res, 401, { error: "Password is incorrect." });
+      }
+      const v2 = await verifyUserSecondFactor(u, user, code);
+      if (!v2.ok) {
+        const f = await recordFailure(lockKey, 5, 900, 900);
+        if (f.locked) { res.setHeader("Retry-After", "900"); return json(res, 429, { error: "Too many failed attempts. Locked for 15 minutes." }); }
+        return json(res, 401, { error: "Valid authenticator code or unused backup code required." });
+      }
+      const { plaintext, hashed } = generateBackupCodes(8);
+      user.twoFactor.backupCodeHashes = hashed;
+      user.updatedAt = new Date().toISOString();
+      await kv(["SET", "lfi:user:" + u, JSON.stringify(user)]);
+      await clearFailures(lockKey);
+      await pushNotification(u, {
+        title: "2FA backup codes regenerated",
+        body: "Your previous backup codes are now invalid. Save your 8 new one-time codes safely.",
+        type: "security",
+        link: "/dashboard/#settings",
+      });
+      return json(res, 200, { ok: true, backupCodes: plaintext, user: stripPrivateUser(user) });
     }
 
     if (action === "change_password") {
@@ -314,6 +584,17 @@ module.exports = async (req, res) => {
       if (!verifyPassword(current, user.passSalt, user.passHash)) {
         return json(res, 401, { error: "Current password is incorrect." });
       }
+      if (isUserTwoFactorEnabled(user)) {
+        const v2 = await verifyUserSecondFactor(u, user, b.totp || b.code || "");
+        if (!v2.ok) {
+          return json(res, 401, {
+            error: v2.reason === "missing_code"
+              ? "Enter your 6-digit authenticator code (or backup code) to change your password."
+              : "Invalid or expired authenticator code.",
+            twoFactorRequired: true,
+          });
+        }
+      }
       const { salt, hash } = hashPassword(next);
       user.passSalt = salt;
       user.passHash = hash;
@@ -331,7 +612,7 @@ module.exports = async (req, res) => {
       return json(res, 200, { ok: true });
     }
 
-    // DPDP Act (India): Right to Erasure — deletes ALL user data (profile, posts, sessions, notifications, scrubs submissions)
+    // DPDP Act (India): Right to Erasure — deletes ALL user data (profile, 2FA secrets, posts, sessions, notifications, scrubs submissions)
     if (action === "delete_account") {
       const u = await sessionUser(req);
       if (!u) return json(res, 401, { error: "Sign in first." });

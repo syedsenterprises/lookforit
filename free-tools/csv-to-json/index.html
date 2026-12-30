@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<script>(function(){document.documentElement.classList.add("js");try{var t=localStorage.getItem("lookforit-theme");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
+<title>CSV to JSON Converter — Free Online, No Sign-Up | LookForIt</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="theme-color" content="#f6f4f0" />
+<meta name="description" content="Convert CSV to JSON and back in your browser. Handles quoted fields and commas correctly." />
+<link rel="canonical" href="https://lookforit.xyz/free-tools/csv-to-json/" />
+<meta property="og:title" content="CSV to JSON Converter — LookForIt" />
+<meta property="og:description" content="Convert CSV to JSON and back in your browser. Handles quoted fields and commas correctly." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://lookforit.xyz/free-tools/csv-to-json/" />
+<meta property="og:site_name" content="LookForIt" />
+<meta property="og:image" content="https://lookforit.xyz/assets/img/og-default.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="LookForIt — Find AI tools worth your time" />
+<meta name="twitter:image" content="https://lookforit.xyz/assets/img/og-default.png" />
+<meta name="twitter:image:alt" content="LookForIt — Find AI tools worth your time" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="CSV to JSON Converter — LookForIt" />
+<meta name="twitter:description" content="Convert CSV to JSON and back in your browser. Handles quoted fields and commas correctly." />
+<link rel="stylesheet" href="/assets/css/style.css?v=13" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "CSV to JSON Converter", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web browser", "url": "https://lookforit.xyz/free-tools/csv-to-json/", "description": "Convert CSV to JSON and back in your browser. Handles quoted fields and commas correctly.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en", "isPartOf": {"@type": "WebSite", "@id": "https://lookforit.xyz/#website", "name": "LookForIt", "url": "https://lookforit.xyz/"}, "author": {"@type": "Person", "@id": "https://syedsenterprises.org/#founder", "name": "Syed Shahed", "url": "https://lookforit.xyz/about/#author", "sameAs": ["https://www.linkedin.com/in/syedsenterprises", "https://github.com/syedsenterprises", "https://x.com/FounderatSE", "https://www.kaggle.com/letusassume", "https://orcid.org/0009-0002-0723-0151"]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://lookforit.xyz/"}, {"@type": "ListItem", "position": 2, "name": "Free Tools", "item": "https://lookforit.xyz/free-tools/"}, {"@type": "ListItem", "position": 3, "name": "CSV to JSON Converter", "item": "https://lookforit.xyz/free-tools/csv-to-json/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are quoted commas handled?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Fields wrapped in quotes can contain commas and line breaks without breaking the conversion."}}, {"@type": "Question", "name": "Is my data uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Conversion runs in your browser; nothing leaves your device."}}, {"@type": "Question", "name": "What if my CSV has no header row?", "acceptedAnswer": {"@type": "Answer", "text": "Add a header row first, since headers become the JSON keys. Without them the first data row would be treated as keys."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="/" aria-label="LookForIt.xyz Home"><span class="logo-mark" aria-hidden="true">L</span><span>LookForIt<span class="logo-tld">.xyz</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/tools/">AI Tools</a>
+      <a href="/free-tools/">Free Tools</a>
+      <a href="/articles/">Articles</a>
+      <a href="/community/">Community</a>
+      <a href="/faq/">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" id="open-search-btn" class="header-search-trigger" aria-label="Search tools and articles">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span class="search-label">Search</span>
+        <kbd>&#8984;K</kbd>
+      </button>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false"></button>
+      <a class="header-submit" href="/submit/">Submit Tool</a>
+      <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div id="nav-drawer-backdrop" class="nav-drawer-backdrop"></div>
+<aside id="nav-drawer" class="nav-drawer" aria-hidden="true" aria-label="Mobile menu">
+  <div class="nav-drawer-head">
+    <span class="logo"><span class="logo-mark" aria-hidden="true">L</span><span>LookForIt<span class="logo-tld">.xyz</span></span></span>
+    <button type="button" id="nav-drawer-close" class="nav-drawer-close" aria-label="Close menu">&times;</button>
+  </div>
+  <a href="/">Home</a>
+  <a href="/tools/">AI Tools (91)</a>
+  <a href="/free-tools/">Free Browser Tools (20)</a>
+  <a href="/articles/">Articles &amp; Guides</a>
+  <a href="/community/">Community</a>
+  <a href="/search/">Search</a>
+  <a href="/queue/">Launch Queue</a>
+  <a href="/faq/">FAQ</a>
+  <a href="/about/">About</a>
+  <a href="/contact/">Contact</a>
+  <a class="drawer-cta" href="/submit/">Submit Your Tool — $0+</a>
+  <div class="nav-drawer-foot">A publication of <strong>Syeds Enterprises</strong></div>
+</aside>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/free-tools/">Free Tools</a> › CSV to JSON Converter</nav>
+<main id="main-content" class="page-wrap">
+<section class="reveal">
+<p class="eyebrow">Free Tool</p>
+<h1>CSV to JSON Converter</h1>
+<p class="lede">Convert CSV to JSON and back. Quoted fields, embedded commas, and line breaks inside quotes all work.</p>
+<div class="key-box"><strong>Runs entirely in your browser.</strong> Nothing you type on this page is sent to any server, stored, or tracked. Close the tab and it is gone.</div>
+<div class="tool-panel"><div class="row">
+<label>Input <textarea id="cj-in" rows="10" placeholder="name,age&#10;Ada,36&#10;Grace,34"></textarea></label>
+<p><button class="button primary" id="cj-tojson">CSV → JSON</button> <button class="button" id="cj-tocsv">JSON → CSV</button> <button class="button" id="cj-copy">Copy output</button></p>
+</div><textarea id="cj-out" rows="10" readonly placeholder="Converted output will appear here…"></textarea>
+<div class="tool-output" id="cj-msg" aria-live="polite"></div>
+<p class="form-note">CSV → JSON treats the first row as headers. JSON → CSV expects an array of objects.</p></div>
+</section>
+<section class="reveal"><h2>More free tools</h2><p>These also run entirely in your browser, with no sign-up:</p><ul><li><a href="/free-tools/focus-timer/">Focus Timer</a></li><li><a href="/free-tools/json-formatter/">JSON Formatter &amp; Validator</a></li><li><a href="/free-tools/lorem-ipsum/">Lorem Ipsum Generator</a></li><li><a href="/free-tools/markdown-preview/">Markdown Preview</a></li></ul><p>Browse all <a href="/free-tools/">20 free tools</a> or the <a href="/tools/">verified AI tools directory</a>.</p></section><section class="reveal week1-depth"><h2>How to convert CSV to JSON and back</h2><p>Paste CSV data and convert it to JSON, or paste JSON and convert it back to CSV. The first row of the CSV becomes the keys of each JSON object, and quoted fields containing commas are handled correctly, so names like Sharma, Priya stay in one field instead of splitting into two. This is the quick bridge between spreadsheet exports and the JSON format APIs and JavaScript apps expect. Conversion happens entirely in your browser, which matters when the data contains customer or business details.</p><h2>Worked examples</h2><p>Example 1: a CSV with headers name,city and a row Aarav,Hyderabad becomes a JSON object with name and city keys. Example 2: exporting a product list from a spreadsheet, converting here, and pasting the JSON into an app's seed data. Example 3: receiving JSON from an API and converting it to CSV so it opens cleanly in Excel or Google Sheets for a quick look.</p><h2>Watch the data types</h2><p>CSV has no types — every value is text. Numbers, dates and true/false values may arrive in JSON as strings, so check fields your app expects to be numeric and convert them in code. Empty cells become empty strings, which is different from missing values in some systems.</p><p>Before converting, glance at the header row: short, lowercase keys without spaces make the resulting JSON far easier to use in code. Remove summary rows at the bottom of spreadsheet exports, since they become bogus records. After conversion, paste the JSON into a formatter to validate it before wiring it into your application.</p><h2>Frequently asked questions</h2><h3>Are quoted commas handled?</h3><p>Yes. Fields wrapped in quotes can contain commas and line breaks without breaking the conversion.</p><h3>Is my data uploaded?</h3><p>No. Conversion runs in your browser; nothing leaves your device.</p><h3>What if my CSV has no header row?</h3><p>Add a header row first, since headers become the JSON keys. Without them the first data row would be treated as keys.</p><p>More free tools: <a href="/free-tools/json-formatter/">JSON Formatter</a> · <a href="/free-tools/text-toolkit/">Text Toolkit</a> · <a href="/free-tools/">All 20 free tools</a></p><p>Built by Syeds Enterprises, Hyderabad.</p></section>
+
+<aside class="key-box lfi-checked-note" aria-label="What we checked">
+<p style="margin:0"><strong>What we checked (29 December 2026):</strong> Static inspection of the inline script on CSV to JSON Converter confirms no <code>fetch()</code>, <code>XMLHttpRequest</code>, or <code>sendBeacon</code> calls sending user input to LookForIt servers. We did not run automated third-party security audits or browser-extension interference tests. Reviewed by <a href="/author/syed-shahed/" rel="author">Syed Shahed</a>.</p>
+</aside>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">LookForIt<span>.xyz</span></div>
+      <p>Discover manually reviewed AI tools, 20 private browser utilities, and practical guides — curated for real work by <strong style="color:#fff;">Syeds Enterprises</strong>.</p>
+      <p><a href="mailto:founder@syedsenterprises.org">founder@syedsenterprises.org</a></p>
+    </div>
+    <div>
+      <h3>Explore</h3>
+      <ul>
+        <li><a href="/tools/">AI Tools</a></li>
+        <li><a href="/free-tools/">Free Tools</a></li>
+        <li><a href="/articles/">Articles</a></li>
+        <li><a href="/search/">Search</a></li>
+        <li><a href="/earn-online/">Earn Online</a></li>
+        <li><a href="/resources/">Resources</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Makers &amp; Company</h3>
+      <ul>
+        <li><a href="/submit/">Submit Tool</a></li>
+        <li><a href="/queue/">Launch Queue</a></li>
+        <li><a href="/badge/">Launch Badge</a></li>
+        <li><a href="/launches/">Launch Board</a></li>
+        <li><a href="/signup/">Maker Profile</a></li>
+        <li><a href="/guest-post/">Guest Post</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/faq/">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Legal &amp; Ventures</h3>
+      <ul>
+        <li><a href="/privacy-policy/">Privacy Policy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+        <li><a href="/refund/">Refund Policy</a></li>
+        <li><a href="/disclaimer/">Disclaimer</a></li>
+        <li><a href="/dmca/">DMCA</a></li>
+      </ul>
+      <div class="footer-ventures">
+        <strong>Syeds Enterprises</strong>
+        <a href="https://syedsenterprises.org">Syeds Enterprises</a> &middot;
+        <a href="https://www.estatepath.online">Estate Path</a> &middot;
+        <a href="https://seoforge.syedsenterprises.org/">SEOForge</a> &middot;
+        <a href="https://www.letusassume.in">Let Us Assume</a> &middot;
+        <a href="https://github.com/syedsenterprises">GitHub</a> &middot;
+        <a href="https://www.trustpilot.com/review/syedsenterprises.org" target="_blank" rel="noopener noreferrer">Trustpilot</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 LookForIt.xyz &middot; Syeds Enterprises. All rights reserved.</span>
+    <span>Updated December 2026</span>
+  </div>
+</footer><button id="to-top" aria-label="Back to top">↑</button>
+<script src="/assets/js/main.js?v=15" defer></script>
+<script>
+
+function copyText(text, btn) {
+  var done = function () { if (btn) { btn.textContent = 'Copied \u2713'; setTimeout(function(){ btn.textContent = 'Copy'; }, 2000); } };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(function () {});
+  } else {
+    var ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta); done();
+  }
+}
+function el(id) { return document.getElementById(id); }
+function bindCopy(btnId, getText) {
+  var b = el(btnId);
+  if (b) { b.addEventListener('click', function () { copyText(getText(), b); }); }
+}
+'use strict';
+function parseCSV(text) {
+  var rows = [], row = [], field = '', inQ = false;
+  for (var i = 0; i < text.length; i++) {
+    var ch = text[i];
+    if (inQ) {
+      if (ch === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else { inQ = false; } }
+      else { field += ch; }
+    } else if (ch === '"' && field === '') { inQ = true; }
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n' || ch === '\r') {
+      if (ch === '\r' && text[i + 1] === '\n') { i++; }
+      row.push(field); field = ''; rows.push(row); row = [];
+    } else { field += ch; }
+  }
+  if (field !== '' || row.length) { row.push(field); rows.push(row); }
+  return rows;
+}
+function csvToJson(text) {
+  var rows = parseCSV(text).filter(function (r) { return r.length > 1 || r[0] !== ''; });
+  if (!rows.length) { return []; }
+  var headers = rows[0];
+  return rows.slice(1).map(function (r) {
+    var o = {};
+    headers.forEach(function (h, j) { o[h] = r[j] !== undefined ? r[j] : ''; });
+    return o;
+  });
+}
+function csvEscape(v) {
+  var s = String(v === undefined || v === null ? '' : v);
+  return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+function jsonToCsv(jsonText) {
+  var arr = JSON.parse(jsonText);
+  if (!Array.isArray(arr)) { throw new Error('JSON must be an array of objects'); }
+  if (!arr.length) { return ''; }
+  var headers = [];
+  arr.forEach(function (o) { Object.keys(o).forEach(function (k) { if (headers.indexOf(k) === -1) { headers.push(k); } }); });
+  var lines = [headers.map(csvEscape).join(',')];
+  arr.forEach(function (o) { lines.push(headers.map(function (h) { return csvEscape(o[h]); }).join(',')); });
+  return lines.join('\n');
+}
+if (typeof document !== 'undefined') {
+  el('cj-tojson').addEventListener('click', function () {
+    try { el('cj-out').value = JSON.stringify(csvToJson(el('cj-in').value), null, 2); el('cj-msg').textContent = 'Converted to JSON.'; }
+    catch (e) { el('cj-msg').textContent = 'Error: ' + e.message; }
+  });
+  el('cj-tocsv').addEventListener('click', function () {
+    try { el('cj-out').value = jsonToCsv(el('cj-in').value); el('cj-msg').textContent = 'Converted to CSV.'; }
+    catch (e) { el('cj-msg').textContent = 'Error: ' + e.message; }
+  });
+  bindCopy('cj-copy', function () { return el('cj-out').value; });
+}
+
+</script>
+</body>
+</html>

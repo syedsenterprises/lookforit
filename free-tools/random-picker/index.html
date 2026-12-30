@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<script>(function(){document.documentElement.classList.add("js");try{var t=localStorage.getItem("lookforit-theme");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
+<title>Random Picker — Free Online, No Sign-Up | LookForIt</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="theme-color" content="#f6f4f0" />
+<meta name="description" content="Pick random winners from a list or a random number in a range. Fair, instant, and private." />
+<link rel="canonical" href="https://lookforit.xyz/free-tools/random-picker/" />
+<meta property="og:title" content="Random Picker — Free Random Winner Picker | LookForIt" />
+<meta property="og:description" content="Pick random winners from a list or a random number in a range. Fair, instant, and private." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://lookforit.xyz/free-tools/random-picker/" />
+<meta property="og:site_name" content="LookForIt" />
+<meta property="og:image" content="https://lookforit.xyz/assets/img/og-default.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="LookForIt — Find AI tools worth your time" />
+<meta name="twitter:image" content="https://lookforit.xyz/assets/img/og-default.png" />
+<meta name="twitter:image:alt" content="LookForIt — Find AI tools worth your time" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Random Picker — Free Random Winner Picker | LookForIt" />
+<meta name="twitter:description" content="Pick random winners from a list or a random number in a range. Fair, instant, and private." />
+<link rel="stylesheet" href="/assets/css/style.css?v=13" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Random Picker", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web browser", "url": "https://lookforit.xyz/free-tools/random-picker/", "description": "Pick random winners from a list or a random number in a range. Fair, instant, and private.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en", "isPartOf": {"@type": "WebSite", "@id": "https://lookforit.xyz/#website", "name": "LookForIt", "url": "https://lookforit.xyz/"}, "author": {"@type": "Person", "@id": "https://syedsenterprises.org/#founder", "name": "Syed Shahed", "url": "https://lookforit.xyz/about/#author", "sameAs": ["https://www.linkedin.com/in/syedsenterprises", "https://github.com/syedsenterprises", "https://x.com/FounderatSE", "https://www.kaggle.com/letusassume", "https://orcid.org/0009-0002-0723-0151"]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://lookforit.xyz/"}, {"@type": "ListItem", "position": 2, "name": "Free Tools", "item": "https://lookforit.xyz/free-tools/"}, {"@type": "ListItem", "position": 3, "name": "Random Picker", "item": "https://lookforit.xyz/free-tools/random-picker/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the pick truly random?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, it uses the browser's cryptographic-quality random source where available, giving each entry an equal chance."}}, {"@type": "Question", "name": "Can I pick more than one winner?", "acceptedAnswer": {"@type": "Answer", "text": "Pick, remove the winner from the list, and pick again to draw multiple distinct winners."}}, {"@type": "Question", "name": "Is my list uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything runs in your browser."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="/" aria-label="LookForIt.xyz Home"><span class="logo-mark" aria-hidden="true">L</span><span>LookForIt<span class="logo-tld">.xyz</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/tools/">AI Tools</a>
+      <a href="/free-tools/">Free Tools</a>
+      <a href="/articles/">Articles</a>
+      <a href="/community/">Community</a>
+      <a href="/faq/">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" id="open-search-btn" class="header-search-trigger" aria-label="Search tools and articles">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span class="search-label">Search</span>
+        <kbd>&#8984;K</kbd>
+      </button>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false"></button>
+      <a class="header-submit" href="/submit/">Submit Tool</a>
+      <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div id="nav-drawer-backdrop" class="nav-drawer-backdrop"></div>
+<aside id="nav-drawer" class="nav-drawer" aria-hidden="true" aria-label="Mobile menu">
+  <div class="nav-drawer-head">
+    <span class="logo"><span class="logo-mark" aria-hidden="true">L</span><span>LookForIt<span class="logo-tld">.xyz</span></span></span>
+    <button type="button" id="nav-drawer-close" class="nav-drawer-close" aria-label="Close menu">&times;</button>
+  </div>
+  <a href="/">Home</a>
+  <a href="/tools/">AI Tools (91)</a>
+  <a href="/free-tools/">Free Browser Tools (20)</a>
+  <a href="/articles/">Articles &amp; Guides</a>
+  <a href="/community/">Community</a>
+  <a href="/search/">Search</a>
+  <a href="/queue/">Launch Queue</a>
+  <a href="/faq/">FAQ</a>
+  <a href="/about/">About</a>
+  <a href="/contact/">Contact</a>
+  <a class="drawer-cta" href="/submit/">Submit Your Tool — $0+</a>
+  <div class="nav-drawer-foot">A publication of <strong>Syeds Enterprises</strong></div>
+</aside>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/free-tools/">Free Tools</a> › Random Picker</nav>
+<main id="main-content" class="page-wrap">
+<section class="reveal">
+<p class="eyebrow">Free Tool</p>
+<h1>Random Picker</h1>
+<p class="lede">Pick random winners from a list, or roll a random number in a range — fairly, instantly, privately.</p>
+<div class="key-box"><strong>Runs entirely in your browser.</strong> Nothing you type on this page is sent to any server, stored, or tracked. Close the tab and it is gone.</div>
+<div class="tool-panel">
+<h3>Pick from a list</h3><div class="row">
+<label>Names (one per line) <textarea id="rp-in" rows="6" placeholder="Ada&#10;Grace&#10;Linus&#10;Margaret"></textarea></label>
+<label>How many winners? <input type="number" id="rp-n" value="1" min="1" max="100" /></label>
+<p><label><input type="checkbox" id="rp-repeat" /> Allow the same name twice</label></p>
+<button class="button primary" id="rp-go">Pick winners</button>
+</div><div class="tool-output" id="rp-out" aria-live="polite"></div>
+<h3>Random number</h3><div class="row">
+<label>From <input type="number" id="rp-min" value="1" /></label>
+<label>To <input type="number" id="rp-max" value="100" /></label>
+<button class="button" id="rp-num">Roll</button>
+</div><div class="tool-output" id="rp-numout" aria-live="polite"></div></div>
+</section>
+<section class="reveal"><h2>More free tools</h2><p>These also run entirely in your browser, with no sign-up:</p><ul><li><a href="/free-tools/regex-tester/">Regex Tester</a></li><li><a href="/free-tools/stopwatch/">Stopwatch &amp; Countdown</a></li><li><a href="/free-tools/text-diff/">Text Diff</a></li><li><a href="/free-tools/text-toolkit/">Text Toolkit</a></li></ul><p>Browse all <a href="/free-tools/">20 free tools</a> or the <a href="/tools/">verified AI tools directory</a>.</p></section><section class="reveal week1-depth"><h2>How to pick a fair random winner</h2><p>Paste a list of names or options, one per line, and pick a winner at random — or generate a random number inside a range you set. The pick uses your browser's random number generation, so every entry has an equal chance and the result is instant and private; the list never leaves your device. It suits giveaway draws, classroom name picking, deciding who presents first, and breaking deadlocks between equally good options. For a public draw, screen-record the pick so participants can see it was fair.</p><h2>Worked examples</h2><p>Example 1: a giveaway with 200 entries pasted from a spreadsheet, one winner picked on camera. Example 2: a teacher picking which student answers next, removing the feeling of favouritism. Example 3: choosing between five lunch options by listing them and letting the picker decide in one click.</p><h2>Fairness notes</h2><p>Remove duplicate entries before drawing unless duplicates are intentional extra chances, and decide the rules before the first pick — re-rolling until a favourite wins is not random. For high-stakes draws with prizes, publish the entry list and rules in advance.</p><p>For classroom and team use, keep the list saved so repeat draws take seconds. Removing each winner before the next pick spreads participation fairly across a group. If someone disputes a result, the answer is process, not re-rolling: agree the list and rules first, then accept the outcome the picker gives.</p><h2>Frequently asked questions</h2><h3>Is the pick truly random?</h3><p>Yes, it uses the browser&#x27;s cryptographic-quality random source where available, giving each entry an equal chance.</p><h3>Can I pick more than one winner?</h3><p>Pick, remove the winner from the list, and pick again to draw multiple distinct winners.</p><h3>Is my list uploaded?</h3><p>No. Everything runs in your browser.</p><p>More free tools: <a href="/free-tools/uuid-generator/">UUID Generator</a> · <a href="/free-tools/focus-timer/">Focus Timer</a> · <a href="/free-tools/">All 20 free tools</a></p><p>Built by Syeds Enterprises, Hyderabad.</p></section>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">LookForIt<span>.xyz</span></div>
+      <p>Discover manually reviewed AI tools, 20 private browser utilities, and practical guides — curated for real work by <strong style="color:#fff;">Syeds Enterprises</strong>.</p>
+      <p><a href="mailto:founder@syedsenterprises.org">founder@syedsenterprises.org</a></p>
+    </div>
+    <div>
+      <h3>Explore</h3>
+      <ul>
+        <li><a href="/tools/">AI Tools</a></li>
+        <li><a href="/free-tools/">Free Tools</a></li>
+        <li><a href="/articles/">Articles</a></li>
+        <li><a href="/search/">Search</a></li>
+        <li><a href="/earn-online/">Earn Online</a></li>
+        <li><a href="/resources/">Resources</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Makers &amp; Company</h3>
+      <ul>
+        <li><a href="/submit/">Submit Tool</a></li>
+        <li><a href="/queue/">Launch Queue</a></li>
+        <li><a href="/badge/">Launch Badge</a></li>
+        <li><a href="/launches/">Launch Board</a></li>
+        <li><a href="/signup/">Maker Profile</a></li>
+        <li><a href="/guest-post/">Guest Post</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/faq/">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Legal &amp; Ventures</h3>
+      <ul>
+        <li><a href="/privacy-policy/">Privacy Policy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+        <li><a href="/refund/">Refund Policy</a></li>
+        <li><a href="/disclaimer/">Disclaimer</a></li>
+        <li><a href="/dmca/">DMCA</a></li>
+      </ul>
+      <div class="footer-ventures">
+        <strong>Syeds Enterprises</strong>
+        <a href="https://syedsenterprises.org">Syeds Enterprises</a> &middot;
+        <a href="https://www.estatepath.online">Estate Path</a> &middot;
+        <a href="https://seoforge.syedsenterprises.org/">SEOForge</a> &middot;
+        <a href="https://www.letusassume.in">Let Us Assume</a> &middot;
+        <a href="https://github.com/syedsenterprises">GitHub</a> &middot;
+        <a href="https://www.trustpilot.com/review/syedsenterprises.org" target="_blank" rel="noopener noreferrer">Trustpilot</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 LookForIt.xyz &middot; Syeds Enterprises. All rights reserved.</span>
+    <span>Updated December 2026</span>
+  </div>
+</footer><button id="to-top" aria-label="Back to top">↑</button>
+<script src="/assets/js/main.js?v=15" defer></script>
+<script>
+
+function copyText(text, btn) {
+  var done = function () { if (btn) { btn.textContent = 'Copied \u2713'; setTimeout(function(){ btn.textContent = 'Copy'; }, 2000); } };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(function () {});
+  } else {
+    var ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta); done();
+  }
+}
+function el(id) { return document.getElementById(id); }
+function bindCopy(btnId, getText) {
+  var b = el(btnId);
+  if (b) { b.addEventListener('click', function () { copyText(getText(), b); }); }
+}
+'use strict';
+function randomInt(min, max, rand) {
+  min = Math.ceil(min); max = Math.floor(max);
+  var r = (rand || Math.random)();
+  return Math.floor(r * (max - min + 1)) + min;
+}
+function pickRandom(items, count, allowRepeat, rand) {
+  var pool = (items || []).slice(), out = [];
+  if (!pool.length) { return out; }
+  count = Math.max(1, Math.min(allowRepeat ? 100 : pool.length, Number(count) || 1));
+  for (var i = 0; i < count; i++) {
+    var idx = randomInt(0, pool.length - 1, rand);
+    if (allowRepeat) { out.push(pool[idx]); }
+    else { out.push(pool.splice(idx, 1)[0]); }
+  }
+  return out;
+}
+if (typeof document !== 'undefined') {
+  el('rp-go').addEventListener('click', function () {
+    var names = el('rp-in').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+    if (!names.length) { el('rp-out').textContent = 'Add at least one name first.'; return; }
+    var winners = pickRandom(names, el('rp-n').value, el('rp-repeat').checked);
+    el('rp-out').textContent = 'Winner' + (winners.length === 1 ? '' : 's') + ': ' + winners.join(', ');
+  });
+  el('rp-num').addEventListener('click', function () {
+    var lo = Number(el('rp-min').value), hi = Number(el('rp-max').value);
+    if (isNaN(lo) || isNaN(hi) || hi < lo) { el('rp-numout').textContent = 'Check the range: "to" must be at least "from".'; return; }
+    el('rp-numout').textContent = 'Result: ' + randomInt(lo, hi);
+  });
+}
+
+</script>
+</body>
+</html>

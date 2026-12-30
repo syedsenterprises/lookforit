@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<script>(function(){document.documentElement.classList.add("js");try{var t=localStorage.getItem("lookforit-theme");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
+<title>n8n — Automation AI Tool — LookForIt</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="theme-color" content="#f6f4f0" />
+<meta name="description" content="Workflow automation platform for AI agents and integrations, with self-hosting and visual workflow building." />
+<link rel="canonical" href="https://lookforit.xyz/tools/n8n/" />
+<meta property="og:title" content="n8n — Automation AI Tool — LookForIt" />
+<meta property="og:description" content="Workflow automation platform for AI agents and integrations, with self-hosting and visual workflow building." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://lookforit.xyz/tools/n8n/" />
+<meta property="og:site_name" content="LookForIt" />
+<meta property="og:image" content="https://lookforit.xyz/assets/img/og-default.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="LookForIt — Find AI tools worth your time" />
+<meta name="twitter:image" content="https://lookforit.xyz/assets/img/og-default.png" />
+<meta name="twitter:image:alt" content="LookForIt — Find AI tools worth your time" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="n8n — Automation AI Tool — LookForIt" />
+<meta name="twitter:description" content="Workflow automation platform for AI agents and integrations, with self-hosting and visual workflow building." />
+<link rel="stylesheet" href="/assets/css/style.css?v=13" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "n8n", "applicationCategory": "Automation", "url": "https://n8n.io", "description": "Workflow automation platform for AI agents and integrations, with self-hosting and visual workflow building.", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "description": "Community self-hosted free; Starter \u20ac20/mo annual; Pro \u20ac50/mo annual; Business \u20ac667/mo annual (self-hosted)"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://lookforit.xyz/"}, {"@type": "ListItem", "position": 2, "name": "AI Tools", "item": "https://lookforit.xyz/tools/"}, {"@type": "ListItem", "position": 3, "name": "Automation", "item": "https://lookforit.xyz/tools/category/automation/"}, {"@type": "ListItem", "position": 4, "name": "n8n", "item": "https://lookforit.xyz/tools/n8n/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is n8n free to self-host?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. n8n's Community Edition is available free to self-host from GitHub as verified on n8n.io/pricing/ on 29 December 2026. You supply your own hosting infrastructure and LLM API keys (BYOK), while paid Cloud plans (Starter \u20ac20/mo, Pro \u20ac50/mo annual) add managed EU hosting."}}, {"@type": "Question", "name": "How do n8n executions differ from Zapier tasks?", "acceptedAnswer": {"@type": "Answer", "text": "One n8n execution represents a complete run of an entire workflow\u2014no matter how many steps, loops, or data items it processes. As n8n documents on 29 December 2026, a single multi-step execution avoids the step-by-step task multipliers common on task-based automation tools."}}, {"@type": "Question", "name": "What currency and billing terms does n8n Cloud use?", "acceptedAnswer": {"@type": "Answer", "text": "On n8n.io/pricing/ checked on 29 December 2026, n8n lists Cloud prices in EUR: Starter at \u20ac20/month and Pro at \u20ac50/month when billed annually (17% discount vs. monthly). Monthly commitments can cancel before the next cycle, with no pro-rata refunds offered on annual terms."}}, {"@type": "Question", "name": "Is the n8n Business plan available on n8n Cloud?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet. Per n8n's official pricing FAQ checked on 29 December 2026, the \u20ac667/month (annual) Business plan with 40,000 executions, SSO/LDAP, and Git version control is self-hosted only. Teams wanting managed Cloud Business must join the waitlist or request Enterprise hosting."}}, {"@type": "Question", "name": "Does n8n support MCP and AI agent workflows?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Verified on 29 December 2026 across Starter, Pro, and Enterprise tiers, n8n includes AI Agent nodes, MCP Server Trigger, MCP Client, instance-level MCP, human approval for tool calls, and embedded chat\u2014plus monthly Assistant credits on Cloud or unlimited BYOK in self-hosted preview."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="/" aria-label="LookForIt.xyz Home"><span class="logo-mark" aria-hidden="true">L</span><span>LookForIt<span class="logo-tld">.xyz</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/tools/">AI Tools</a>
+      <a href="/free-tools/">Free Tools</a>
+      <a href="/articles/">Articles</a>
+      <a href="/community/">Community</a>
+      <a href="/faq/">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" id="open-search-btn" class="header-search-trigger" aria-label="Search tools and articles">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span class="search-label">Search</span>
+        <kbd>&#8984;K</kbd>
+      </button>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false"></button>
+      <a class="header-submit" href="/submit/">Submit Tool</a>
+      <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div id="nav-drawer-backdrop" class="nav-drawer-backdrop"></div>
+<aside id="nav-drawer" class="nav-drawer" aria-hidden="true" aria-label="Mobile menu">
+  <div class="nav-drawer-head">
+    <span class="logo"><span class="logo-mark" aria-hidden="true">L</span><span>LookForIt<span class="logo-tld">.xyz</span></span></span>
+    <button type="button" id="nav-drawer-close" class="nav-drawer-close" aria-label="Close menu">&times;</button>
+  </div>
+  <a href="/">Home</a>
+  <a href="/tools/">AI Tools (91)</a>
+  <a href="/free-tools/">Free Browser Tools (20)</a>
+  <a href="/articles/">Articles &amp; Guides</a>
+  <a href="/community/">Community</a>
+  <a href="/search/">Search</a>
+  <a href="/queue/">Launch Queue</a>
+  <a href="/faq/">FAQ</a>
+  <a href="/about/">About</a>
+  <a href="/contact/">Contact</a>
+  <a class="drawer-cta" href="/submit/">Submit Your Tool — $0+</a>
+  <div class="nav-drawer-foot">A publication of <strong>Syeds Enterprises</strong></div>
+</aside>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/tools/">AI Tools</a> › <a href="/tools/category/automation/">Automation</a> › n8n</nav>
+<main id="main-content" class="page-wrap">
+<section class="reveal">
+<p class="eyebrow">AI Tool Listing &middot; Verified 29 December 2026</p>
+<h1>n8n</h1>
+<img class="tool-logo" src="/assets/img/logos/n8n.png" alt="n8n logo" width="60" height="60" />
+<p class="lede">Workflow automation platform for AI agents and integrations, with self-hosting and visual workflow building.</p>
+<p class="byline">By <a href="/author/syed-shahed/" rel="author">Syed Shahed</a> &middot; Last verified: 29 December 2026</p>
+<div class="key-box">
+<p style="margin:0"><strong>Category:</strong> <a href="/tools/category/automation/">Automation</a><br />
+<strong>Official website:</strong> <a href="https://n8n.io" target="_blank" rel="noopener noreferrer">https://n8n.io</a><br />
+<strong>Pricing:</strong> Community Edition free (self-hosted on GitHub). Cloud annual EUR: Starter €20/mo (2.5k executions); Pro €50/mo (10k executions); Business €667/mo (self-hosted only, 40k executions); Enterprise custom. Unlimited users &amp; steps.<br />
+<strong>Official sources:</strong> <a href="https://n8n.io/pricing/" target="_blank" rel="noopener noreferrer">n8n Plans &amp; Pricing ↗</a></p>
+</div>
+<p><a class="button primary" href="https://n8n.io" target="_blank" rel="noopener noreferrer">Visit n8n ↗</a> <button id="copy-link-btn" class="button ghost">Copy link</button></p>
+</section>
+<section class="reveal">
+<h2>Execution-based workflow automation built for AI agents and code</h2>
+<p>n8n is a visual workflow automation platform built for technical builders and operations teams who outgrow rigid per-task pricing. Every plan includes unlimited users, unlimited active workflows, and every integration node—charging only for completed workflow executions regardless of how many steps, loops, or branches run inside.</p><p>Beyond classic API and webhook wiring, n8n ships native AI Agent nodes, MCP Server Trigger and MCP Client support, human-approval gates for tool calls, custom JavaScript/Python code nodes, LangSmith/OpenTelemetry tracing on self-hosted instances, and a full self-hosted Community Edition on GitHub.</p>
+<p class="form-note">LookForIt does not publish invented ratings, review counts, user counts, or benchmark claims. Every fact below reflects official documentation checked live on 29 December 2026.</p>
+</section>
+<section class="reveal">
+<h2>Who it is for</h2>
+<p>Developers, automation engineers, startups, and EU-privacy-conscious teams wanting predictable execution pricing, self-hosting ownership, custom JS/Python steps, and AI agent orchestration without paying per user seat or per individual action step.</p>
+<h2>Key features</h2>
+<ul>
+<li>Execution-based metering: a 50-step looping workflow counts as 1 execution instead of 50+ billed operations.</li><li>Native AI Agent nodes, MCP Server Trigger &amp; Client, human-in-the-loop approvals, and Assistant credits (or BYOK self-hosted).</li><li>Custom JavaScript and Python code nodes, HTTP/GraphQL requests, cURL import, CLI/API control, and self-hosted bash/custom nodes.</li><li>EU Cloud hosting in Frankfurt, Germany—plus self-hosted Community, Business, and Enterprise deployments anywhere you run Docker.</li><li>Metric-based AI evaluations, execution search (Pro+), Git version control and multiple environments (Business/Enterprise).</li>
+</ul>
+</section>
+<section class="reveal">
+<h2>How pricing works</h2>
+<div style="overflow-x:auto;margin:0.85rem 0 0.5rem"><table class="lfi-price-table"><thead><tr><th>Plan</th><th>Price</th><th>Key limit</th></tr></thead><tbody>
+<tr><td><strong>Community Edition</strong></td><td>€0 (self-hosted)</td><td>Open source on GitHub; unlimited workflows; bring your own keys/infra</td></tr>
+<tr><td><strong>Starter (Cloud)</strong></td><td>€20/mo (billed annually)*</td><td>2,500 executions/mo, 1 shared project, 5 concurrent, 1,600 Assistant credits</td></tr>
+<tr><td><strong>Pro (Cloud)</strong></td><td>€50/mo (billed annually)*</td><td>10,000 executions/mo, 3 shared projects, up to 50 concurrent, up to 9,600 credits</td></tr>
+<tr><td><strong>Business (Self-hosted)</strong></td><td>€667/mo (billed annually)*</td><td>40,000 executions/mo, 6 shared projects, SSO/LDAP, Git, multiple environments</td></tr>
+<tr><td><strong>Enterprise</strong></td><td>Custom</td><td>Hosted or self-hosted, 200+ concurrent, 365d insights, SCIM, SLA &amp; invoices</td></tr>
+</tbody></table></div>
+<p class="form-note" style="margin:0.25rem 0 0.9rem">*EUR annual billing view (&#x27;Save 17%&#x27;) verified on n8n.io/pricing/ on 29 December 2026; monthly billing is higher. Cloud data hosted in Frankfurt, Germany (EU). Startup plan offers 50% off Business (&lt;20 employees).</p>
+<p>n8n bills in euros based strictly on monthly workflow executions, with unlimited users and steps on every tier. The self-hosted Community Edition is free on GitHub. Managed Cloud plans start with a no-card free trial (1,000 trial executions) before moving to Starter (€20/mo annual for 2,500 executions) or Pro (€50/mo annual for 10,000 executions). Notably, Business (€667/mo annual, 40,000 executions) is currently self-hosted only—hosted Business sits on a waitlist—and qualifying startups under 20 employees can apply for 50% off Business. Annual invoicing (Net 15) is available only on annual Business and Enterprise.</p>
+</section>
+<section class="reveal">
+<h2>Honest pros and cons</h2>
+<h3>Pros</h3>
+<ul>
+<li>Free self-hosted Community Edition gives full developer ownership with zero monthly execution bill.</li><li>Charging per execution instead of per step saves dramatically on multi-branch AI agent workflows.</li><li>Unlimited user seats on all plans prevent seat-tax friction across small engineering and ops teams.</li><li>EU-hosted Cloud (Frankfurt) plus full MCP, JS/Python code nodes, and built-in retry handling.</li>
+</ul>
+<h3>Cons</h3>
+<ul>
+<li>Steeper learning curve than beginner no-code tools like Zapier AI for non-technical marketers.</li><li>Huge price jump from Cloud Pro (€50/mo annual) to self-hosted Business (€667/mo annual).</li><li>Business is self-hosted only today; managed Cloud Business requires joining a waitlist.</li><li>Self-hosted Business/Enterprise license keys ping n8n&#x27;s license server daily, and no pro-rata refunds apply.</li>
+</ul>
+</section>
+<section class="reveal">
+<h2>Frequently asked questions</h2>
+<h3>Is n8n free to self-host?</h3><p>Yes. n8n&#x27;s Community Edition is available free to self-host from GitHub as verified on n8n.io/pricing/ on 29 December 2026. You supply your own hosting infrastructure and LLM API keys (BYOK), while paid Cloud plans (Starter €20/mo, Pro €50/mo annual) add managed EU hosting.</p><h3>How do n8n executions differ from Zapier tasks?</h3><p>One n8n execution represents a complete run of an entire workflow—no matter how many steps, loops, or data items it processes. As n8n documents on 29 December 2026, a single multi-step execution avoids the step-by-step task multipliers common on task-based automation tools.</p><h3>What currency and billing terms does n8n Cloud use?</h3><p>On n8n.io/pricing/ checked on 29 December 2026, n8n lists Cloud prices in EUR: Starter at €20/month and Pro at €50/month when billed annually (17% discount vs. monthly). Monthly commitments can cancel before the next cycle, with no pro-rata refunds offered on annual terms.</p><h3>Is the n8n Business plan available on n8n Cloud?</h3><p>Not yet. Per n8n&#x27;s official pricing FAQ checked on 29 December 2026, the €667/month (annual) Business plan with 40,000 executions, SSO/LDAP, and Git version control is self-hosted only. Teams wanting managed Cloud Business must join the waitlist or request Enterprise hosting.</p><h3>Does n8n support MCP and AI agent workflows?</h3><p>Yes. Verified on 29 December 2026 across Starter, Pro, and Enterprise tiers, n8n includes AI Agent nodes, MCP Server Trigger, MCP Client, instance-level MCP, human approval for tool calls, and embedded chat—plus monthly Assistant credits on Cloud or unlimited BYOK in self-hosted preview.</p>
+</section>
+<section class="reveal">
+<h2>Category, alternatives &amp; guides</h2>
+<p><strong>Category:</strong> <a href="/tools/category/automation/">Automation</a><br />
+<strong>Alternatives in directory:</strong> <a href="/tools/make-com/">Make.com</a> &middot; <a href="/tools/zapier-ai/">Zapier AI</a> &middot; <a href="/tools/lindy/">Lindy</a><br />
+<strong>Related guides:</strong> <a href="/compare/n8n-vs-zapier-ai/">n8n vs Zapier AI</a> &middot; <a href="/alternatives/zapier-ai-alternatives/">Zapier AI Alternatives</a> &middot; <a href="/best/ai-tools-for-developers/">Best AI Tools for Developers</a> &middot; <a href="/best/free-ai-tools/">Best Free AI Tools</a><br />
+<strong>Pricing dataset:</strong> <a href="/reports/ai-tool-pricing-log/">AI Tool Pricing Log &rarr;</a></p>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">LookForIt<span>.xyz</span></div>
+      <p>Discover manually reviewed AI tools, 20 private browser utilities, and practical guides — curated for real work by <strong style="color:#fff;">Syeds Enterprises</strong>.</p>
+      <p><a href="mailto:founder@syedsenterprises.org">founder@syedsenterprises.org</a></p>
+    </div>
+    <div>
+      <h3>Explore</h3>
+      <ul>
+        <li><a href="/tools/">AI Tools</a></li>
+        <li><a href="/free-tools/">Free Tools</a></li>
+        <li><a href="/articles/">Articles</a></li>
+        <li><a href="/search/">Search</a></li>
+        <li><a href="/earn-online/">Earn Online</a></li>
+        <li><a href="/resources/">Resources</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Makers &amp; Company</h3>
+      <ul>
+        <li><a href="/submit/">Submit Tool</a></li>
+        <li><a href="/queue/">Launch Queue</a></li>
+        <li><a href="/badge/">Launch Badge</a></li>
+        <li><a href="/launches/">Launch Board</a></li>
+        <li><a href="/signup/">Maker Profile</a></li>
+        <li><a href="/guest-post/">Guest Post</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/faq/">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Legal &amp; Ventures</h3>
+      <ul>
+        <li><a href="/privacy-policy/">Privacy Policy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+        <li><a href="/refund/">Refund Policy</a></li>
+        <li><a href="/disclaimer/">Disclaimer</a></li>
+        <li><a href="/dmca/">DMCA</a></li>
+      </ul>
+      <div class="footer-ventures">
+        <strong>Syeds Enterprises</strong>
+        <a href="https://syedsenterprises.org">Syeds Enterprises</a> &middot;
+        <a href="https://www.estatepath.online">Estate Path</a> &middot;
+        <a href="https://seoforge.syedsenterprises.org/">SEOForge</a> &middot;
+        <a href="https://www.letusassume.in">Let Us Assume</a> &middot;
+        <a href="https://github.com/syedsenterprises">GitHub</a> &middot;
+        <a href="https://www.trustpilot.com/review/syedsenterprises.org" target="_blank" rel="noopener noreferrer">Trustpilot</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 LookForIt.xyz &middot; Syeds Enterprises. All rights reserved.</span>
+    <span>Updated December 2026</span>
+  </div>
+</footer>
+<button id="to-top" aria-label="Back to top">↑</button>
+<script src="/assets/js/main.js?v=15" defer></script>
+</body>
+</html>

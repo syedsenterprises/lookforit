@@ -258,7 +258,7 @@ function renderEmailWrap(title, bodyInner, unsubscribeUrl) {
       You received this email because you opted in on LookForIt.xyz (Syeds Enterprises, Hyderabad, India).<br />
       ${addr ? `${escHtml(addr)}<br />` : ""}
       ${unsubscribeUrl ? `<a href="${escHtml(unsubscribeUrl)}" style="color:#c2410c;font-weight:600;">One-click unsubscribe</a> &middot; ` : ""}
-      <a href="https://lookforit.xyz/privacy-policy.html" style="color:#6b6a66;">Privacy Policy</a>
+      <a href="https://lookforit.xyz/privacy-policy/" style="color:#6b6a66;">Privacy Policy</a>
     </p>
   </div>
 </body></html>`;
@@ -306,6 +306,40 @@ async function sendVerificationEmail(req, opts) {
   return Object.assign({ configured: true }, res);
 }
 
+async function sendTwoFactorResetEmail(req, opts) {
+  const cfg = emailConfig();
+  if (!cfg) return { ok: false, configured: false, error: "Email provider not configured." };
+  const to = String((opts && opts.to) || "").trim().toLowerCase();
+  const name = String((opts && opts.name) || "Maker").trim().slice(0, 60);
+  if (!to) return { ok: false, configured: true, error: "Missing recipient." };
+
+  const base = publicBaseUrl(req);
+  const settingsUrl = `${base}/dashboard/#settings`;
+  const subject = "Your two-factor authentication (2FA) was reset — LookForIt.xyz";
+  const title = "Two-factor authentication reset";
+  const atUtc = new Date().toISOString().replace("T", " ").slice(0, 16) + " UTC";
+
+  const bodyHtml =
+    `<p style="margin:0 0 14px;font-size:15px;line-height:1.6;color:#2c2b28;">Hi ${escHtml(name)}, an administrator reset authenticator 2FA and invalidated your old backup codes on your LookForIt.xyz account at <strong>${escHtml(atUtc)}</strong>.</p>` +
+    `<p style="margin:0 0 14px;font-size:14px;line-height:1.6;color:#44403c;">If you requested this recovery (for example, after losing access to your phone), you can sign in with your email and password and re-enable authenticator 2FA anytime in Settings.</p>` +
+    `<p style="margin:20px 0;"><a href="${escHtml(settingsUrl)}" style="display:inline-block;background:#c2410c;color:#ffffff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px;font-size:15px;">Open Security Settings</a></p>` +
+    `<p style="margin:0;font-size:13px;line-height:1.55;color:#78716c;">If you did <strong>not</strong> request this reset, change your password immediately and contact <a href="mailto:founder@syedsenterprises.org" style="color:#c2410c;">founder@syedsenterprises.org</a>.</p>`;
+
+  const text =
+    `${title}\n\n` +
+    `Hi ${name}, an administrator reset authenticator 2FA and invalidated your old backup codes on your LookForIt.xyz account at ${atUtc}.\n\n` +
+    `If you requested this recovery, sign in and re-enable 2FA here:\n${settingsUrl}\n\n` +
+    `If you did NOT request this reset, change your password immediately and email founder@syedsenterprises.org.\n\nSyeds Enterprises · LookForIt.xyz`;
+
+  const res = await sendEmail(cfg, {
+    to,
+    subject,
+    html: renderEmailWrap(title, bodyHtml),
+    text,
+  });
+  return Object.assign({ configured: true }, res);
+}
+
 module.exports = {
   emailConfig,
   emailHash,
@@ -315,6 +349,7 @@ module.exports = {
   postalAddress,
   sendEmail,
   sendVerificationEmail,
+  sendTwoFactorResetEmail,
   getSubscriberByHash,
   saveSubscriber,
   isUnsubscribed,

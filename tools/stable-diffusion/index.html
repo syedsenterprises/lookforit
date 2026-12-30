@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<script>(function(){document.documentElement.classList.add("js");try{var t=localStorage.getItem("lookforit-theme");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
+<title>Stable Diffusion — Image Generation AI Tool — LookForIt</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="theme-color" content="#f6f4f0" />
+<meta name="description" content="Open-weight image-generation models from Stability AI. Free under $1M revenue Community License; Enterprise above. Verified." />
+<link rel="canonical" href="https://lookforit.xyz/tools/stable-diffusion/" />
+<meta property="og:title" content="Stable Diffusion — Image Generation AI Tool — LookForIt" />
+<meta property="og:description" content="Open-weight image-generation models from Stability AI. Free under $1M revenue Community License; Enterprise above. Verified." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://lookforit.xyz/tools/stable-diffusion/" />
+<meta property="og:site_name" content="LookForIt" />
+<meta property="og:image" content="https://lookforit.xyz/assets/img/og-default.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="LookForIt — Find AI tools worth your time" />
+<meta name="twitter:image" content="https://lookforit.xyz/assets/img/og-default.png" />
+<meta name="twitter:image:alt" content="LookForIt — Find AI tools worth your time" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Stable Diffusion — Image Generation AI Tool — LookForIt" />
+<meta name="twitter:description" content="Open-weight image-generation models from Stability AI. Free under $1M revenue Community License; Enterprise above. Verified." />
+<link rel="stylesheet" href="/assets/css/style.css?v=13" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Stable Diffusion", "applicationCategory": "Image Generation", "url": "https://stability.ai", "description": "Open-weight image-generation models from Stability AI. Free under $1M revenue Community License; Enterprise above. Verified.", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Community License $0 for self-hosted use under USD $1M annual revenue; Enterprise License custom above $1M"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://lookforit.xyz/"}, {"@type": "ListItem", "position": 2, "name": "AI Tools", "item": "https://lookforit.xyz/tools/"}, {"@type": "ListItem", "position": 3, "name": "Image Generation", "item": "https://lookforit.xyz/tools/category/image-generation/"}, {"@type": "ListItem", "position": 4, "name": "Stable Diffusion", "item": "https://lookforit.xyz/tools/stable-diffusion/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Stable Diffusion free to use commercially in December 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with a revenue cap. Per stability.ai/license verified on 29 December 2026, the Community License is free ($0) for personal, research, and commercial use as long as you and your organization generate under USD $1M in total annual revenue from all sources."}}, {"@type": "Question", "name": "When do you need a Stability AI Enterprise License?", "acceptedAnswer": {"@type": "Answer", "text": "Verified on stability.ai/license on 29 December 2026, any business, API provider, or organization exceeding USD $1M in annual revenue (regardless of source) must obtain a custom-priced Enterprise License for commercial use of Core Models like Stable Diffusion 3.5 Suite or Derivative Works."}}, {"@type": "Question", "name": "Can you train and sell LoRAs with Stable Diffusion?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, under the revenue limit. Stability AI's FAQ (checked 29 December 2026) clarifies that LoRAs, hypernetworks, and fine-tunes are not competing 'foundational models.' You can sell fine-tunes and own outputs, though you cannot build a new competing model architecture, and Enterprise applies above USD $1M annual revenue."}}, {"@type": "Question", "name": "Does Stable Diffusion have a monthly consumer subscription?", "acceptedAnswer": {"@type": "Answer", "text": "No fixed consumer subscription is listed on stability.ai/license (checked 29 December 2026). Stable Diffusion weights are self-hosted under Community or Enterprise licenses, so your actual cost is local GPU hardware or whichever third-party API/cloud host you choose to run them."}}, {"@type": "Question", "name": "Is research-only use free at companies over $1M revenue?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Per stability.ai/license checked on 29 December 2026, strictly research-only use falls within the free Community License regardless of organization revenue. However, if research or derivative outputs enter a commercial product or service at a company over $1M, an Enterprise License applies."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="/" aria-label="LookForIt.xyz Home"><span class="logo-mark" aria-hidden="true">L</span><span>LookForIt<span class="logo-tld">.xyz</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/tools/">AI Tools</a>
+      <a href="/free-tools/">Free Tools</a>
+      <a href="/articles/">Articles</a>
+      <a href="/community/">Community</a>
+      <a href="/faq/">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" id="open-search-btn" class="header-search-trigger" aria-label="Search tools and articles">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span class="search-label">Search</span>
+        <kbd>&#8984;K</kbd>
+      </button>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false"></button>
+      <a class="header-submit" href="/submit/">Submit Tool</a>
+      <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div id="nav-drawer-backdrop" class="nav-drawer-backdrop"></div>
+<aside id="nav-drawer" class="nav-drawer" aria-hidden="true" aria-label="Mobile menu">
+  <div class="nav-drawer-head">
+    <span class="logo"><span class="logo-mark" aria-hidden="true">L</span><span>LookForIt<span class="logo-tld">.xyz</span></span></span>
+    <button type="button" id="nav-drawer-close" class="nav-drawer-close" aria-label="Close menu">&times;</button>
+  </div>
+  <a href="/">Home</a>
+  <a href="/tools/">AI Tools (91)</a>
+  <a href="/free-tools/">Free Browser Tools (20)</a>
+  <a href="/articles/">Articles &amp; Guides</a>
+  <a href="/community/">Community</a>
+  <a href="/search/">Search</a>
+  <a href="/queue/">Launch Queue</a>
+  <a href="/faq/">FAQ</a>
+  <a href="/about/">About</a>
+  <a href="/contact/">Contact</a>
+  <a class="drawer-cta" href="/submit/">Submit Your Tool — $0+</a>
+  <div class="nav-drawer-foot">A publication of <strong>Syeds Enterprises</strong></div>
+</aside>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/tools/">AI Tools</a> › <a href="/tools/category/image-generation/">Image Generation</a> › Stable Diffusion</nav>
+<main id="main-content" class="page-wrap">
+<section class="reveal">
+<p class="eyebrow">AI Tool Listing &middot; Open-Weight License &middot; Verified 29 December 2026</p>
+<h1>Stable Diffusion</h1>
+<img class="tool-logo" src="/assets/img/logos/stable-diffusion.png" alt="Stable Diffusion logo" width="48" height="48" />
+<p class="lede">Open-weight image-generation suite (Stable Diffusion 3.5, SDXL Turbo) licensed free under $1M annual revenue.</p>
+<p class="byline">By <a href="/author/syed-shahed/" rel="author">Syed Shahed</a> &middot; Last verified: 29 December 2026</p>
+<div class="key-box">
+<p style="margin:0"><strong>Category:</strong> <a href="/tools/category/image-generation/">Image Generation</a><br />
+<strong>Official website:</strong> <a href="https://stability.ai" target="_blank" rel="noopener noreferrer">https://stability.ai</a><br />
+<strong>Pricing:</strong> No standalone consumer subscription on license page: Community License $0 (research, personal &amp; commercial if &lt;$1M USD annual revenue); Enterprise License custom (&gt;$1M USD annual revenue).<br />
+<strong>Official sources:</strong> <a href="https://stability.ai/license" target="_blank" rel="noopener noreferrer">Stability AI License ↗</a> &middot; <a href="https://stability.ai" target="_blank" rel="noopener noreferrer">Stability AI Official Site ↗</a></p>
+</div>
+<p><a class="button primary" href="https://stability.ai" target="_blank" rel="noopener noreferrer">Visit Stable Diffusion ↗</a> <button id="copy-link-btn" class="button ghost">Copy link</button></p>
+</section>
+<section class="reveal">
+<h2>Self-hosted open-weight models with revenue-tiered licensing</h2>
+<p>Stable Diffusion is Stability AI&#x27;s family of open-weight image-generation models—spanning Stable Diffusion 3.5 Suite and SDXL Turbo alongside sibling Stability AI releases such as Stable Audio 3.0 and Stable Fast 3D. Instead of forcing every creator onto a cloud subscription, Stability AI publishes self-hosted model weights you can run locally on your own GPU or deploy on private infrastructure.</p><p>Pricing follows Stability AI&#x27;s revenue-tiered license rather than per-seat fees: individuals, researchers, creators, and businesses generating under USD $1M in annual revenue use Core Models free under the Community License (including fine-tuning LoRAs and owning generated outputs), while organizations above $1M USD annual revenue require a custom Enterprise License.</p>
+<p class="form-note">LookForIt does not publish invented ratings, review counts, user counts, or benchmark claims. Every fact below reflects official documentation checked live on 29 December 2026.</p>
+</section>
+<section class="reveal">
+<h2>Who it is for</h2>
+<p>Developers, ML researchers, and indie studios self-hosting open-weight image pipelines with full data control; creators training custom LoRAs or fine-tunes without recurring SaaS subscriptions; and enterprises above $1M revenue licensing models commercially or deploying via Platform API.</p>
+<h2>Key features</h2>
+<ul>
+<li>Self-hosted model weights including Stable Diffusion 3.5 Suite, SDXL Turbo, Stable Audio 3.0, and Stable Fast 3D.</li><li>Community License ($0) covers research, non-commercial, and commercial use for orgs under USD $1M annual revenue.</li><li>Full ownership of generated outputs (subject to applicable law and Acceptable Use Policy), including fine-tune outputs.</li><li>LoRAs, hypernetworks, and fine-tunes permitted (cannot create a competing foundational model architecture).</li><li>Enterprise License adds custom model training, consulting services, and commercial rights above $1M USD annual revenue.</li>
+</ul>
+</section>
+<section class="reveal">
+<h2>How pricing works</h2>
+<div style="overflow-x:auto;margin:0.85rem 0 0.5rem"><table class="lfi-price-table"><thead><tr><th>Plan</th><th>Price</th><th>Key limit</th></tr></thead><tbody>
+<tr><td><strong>Community License</strong></td><td>$0 (Free)</td><td>Self-hosted; individuals, researchers &amp; orgs &lt;USD $1M annual revenue (SD 3.5 Suite, SDXL Turbo)</td></tr>
+<tr><td><strong>Enterprise License</strong></td><td>Custom</td><td>Mandatory for commercial use by orgs/API providers &gt;USD $1M annual revenue</td></tr>
+<tr><td><strong>Hosted / Third-party compute</strong></td><td>Varies by host</td><td>No official fixed consumer plan on stability.ai/license; GPU/API costs billed separately</td></tr>
+</tbody></table></div>
+<p class="form-note" style="margin:0.25rem 0 0.9rem">Verified on stability.ai/license on 29 December 2026. Community License covers total org revenue (&lt;USD $1M/yr regardless of source); research-only use is free regardless of org size.</p>
+<p>Stable Diffusion has no fixed consumer monthly subscription on Stability AI&#x27;s license page—you run the open weights on your own hardware or a third-party GPU host. Under the Stability AI Community License, self-hosting Core Models (including Stable Diffusion 3.5 Suite and SDXL Turbo) is $0 for hobbyists, researchers, fine-tuners, and businesses whose total annual revenue is under USD $1M (or local equivalent), regardless of revenue source. Once an organization exceeds USD $1M/year and uses models commercially, an Enterprise License with custom pricing is required. Purely non-commercial research remains free regardless of company size.</p>
+</section>
+<section class="reveal">
+<h2>Honest pros and cons</h2>
+<h3>Pros</h3>
+<ul>
+<li>Zero license fee ($0) for self-hosting, fine-tuning, and commercial use under USD $1M annual revenue.</li><li>Full local execution keeps prompts, client references, and fine-tuned LoRAs completely on your hardware.</li><li>Output ownership rests with the creator (including outputs from custom LoRAs and fine-tunes).</li><li>Broad community ecosystem for weights, workflows, and cloud hosting providers.</li>
+</ul>
+<h3>Cons</h3>
+<ul>
+<li>Hardware and GPU hosting costs are separate—self-hosting demands technical setup and capable VRAM.</li><li>Revenue cap counts total organization revenue from all sources, not just AI-derived revenue.</li><li>Community License prohibits building a competing foundational model architecture from Core Models or outputs.</li><li>License is revocable if terms are violated; organizations crossing $1M/yr must negotiate Enterprise pricing.</li>
+</ul>
+</section>
+<section class="reveal">
+<h2>Frequently asked questions</h2>
+<h3>Is Stable Diffusion free to use commercially in December 2026?</h3><p>Yes, with a revenue cap. Per stability.ai/license verified on 29 December 2026, the Community License is free ($0) for personal, research, and commercial use as long as you and your organization generate under USD $1M in total annual revenue from all sources.</p><h3>When do you need a Stability AI Enterprise License?</h3><p>Verified on stability.ai/license on 29 December 2026, any business, API provider, or organization exceeding USD $1M in annual revenue (regardless of source) must obtain a custom-priced Enterprise License for commercial use of Core Models like Stable Diffusion 3.5 Suite or Derivative Works.</p><h3>Can you train and sell LoRAs with Stable Diffusion?</h3><p>Yes, under the revenue limit. Stability AI&#x27;s FAQ (checked 29 December 2026) clarifies that LoRAs, hypernetworks, and fine-tunes are not competing &#x27;foundational models.&#x27; You can sell fine-tunes and own outputs, though you cannot build a new competing model architecture, and Enterprise applies above USD $1M annual revenue.</p><h3>Does Stable Diffusion have a monthly consumer subscription?</h3><p>No fixed consumer subscription is listed on stability.ai/license (checked 29 December 2026). Stable Diffusion weights are self-hosted under Community or Enterprise licenses, so your actual cost is local GPU hardware or whichever third-party API/cloud host you choose to run them.</p><h3>Is research-only use free at companies over $1M revenue?</h3><p>Yes. Per stability.ai/license checked on 29 December 2026, strictly research-only use falls within the free Community License regardless of organization revenue. However, if research or derivative outputs enter a commercial product or service at a company over $1M, an Enterprise License applies.</p>
+</section>
+<section class="reveal">
+<h2>Category, alternatives &amp; guides</h2>
+<p><strong>Category:</strong> <a href="/tools/category/image-generation/">Image Generation</a><br />
+<strong>Alternatives in directory:</strong> <a href="/tools/midjourney/">Midjourney</a> &middot; <a href="/tools/leonardo-ai/">Leonardo AI</a> &middot; <a href="/tools/ideogram/">Ideogram</a><br />
+<strong>Related guides:</strong> <a href="/alternatives/midjourney-alternatives/">Midjourney Alternatives</a><br />
+<strong>Pricing dataset:</strong> <a href="/reports/ai-tool-pricing-log/">AI Tool Pricing Log &rarr;</a></p>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">LookForIt<span>.xyz</span></div>
+      <p>Discover manually reviewed AI tools, 20 private browser utilities, and practical guides — curated for real work by <strong style="color:#fff;">Syeds Enterprises</strong>.</p>
+      <p><a href="mailto:founder@syedsenterprises.org">founder@syedsenterprises.org</a></p>
+    </div>
+    <div>
+      <h3>Explore</h3>
+      <ul>
+        <li><a href="/tools/">AI Tools</a></li>
+        <li><a href="/free-tools/">Free Tools</a></li>
+        <li><a href="/articles/">Articles</a></li>
+        <li><a href="/search/">Search</a></li>
+        <li><a href="/earn-online/">Earn Online</a></li>
+        <li><a href="/resources/">Resources</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Makers &amp; Company</h3>
+      <ul>
+        <li><a href="/submit/">Submit Tool</a></li>
+        <li><a href="/queue/">Launch Queue</a></li>
+        <li><a href="/badge/">Launch Badge</a></li>
+        <li><a href="/launches/">Launch Board</a></li>
+        <li><a href="/signup/">Maker Profile</a></li>
+        <li><a href="/guest-post/">Guest Post</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/faq/">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Legal &amp; Ventures</h3>
+      <ul>
+        <li><a href="/privacy-policy/">Privacy Policy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+        <li><a href="/refund/">Refund Policy</a></li>
+        <li><a href="/disclaimer/">Disclaimer</a></li>
+        <li><a href="/dmca/">DMCA</a></li>
+      </ul>
+      <div class="footer-ventures">
+        <strong>Syeds Enterprises</strong>
+        <a href="https://syedsenterprises.org">Syeds Enterprises</a> &middot;
+        <a href="https://www.estatepath.online">Estate Path</a> &middot;
+        <a href="https://seoforge.syedsenterprises.org/">SEOForge</a> &middot;
+        <a href="https://www.letusassume.in">Let Us Assume</a> &middot;
+        <a href="https://github.com/syedsenterprises">GitHub</a> &middot;
+        <a href="https://www.trustpilot.com/review/syedsenterprises.org" target="_blank" rel="noopener noreferrer">Trustpilot</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 LookForIt.xyz &middot; Syeds Enterprises. All rights reserved.</span>
+    <span>Updated December 2026</span>
+  </div>
+</footer>
+<button id="to-top" aria-label="Back to top">↑</button>
+<script src="/assets/js/main.js?v=15" defer></script>
+</body>
+</html>

@@ -22,7 +22,7 @@ module.exports = async (req, res) => {
       category: "Video",
       status: "Scheduled — badge verified",
       launchDate: "2027-01-04",
-      url: "/tools/lobbyclip.html",
+      url: "/tools/lobbyclip/",
       isStatic: true,
     },
     {
@@ -32,7 +32,7 @@ module.exports = async (req, res) => {
       category: "Directory",
       status: "Scheduled — badge verified",
       launchDate: "2027-01-11",
-      url: "/tools/freeai-go.html",
+      url: "/tools/freeai-go/",
       isStatic: true,
     },
   ];

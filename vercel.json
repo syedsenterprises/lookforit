@@ -75,13 +75,32 @@
     {
       "source": "/listing-requests",
       "destination": "/submit/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/listing-requests/",
       "destination": "/submit/",
-      "permanent": true
-    }
+      "statusCode": 301
+    },
+    { "source": "/index.html", "destination": "/", "statusCode": 301 },
+    { "source": "/about.html", "destination": "/about/", "statusCode": 301 },
+    { "source": "/contact.html", "destination": "/contact/", "statusCode": 301 },
+    { "source": "/disclaimer.html", "destination": "/disclaimer/", "statusCode": 301 },
+    { "source": "/dmca.html", "destination": "/dmca/", "statusCode": 301 },
+    { "source": "/earn-online.html", "destination": "/earn-online/", "statusCode": 301 },
+    { "source": "/faq.html", "destination": "/faq/", "statusCode": 301 },
+    { "source": "/privacy-policy.html", "destination": "/privacy-policy/", "statusCode": 301 },
+    { "source": "/refund.html", "destination": "/refund/", "statusCode": 301 },
+    { "source": "/resources.html", "destination": "/resources/", "statusCode": 301 },
+    { "source": "/search.html", "destination": "/search/", "statusCode": 301 },
+    { "source": "/terms.html", "destination": "/terms/", "statusCode": 301 },
+    { "source": "/tools/category/:slug.html", "destination": "/tools/category/:slug/", "statusCode": 301 },
+    { "source": "/tools/:slug.html", "destination": "/tools/:slug/", "statusCode": 301 },
+    { "source": "/articles/:slug.html", "destination": "/articles/:slug/", "statusCode": 301 },
+    { "source": "/compare/:slug.html", "destination": "/compare/:slug/", "statusCode": 301 },
+    { "source": "/alternatives/:slug.html", "destination": "/alternatives/:slug/", "statusCode": 301 },
+    { "source": "/best/:slug.html", "destination": "/best/:slug/", "statusCode": 301 },
+    { "source": "/free-tools/:slug.html", "destination": "/free-tools/:slug/", "statusCode": 301 }
   ],
   "rewrites": [
     { "source": "/api/:route(profile|my|notifications|follow)", "destination": "/api/account?route=:route" },

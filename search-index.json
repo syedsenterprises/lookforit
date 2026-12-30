@@ -4,7 +4,7 @@
     "title": "Adobe Firefly",
     "description": "Adobe Firefly is Adobe",
     "category": "Image Generation",
-    "url": "/tools/adobe-firefly.html",
+    "url": "/tools/adobe-firefly/",
     "keywords": [
       "adobe",
       "firefly",
@@ -17,7 +17,7 @@
     "title": "Airtable AI",
     "description": "Relational database and no-code app builder with Omni AI, Field Agents, Canvas, and pooled credits. Verified Dec 2026 seat and credit pricing.",
     "category": "Productivity",
-    "url": "/tools/airtable-ai.html",
+    "url": "/tools/airtable-ai/",
     "keywords": [
       "airtable",
       "productivity"
@@ -28,7 +28,7 @@
     "title": "Anthropic API",
     "description": "Developer API for Claude Fable 5.2, Opus 5.6, Sonnet 5.6, Haiku 5.5, and Managed Agents. Verified per-million-token pricing from $0.10/MTok.",
     "category": "Platform",
-    "url": "/tools/anthropic-api.html",
+    "url": "/tools/anthropic-api/",
     "keywords": [
       "anthropic",
       "api",
@@ -40,7 +40,7 @@
     "title": "AWS Bedrock",
     "description": "Managed multi-model AI platform on AWS with Anthropic, DeepSeek, Gemma, Meta Llama, Mistral, and Nova. Pay-per-token, Batch 50% off, Flex & Priority.",
     "category": "Platform",
-    "url": "/tools/aws-bedrock.html",
+    "url": "/tools/aws-bedrock/",
     "keywords": [
       "aws",
       "bedrock",
@@ -52,7 +52,7 @@
     "title": "Azure OpenAI Service",
     "description": "Enterprise OpenAI models inside Microsoft Foundry/Azure with EU/US Data Zones, PTUs, and Batch 50% off. Verified Global rates from $0.05/1M tokens.",
     "category": "Platform",
-    "url": "/tools/azure-openai.html",
+    "url": "/tools/azure-openai/",
     "keywords": [
       "azure",
       "openai",
@@ -65,7 +65,7 @@
     "title": "Blackbox AI",
     "description": "Secure enterprise AI infrastructure with 300+ models, PII redaction, remote agents, and CLI tools. Enterprise PO pricing; no public self-serve table.",
     "category": "Developer Tools",
-    "url": "/tools/blackbox-ai.html",
+    "url": "/tools/blackbox-ai/",
     "keywords": [
       "blackbox",
       "developer"
@@ -76,7 +76,7 @@
     "title": "Bolt.new",
     "description": "Prompt-driven app builder that generates and runs full-stack projects.",
     "category": "Developer Tools",
-    "url": "/tools/bolt-new.html",
+    "url": "/tools/bolt-new/",
     "keywords": [
       "bolt",
       "new",
@@ -88,7 +88,7 @@
     "title": "Canva AI",
     "description": "AI-powered design tools including Magic Design and text-to-image. Manually reviewed on LookForIt — no invented ratings or prices.",
     "category": "Design",
-    "url": "/tools/canva-ai.html",
+    "url": "/tools/canva-ai/",
     "keywords": [
       "canva",
       "design"
@@ -99,7 +99,7 @@
     "title": "CapCut AI",
     "description": "Cross-device video editor with auto captions, AI background removal, templates, and generative models. Honest notes on regional Pro pricing.",
     "category": "Video",
-    "url": "/tools/capcut-ai.html",
+    "url": "/tools/capcut-ai/",
     "keywords": [
       "capcut",
       "video"
@@ -110,7 +110,7 @@
     "title": "ChatGPT",
     "description": "Conversational AI for drafting, Q&A, coding help, and more. Manually reviewed on LookForIt — no invented ratings or prices.",
     "category": "AI Chatbot",
-    "url": "/tools/chatgpt.html",
+    "url": "/tools/chatgpt/",
     "keywords": [
       "chatgpt",
       "chatbot"
@@ -121,7 +121,7 @@
     "title": "ChatPDF",
     "description": "Fast browser Q&A for PDFs, Word, PowerPoint, and text files with side-by-side citations. Free (2 docs/day); Plus price shown at checkout.",
     "category": "Productivity",
-    "url": "/tools/chatpdf.html",
+    "url": "/tools/chatpdf/",
     "keywords": [
       "chatpdf",
       "productivity"
@@ -132,7 +132,7 @@
     "title": "Claude",
     "description": "AI assistant for analysis, writing, reasoning, and coding help. Manually reviewed on LookForIt — no invented ratings or prices.",
     "category": "AI Assistant",
-    "url": "/tools/claude.html",
+    "url": "/tools/claude/",
     "keywords": [
       "claude",
       "assistant"
@@ -143,7 +143,7 @@
     "title": "Cleanup.pictures",
     "description": "Fast browser AI inpainting tool by Clipdrop to erase people, text, and blemishes from photos. Free unlimited 720p exports; Pro $5/mo or $36/yr.",
     "category": "Image Editing",
-    "url": "/tools/cleanup-pictures.html",
+    "url": "/tools/cleanup-pictures/",
     "keywords": [
       "cleanup",
       "pictures",
@@ -156,7 +156,7 @@
     "title": "Clearscope",
     "description": "Content optimization, GSC decay tracking, and ChatGPT/Gemini brand visibility with unlimited users. Verified Essentials ($129/mo) & Business ($399/mo).",
     "category": "Content",
-    "url": "/tools/clearscope.html",
+    "url": "/tools/clearscope/",
     "keywords": [
       "clearscope",
       "content"
@@ -167,7 +167,7 @@
     "title": "ClickUp AI",
     "description": "AI-powered project management workspace combining Tasks, Docs, Chat, and ClickUp Brain². Verified Free, Core ($9), Business ($17), and Max ($100) pricing.",
     "category": "Productivity",
-    "url": "/tools/clickup-ai.html",
+    "url": "/tools/clickup-ai/",
     "keywords": [
       "clickup",
       "productivity"
@@ -178,7 +178,7 @@
     "title": "Coda AI",
     "description": "All-in-one docs, tables, and AI (now Superhuman Docs). Pay only for Doc Makers; Editors are free. Verified Free, Pro ($12), and Business ($33) plans.",
     "category": "Productivity",
-    "url": "/tools/coda-ai.html",
+    "url": "/tools/coda-ai/",
     "keywords": [
       "coda",
       "productivity"
@@ -189,7 +189,7 @@
     "title": "Codeium",
     "description": "Free AI coding assistant with autocomplete and chat for developers. Manually reviewed on LookForIt — no invented ratings or prices.",
     "category": "Developer Tools",
-    "url": "/tools/codeium.html",
+    "url": "/tools/codeium/",
     "keywords": [
       "codeium",
       "developer"
@@ -200,7 +200,7 @@
     "title": "CodeRabbit",
     "description": "Agentic AI code review, PR triage, security scans, and CLI/IDE checks. Free OSS & 50 Carrots/mo for solo devs; usage-based Carrots ($1 each) for teams.",
     "category": "Developer Tools",
-    "url": "/tools/coderabbit.html",
+    "url": "/tools/coderabbit/",
     "keywords": [
       "coderabbit",
       "developer"
@@ -211,7 +211,7 @@
     "title": "Consensus",
     "description": "AI search engine grounded in peer-reviewed research with study summaries, API & MCP access. Verified Free, Pro ($20/mo), and Deep ($65/mo) plans.",
     "category": "AI Search",
-    "url": "/tools/consensus.html",
+    "url": "/tools/consensus/",
     "keywords": [
       "consensus",
       "search"
@@ -222,7 +222,7 @@
     "title": "Copy.ai",
     "description": "AI copywriting for marketing content and campaigns. Manually reviewed on LookForIt — no invented ratings or prices.",
     "category": "Content",
-    "url": "/tools/copy-ai.html",
+    "url": "/tools/copy-ai/",
     "keywords": [
       "copy",
       "content"
@@ -233,7 +233,7 @@
     "title": "Cursor",
     "description": "AI-first code editor with multi-file context and smart refactoring. Manually reviewed on LookForIt — no invented ratings or prices.",
     "category": "Developer Tools",
-    "url": "/tools/cursor.html",
+    "url": "/tools/cursor/",
     "keywords": [
       "cursor",
       "developer"
@@ -244,7 +244,7 @@
     "title": "DALL-E",
     "description": "OpenAI's text-to-image generator for creative visuals and edits. Manually reviewed on LookForIt — no invented ratings or prices.",
     "category": "Image Generation",
-    "url": "/tools/dall-e.html",
+    "url": "/tools/dall-e/",
     "keywords": [
       "dall",
       "image",
@@ -256,7 +256,7 @@
     "title": "DeepL",
     "description": "Secure AI translation, document formatting, Write Pro editing, Voice, and REST API. Verified EUR Translator plans and API tier details.",
     "category": "Content",
-    "url": "/tools/deepl.html",
+    "url": "/tools/deepl/",
     "keywords": [
       "deepl",
       "content"
@@ -267,7 +267,7 @@
     "title": "DeepSeek",
     "description": "Reasoning-focused LLM platform with competitive coding performance. Manually reviewed on LookForIt — no invented ratings or prices.",
     "category": "LLM",
-    "url": "/tools/deepseek.html",
+    "url": "/tools/deepseek/",
     "keywords": [
       "deepseek",
       "llm"
@@ -278,7 +278,7 @@
     "title": "Descript",
     "description": "Audio/video editing with AI transcription, overdub, and cleanup. Manually reviewed on LookForIt — no invented ratings or prices.",
     "category": "Audio/Video",
-    "url": "/tools/descript.html",
+    "url": "/tools/descript/",
     "keywords": [
       "descript",
       "audio",
@@ -290,7 +290,7 @@
     "title": "Durable",
     "description": "No-code AI website builder with CRM, booking, SEO/GEO (llms.txt), and free custom domain. Verified Free ($0), Launch ($22/mo yr), and Grow ($41/mo yr).",
     "category": "Design",
-    "url": "/tools/durable.html",
+    "url": "/tools/durable/",
     "keywords": [
       "durable",
       "design"
@@ -301,7 +301,7 @@
     "title": "ElevenLabs",
     "description": "High-quality AI voice synthesis and cloning. Manually reviewed on LookForIt — no invented ratings or prices.",
     "category": "Voice",
-    "url": "/tools/elevenlabs.html",
+    "url": "/tools/elevenlabs/",
     "keywords": [
       "elevenlabs",
       "voice"
@@ -312,7 +312,7 @@
     "title": "Elicit",
     "description": "AI research assistant for literature reviews, structured extraction tables, and systematic screening across 138M+ papers. Verified 2026 pricing.",
     "category": "AI Search",
-    "url": "/tools/elicit.html",
+    "url": "/tools/elicit/",
     "keywords": [
       "elicit",
       "search"
@@ -323,7 +323,7 @@
     "title": "Figma AI",
     "description": "Figma assistants for design automation and asset generation. Manually reviewed on LookForIt — no invented ratings or prices.",
     "category": "Design",
-    "url": "/tools/figma-ai.html",
+    "url": "/tools/figma-ai/",
     "keywords": [
       "figma",
       "design"
@@ -334,7 +334,7 @@
     "title": "Fireflies.ai",
     "description": "AI meeting recorder & transcriber across Zoom, Meet, Teams, and 100+ languages with 240+ integrations. Free forever plus Pro ($10/seat annual) & Business.",
     "category": "Productivity",
-    "url": "/tools/fireflies-ai.html",
+    "url": "/tools/fireflies-ai/",
     "keywords": [
       "fireflies",
       "productivity"
@@ -345,7 +345,7 @@
     "title": "Fliki",
     "description": "Turn scripts, blog posts, and PPTs into narrated videos with 2,000+ AI voices in 80+ languages. Verified Free, Standard ($28), and Premium ($88) plans.",
     "category": "Video",
-    "url": "/tools/fliki.html",
+    "url": "/tools/fliki/",
     "keywords": [
       "fliki",
       "video"
@@ -356,7 +356,7 @@
     "title": "Framer AI",
     "description": "Canvas-first website builder with AI agents, CMS, branching, staging, and MCP server. Verified Free ($0), Basic ($10/mo yr), and Pro ($30/mo yr) plans.",
     "category": "Design",
-    "url": "/tools/framer-ai.html",
+    "url": "/tools/framer-ai/",
     "keywords": [
       "framer",
       "design"
@@ -367,7 +367,7 @@
     "title": "Frase",
     "description": "SEO + AI-search (GEO) platform with daily AI Visibility tracking, Content Guard, Agentic CMS, and MCP/API. Verified Starter ($55/mo annual) to Scale plans.",
     "category": "Content",
-    "url": "/tools/frase.html",
+    "url": "/tools/frase/",
     "keywords": [
       "frase",
       "content"
@@ -378,7 +378,7 @@
     "title": "Gamma",
     "description": "AI docs and slides with modern layouts. Manually reviewed on LookForIt — no invented ratings or prices.",
     "category": "Productivity",
-    "url": "/tools/gamma.html",
+    "url": "/tools/gamma/",
     "keywords": [
       "gamma",
       "productivity"
@@ -389,7 +389,7 @@
     "title": "Genspark",
     "description": "All-in-one AI workspace with Super Agent, Slides/Sheets/Docs, Meeting Notes, Speakly, and Media Studio. Verified Free, Plus ($19.99/mo yr), Pro & Team.",
     "category": "Platform",
-    "url": "/tools/genspark.html",
+    "url": "/tools/genspark/",
     "keywords": [
       "genspark",
       "platform"
@@ -400,7 +400,7 @@
     "title": "GitHub Copilot",
     "description": "AI pair programmer for code completion and suggestions. Manually reviewed on LookForIt — no invented ratings or prices.",
     "category": "Developer Tools",
-    "url": "/tools/github-copilot.html",
+    "url": "/tools/github-copilot/",
     "keywords": [
       "github",
       "copilot",
@@ -412,7 +412,7 @@
     "title": "Google Gemini",
     "description": "Google's flagship multimodal AI integrated with Search and Workspace. Manually reviewed on LookForIt — no invented ratings or prices.",
     "category": "AI Assistant",
-    "url": "/tools/google-gemini.html",
+    "url": "/tools/google-gemini/",
     "keywords": [
       "google",
       "gemini",
@@ -424,7 +424,7 @@
     "title": "Google NotebookLM",
     "description": "Source-grounded AI research notebook (rebranded Gemini Notebook in July 2026). Free tier + verified Google AI Plus, Pro, and Ultra plans.",
     "category": "Productivity",
-    "url": "/tools/google-notebooklm.html",
+    "url": "/tools/google-notebooklm/",
     "keywords": [
       "google",
       "notebooklm",
@@ -436,7 +436,7 @@
     "title": "Grammarly",
     "description": "Writing assistant for grammar, tone, and clarity. Manually reviewed on LookForIt — no invented ratings or prices.",
     "category": "Content",
-    "url": "/tools/grammarly.html",
+    "url": "/tools/grammarly/",
     "keywords": [
       "grammarly",
       "content"
@@ -447,7 +447,7 @@
     "title": "Grok",
     "description": "xAI's conversational AI with real-time X data and witty responses. Manually reviewed on LookForIt — no invented ratings or prices.",
     "category": "AI Chatbot",
-    "url": "/tools/grok.html",
+    "url": "/tools/grok/",
     "keywords": [
       "grok",
       "chatbot"
@@ -458,7 +458,7 @@
     "title": "HeyGen",
     "description": "AI avatar and video generation for presenters. Manually reviewed on LookForIt — no invented ratings or prices.",
     "category": "Video",
-    "url": "/tools/heygen.html",
+    "url": "/tools/heygen/",
     "keywords": [
       "heygen",
       "video"
@@ -469,7 +469,7 @@
     "title": "Hugging Face",
     "description": "Open-source hub for ML models, datasets, Spaces demos, and managed inference. Verified Hub, PRO, Team, and Enterprise pricing.",
     "category": "Platform",
-    "url": "/tools/hugging-face.html",
+    "url": "/tools/hugging-face/",
     "keywords": [
       "hugging",
       "face",
@@ -481,7 +481,7 @@
     "title": "Ideogram",
     "description": "Generative media platform for image creation and editing, with models known for readable text in images.",
     "category": "Image Generation",
-    "url": "/tools/ideogram.html",
+    "url": "/tools/ideogram/",
     "keywords": [
       "ideogram",
       "image",
@@ -493,7 +493,7 @@
     "title": "InVideo AI",
     "description": "AI video creator for scripts, stock footage, voiceovers, and edits. Manually reviewed on LookForIt — no invented ratings or prices.",
     "category": "Video",
-    "url": "/tools/invideo-ai.html",
+    "url": "/tools/invideo-ai/",
     "keywords": [
       "invideo",
       "video"
@@ -504,7 +504,7 @@
     "title": "Jasper",
     "description": "AI writing assistant for marketing copy and content creation. Manually reviewed on LookForIt — no invented ratings or prices.",
     "category": "Content",
-    "url": "/tools/jasper.html",
+    "url": "/tools/jasper/",
     "keywords": [
       "jasper",
       "content"
@@ -515,7 +515,7 @@
     "title": "Kapwing",
     "description": "Collaborative browser video editor with subtitles, dubbing, lip sync, Clip Maker, and MCP. Verified Free ($0), Pro ($16/mo yr), Business ($50/mo yr).",
     "category": "Video",
-    "url": "/tools/kapwing.html",
+    "url": "/tools/kapwing/",
     "keywords": [
       "kapwing",
       "video"
@@ -526,7 +526,7 @@
     "title": "Kling",
     "description": "AI video and image generator with Kling 4.0/4.5, 30-second shots, keyframes, and Omni Reference. Free tier; API billed in prepaid Units/sec.",
     "category": "Video",
-    "url": "/tools/kling.html",
+    "url": "/tools/kling/",
     "keywords": [
       "kling",
       "video"
@@ -537,7 +537,7 @@
     "title": "Krisp",
     "description": "Bot-free AI meeting notetaker, two-way noise cancellation, and real-time accent conversion. Verified Krisp Work ($8–$15/user/mo), CX & API pricing.",
     "category": "Voice",
-    "url": "/tools/krisp.html",
+    "url": "/tools/krisp/",
     "keywords": [
       "krisp",
       "voice"
@@ -548,7 +548,7 @@
     "title": "LangChain",
     "description": "Open-source agent frameworks (LangChain, LangGraph, Deep Agents) plus LangSmith observability, evals, and runtime. Verified 2026 pricing.",
     "category": "Developer Tools",
-    "url": "/tools/langchain.html",
+    "url": "/tools/langchain/",
     "keywords": [
       "langchain",
       "developer"
@@ -559,7 +559,7 @@
     "title": "Leonardo AI",
     "description": "AI image generation for concept art, game assets, and product imagery.",
     "category": "Image Generation",
-    "url": "/tools/leonardo-ai.html",
+    "url": "/tools/leonardo-ai/",
     "keywords": [
       "leonardo",
       "image",
@@ -571,7 +571,7 @@
     "title": "Lindy",
     "description": "AI teammate in Slack, Teams, and iMessage with 3,000+ integrations, computer use, and approval gates. Verified Free ($0) and Team ($49.99/mo+) plans.",
     "category": "Automation",
-    "url": "/tools/lindy.html",
+    "url": "/tools/lindy/",
     "keywords": [
       "lindy",
       "automation"
@@ -582,7 +582,7 @@
     "title": "Llama 3",
     "description": "Open large language model series for chat and reasoning tasks. Manually reviewed on LookForIt — no invented ratings or prices.",
     "category": "LLM",
-    "url": "/tools/llama-3.html",
+    "url": "/tools/llama-3/",
     "keywords": [
       "llama",
       "llm"
@@ -593,7 +593,7 @@
     "title": "Lovable",
     "description": "Chat-based AI web app builder with unlimited users, hosting, Git sync, and code ownership. Verified Free ($0), Pro ($25/mo), and Business ($50/mo).",
     "category": "Developer Tools",
-    "url": "/tools/lovable.html",
+    "url": "/tools/lovable/",
     "keywords": [
       "lovable",
       "developer"
@@ -604,7 +604,7 @@
     "title": "Luma",
     "description": "AI creative studio pairing Luma Ray 3.2/3.14 with Veo 3.1, Kling, Seedance, Flux, and ElevenLabs under one credit pool. Plus $30/mo, Pro $90, Ultra $300.",
     "category": "Video",
-    "url": "/tools/luma.html",
+    "url": "/tools/luma/",
     "keywords": [
       "luma",
       "video"
@@ -615,7 +615,7 @@
     "title": "Lumen5",
     "description": "Business video platform turning blogs and scripts into branded videos with stock media and voiceovers. Free, Basic $19, Starter $59, Pro $149/mo yr.",
     "category": "Video",
-    "url": "/tools/lumen5.html",
+    "url": "/tools/lumen5/",
     "keywords": [
       "lumen5",
       "video"
@@ -626,7 +626,7 @@
     "title": "Make.com",
     "description": "Visual no-code workflow and AI agent automation across 3,500+ apps. Verified credit-based Free, Core ($12), Pro ($21), and Teams ($38) plans.",
     "category": "Automation",
-    "url": "/tools/make-com.html",
+    "url": "/tools/make-com/",
     "keywords": [
       "make",
       "com",
@@ -638,7 +638,7 @@
     "title": "Manus",
     "description": "General AI agent (Manus 2.0) for Wide Research, websites, slides, automations, and BYO keys. Verified Free ($0), Pro ($20/mo+), and Team ($20/seat/mo+).",
     "category": "AI Assistant",
-    "url": "/tools/manus.html",
+    "url": "/tools/manus/",
     "keywords": [
       "manus",
       "assistant"
@@ -649,7 +649,7 @@
     "title": "Microsoft Copilot",
     "description": "Microsoft's AI assistant inside Word, Excel, PowerPoint, Outlook, Teams, and web chat. Verified US personal and business Microsoft 365 pricing.",
     "category": "AI Assistant",
-    "url": "/tools/microsoft-copilot.html",
+    "url": "/tools/microsoft-copilot/",
     "keywords": [
       "microsoft",
       "copilot",
@@ -661,7 +661,7 @@
     "title": "Midjourney",
     "description": "Text-to-image generation with high-quality artistic outputs. Manually reviewed on LookForIt — no invented ratings or prices.",
     "category": "Image Generation",
-    "url": "/tools/midjourney.html",
+    "url": "/tools/midjourney/",
     "keywords": [
       "midjourney",
       "image",
@@ -673,7 +673,7 @@
     "title": "Mistral AI",
     "description": "Open and efficient language models for chat and coding. Manually reviewed on LookForIt — no invented ratings or prices.",
     "category": "LLM",
-    "url": "/tools/mistral-ai.html",
+    "url": "/tools/mistral-ai/",
     "keywords": [
       "mistral",
       "llm"
@@ -684,7 +684,7 @@
     "title": "Murf AI",
     "description": "AI voiceover platform for marketing videos, courses, and explainers. Manually reviewed on LookForIt — no invented ratings or prices.",
     "category": "Voice",
-    "url": "/tools/murf-ai.html",
+    "url": "/tools/murf-ai/",
     "keywords": [
       "murf",
       "voice"
@@ -695,7 +695,7 @@
     "title": "n8n",
     "description": "Workflow automation platform for AI agents and integrations, with self-hosting and visual workflow building.",
     "category": "Automation",
-    "url": "/tools/n8n.html",
+    "url": "/tools/n8n/",
     "keywords": [
       "n8n",
       "automation"
@@ -706,7 +706,7 @@
     "title": "Narakeet",
     "description": "Script-to-voiceover and slide-to-video tool with non-expiring top-up credits billed by the second. Free tier plus $6/30-min entry pack verified.",
     "category": "Voice",
-    "url": "/tools/narakeet.html",
+    "url": "/tools/narakeet/",
     "keywords": [
       "narakeet",
       "voice"
@@ -717,7 +717,7 @@
     "title": "Notion AI",
     "description": "Embedded AI in Notion for writing, summarizing, and tasking. Manually reviewed on LookForIt — no invented ratings or prices.",
     "category": "Productivity",
-    "url": "/tools/notion-ai.html",
+    "url": "/tools/notion-ai/",
     "keywords": [
       "notion",
       "productivity"
@@ -728,7 +728,7 @@
     "title": "OpenAI API",
     "description": "Developer API for GPT-6 models, Responses & Agents APIs, GPT-Live voice, embeddings, and tools. Verified per-million-token pricing.",
     "category": "Platform",
-    "url": "/tools/openai-api.html",
+    "url": "/tools/openai-api/",
     "keywords": [
       "openai",
       "api",
@@ -740,7 +740,7 @@
     "title": "OpusClip",
     "description": "Turns long videos into vertical shorts with Virality Score, AI B-Roll, XML export, and MCP. Verified Free, Starter ($15/mo), Pro ($14.50/mo yr).",
     "category": "Video",
-    "url": "/tools/opus-clip.html",
+    "url": "/tools/opus-clip/",
     "keywords": [
       "opusclip",
       "video",
@@ -753,7 +753,7 @@
     "title": "Otter.ai",
     "description": "AI meeting notetaker for Zoom, Teams, and Google Meet with live transcripts, summaries, and AI Chat. Verified USD Basic, Pro, and Business pricing.",
     "category": "Productivity",
-    "url": "/tools/otter-ai.html",
+    "url": "/tools/otter-ai/",
     "keywords": [
       "otter",
       "productivity"
@@ -764,7 +764,7 @@
     "title": "Perplexity",
     "description": "Answer-focused AI search engine with cited sources. Manually reviewed on LookForIt — no invented ratings or prices.",
     "category": "AI Search",
-    "url": "/tools/perplexity.html",
+    "url": "/tools/perplexity/",
     "keywords": [
       "perplexity",
       "search"
@@ -775,7 +775,7 @@
     "title": "Photoroom",
     "description": "AI product photography, background removal, fashion models, and video ads for sellers. Verified Pro ($7.50/mo yr), Max ($20.99/mo yr), and Ultra plans.",
     "category": "Image Editing",
-    "url": "/tools/photoroom.html",
+    "url": "/tools/photoroom/",
     "keywords": [
       "photoroom",
       "image",
@@ -787,7 +787,7 @@
     "title": "Pictory",
     "description": "Agentic AI video platform converting scripts, URLs, and PPTX into videos with Veo 3.1, ElevenLabs, Getty/Storyblocks, and MCP. From $25/mo annual.",
     "category": "Video",
-    "url": "/tools/pictory.html",
+    "url": "/tools/pictory/",
     "keywords": [
       "pictory",
       "video"
@@ -798,7 +798,7 @@
     "title": "Pika Labs",
     "description": "AI text-to-video and video editing platform. Manually reviewed on LookForIt — no invented ratings or prices.",
     "category": "Video",
-    "url": "/tools/pika-labs.html",
+    "url": "/tools/pika-labs/",
     "keywords": [
       "pika",
       "labs",
@@ -810,7 +810,7 @@
     "title": "QuillBot",
     "description": "AI paraphrasing, summarizer, grammar checker, and plagiarism checker. Verified Free tier & Premium ($19.95/mo, $39.95/qtr, $99.95/yr) pricing.",
     "category": "Content",
-    "url": "/tools/quillbot.html",
+    "url": "/tools/quillbot/",
     "keywords": [
       "quillbot",
       "content"
@@ -821,7 +821,7 @@
     "title": "Resemble AI",
     "description": "Pivoted to deepfake detection, watermarking, and AI security across audio, video, and images. Verified Flex ($0/mo), Team ($350/mo), and Business plans.",
     "category": "Voice",
-    "url": "/tools/resemble-ai.html",
+    "url": "/tools/resemble-ai/",
     "keywords": [
       "resemble",
       "voice"
@@ -832,7 +832,7 @@
     "title": "Riverside",
     "description": "4K remote recording, text-based editing, Magic Clips, live streaming, webinars, and MCP. 14-day trial; Pro $24/mo yr, Grow $34, Webinar $79.",
     "category": "Audio/Video",
-    "url": "/tools/riverside.html",
+    "url": "/tools/riverside/",
     "keywords": [
       "riverside",
       "audio",
@@ -844,7 +844,7 @@
     "title": "Runway",
     "description": "AI video and image tools, including text-to-video and inpainting. Manually reviewed on LookForIt — no invented ratings or prices.",
     "category": "Video",
-    "url": "/tools/runway.html",
+    "url": "/tools/runway/",
     "keywords": [
       "runway",
       "video"
@@ -855,7 +855,7 @@
     "title": "SEOForge",
     "description": "SEOForge is an all-in-one SEO toolkit with a free instant audit, rank tracking, keyword explorer, and link checks. Free; Pro $9/mo, Agency $29/mo.",
     "category": "Content",
-    "url": "/tools/seoforge.html",
+    "url": "/tools/seoforge/",
     "keywords": [
       "seoforge",
       "content"
@@ -866,7 +866,7 @@
     "title": "SlidesAI",
     "description": "AI slide maker for Google Slides & PowerPoint with PPTX Brand Kits and PDF/DOCX import. Verified Free ($0), Pro ($10/mo yr), and Premium ($20.83/mo yr).",
     "category": "Productivity",
-    "url": "/tools/slidesai.html",
+    "url": "/tools/slidesai/",
     "keywords": [
       "slidesai",
       "productivity"
@@ -877,7 +877,7 @@
     "title": "Speechify",
     "description": "Text-to-speech reader for PDFs, docs, web pages, and books with 400+ AI voices and voice typing. Verified Free & Premium ($139/yr) pricing.",
     "category": "Voice",
-    "url": "/tools/speechify.html",
+    "url": "/tools/speechify/",
     "keywords": [
       "speechify",
       "voice"
@@ -888,7 +888,7 @@
     "title": "Stable Diffusion",
     "description": "Open-source text-to-image model for flexible, local, and hosted use. Manually reviewed on LookForIt — no invented ratings or prices.",
     "category": "Image Generation",
-    "url": "/tools/stable-diffusion.html",
+    "url": "/tools/stable-diffusion/",
     "keywords": [
       "stable",
       "diffusion",
@@ -901,7 +901,7 @@
     "title": "Suno",
     "description": "AI music generation tool for creating songs from text prompts. Manually reviewed on LookForIt — no invented ratings or prices.",
     "category": "Audio/Video",
-    "url": "/tools/suno.html",
+    "url": "/tools/suno/",
     "keywords": [
       "suno",
       "audio",
@@ -913,7 +913,7 @@
     "title": "Surfer SEO",
     "description": "Surfer SEO is a content optimisation tool that analyses top-ranking pages and guides on-page SEO. Check current pricing on the official site.",
     "category": "Content",
-    "url": "/tools/surfer-seo.html",
+    "url": "/tools/surfer-seo/",
     "keywords": [
       "surfer",
       "seo",
@@ -925,7 +925,7 @@
     "title": "Synthesia",
     "description": "AI-generated presenter videos from text scripts. Manually reviewed on LookForIt — no invented ratings or prices.",
     "category": "Video",
-    "url": "/tools/synthesia.html",
+    "url": "/tools/synthesia/",
     "keywords": [
       "synthesia",
       "video"
@@ -936,7 +936,7 @@
     "title": "v0",
     "description": "Vercel's AI tool that turns prompts into working full-stack web apps, ready to publish and sync with GitHub.",
     "category": "Developer Tools",
-    "url": "/tools/v0.html",
+    "url": "/tools/v0/",
     "keywords": [
       "developer"
     ]
@@ -946,7 +946,7 @@
     "title": "VEED AI",
     "description": "Browser video editor with AI subtitles, avatars, dubbing, and Fabric 2.0 API. API rates verified live from $0.0125/min; web plan cards errored on check.",
     "category": "Video",
-    "url": "/tools/veed-ai.html",
+    "url": "/tools/veed-ai/",
     "keywords": [
       "veed",
       "video"
@@ -957,7 +957,7 @@
     "title": "Vertex AI",
     "description": "Google Cloud's Vertex AI (now Gemini platform / Enterprise Agent Platform). Verified Gemini 4 & 3 token rates from $0.25/1M, grounding, and Batch 50% off.",
     "category": "Platform",
-    "url": "/tools/vertex-ai.html",
+    "url": "/tools/vertex-ai/",
     "keywords": [
       "vertex",
       "platform"
@@ -968,7 +968,7 @@
     "title": "Windsurf",
     "description": "AI coding workspace by Codeium for fast generation and iteration. Manually reviewed on LookForIt — no invented ratings or prices.",
     "category": "Developer Tools",
-    "url": "/tools/windsurf.html",
+    "url": "/tools/windsurf/",
     "keywords": [
       "windsurf",
       "developer"
@@ -979,7 +979,7 @@
     "title": "Wordtune",
     "description": "AI rewriting, paraphrasing, grammar, and summarizer by AI21 Labs across Chrome, Edge, and iOS. Basic $0, Advanced $4.89/mo yr, Unlimited $6.99/mo yr.",
     "category": "Content",
-    "url": "/tools/wordtune.html",
+    "url": "/tools/wordtune/",
     "keywords": [
       "wordtune",
       "content"
@@ -990,7 +990,7 @@
     "title": "WRITER",
     "description": "Enterprise agent platform with Playbooks, Knowledge Graph, zero data retention, and HIPAA/SOC 2. 14-day Starter trial; dollar price not public.",
     "category": "Content",
-    "url": "/tools/writer.html",
+    "url": "/tools/writer/",
     "keywords": [
       "writer",
       "content"
@@ -1001,7 +1001,7 @@
     "title": "Writesonic",
     "description": "AI Search Visibility (GEO) tracking across ChatGPT, Gemini, Perplexity & Google AI with Action Center. Essentials $79, Pro $199, Scale $399/mo yr.",
     "category": "Content",
-    "url": "/tools/writesonic.html",
+    "url": "/tools/writesonic/",
     "keywords": [
       "writesonic",
       "content"
@@ -1012,7 +1012,7 @@
     "title": "You.com",
     "description": "AI search, web extraction, answer, and deep research APIs plus a free MCP server (100 queries/day). Verified pay-as-you-go rates starting at $0.90/1k URLs.",
     "category": "AI Search",
-    "url": "/tools/you-com.html",
+    "url": "/tools/you-com/",
     "keywords": [
       "com",
       "search"
@@ -1023,7 +1023,7 @@
     "title": "Zapier AI",
     "description": "Automate workflows with AI steps and natural language triggers. Manually reviewed on LookForIt — no invented ratings or prices.",
     "category": "Automation",
-    "url": "/tools/zapier-ai.html",
+    "url": "/tools/zapier-ai/",
     "keywords": [
       "zapier",
       "automation"
@@ -1034,7 +1034,7 @@
     "title": "AI Agents Explained: What They Do in 2026",
     "description": "AI agents explained in plain language: how they differ from chatbots, what they are good at, how to evaluate one, and the risks to watch.",
     "category": "Articles",
-    "url": "/articles/ai-agents-explained-2026.html",
+    "url": "/articles/ai-agents-explained-2026/",
     "keywords": [
       "agents",
       "explained",
@@ -1047,7 +1047,7 @@
     "title": "AI Coding Tools: A Practical Guide for 2026",
     "description": "How to choose an AI coding tool in 2026: autocomplete vs agents, repo context, privacy, and the review habits that keep AI code safe.",
     "category": "Articles",
-    "url": "/articles/ai-coding-tools-guide-2026.html",
+    "url": "/articles/ai-coding-tools-guide-2026/",
     "keywords": [
       "coding",
       "practical",
@@ -1059,7 +1059,7 @@
     "title": "Enhancing AI Tool Security: Best Practices for Startups",
     "description": "AI tool security for startups: vet tools and MCP servers, scope agent permissions, guard secrets, and check before agents act.",
     "category": "Articles",
-    "url": "/articles/ai-tool-security-best-practices-startups.html",
+    "url": "/articles/ai-tool-security-best-practices-startups/",
     "keywords": [
       "enhancing",
       "security",
@@ -1073,7 +1073,7 @@
     "title": "AI Tools for Social Media Creators in 2026",
     "description": "AI tools for social media creators mapped to the pipeline: ideas, captions, design, video, scheduling, and turning one piece into many posts.",
     "category": "Articles",
-    "url": "/articles/ai-tools-social-media-creators-2026.html",
+    "url": "/articles/ai-tools-social-media-creators-2026/",
     "keywords": [
       "social",
       "media",
@@ -1086,7 +1086,7 @@
     "title": "AI Voice Agents for Small Business 2026: A Practical Guide",
     "description": "AI voice agents now answer phones, book appointments and qualify leads. Compare Retell, Vapi, ElevenLabs and Bland, with pricing and a test plan.",
     "category": "Articles",
-    "url": "/articles/ai-voice-agents-small-business-2026.html",
+    "url": "/articles/ai-voice-agents-small-business-2026/",
     "keywords": [
       "voice",
       "agents",
@@ -1101,7 +1101,7 @@
     "title": "Claude for Startups Program: Benefits and Status",
     "description": "Anthropic’s Claude for Startups program for early-stage founders: what members get, the current cohort status, and where to watch for the next one.",
     "category": "Articles",
-    "url": "/articles/anthropic-claude-startups-program.html",
+    "url": "/articles/anthropic-claude-startups-program/",
     "keywords": [
       "claude",
       "startups",
@@ -1117,7 +1117,7 @@
     "title": "AWS Activate Credits for Startups Explained",
     "description": "AWS Activate startup credits: the headline amount, what credits cover including Bedrock models, and how to prepare an application.",
     "category": "Articles",
-    "url": "/articles/aws-activate-startup-credits.html",
+    "url": "/articles/aws-activate-startup-credits/",
     "keywords": [
       "aws",
       "activate",
@@ -1133,7 +1133,7 @@
     "title": "Best AI Automation Tools for Small Teams in 2026: Less Busywork",
     "description": "AI automation tools for small business in 2026: connect apps, automate follow-ups and routing with Zapier, Make, n8n and IFTTT — with a human check first.",
     "category": "Articles",
-    "url": "/articles/best-ai-automation-tools-small-teams-2026.html",
+    "url": "/articles/best-ai-automation-tools-small-teams-2026/",
     "keywords": [
       "automation",
       "small",
@@ -1148,7 +1148,7 @@
     "title": "Best AI Business Plan Generators for 2027",
     "description": "The best AI business plan generators for 2027 — LivePlan, Upmetrics, IdeaBuddy and more. Evidence first, drafting second, under $50 a month.",
     "category": "Articles",
-    "url": "/articles/best-ai-business-plan-generators-2027.html",
+    "url": "/articles/best-ai-business-plan-generators-2027/",
     "keywords": [
       "business",
       "plan",
@@ -1161,7 +1161,7 @@
     "title": "Best AI Chatbots for Small Business in 2026",
     "description": "Chatbase now starts at $150 a month. The best AI chatbots for small business in 2026 — free plans, real costs at volume, and human handoff.",
     "category": "Articles",
-    "url": "/articles/best-ai-chatbots-small-business-2026.html",
+    "url": "/articles/best-ai-chatbots-small-business-2026/",
     "keywords": [
       "chatbots",
       "small",
@@ -1174,7 +1174,7 @@
     "title": "Best AI Note-Taking Apps in 2026: Capture, Recall, Connect",
     "description": "Best AI note taking app guide for 2026: capture, search and recall, summaries and linked notes — plus privacy, and picking by workflow not features.",
     "category": "Articles",
-    "url": "/articles/best-ai-note-taking-apps-2026.html",
+    "url": "/articles/best-ai-note-taking-apps-2026/",
     "keywords": [
       "note",
       "taking",
@@ -1190,7 +1190,7 @@
     "title": "Best AI Tools for Accountants in 2026",
     "description": "81% of tax and audit pros now use AI weekly. The best AI tools for accountants in 2026, picked by the job — bookkeeping, AP, tax and close.",
     "category": "Articles",
-    "url": "/articles/best-ai-tools-accountants-2026.html",
+    "url": "/articles/best-ai-tools-accountants-2026/",
     "keywords": [
       "accountants",
       "articles"
@@ -1201,7 +1201,7 @@
     "title": "Best AI Tools for Customer Support in 2026: Faster Replies, Happier Customers",
     "description": "The best AI tools for customer support in 2026, by job: chatbots, ticket triage, knowledge bases, voice support and quality review.",
     "category": "Articles",
-    "url": "/articles/best-ai-tools-customer-support-2026.html",
+    "url": "/articles/best-ai-tools-customer-support-2026/",
     "keywords": [
       "customer",
       "support",
@@ -1217,7 +1217,7 @@
     "title": "Best AI Tools for Data Analysis in 2026: Spreadsheets to Dashboards",
     "description": "Compare AI tools for data analysis in 2026 — spreadsheets, natural-language queries, dashboards, and cleaning — plus how to check every number.",
     "category": "Articles",
-    "url": "/articles/best-ai-tools-data-analysis-2026.html",
+    "url": "/articles/best-ai-tools-data-analysis-2026/",
     "keywords": [
       "data",
       "analysis",
@@ -1231,7 +1231,7 @@
     "title": "Best AI Tools for E-commerce Sellers in 2026: Listings, Images and Support",
     "description": "The best AI tools for e-commerce sellers in 2026 for product descriptions, photos, store copy, support replies and ad creative — with honest limits.",
     "category": "Articles",
-    "url": "/articles/best-ai-tools-ecommerce-sellers-2026.html",
+    "url": "/articles/best-ai-tools-ecommerce-sellers-2026/",
     "keywords": [
       "commerce",
       "sellers",
@@ -1247,7 +1247,7 @@
     "title": "Best AI Tools for Email Marketing in 2026: Subject Lines to Sequences",
     "description": "AI tools for email marketing in 2026: subject lines, sequences, segmentation, and send-time help — plus spammy practices to avoid.",
     "category": "Articles",
-    "url": "/articles/best-ai-tools-email-marketing-2026.html",
+    "url": "/articles/best-ai-tools-email-marketing-2026/",
     "keywords": [
       "email",
       "marketing",
@@ -1262,7 +1262,7 @@
     "title": "Best AI Tools for Authors in 2026: Draft, Edit and Publish a Book",
     "description": "The best AI tools for authors in 2026, by stage: drafting, editing, research, audiobooks and publishing — with honest free-tier limits.",
     "category": "Articles",
-    "url": "/articles/best-ai-tools-for-authors-2026.html",
+    "url": "/articles/best-ai-tools-for-authors-2026/",
     "keywords": [
       "authors",
       "draft",
@@ -1277,7 +1277,7 @@
     "title": "Best AI Tools for Students: Study Smarter",
     "description": "AI tools for students that help you understand faster: tutoring, source-based research, notes, lectures, and writing help without crossing the line.",
     "category": "Articles",
-    "url": "/articles/best-ai-tools-for-students-2026.html",
+    "url": "/articles/best-ai-tools-for-students-2026/",
     "keywords": [
       "students",
       "study",
@@ -1290,7 +1290,7 @@
     "title": "Best AI Tools for Teachers in 2026: Lesson Plans, Feedback, and Differentiation",
     "description": "Best AI tools for teachers in 2026: free lesson planning, differentiation, feedback, and interactive lessons from MagicSchool, Khanmigo, and more.",
     "category": "Articles",
-    "url": "/articles/best-ai-tools-for-teachers-2026.html",
+    "url": "/articles/best-ai-tools-for-teachers-2026/",
     "keywords": [
       "teachers",
       "lesson",
@@ -1305,7 +1305,7 @@
     "title": "Best AI Tools for Graphic Designers in 2026: Layouts, Logos and Images",
     "description": "Best AI tools for graphic designers in 2026 by job: layout, logos, image generation, background removal, and brand kits — where human craft wins.",
     "category": "Articles",
-    "url": "/articles/best-ai-tools-graphic-designers-2026.html",
+    "url": "/articles/best-ai-tools-graphic-designers-2026/",
     "keywords": [
       "graphic",
       "designers",
@@ -1320,7 +1320,7 @@
     "title": "Best AI Tools for Job Seekers in 2026: Resumes, ATS and Interviews",
     "description": "The best AI tools for job seekers in 2026, mapped to each stage: resume tailoring, ATS scoring, application tracking and interview practice.",
     "category": "Articles",
-    "url": "/articles/best-ai-tools-job-seekers-2026.html",
+    "url": "/articles/best-ai-tools-job-seekers-2026/",
     "keywords": [
       "job",
       "seekers",
@@ -1335,7 +1335,7 @@
     "title": "Best AI Tools for Language Learning 2026: Speak from Day One",
     "description": "The best AI tools for language learning in 2026: Duolingo, Speak, Babbel, ELSA and LingQ compared by goal, with prices and a 30-day plan.",
     "category": "Articles",
-    "url": "/articles/best-ai-tools-language-learning-2026.html",
+    "url": "/articles/best-ai-tools-language-learning-2026/",
     "keywords": [
       "language",
       "learning",
@@ -1350,7 +1350,7 @@
     "title": "Best AI Tools for Lawyers in 2026: Research, Drafting and Review",
     "description": "The best AI tools for lawyers in 2026, by job: legal research, drafting, contract review and intake — plus confidentiality rules first.",
     "category": "Articles",
-    "url": "/articles/best-ai-tools-lawyers-2026.html",
+    "url": "/articles/best-ai-tools-lawyers-2026/",
     "keywords": [
       "lawyers",
       "research",
@@ -1364,7 +1364,7 @@
     "title": "Best AI Tools for Meetings in 2026: Notes, Transcripts and Action Items",
     "description": "The best AI tools for meetings in 2026, by job: transcription, summaries, action items, scheduling and follow-up — with the consent rule that comes first.",
     "category": "Articles",
-    "url": "/articles/best-ai-tools-meetings-2026.html",
+    "url": "/articles/best-ai-tools-meetings-2026/",
     "keywords": [
       "meetings",
       "notes",
@@ -1379,7 +1379,7 @@
     "title": "Best AI Tools for Music Creators in 2026: Compose, Produce and Release",
     "description": "The best AI tools for music creators in 2026, by job: songwriting, backing tracks, mixing, mastering, vocals and release.",
     "category": "Articles",
-    "url": "/articles/best-ai-tools-music-creators-2026.html",
+    "url": "/articles/best-ai-tools-music-creators-2026/",
     "keywords": [
       "music",
       "creators",
@@ -1394,7 +1394,7 @@
     "title": "Best AI Tools for Photographers in 2026: Culling, Editing and Delivery",
     "description": "Best AI tools for photographers in 2026: culling, retouching, upscaling, background work, and client delivery — keeping your style intact.",
     "category": "Articles",
-    "url": "/articles/best-ai-tools-photographers-2026.html",
+    "url": "/articles/best-ai-tools-photographers-2026/",
     "keywords": [
       "photographers",
       "culling",
@@ -1408,7 +1408,7 @@
     "title": "Best AI Tools for Podcasters in 2026: Record, Edit and Grow",
     "description": "The best AI tools for podcasters in 2026 for recording, transcription, filler-word editing, show notes and promo clips — with the human voice kept central.",
     "category": "Articles",
-    "url": "/articles/best-ai-tools-podcasters-2026.html",
+    "url": "/articles/best-ai-tools-podcasters-2026/",
     "keywords": [
       "podcasters",
       "record",
@@ -1422,7 +1422,7 @@
     "title": "Best AI Tools for Project Management 2026: Pick by the Job",
     "description": "Compare the best AI tools for project management in 2026: ClickUp, Notion, Asana, Motion and Monday, with free tiers, pricing and a two-week trial plan.",
     "category": "Articles",
-    "url": "/articles/best-ai-tools-project-management-2026.html",
+    "url": "/articles/best-ai-tools-project-management-2026/",
     "keywords": [
       "project",
       "management",
@@ -1436,7 +1436,7 @@
     "title": "Best AI Tools for Real Estate Agents in 2026: Leads, Listings and Follow-Up",
     "description": "AI tools for real estate agents in 2026: lead follow-up, CRMs, listing copy, virtual staging, valuations, and video — with verified pricing notes.",
     "category": "Articles",
-    "url": "/articles/best-ai-tools-real-estate-agents-2026.html",
+    "url": "/articles/best-ai-tools-real-estate-agents-2026/",
     "keywords": [
       "real",
       "estate",
@@ -1452,7 +1452,7 @@
     "title": "Best AI Tools for Recruiters in 2026: Sourcing, Screening and Scheduling",
     "description": "Best AI tools for recruiters in 2026: sourcing, resume screening, outreach, scheduling, and shortlists — with key bias and fairness checks.",
     "category": "Articles",
-    "url": "/articles/best-ai-tools-recruiters-2026.html",
+    "url": "/articles/best-ai-tools-recruiters-2026/",
     "keywords": [
       "recruiters",
       "sourcing",
@@ -1466,7 +1466,7 @@
     "title": "Best AI Tools for Researchers in 2026: Search, Read and Cite Faster",
     "description": "The best AI tools for researchers in 2026 for literature search, source-grounded answers, note synthesis and citation checking — verify every citation.",
     "category": "Articles",
-    "url": "/articles/best-ai-tools-researchers-2026.html",
+    "url": "/articles/best-ai-tools-researchers-2026/",
     "keywords": [
       "researchers",
       "search",
@@ -1481,7 +1481,7 @@
     "title": "Best AI Tools for Restaurants in 2026",
     "description": "Only 6% of restaurants use AI to take orders, yet Toast IQ is in 125,000+ locations. The best AI tools for restaurants in 2026, organised by the job.",
     "category": "Articles",
-    "url": "/articles/best-ai-tools-restaurants-2026.html",
+    "url": "/articles/best-ai-tools-restaurants-2026/",
     "keywords": [
       "restaurants",
       "articles"
@@ -1492,7 +1492,7 @@
     "title": "Best AI Tools for Sales Teams in 2026: Prospecting, Outreach and Follow-Up",
     "description": "Best AI tools for sales teams in 2026: prospecting, outreach, meeting prep, follow-up, and forecasting — without spamming your market.",
     "category": "Articles",
-    "url": "/articles/best-ai-tools-sales-teams-2026.html",
+    "url": "/articles/best-ai-tools-sales-teams-2026/",
     "keywords": [
       "sales",
       "teams",
@@ -1507,7 +1507,7 @@
     "title": "Best AI Tools for SEO in 2026: Keywords, Content and Rankings",
     "description": "The best AI tools for SEO in 2026, by job: keyword research, content optimisation, technical audits, internal linking and AI-search visibility.",
     "category": "Articles",
-    "url": "/articles/best-ai-tools-seo-2026.html",
+    "url": "/articles/best-ai-tools-seo-2026/",
     "keywords": [
       "seo",
       "keywords",
@@ -1521,7 +1521,7 @@
     "title": "Best AI Tools for Small Business in 2026",
     "description": "The best AI tools for small business, picked by the job they remove from your week: writing, meetings, design, research, and automation.",
     "category": "Articles",
-    "url": "/articles/best-ai-tools-small-business-2026.html",
+    "url": "/articles/best-ai-tools-small-business-2026/",
     "keywords": [
       "small",
       "business",
@@ -1533,7 +1533,7 @@
     "title": "Best AI Tools to Repurpose Content in 2026: One Video or Post, Everywhere",
     "description": "Turn one video, podcast or blog post into a week of content. The best AI repurposing tools in 2026, with real free-plan limits.",
     "category": "Articles",
-    "url": "/articles/best-ai-tools-to-repurpose-content-2026.html",
+    "url": "/articles/best-ai-tools-to-repurpose-content-2026/",
     "keywords": [
       "repurpose",
       "content",
@@ -1549,7 +1549,7 @@
     "title": "Best AI Tools for UPSC Preparation (Free, 2026)",
     "description": "Free AI tools for UPSC aspirants: NotebookLM for books, Perplexity for current affairs, Claude for Mains feedback — and what AI cannot replace.",
     "category": "Articles",
-    "url": "/articles/best-ai-tools-upsc-preparation-2026.html",
+    "url": "/articles/best-ai-tools-upsc-preparation-2026/",
     "keywords": [
       "upsc",
       "preparation",
@@ -1561,7 +1561,7 @@
     "title": "Best AI Tools for YouTubers in 2026: Script, Edit and Grow",
     "description": "The best AI tools for YouTubers in 2026, picked by job: scripting, thumbnails, editing, Shorts, titles and analytics — plus what to check before you pay.",
     "category": "Articles",
-    "url": "/articles/best-ai-tools-youtubers-2026.html",
+    "url": "/articles/best-ai-tools-youtubers-2026/",
     "keywords": [
       "youtubers",
       "script",
@@ -1575,7 +1575,7 @@
     "title": "Best AI Video Generators Compared for 2026",
     "description": "AI video generators compared by the video you need: cinematic clips, budget production, avatar presenters, and editing real footage.",
     "category": "Articles",
-    "url": "/articles/best-ai-video-generators-compared-2026.html",
+    "url": "/articles/best-ai-video-generators-compared-2026/",
     "keywords": [
       "video",
       "generators",
@@ -1588,7 +1588,7 @@
     "title": "Best AI Voice Generators for Creators in 2026",
     "description": "Best AI voice generators by job: narration, business and training voiceovers, listening to text, and the cloning and licence rules that matter.",
     "category": "Articles",
-    "url": "/articles/best-ai-voice-generators-2026.html",
+    "url": "/articles/best-ai-voice-generators-2026/",
     "keywords": [
       "voice",
       "generators",
@@ -1601,7 +1601,7 @@
     "title": "Best AI Website Builders 2026: Framer, Lovable and Durable",
     "description": "Compare the best AI website builders in 2026: Lovable, Framer, Durable, v0 and Bolt.new, by price, code ownership and the site you are building.",
     "category": "Articles",
-    "url": "/articles/best-ai-website-builders-2026.html",
+    "url": "/articles/best-ai-website-builders-2026/",
     "keywords": [
       "website",
       "builders",
@@ -1616,7 +1616,7 @@
     "title": "Best AI Writing Tools by Job in 2026",
     "description": "Best AI writing tools picked by the job: drafting, editing, paraphrasing, brand voice, and workspace writing, with a workflow that keeps your voice.",
     "category": "Articles",
-    "url": "/articles/best-ai-writing-tools-by-job-2026.html",
+    "url": "/articles/best-ai-writing-tools-by-job-2026/",
     "keywords": [
       "writing",
       "job",
@@ -1628,7 +1628,7 @@
     "title": "Best Free AI PDF Summarizer & Chat With PDF Tools (2026)",
     "description": "Chat with any PDF free: NotebookLM for cited multi-doc study, ChatPDF for one quick file, plus Claude and ChatGPT — free limits explained.",
     "category": "Articles",
-    "url": "/articles/best-free-ai-pdf-summarizer-chat-with-pdf-2026.html",
+    "url": "/articles/best-free-ai-pdf-summarizer-chat-with-pdf-2026/",
     "keywords": [
       "pdf",
       "summarizer",
@@ -1641,7 +1641,7 @@
     "title": "Best Free AI Tools in 2026: Real Free Tiers, No Card Required",
     "description": "Discover the best free AI tools in 2026 with real free tiers for writing, coding, design, voice, and images — and limits worth checking first.",
     "category": "Articles",
-    "url": "/articles/best-free-ai-tools-2026.html",
+    "url": "/articles/best-free-ai-tools-2026/",
     "keywords": [
       "real",
       "tiers",
@@ -1655,7 +1655,7 @@
     "title": "Best Free AI Tools for Nonprofits in 2026 (Free Tiers & Discounts)",
     "description": "Free AI tools for nonprofits in 2026: writing, design, meetings and automation that cost $0, plus the nonprofit discounts worth claiming.",
     "category": "Articles",
-    "url": "/articles/best-free-ai-tools-for-nonprofits-2026.html",
+    "url": "/articles/best-free-ai-tools-for-nonprofits-2026/",
     "keywords": [
       "nonprofits",
       "tiers",
@@ -1668,7 +1668,7 @@
     "title": "ChatGPT vs Claude vs Gemini: Which for You?",
     "description": "ChatGPT vs Claude vs Gemini compared by job: everyday use, long documents and writing, coding help, and life inside Google apps.",
     "category": "Articles",
-    "url": "/articles/chatgpt-vs-claude-vs-gemini-2026.html",
+    "url": "/articles/chatgpt-vs-claude-vs-gemini-2026/",
     "keywords": [
       "chatgpt",
       "claude",
@@ -1682,7 +1682,7 @@
     "title": "Claude Fable 5.2: What Is New, What It Costs, Who Should Use It",
     "description": "Claude Fable 5.2 launched 9 November 2026 at $8/$40 per million tokens, 20% cheaper than 5.1, and in GitHub Copilot the same day. What changed.",
     "category": "Articles",
-    "url": "/articles/claude-fable-5-2-whats-new-2026.html",
+    "url": "/articles/claude-fable-5-2-whats-new-2026/",
     "keywords": [
       "claude",
       "fable",
@@ -1700,7 +1700,7 @@
     "title": "Free AI Resume Builder for Freshers in India (2026)",
     "description": "Build an ATS-friendly fresher resume free in India: FlowCV and Reactive Resume for layout, ChatGPT or Gemini for wording — avoid paywall traps.",
     "category": "Articles",
-    "url": "/articles/free-ai-resume-builder-freshers-india-2026.html",
+    "url": "/articles/free-ai-resume-builder-freshers-india-2026/",
     "keywords": [
       "resume",
       "builder",
@@ -1714,7 +1714,7 @@
     "title": "Free AI Study Tools & Socratic Tutors (2026)",
     "description": "Free AI study tools that teach instead of answering: Socratic tutors, source-based notebooks, flashcards and step-by-step maths help — with honest limits.",
     "category": "Articles",
-    "url": "/articles/free-ai-study-tools-socratic-tutors-2026.html",
+    "url": "/articles/free-ai-study-tools-socratic-tutors-2026/",
     "keywords": [
       "study",
       "socratic",
@@ -1727,7 +1727,7 @@
     "title": "How Freelancers Can Use AI Tools in 2026",
     "description": "How freelancers can use AI tools honestly: faster proposals, better delivery, and new services, without fake promises or raw AI output.",
     "category": "Articles",
-    "url": "/articles/freelancers-guide-ai-tools-2026.html",
+    "url": "/articles/freelancers-guide-ai-tools-2026/",
     "keywords": [
       "freelancers",
       "use",
@@ -1739,7 +1739,7 @@
     "title": "Gamma vs SlidesAI: AI Presentations Compared",
     "description": "Gamma vs SlidesAI compared by destination: shareable web decks, native Google Slides, and branded materials, plus the workflow that makes either work.",
     "category": "Articles",
-    "url": "/articles/gamma-vs-slidesai-presentation-tools.html",
+    "url": "/articles/gamma-vs-slidesai-presentation-tools/",
     "keywords": [
       "gamma",
       "slidesai",
@@ -1754,7 +1754,7 @@
     "title": "Google for Startups Cloud: Credits and Tiers",
     "description": "Google for Startups Cloud Program tiers, credit amounts, eligibility, and perks, taken from Google Cloud’s official benefits page.",
     "category": "Articles",
-    "url": "/articles/google-for-startups-cloud-program.html",
+    "url": "/articles/google-for-startups-cloud-program/",
     "keywords": [
       "google",
       "startups",
@@ -1770,7 +1770,7 @@
     "title": "How to Choose an AI Tool in October 2026 Without Falling for Fake Ratings",
     "description": "New AI tools appear every week, and many directories pad their lists with scraped entries and invented ratings. Use this 5-step check before you pay.",
     "category": "Articles",
-    "url": "/articles/how-to-choose-ai-tool-october-2026.html",
+    "url": "/articles/how-to-choose-ai-tool-october-2026/",
     "keywords": [
       "choose",
       "october",
@@ -1786,7 +1786,7 @@
     "title": "How to Spot a Fake AI Tool: 7 Red Flags",
     "description": "Ghost tools, copycat apps and fake 4.9-star ratings — how to spot a fake AI tool before you pay, with a five-minute audit you can run on a directory.",
     "category": "Articles",
-    "url": "/articles/how-to-spot-fake-ai-tool-2026.html",
+    "url": "/articles/how-to-spot-fake-ai-tool-2026/",
     "keywords": [
       "spot",
       "fake",
@@ -1800,7 +1800,7 @@
     "title": "Microsoft for Startups Founders Hub Benefits",
     "description": "Microsoft for Startups Founders Hub: startup credits, AI tools, and technical resources for founders — and where to check current terms.",
     "category": "Articles",
-    "url": "/articles/microsoft-for-startups-founders-hub.html",
+    "url": "/articles/microsoft-for-startups-founders-hub/",
     "keywords": [
       "microsoft",
       "startups",
@@ -1815,7 +1815,7 @@
     "title": "Midjourney vs DALL-E vs Stable Diffusion",
     "description": "Midjourney vs DALL-E vs Stable Diffusion compared by what matters: art quality, prompt accuracy and text, control, cost, and ease of use.",
     "category": "Articles",
-    "url": "/articles/midjourney-vs-dalle-vs-stable-diffusion.html",
+    "url": "/articles/midjourney-vs-dalle-vs-stable-diffusion/",
     "keywords": [
       "midjourney",
       "dall",
@@ -1830,7 +1830,7 @@
     "title": "remove.bg Alternatives: Best Free AI Background Removers (2026)",
     "description": "remove.bg",
     "category": "Articles",
-    "url": "/articles/removebg-alternatives-free-background-remover-2026.html",
+    "url": "/articles/removebg-alternatives-free-background-remover-2026/",
     "keywords": [
       "remove",
       "alternatives",

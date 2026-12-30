@@ -25,7 +25,7 @@ const ADMIN_UI_HTML = `<!DOCTYPE html>
       <a href="/free-tools/">Free Tools</a>
       <a href="/articles/">Articles</a>
       <a href="/community/">Community</a>
-      <a href="/faq.html">FAQ</a>
+      <a href="/faq/">FAQ</a>
     </nav>
     <div class="header-actions">
       <button type="button" id="open-search-btn" class="header-search-trigger" aria-label="Search tools and articles">
@@ -52,11 +52,11 @@ const ADMIN_UI_HTML = `<!DOCTYPE html>
   <a href="/free-tools/">Free Browser Tools (20)</a>
   <a href="/articles/">Articles &amp; Guides</a>
   <a href="/community/">Community</a>
-  <a href="/search.html">Search</a>
+  <a href="/search/">Search</a>
   <a href="/queue/">Launch Queue</a>
-  <a href="/faq.html">FAQ</a>
-  <a href="/about.html">About</a>
-  <a href="/contact.html">Contact</a>
+  <a href="/faq/">FAQ</a>
+  <a href="/about/">About</a>
+  <a href="/contact/">Contact</a>
   <a class="drawer-cta" href="/submit/">Submit Your Tool — $0+</a>
   <div class="nav-drawer-foot">A publication of <strong>Syeds Enterprises</strong></div>
 </aside>
@@ -88,9 +88,9 @@ const ADMIN_UI_HTML = `<!DOCTYPE html>
         <li><a href="/tools/">AI Tools</a></li>
         <li><a href="/free-tools/">Free Tools</a></li>
         <li><a href="/articles/">Articles</a></li>
-        <li><a href="/search.html">Search</a></li>
-        <li><a href="/earn-online.html">Earn Online</a></li>
-        <li><a href="/resources.html">Resources</a></li>
+        <li><a href="/search/">Search</a></li>
+        <li><a href="/earn-online/">Earn Online</a></li>
+        <li><a href="/resources/">Resources</a></li>
       </ul>
     </div>
     <div>
@@ -102,19 +102,19 @@ const ADMIN_UI_HTML = `<!DOCTYPE html>
         <li><a href="/launches/">Launch Board</a></li>
         <li><a href="/signup/">Maker Profile</a></li>
         <li><a href="/guest-post/">Guest Post</a></li>
-        <li><a href="/about.html">About</a></li>
-        <li><a href="/contact.html">Contact</a></li>
-        <li><a href="/faq.html">FAQ</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/faq/">FAQ</a></li>
       </ul>
     </div>
     <div>
       <h3>Legal &amp; Ventures</h3>
       <ul>
-        <li><a href="/privacy-policy.html">Privacy Policy</a></li>
-        <li><a href="/terms.html">Terms</a></li>
-        <li><a href="/refund.html">Refund Policy</a></li>
-        <li><a href="/disclaimer.html">Disclaimer</a></li>
-        <li><a href="/dmca.html">DMCA</a></li>
+        <li><a href="/privacy-policy/">Privacy Policy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+        <li><a href="/refund/">Refund Policy</a></li>
+        <li><a href="/disclaimer/">Disclaimer</a></li>
+        <li><a href="/dmca/">DMCA</a></li>
       </ul>
       <div class="footer-ventures">
         <strong>Syeds Enterprises</strong>
@@ -133,9 +133,9 @@ const ADMIN_UI_HTML = `<!DOCTYPE html>
   </div>
 </footer>
 <button id="to-top" aria-label="Back to top">↑</button>
-<script src="/assets/js/main.js?v=13" defer></script>
+<script src="/assets/js/main.js?v=15" defer></script>
 <script src="/assets/js/code-render.js?v=13" defer></script>
-<script src="/assets/js/launch.js?v=14" defer></script>
+<script src="/assets/js/launch.js?v=15" defer></script>
 </body>
 </html>
 `;
