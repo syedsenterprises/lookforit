@@ -5,6 +5,7 @@ const {
   isBotHoneypot, hasDisallowedMedia, saveQuestion, listToolQuestions,
   getQuestion, pushNotification, safeParseJson, json, readJson
 } = require("../_lib");
+const { resolveBadgesForUsers } = require("../_badges");
 
 module.exports = async (req, res) => {
   const url = new URL(req.url, "http://x");
@@ -32,7 +33,10 @@ module.exports = async (req, res) => {
         if (q.askedBy) uNames.push(q.askedBy);
         if (q.answeredBy) uNames.push(q.answeredBy);
       }
-      const fMap = await founderMapForUsernames(uNames);
+      const [fMap, bMap] = await Promise.all([
+        founderMapForUsernames(uNames),
+        resolveBadgesForUsers(uNames),
+      ]);
 
       const visible = [];
       for (const q of raw) {
@@ -46,6 +50,7 @@ module.exports = async (req, res) => {
             askedBy: q.askedBy,
             askedByName: q.askedByName || q.askedBy,
             askedByIsFounder: Boolean(fMap[q.askedBy]),
+            askedByBadges: bMap[q.askedBy] || [],
             status: q.status,
             createdAt: q.createdAt,
             approvedAt: q.approvedAt || null,
@@ -54,6 +59,7 @@ module.exports = async (req, res) => {
             answerStatus: q.answerStatus === "approved" ? "approved" : (isMaker ? (q.answerStatus || "unanswered") : "unanswered"),
             answeredBy: q.answerStatus === "approved" ? q.answeredBy : (isMaker ? (q.answeredBy || "") : ""),
             answeredByIsFounder: Boolean(q.answeredBy && fMap[q.answeredBy]),
+            answeredByBadges: q.answeredBy ? (bMap[q.answeredBy] || []) : [],
             answeredAt: q.answerStatus === "approved" ? q.answeredAt : (isMaker ? (q.answeredAt || null) : null),
             answerModerationNote: isMaker ? (q.answerModerationNote || "") : "",
           };
@@ -66,6 +72,7 @@ module.exports = async (req, res) => {
             askedBy: q.askedBy,
             askedByName: q.askedByName || q.askedBy,
             askedByIsFounder: Boolean(fMap[q.askedBy]),
+            askedByBadges: bMap[q.askedBy] || [],
             status: q.status,
             moderationNote: q.moderationNote || "",
             createdAt: q.createdAt,
@@ -78,6 +85,7 @@ module.exports = async (req, res) => {
         slug,
         makerUsername: product.username || "",
         makerIsFounder: Boolean(product.username && fMap[product.username]),
+        makerBadges: product.username ? (bMap[product.username] || []) : [],
         isMaker,
         questions: visible,
       });

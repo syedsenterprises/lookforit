@@ -39,8 +39,22 @@
     } catch (e) {}
   }
 
+  function renderBadgeChips(badges, isFounder, opts) {
+    if (window.LookForItBadges && window.LookForItBadges.renderChips) {
+      return window.LookForItBadges.renderChips(badges, isFounder, opts);
+    }
+    return isFounder ? ' <span class="badge-founder" title="LookForIt.xyz platform founder">Founder</span>' : "";
+  }
+
+  function renderBadgeShowcase(badges, isFounder) {
+    if (window.LookForItBadges && window.LookForItBadges.renderShowcase) {
+      return window.LookForItBadges.renderShowcase(badges, isFounder);
+    }
+    return "";
+  }
+
   function founderBadge(flag) {
-    return flag ? ' <span class="badge-founder" title="LookForIt.xyz platform founder">Founder</span>' : "";
+    return renderBadgeChips(null, flag);
   }
 
   /* ------------------------------------------------------------------
@@ -311,7 +325,7 @@
           '<div class="dash-profile-card">' +
             '<div class="dash-avatar" aria-hidden="true">' + esc(initials(u.name, u.username)) + "</div>" +
             '<div class="dash-profile-meta">' +
-              '<span class="dash-profile-name">' + esc(u.name) + founderBadge(u.isFounder) + "</span>" +
+              '<span class="dash-profile-name">' + esc(u.name) + renderBadgeChips(u.badges, u.isFounder, { compact: true }) + "</span>" +
               '<span class="dash-profile-handle">@' + esc(u.username) + " &middot; " + fCount + (fCount === 1 ? " follower" : " followers") + "</span>" +
               '<a class="dash-profile-link" href="/u/' + encodeURIComponent(u.username) + '/">View public profile &rarr;</a>' +
             "</div>" +
@@ -1428,7 +1442,7 @@
           prof.innerHTML =
             '<div class="dash-card" style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap">' +
               '<div class="dash-avatar" style="width:60px;height:60px;font-size:1.3rem">' + esc(initials(p.name, p.username)) + "</div>" +
-              '<div style="flex:1;min-width:200px"><h1 style="margin:0">' + esc(p.name) + founderBadge(p.isFounder) + '</h1><p class="form-note" style="margin:0.15rem 0 0">@' + esc(p.username) + " &middot; Maker since " + esc((p.createdAt || "").slice(0, 10)) + ' &middot; <strong id="maker-follower-count">' + fCount + "</strong> " + (fCount === 1 ? "follower" : "followers") + " &middot; " + gCount + " following</p>" +
+              '<div style="flex:1;min-width:200px"><h1 style="margin:0">' + esc(p.name) + renderBadgeChips(p.badges, p.isFounder) + '</h1><p class="form-note" style="margin:0.15rem 0 0">@' + esc(p.username) + " &middot; Maker since " + esc((p.createdAt || "").slice(0, 10)) + ' &middot; <strong id="maker-follower-count">' + fCount + "</strong> " + (fCount === 1 ? "follower" : "followers") + " &middot; " + gCount + " following</p>" +
               (p.bio ? '<p style="margin:0.5rem 0 0">' + esc(p.bio) + "</p>" : "") +
               '<p class="form-note" style="margin:0.4rem 0 0">' +
                 (p.website ? '<a href="' + esc(p.website) + '" rel="noopener" target="_blank">' + esc(p.website) + "</a> " : "") +
@@ -1437,7 +1451,8 @@
               "</p></div>" +
               followHtml +
             "</div>" +
-            '<p id="follow-status" class="form-note" role="status" style="margin:0.35rem 0 1rem"></p>' +
+            '<p id="follow-status" class="form-note" role="status" style="margin:0.35rem 0 0.5rem"></p>' +
+            renderBadgeShowcase(p.badges, p.isFounder) +
             "<h2>Launched products</h2>" +
             (x.j.products.length
               ? '<div class="grid">' + x.j.products.map(function (s) {
@@ -1451,7 +1466,7 @@
                   return '<article class="comm-post-card">' +
                     '<div class="comm-post-head">' +
                       '<div class="comm-author"><span class="comm-avatar" aria-hidden="true">' + esc(initials(p.name, p.username)) + "</span>" +
-                      '<span><span class="comm-author-name">' + esc(p.name) + founderBadge(cp.authorIsFounder || p.isFounder) + '</span><span class="comm-author-meta">@' + esc(p.username) + " &middot; " + esc((cp.approvedAt || cp.createdAt || "").slice(0, 10)) + "</span></span></div>" +
+                      '<span><span class="comm-author-name">' + esc(p.name) + renderBadgeChips(cp.authorBadges || p.badges, cp.authorIsFounder || p.isFounder, { compact: true }) + '</span><span class="comm-author-meta">@' + esc(p.username) + " &middot; " + esc((cp.approvedAt || cp.createdAt || "").slice(0, 10)) + "</span></span></div>" +
                       '<span class="comm-tag">Community</span>' +
                     "</div>" +
                     '<h3 class="comm-post-title"><a href="/community/#post-' + esc(cp.id) + '">' + esc(cp.title) + "</a></h3>" +
@@ -1541,7 +1556,7 @@
                       aBlock =
                         '<div class="qa-answer">' +
                           '<div class="rail-card-head" style="margin:0 0 0.35rem">' +
-                            '<span class="form-note" style="margin:0"><strong>@' + esc(q.answeredBy || s.username) + "</strong>" + founderBadge(q.answeredByIsFounder) + " &middot; " + esc((q.answeredAt || "").slice(0, 10)) + "</span>" +
+                            '<span class="form-note" style="margin:0"><strong>@' + esc(q.answeredBy || s.username) + "</strong>" + renderBadgeChips(q.answeredByBadges, q.answeredByIsFounder, { compact: true }) + " &middot; " + esc((q.answeredAt || "").slice(0, 10)) + "</span>" +
                             aPill +
                           "</div>" +
                           '<div class="comm-body">' + (L ? L.renderBody(q.answer) : esc(q.answer)) + "</div>" +
@@ -1558,7 +1573,7 @@
                       : "";
                     return '<article class="qa-card">' +
                       '<div class="rail-card-head" style="margin:0 0 0.35rem">' +
-                        '<span class="form-note" style="margin:0"><strong>' + esc(q.askedByName || q.askedBy) + "</strong>" + founderBadge(q.askedByIsFounder) + " (@" + esc(q.askedBy) + ") &middot; " + esc((q.createdAt || "").slice(0, 10)) + "</span>" +
+                        '<span class="form-note" style="margin:0"><strong>' + esc(q.askedByName || q.askedBy) + "</strong>" + renderBadgeChips(q.askedByBadges, q.askedByIsFounder, { compact: true }) + " (@" + esc(q.askedBy) + ") &middot; " + esc((q.createdAt || "").slice(0, 10)) + "</span>" +
                         qPill +
                       "</div>" +
                       '<div class="comm-body">' + (L ? L.renderBody(q.question) : esc(q.question)) + "</div>" +
@@ -1583,7 +1598,7 @@
             "<h1>" + esc(s.name) + upBadges + '</h1><p class="lede">' + esc(s.tagline) + "</p><p>" + esc(s.description) + "</p>" +
             '<p class="form-note">' + esc(s.category) + " &middot; " + esc(s.pricing) + " &middot; Launch " + esc(s.launchDate) + " &middot; " + esc(s.status) +
             (/whitelist|badge verified/i.test(s.status) ? " &middot; &#10003; Badge verified" : "") +
-            (s.username ? ' &middot; Maker: <a href="/u/' + encodeURIComponent(s.username) + '/">@' + esc(s.username) + "</a>" + founderBadge(s.makerIsFounder) : "") + "</p>" +
+            (s.username ? ' &middot; Maker: <a href="/u/' + encodeURIComponent(s.username) + '/">@' + esc(s.username) + "</a>" + renderBadgeChips(s.makerBadges, s.makerIsFounder, { compact: true }) : "") + "</p>" +
             '<p style="display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center"><a class="button primary" href="' + esc(s.url) + '" rel="noopener" target="_blank">Visit product &#8599;</a> ' +
             '<button type="button" class="vote-btn' + (isUp ? " is-upvoted" : "") + '" id="upvote" aria-pressed="' + (isUp ? "true" : "false") + '">&#9650; ' + (isUp ? "Upvoted" : "Upvote") + " (" + x.j.upvotes + ")</button>" +
             (isUpcoming ? ' <button type="button" class="button ghost" id="p-notify-toggle">Notify me on launch</button>' : "") + "</p>" +
@@ -1603,7 +1618,7 @@
             '<h2 style="margin-top:2.2rem">Comments</h2><div>' +
             (x.j.comments.length
               ? x.j.comments.map(function (c) {
-                  return '<div class="search-result"><p><strong><a href="/u/' + encodeURIComponent(c.user) + '/" style="color:inherit;text-decoration:none">@' + esc(c.user) + "</a></strong>" + founderBadge(c.authorIsFounder) + " &middot; " + esc((c.at || "").slice(0, 10)) + "</p><p>" + esc(c.text) + "</p></div>";
+                  return '<div class="search-result"><p><strong><a href="/u/' + encodeURIComponent(c.user) + '/" style="color:inherit;text-decoration:none">@' + esc(c.user) + "</a></strong>" + renderBadgeChips(c.authorBadges, c.authorIsFounder, { compact: true }) + " &middot; " + esc((c.at || "").slice(0, 10)) + "</p><p>" + esc(c.text) + "</p></div>";
                 }).join("")
               : '<p class="form-note">No comments yet.</p>') +
             '</div><form id="comment-form" class="tool-panel"><div class="row"><label>Comment (sign-in required; moderated before publishing)<textarea name="text" rows="3" maxlength="1000"></textarea></label><input type="text" name="company_website_hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;" aria-hidden="true" /></div><p><button class="button primary" type="submit">Post comment</button></p><p id="comment-status" class="form-note" role="status"></p></form>';

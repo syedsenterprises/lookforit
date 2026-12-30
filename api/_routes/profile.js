@@ -5,6 +5,7 @@ const {
   safeParseJson, json, readJson
 } = require("../_lib");
 const { sendVerificationEmail } = require("../_email");
+const { resolveBadgesForUser } = require("../_badges");
 
 module.exports = async (req, res) => {
   const guard = await securityGuard(req, res, { rateKey: "profile-ip", max: 60, windowSec: 60 });
@@ -23,7 +24,7 @@ module.exports = async (req, res) => {
       let b;
       try { b = await readJson(req); } catch (e) { return json(res, 400, { error: "Invalid JSON." }); }
 
-      // Security: NEVER allow clients to modify role, isFounder, or emailVerified via profile edit!
+      // Security: NEVER allow clients to modify role, isFounder, emailVerified, or badges via profile edit!
       user.name = String(b.name || user.name).trim().slice(0, 60) || user.username;
       user.bio = String(b.bio || "").trim().slice(0, 500);
       user.website = safeUrl(b.website, 200);
@@ -85,9 +86,11 @@ module.exports = async (req, res) => {
 
       user.updatedAt = new Date().toISOString();
       await kv(["SET", "lfi:user:" + u, JSON.stringify(user)]);
+      const outUser = stripPrivateUser(user);
+      outUser.badges = await resolveBadgesForUser(u);
       return json(res, 200, {
         ok: true,
-        user: stripPrivateUser(user),
+        user: outUser,
         emailChangeRequested,
         pendingEmailSent,
       });
@@ -98,13 +101,16 @@ module.exports = async (req, res) => {
     if (!user) return json(res, 404, { error: "Profile not found." });
     const { email, pendingEmail, ...pub } = stripPrivateUser(user);
     const viewer = await sessionUser(req);
-    const [products, allUserPosts, followCounts] = await Promise.all([
+    const [products, allUserPosts, followCounts, badges] = await Promise.all([
       listUserSubmissions(username),
       listUserPosts(username),
       getFollowCounts(username, viewer),
+      resolveBadgesForUser(username),
     ]);
+    pub.badges = badges;
     const approvedPosts = allUserPosts.filter((p) => p && p.status === "approved");
-    const posts = await enrichPosts(approvedPosts, viewer);
+    const enrichedPosts = await enrichPosts(approvedPosts, viewer);
+    const posts = enrichedPosts.map((p) => Object.assign({}, p, { authorBadges: badges }));
     return json(res, 200, {
       profile: pub,
       followerCount: followCounts.followerCount,
