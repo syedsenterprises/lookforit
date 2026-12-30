@@ -21,6 +21,7 @@
     "descript": "/assets/img/logos/descript.png",
     "elevenlabs": "/assets/img/logos/elevenlabs.png",
     "figma-ai": "/assets/img/logos/figma-ai.png",
+    "fraud-checker": "/assets/img/logos/fraud-checker.png",
     "gamma": "/assets/img/logos/gamma.png",
     "github-copilot": "/assets/img/logos/github-copilot.png",
     "google-gemini": "/assets/img/logos/google-gemini.png",
@@ -32,6 +33,7 @@
     "jasper": "/assets/img/logos/jasper.png",
     "leonardo-ai": "/assets/img/logos/leonardo-ai.png",
     "llama-3": "/assets/img/logos/llama-3.png",
+    "lookforit-badge": "/assets/img/logos/lookforit-badge.png",
     "midjourney": "/assets/img/logos/midjourney.png",
     "mistral-ai": "/assets/img/logos/mistral-ai.png",
     "murf-ai": "/assets/img/logos/murf-ai.png",
@@ -40,12 +42,14 @@
     "perplexity": "/assets/img/logos/perplexity.svg",
     "pika-labs": "/assets/img/logos/pika-labs.png",
     "runway": "/assets/img/logos/runway.png",
-    "seoforge": "/assets/img/logos/seoforge.png",
+    "seoforge": "/assets/img/logos/seoforge.png?v=2",
     "stable-diffusion": "/assets/img/logos/stable-diffusion.png",
     "suno": "/assets/img/logos/suno.png",
     "surfer-seo": "/assets/img/logos/surfer-seo.png",
+    "syeds-enterprises": "/assets/img/logos/syeds-enterprises.png",
     "synthesia": "/assets/img/logos/synthesia.png",
     "v0": "/assets/img/logos/v0.svg",
+    "web3user": "/assets/img/logos/web3user.png",
     "windsurf": "/assets/img/logos/windsurf.png",
     "zapier-ai": "/assets/img/logos/zapier-ai.png"
   };
@@ -64,7 +68,7 @@
       secondaryUrl: "/tools/seoforge/",
       secondaryLabel: "View listing →",
       category: "SEO",
-      logo: "/assets/img/logos/seoforge.png",
+      logo: "/assets/img/logos/seoforge.png?v=2",
       monogram: "SF",
       metaLabel: "Free tier · Pro $9/mo",
       description: "19 lightweight SEO tools — site audits, Google PageSpeed checks, keyword ideas, and link rel verification. Free tier; Pro $9/mo, Agency $29/mo."
@@ -78,7 +82,7 @@
       secondaryUrl: "https://fraud.syedsenterprises.org/",
       secondaryLabel: "Open Fraud Checker ↗",
       category: "Security",
-      logo: null,
+      logo: "/assets/img/logos/fraud-checker.png",
       monogram: "FC",
       metaLabel: "Free",
       description: "Free scam shield built for India: check suspicious messages, links, apps, calls, UPI IDs/QR codes, and screenshots in 14 Indian languages."
@@ -92,7 +96,7 @@
       secondaryUrl: "/submit/",
       secondaryLabel: "Submit your tool →",
       category: "Launch",
-      logo: null,
+      logo: "/assets/img/logos/lookforit-badge.png",
       monogram: "L",
       metaLabel: "$0 with badge",
       description: "Free $0 Monday launch queue for makers who place the Featured on LookForIt badge in their site footer. Manual review by Syeds Enterprises."
@@ -106,7 +110,7 @@
       secondaryUrl: "https://syedsenterprises.org/",
       secondaryLabel: "Visit studio hub ↗",
       category: "Studio",
-      logo: null,
+      logo: "/assets/img/logos/syeds-enterprises.png",
       monogram: "SE",
       metaLabel: "Studio hub",
       description: "One-founder software studio in Hyderabad, India behind LookForIt, SEOForge, Fraud Checker, Web3User, and open-source projects built in public."
@@ -120,7 +124,7 @@
       secondaryUrl: "https://web3user.tech/",
       secondaryLabel: "View preview ↗",
       category: "Web3",
-      logo: null,
+      logo: "/assets/img/logos/web3user.png",
       monogram: "W3",
       metaLabel: "In development",
       description: "In development (21% production-ready — not for production yet). Off-chain policy checks for ERC-20 transfers using Ed25519-signed witnesses across EVM chains."

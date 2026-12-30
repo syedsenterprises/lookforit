@@ -7,6 +7,7 @@ const {
 const { sendVerificationEmail } = require("../_email");
 const { resolveBadgesForUser } = require("../_badges");
 const { isUserTwoFactorEnabled, verifyUserSecondFactor } = require("../_user_2fa");
+const { isSeededFounderAccount, mergeFounderHouseTools } = require("../_house");
 
 module.exports = async (req, res) => {
   const guard = await securityGuard(req, res, { rateKey: "profile-ip", max: 60, windowSec: 60 });
@@ -114,12 +115,15 @@ module.exports = async (req, res) => {
     if (!user) return json(res, 404, { error: "Profile not found." });
     const { email, pendingEmail, ...pub } = stripPrivateUser(user);
     const viewer = await sessionUser(req);
-    const [products, allUserPosts, followCounts, badges] = await Promise.all([
+    const [rawProducts, allUserPosts, followCounts, badges] = await Promise.all([
       listUserSubmissions(username),
       listUserPosts(username),
       getFollowCounts(username, viewer),
       resolveBadgesForUser(username),
     ]);
+    const products = isSeededFounderAccount(username, user)
+      ? mergeFounderHouseTools(rawProducts)
+      : rawProducts;
     pub.badges = badges;
     const approvedPosts = allUserPosts.filter((p) => p && p.status === "approved");
     const enrichedPosts = await enrichPosts(approvedPosts, viewer);

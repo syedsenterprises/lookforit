@@ -468,11 +468,21 @@
 
     function toolRowCard(s, showEmbed) {
       var slug = s.slug || s.ref.toLowerCase();
-      var badges =
-        (s.featured || s.sponsored ? '<span class="pill-featured">Sponsored</span>' : "") +
-        (s.verified ? '<span class="pill-verified">&#10003; Verified</span>' : "");
+      var isHouse = Boolean(s.isHouse);
+      var rawLogo = String(s.logo || "");
+      var imgSrc = rawLogo === "/assets/img/logos/seoforge.png" ? "/assets/img/logos/seoforge.png?v=2" : rawLogo;
+      var listingHref = s.listingUrl || ("/p/" + encodeURIComponent(slug) + "/");
+      var isExt = /^https?:\/\//i.test(listingHref);
+      var linkAttrs = isExt ? ' target="_blank" rel="noopener"' : "";
+      var badges = isHouse
+        ? '<span class="comm-tag">From Syeds Enterprises</span>'
+        : ((s.featured || s.sponsored ? '<span class="pill-featured">Sponsored</span>' : "") +
+           (s.verified ? '<span class="pill-verified">&#10003; Verified</span>' : ""));
+      var logoHtml = imgSrc
+        ? '<img src="' + esc(imgSrc) + '" alt="' + esc(s.name) + ' logo" width="44" height="44" loading="lazy" style="width:44px;height:44px;object-fit:contain;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);flex-shrink:0" />'
+        : "";
       var embedHtml = "";
-      if (showEmbed) {
+      if (showEmbed && !isHouse) {
         var variant = dState.badgeTheme === "light" ? "light" : "dark";
         var snippet = toolBadgeSnippet(slug, variant);
         embedHtml =
@@ -492,29 +502,35 @@
             "</div>" +
           "</div>";
       }
+      var metaLine = isHouse
+        ? esc(s.category || "Product") + " &middot; " + esc(s.pricing || "Syeds Enterprises") + " &middot; House listing"
+        : ("Ref: <code>" + esc(s.ref) + "</code> &middot; " +
+           "Est. launch: <strong>" + esc(s.launchDate || "TBD") + "</strong>" +
+           (s.queuePosition ? " &middot; Queue #" + s.queuePosition : "") +
+           " &middot; Plan: " + esc(s.pathLabel || s.path));
+      var actionsLine = isHouse
+        ? '<a href="' + esc(listingHref) + '"' + linkAttrs + '>' + (isExt ? "Open site &#8599;" : "View listing &rarr;") + "</a>" +
+          '<a href="/p/' + encodeURIComponent(slug) + '/">Product page &rarr;</a>'
+        : '<a href="/p/' + encodeURIComponent(slug) + '/#ask-maker">Ask-the-maker Q&amp;A</a>' +
+          '<a href="/queue/">Check queue</a>' +
+          '<button type="button" class="button ghost" style="padding:0.26rem 0.78rem;font-size:0.78rem" data-upgrade-ref="' + esc(s.ref) + '">Upgrade / Pay &rarr;</button>';
       return (
         '<article class="dash-card">' +
-          '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:0.5rem">' +
-            "<div>" +
-              '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.4rem">' +
-                '<h3><a href="/p/' + encodeURIComponent(slug) + '/">' + esc(s.name) + "</a></h3>" +
-                badges +
+          '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:0.75rem">' +
+            '<div style="display:flex;align-items:flex-start;gap:0.75rem;flex:1;min-width:220px">' +
+              logoHtml +
+              "<div>" +
+                '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.4rem">' +
+                  '<h3><a href="' + esc(listingHref) + '"' + linkAttrs + ">" + esc(s.name) + "</a></h3>" +
+                  badges +
+                "</div>" +
+                '<p style="margin:0.2rem 0 0;font-size:0.9rem;color:var(--ink-2)">' + esc(s.tagline) + "</p>" +
               "</div>" +
-              '<p style="margin:0.2rem 0 0;font-size:0.9rem;color:var(--ink-2)">' + esc(s.tagline) + "</p>" +
             "</div>" +
-            '<span class="dash-status-pill ' + statusClass(s.status) + '">' + esc(s.status) + "</span>" +
+            (isHouse ? "" : '<span class="dash-status-pill ' + statusClass(s.status) + '">' + esc(s.status) + "</span>") +
           "</div>" +
-          '<p class="form-note" style="margin:0.7rem 0 0.55rem">' +
-            "Ref: <code>" + esc(s.ref) + "</code> &middot; " +
-            "Est. launch: <strong>" + esc(s.launchDate || "TBD") + "</strong>" +
-            (s.queuePosition ? " &middot; Queue #" + s.queuePosition : "") +
-            " &middot; Plan: " + esc(s.pathLabel || s.path) +
-          "</p>" +
-          '<div style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;font-size:0.84rem;font-weight:600">' +
-            '<a href="/p/' + encodeURIComponent(slug) + '/#ask-maker">Ask-the-maker Q&amp;A</a>' +
-            '<a href="/queue/">Check queue</a>' +
-            '<button type="button" class="button ghost" style="padding:0.26rem 0.78rem;font-size:0.78rem" data-upgrade-ref="' + esc(s.ref) + '">Upgrade / Pay &rarr;</button>' +
-          "</div>" +
+          '<p class="form-note" style="margin:0.7rem 0 0.55rem">' + metaLine + "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;font-size:0.84rem;font-weight:600">' + actionsLine + "</div>" +
           embedHtml +
         "</article>"
       );
@@ -1764,7 +1780,23 @@
             "<h2>Launched products</h2>" +
             (x.j.products.length
               ? '<div class="grid">' + x.j.products.map(function (s) {
-                  return '<article class="card"><h3><a href="/p/' + encodeURIComponent(s.slug) + '/">' + esc(s.name) + "</a></h3><p>" + esc(s.tagline) + '</p><p class="form-note">' + esc(s.status) + " &middot; Launch " + esc(s.launchDate) + "</p></article>";
+                  var isHouse = Boolean(s.isHouse);
+                  var rawLogo = String(s.logo || "");
+                  var imgSrc = rawLogo === "/assets/img/logos/seoforge.png" ? "/assets/img/logos/seoforge.png?v=2" : rawLogo;
+                  var href = s.listingUrl || ("/p/" + encodeURIComponent(s.slug) + "/");
+                  var isExt = /^https?:\/\//i.test(href);
+                  var attrs = isExt ? ' target="_blank" rel="noopener"' : "";
+                  var meta = isHouse
+                    ? esc(s.category || "Product") + " &middot; " + esc(s.pricing || "From Syeds Enterprises") + " &middot; From Syeds Enterprises"
+                    : esc(s.status) + (s.launchDate ? " &middot; Launch " + esc(s.launchDate) : "");
+                  return '<article class="card">' +
+                    '<div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.55rem">' +
+                      (imgSrc ? '<img src="' + esc(imgSrc) + '" alt="' + esc(s.name) + ' logo" width="48" height="48" loading="lazy" style="width:48px;height:48px;object-fit:contain;border-radius:11px;border:1px solid var(--line);background:var(--surface-2);flex-shrink:0" />' : "") +
+                      '<h3 style="margin:0"><a href="' + esc(href) + '"' + attrs + ">" + esc(s.name) + "</a></h3>" +
+                    "</div>" +
+                    "<p>" + esc(s.tagline) + "</p>" +
+                    '<p class="form-note">' + meta + "</p>" +
+                  "</article>";
                 }).join("") + "</div>"
               : '<p class="form-note">No launches yet.</p>') +
             '<h2 style="margin-top:2.2rem">Community Posts</h2>' +
@@ -1901,13 +1933,24 @@
               "</form>" +
             "</section>";
 
+          var pIsHouse = Boolean(s.isHouse);
+          var pRawLogo = String(s.logo || "");
+          var pImgSrc = pRawLogo === "/assets/img/logos/seoforge.png" ? "/assets/img/logos/seoforge.png?v=2" : pRawLogo;
+          var pHousePill = pIsHouse ? '<span class="comm-tag" style="margin-left:0.45rem;vertical-align:middle">From Syeds Enterprises</span>' : "";
+          var pListingBtn = s.listingUrl && s.listingUrl !== "/p/" + slug + "/"
+            ? ' <a class="button ghost" href="' + esc(s.listingUrl) + '"' + (/^https?:\/\//i.test(s.listingUrl) ? ' rel="noopener" target="_blank"' : "") + ">View listing &rarr;</a>"
+            : "";
+          var pMeta = pIsHouse
+            ? esc(s.category) + " &middot; " + esc(s.pricing) + " &middot; From Syeds Enterprises" +
+              (s.username ? ' &middot; Maker: <a href="/u/' + encodeURIComponent(s.username) + '/">@' + esc(s.username) + "</a>" + renderBadgeChips(s.makerBadges, s.makerIsFounder, { compact: true }) : "")
+            : esc(s.category) + " &middot; " + esc(s.pricing) + (s.launchDate ? " &middot; Launch " + esc(s.launchDate) : "") + " &middot; " + esc(s.status) +
+              (/whitelist|badge verified/i.test(s.status) ? " &middot; &#10003; Badge verified" : "") +
+              (s.username ? ' &middot; Maker: <a href="/u/' + encodeURIComponent(s.username) + '/">@' + esc(s.username) + "</a>" + renderBadgeChips(s.makerBadges, s.makerIsFounder, { compact: true }) : "");
           prod.innerHTML =
-            (s.logo ? '<p><img src="' + esc(s.logo) + '" alt="' + esc(s.name) + ' logo" style="max-height:72px;border-radius:12px"></p>' : "") +
-            "<h1>" + esc(s.name) + upBadges + '</h1><p class="lede">' + esc(s.tagline) + "</p><p>" + esc(s.description) + "</p>" +
-            '<p class="form-note">' + esc(s.category) + " &middot; " + esc(s.pricing) + " &middot; Launch " + esc(s.launchDate) + " &middot; " + esc(s.status) +
-            (/whitelist|badge verified/i.test(s.status) ? " &middot; &#10003; Badge verified" : "") +
-            (s.username ? ' &middot; Maker: <a href="/u/' + encodeURIComponent(s.username) + '/">@' + esc(s.username) + "</a>" + renderBadgeChips(s.makerBadges, s.makerIsFounder, { compact: true }) : "") + "</p>" +
-            '<p style="display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center"><a class="button primary" href="' + esc(s.url) + '" rel="noopener" target="_blank">Visit product &#8599;</a> ' +
+            (pImgSrc ? '<p><img src="' + esc(pImgSrc) + '" alt="' + esc(s.name) + ' logo" width="72" height="72" style="width:72px;height:72px;object-fit:contain;border-radius:14px;border:1px solid var(--line);background:var(--surface-2)"></p>' : "") +
+            "<h1>" + esc(s.name) + pHousePill + upBadges + '</h1><p class="lede">' + esc(s.tagline) + "</p><p>" + esc(s.description) + "</p>" +
+            '<p class="form-note">' + pMeta + "</p>" +
+            '<p style="display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center"><a class="button primary" href="' + esc(s.url) + '" rel="noopener" target="_blank">Visit product &#8599;</a>' + pListingBtn + " " +
             '<button type="button" class="vote-btn' + (isUp ? " is-upvoted" : "") + '" id="upvote" aria-pressed="' + (isUp ? "true" : "false") + '">&#9650; ' + (isUp ? "Upvoted" : "Upvote") + " (" + x.j.upvotes + ")</button>" +
             (isUpcoming ? ' <button type="button" class="button ghost" id="p-notify-toggle">Notify me on launch</button>' : "") + "</p>" +
             (isUpcoming
