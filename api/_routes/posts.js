@@ -4,6 +4,7 @@ const {
   enrichPosts, hasDisallowedMedia, securityGuard, isBotHoneypot,
   safeUrl, rateLimit, pushNotification, safeParseJson, json, readJson
 } = require("../_lib");
+const { sendReviewAlert } = require("../_email");
 
 module.exports = async (req, res) => {
   const guard = await securityGuard(req, res, { rateKey: "posts-ip", max: 60, windowSec: 3600 });
@@ -70,6 +71,19 @@ module.exports = async (req, res) => {
         type: "post",
         link: "/dashboard/#posts",
       });
+      const isSubmittedForReview = status === "pending" && (!existing || existing.status !== "pending");
+      if (isSubmittedForReview) {
+        await sendReviewAlert("post", {
+          id: post.id,
+          title: post.title,
+          url: post.url,
+          excerpt: post.body.slice(0, 300),
+          authorName: post.authorName,
+          username: post.username,
+          email: (userObj && userObj.email) || "",
+          status: post.status,
+        });
+      }
       return json(res, 200, { ok: true, post });
     }
 

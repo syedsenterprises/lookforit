@@ -50,12 +50,13 @@ function currentIsoWeekId() {
   return utc.getUTCFullYear() + "-W" + String(weekNo).padStart(2, "0");
 }
 
-async function sendEmail(cfg, { to, subject, html, text, unsubscribeUrl }) {
+async function sendEmail(cfg, { to, subject, html, text, unsubscribeUrl, timeoutMs }) {
   if (!cfg) return { ok: false, error: "Email provider not configured." };
+  const cleanSubject = String(subject || "").replace(/[\r\n]+/g, " ").trim().slice(0, 180);
   const payload = {
     from: cfg.from,
     to: [to],
-    subject: String(subject || "").slice(0, 180),
+    subject: cleanSubject,
     html: String(html || ""),
     text: String(text || ""),
   };
@@ -65,17 +66,25 @@ async function sendEmail(cfg, { to, subject, html, text, unsubscribeUrl }) {
       "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
     };
   }
-  const r = await fetch(emailApiBase() + "/emails", {
-    method: "POST",
-    headers: {
-      Authorization: "Bearer " + cfg.apiKey,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(payload),
-  });
-  const data = await r.json().catch(() => ({}));
-  if (!r.ok) return { ok: false, status: r.status, error: "Email provider rejected request." };
-  return { ok: true, id: String((data && data.id) || "") };
+  const hasTimeout = Number.isFinite(timeoutMs) && timeoutMs > 0;
+  const controller = hasTimeout ? new AbortController() : null;
+  const timer = hasTimeout ? setTimeout(() => controller.abort(), timeoutMs) : null;
+  try {
+    const r = await fetch(emailApiBase() + "/emails", {
+      method: "POST",
+      headers: {
+        Authorization: "Bearer " + cfg.apiKey,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(payload),
+      signal: controller ? controller.signal : undefined,
+    });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) return { ok: false, status: r.status, error: "Email provider rejected request." };
+    return { ok: true, id: String((data && data.id) || "") };
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
 }
 
 /* ---------------- Redis Newsletter Storage ---------------- */
@@ -245,8 +254,9 @@ function postalAddress() {
   return String(process.env.EMAIL_POSTAL_ADDRESS || "").trim().slice(0, 300);
 }
 
-function renderEmailWrap(title, bodyInner, unsubscribeUrl) {
+function renderEmailWrap(title, bodyInner, unsubscribeUrl, footerNote) {
   const addr = postalAddress();
+  const noteText = footerNote || "You received this email because you opted in on LookForIt.xyz (Syeds Enterprises, Hyderabad, India).";
   return `<!DOCTYPE html>
 <html lang="en"><body style="margin:0;padding:24px;background:#f6f4f0;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#161614;">
   <div style="max-width:600px;margin:0 auto;background:#ffffff;border:1px solid #e5e0d8;border-radius:14px;padding:26px;">
@@ -255,7 +265,7 @@ function renderEmailWrap(title, bodyInner, unsubscribeUrl) {
     ${bodyInner}
     <hr style="border:0;border-top:1px solid #e5e0d8;margin:22px 0 14px;" />
     <p style="margin:0;font-size:12px;color:#6b6a66;line-height:1.5;">
-      You received this email because you opted in on LookForIt.xyz (Syeds Enterprises, Hyderabad, India).<br />
+      ${escHtml(noteText)}<br />
       ${addr ? `${escHtml(addr)}<br />` : ""}
       ${unsubscribeUrl ? `<a href="${escHtml(unsubscribeUrl)}" style="color:#c2410c;font-weight:600;">One-click unsubscribe</a> &middot; ` : ""}
       <a href="https://lookforit.xyz/privacy-policy/" style="color:#6b6a66;">Privacy Policy</a>
@@ -340,7 +350,143 @@ async function sendTwoFactorResetEmail(req, opts) {
   return Object.assign({ configured: true }, res);
 }
 
+const REVIEW_ALERT_EMAIL = "review@lookforit.xyz";
+
+function safeAlertLine(val, maxLen) {
+  return String(val === undefined || val === null ? "" : val)
+    .replace(/[\r\n]+/g, " ")
+    .trim()
+    .slice(0, maxLen || 240);
+}
+
+function renderAlertRows(rows) {
+  const html =
+    `<table role="presentation" style="width:100%;border-collapse:collapse;margin:14px 0 18px;font-size:14px;line-height:1.5;">` +
+    rows
+      .map(
+        ([label, value]) =>
+          `<tr>` +
+          `<td style="padding:7px 10px 7px 0;color:#6b6a66;font-weight:600;vertical-align:top;width:140px;border-bottom:1px solid #f0ece4;">${escHtml(label)}</td>` +
+          `<td style="padding:7px 0;color:#161614;word-break:break-word;border-bottom:1px solid #f0ece4;">${escHtml(value || "—")}</td>` +
+          `</tr>`
+      )
+      .join("") +
+    `</table>`;
+  const text = rows.map(([label, value]) => `${label}: ${value || "—"}`).join("\n");
+  return { html, text };
+}
+
+/**
+ * Send an internal founder review alert via Resend to review@lookforit.xyz.
+ * Never includes secrets or the secret admin path, and never throws so
+ * caller flows (submit, payment, post) always complete cleanly.
+ */
+async function sendReviewAlert(type, details) {
+  try {
+    const cfg = emailConfig();
+    if (!cfg) {
+      console.warn("[review-alert] Email provider not configured; skipped alert:", type);
+      return { ok: false, configured: false, skipped: true };
+    }
+    const d = details && typeof details === "object" ? details : {};
+    const atUtc = new Date().toISOString().replace("T", " ").slice(0, 16) + " UTC";
+    const reminder =
+      "Reminder: sign in to your LookForIt admin panel (password + authenticator 2FA) to review and approve this item. No admin URL is included in this email for security.";
+
+    let subject;
+    let title;
+    let lead;
+    let rows;
+
+    if (type === "submission") {
+      const name = safeAlertLine(d.name, 80) || "Untitled tool";
+      subject = `[Review] New tool submission: ${name}`;
+      title = "New tool submission awaiting review";
+      lead = "A new tool was submitted to the LookForIt launch queue.";
+      rows = [
+        ["Product", name],
+        ["Reference", safeAlertLine(d.ref, 32)],
+        ["URL", safeAlertLine(d.url, 300)],
+        ["Launch date", safeAlertLine(d.launchDate, 32) || "Not scheduled"],
+        ["Submitter email", safeAlertLine(d.email, 160)],
+        ["Account", d.username ? "@" + safeAlertLine(d.username, 60) : "Guest submission"],
+        ["Category", safeAlertLine(d.category, 60)],
+        ["Listing path", safeAlertLine(d.pathLabel || d.path, 120)],
+        ["Status", safeAlertLine(d.status, 80)],
+        ["Submitted at", atUtc],
+      ];
+    } else if (type === "payment") {
+      const toolName = safeAlertLine(d.toolName, 80) || "Tool upgrade";
+      const amountStr = d.amount
+        ? `$${safeAlertLine(d.amount, 20)} ${safeAlertLine(d.currency || "USD", 10)}`
+        : "—";
+      subject = `[Review] New payment received: ${toolName} (${amountStr})`;
+      title = "New payment received";
+      lead = "A PayPal upgrade payment was captured and verified server-side.";
+      rows = [
+        ["Product", toolName],
+        ["Reference", safeAlertLine(d.ref, 32)],
+        ["URL", safeAlertLine(d.url, 300)],
+        ["Launch date", safeAlertLine(d.launchDate, 32) || "Not scheduled"],
+        ["Plan", safeAlertLine(d.planLabel || d.plan, 120)],
+        ["Amount", amountStr],
+        ["Receipt", safeAlertLine(d.receiptNo, 40)],
+        ["Submitter email", safeAlertLine(d.email, 160)],
+        ["Account", d.username ? "@" + safeAlertLine(d.username, 60) : "—"],
+        ["Mode", safeAlertLine(d.mode, 20)],
+        ["Captured at", atUtc],
+      ];
+    } else if (type === "post") {
+      const postTitle = safeAlertLine(d.title, 140) || "Untitled post";
+      subject = `[Review] New community post: ${postTitle}`;
+      title = "New community post awaiting review";
+      lead = "A maker submitted a community post for moderation.";
+      rows = [
+        ["Title", postTitle],
+        ["Post ID", safeAlertLine(d.id, 40)],
+        ["Attached URL", safeAlertLine(d.url, 300) || "None"],
+        ["Author", d.username ? `${safeAlertLine(d.authorName, 60)} (@${safeAlertLine(d.username, 60)})` : safeAlertLine(d.authorName, 60)],
+        ["Author email", safeAlertLine(d.email, 160)],
+        ["Status", safeAlertLine(d.status, 40) || "pending"],
+        ["Excerpt", safeAlertLine(d.excerpt, 300)],
+        ["Submitted at", atUtc],
+      ];
+    } else {
+      console.error("[review-alert] Unknown alert type:", type);
+      return { ok: false, configured: true, error: "Unknown alert type." };
+    }
+
+    const rendered = renderAlertRows(rows);
+    const bodyHtml =
+      `<p style="margin:0 0 12px;font-size:15px;line-height:1.55;color:#2c2b28;">${escHtml(lead)}</p>` +
+      rendered.html +
+      `<p style="margin:14px 0 0;padding:12px 14px;background:#faf7f2;border:1px solid #e5e0d8;border-radius:10px;font-size:13px;line-height:1.5;color:#44403c;">${escHtml(reminder)}</p>`;
+    const text = `${title}\n\n${lead}\n\n${rendered.text}\n\n${reminder}\n\nSyeds Enterprises · LookForIt.xyz`;
+
+    const res = await sendEmail(cfg, {
+      to: REVIEW_ALERT_EMAIL,
+      subject,
+      html: renderEmailWrap(
+        title,
+        bodyHtml,
+        "",
+        "Internal review alert for LookForIt.xyz (Syeds Enterprises, Hyderabad, India)."
+      ),
+      text,
+      timeoutMs: 5000,
+    });
+    if (!res.ok) {
+      console.error("[review-alert] Email provider rejected alert:", type, res.status || res.error || "unknown");
+    }
+    return Object.assign({ configured: true }, res);
+  } catch (err) {
+    console.error("[review-alert] Failed to send alert:", type, err && err.message ? err.message : String(err));
+    return { ok: false, error: "Alert send failed." };
+  }
+}
+
 module.exports = {
+  REVIEW_ALERT_EMAIL,
   emailConfig,
   emailHash,
   publicBaseUrl,
@@ -350,6 +496,7 @@ module.exports = {
   sendEmail,
   sendVerificationEmail,
   sendTwoFactorResetEmail,
+  sendReviewAlert,
   getSubscriberByHash,
   saveSubscriber,
   isUnsubscribed,
