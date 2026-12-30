@@ -153,7 +153,16 @@ async function main() {
   let passed = 0;
   function ok(name) { passed++; console.log("  PASS:", name); }
 
-  const adminHeaders = { "x-admin-password": process.env.ADMIN_PASSWORD };
+  process.env.ADMIN_TOTP_SECRET = "JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP";
+  const { generateTotp } = require("../api/_admin_auth");
+  const admLoginRes = makeRes();
+  await adminHandler(makeReq({
+    method: "POST", url: "/api/admin/",
+    body: { action: "login", password: process.env.ADMIN_PASSWORD, totp: generateTotp(process.env.ADMIN_TOTP_SECRET) },
+  }), admLoginRes);
+  assert.strictEqual(admLoginRes.statusCode, 200, "Admin 2FA login should succeed");
+  const admCookie = String(admLoginRes.headers["set-cookie"] || "").split(";")[0];
+  const adminHeaders = { cookie: admCookie };
   const nowSec = Math.floor(Date.now() / 1000);
 
   console.log("Item 1: Resend bounce/complaint webhook & suppression");

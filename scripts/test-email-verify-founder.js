@@ -204,7 +204,15 @@ async function main() {
   }
 
   try {
-    const adminHeaders = { "x-admin-password": process.env.ADMIN_PASSWORD };
+    process.env.ADMIN_TOTP_SECRET = "JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP";
+    const { generateTotp } = require("../api/_admin_auth");
+    const admLoginRes = makeRes();
+    await adminHandler(makeReq({
+      method: "POST", url: "/api/admin/",
+      body: { action: "login", password: process.env.ADMIN_PASSWORD, totp: generateTotp(process.env.ADMIN_TOTP_SECRET) },
+    }), admLoginRes);
+    assert.strictEqual(admLoginRes.statusCode, 200, "Admin 2FA login should succeed");
+    const adminHeaders = { cookie: "lfi_admin_session=" + admLoginRes.cookieValue("lfi_admin_session") };
 
     // --- 1. Signup + Verification email + Hashed at rest + Role lockout ---
     console.log("1. Signup, verification email, token hashing, role lockout");

@@ -58,7 +58,7 @@
       ]
     },
     {
-      "source": "/(dashboard|admin|login|signup|verify)/(.*)",
+      "source": "/(dashboard|login|signup|verify)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -94,6 +94,15 @@
     { "source": "/api/:route(submit|status|verify-badge)/", "destination": "/api/submissions?route=:route" },
     { "source": "/api/:route(analytics|track)", "destination": "/api/metrics?route=:route" },
     { "source": "/api/:route(analytics|track)/", "destination": "/api/metrics?route=:route" },
+    { "source": "/admin", "destination": "/api/admin?__denied=1" },
+    { "source": "/admin/", "destination": "/api/admin?__denied=1" },
+    { "source": "/admin/:rest*", "destination": "/api/admin?__denied=1" },
+    { "source": "/control-:tok([A-Za-z0-9_-]+)", "destination": "/api/admin?__ui=control-:tok" },
+    { "source": "/control-:tok([A-Za-z0-9_-]+)/", "destination": "/api/admin?__ui=control-:tok" },
+    { "source": "/ops-:tok([A-Za-z0-9_-]+)", "destination": "/api/admin?__ui=ops-:tok" },
+    { "source": "/ops-:tok([A-Za-z0-9_-]+)/", "destination": "/api/admin?__ui=ops-:tok" },
+    { "source": "/manage-:tok([A-Za-z0-9_-]+)", "destination": "/api/admin?__ui=manage-:tok" },
+    { "source": "/manage-:tok([A-Za-z0-9_-]+)/", "destination": "/api/admin?__ui=manage-:tok" },
     {
       "source": "/u/:username",
       "destination": "/u/index.html"

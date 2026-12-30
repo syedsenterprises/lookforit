@@ -176,7 +176,15 @@ async function main() {
     const today = new Date().toISOString().slice(0, 10);
     const futureIso = new Date(Date.now() + 7 * 864e5).toISOString();
     const pastIso = new Date(Date.now() - 60000).toISOString();
-    const adminHeaders = { "x-admin-password": process.env.ADMIN_PASSWORD };
+    process.env.ADMIN_TOTP_SECRET = "JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP";
+    const { generateTotp } = require("../api/_admin_auth");
+    const admLoginRes = makeRes();
+    await adminHandler(makeReq({
+      method: "POST", url: "/api/admin/",
+      body: { action: "login", password: process.env.ADMIN_PASSWORD, totp: generateTotp(process.env.ADMIN_TOTP_SECRET) },
+    }), admLoginRes);
+    assert.strictEqual(admLoginRes.statusCode, 200, "Admin 2FA login should succeed");
+    const adminHeaders = { cookie: "lfi_admin_session=" + admLoginRes.cookieValue("lfi_admin_session") };
 
     // --- 1. Security: Normal user cannot fake ANY badge via signup or profile edit ---
     console.log("1. Anti-spoofing: normal user cannot self-assign any badge");

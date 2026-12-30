@@ -1,4 +1,6 @@
-<!DOCTYPE html>
+// Protected admin UI HTML served exclusively by api/admin.js when ADMIN_PATH matches.
+// Kept out of public static directory so /admin/ returns a plain 404.
+const ADMIN_UI_HTML = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -8,21 +10,10 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/site.webmanifest" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="robots" content="noindex, nofollow" />
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
 <meta name="theme-color" content="#f6f4f0" />
 <meta name="description" content="Protected LookForIt launch review queue." />
-<link rel="canonical" href="https://lookforit.xyz/admin/" />
-<meta property="og:title" content="Launch Admin — LookForIt" />
-<meta property="og:description" content="Protected LookForIt launch review queue." />
-<meta property="og:type" content="website" />
-<meta property="og:url" content="https://lookforit.xyz/admin/" />
-<meta property="og:site_name" content="LookForIt" />
-<meta property="og:image" content="https://lookforit.xyz/assets/img/og-default.png" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Launch Admin — LookForIt" />
-<meta name="twitter:description" content="Protected LookForIt launch review queue." />
-<link rel="stylesheet" href="/assets/css/style.css?v=17" />
-
+<link rel="stylesheet" href="/assets/css/style.css?v=15" />
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -71,12 +62,18 @@
 </aside>
 <main id="main" class="page-wrap">
 <h1>Launch admin</h1>
-<p class="lede">Protected review queue. Requires the server admin password (environment variable). If the server is not configured, this page honestly says so.</p>
+<p class="lede">Protected review queue. Requires the admin password <strong>and</strong> a 6-digit authenticator (TOTP) code. Sessions expire after 2 hours.</p>
+<div id="admin-session-bar" class="dash-card" style="display:none;margin-bottom:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem">
+  <span id="admin-session-meta" class="form-note" style="margin:0">Signed in.</span>
+  <button type="button" id="admin-logout-btn" class="button ghost" style="padding:0.4rem 0.95rem;font-size:0.84rem">Sign out</button>
+</div>
 <form class="tool-panel" id="admin-form">
-<div class="row"><label>Admin password<input type="password" id="admin-pass" autocomplete="current-password"></label></div>
-<p><button type="submit" class="button primary">Load submissions</button></p>
-<div id="admin-result" role="status"></div>
+  <div class="row"><label>Admin password<input type="password" id="admin-pass" autocomplete="current-password" required /></label></div>
+  <div class="row"><label>6-digit authenticator code (TOTP)<input type="text" id="admin-totp" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="000000" required /></label></div>
+  <p><button type="submit" id="admin-login-btn" class="button primary">Sign in with 2FA</button></p>
+  <p class="form-note" style="margin:0">5 failed password or 2FA attempts lock this IP for 15 minutes. If <code>ADMIN_TOTP_SECRET</code> is not configured, login fails closed.</p>
 </form>
+<div id="admin-result" role="status" style="margin-top:1rem"></div>
 </main>
 <footer class="site-footer">
   <div class="footer-inner">
@@ -136,8 +133,11 @@
   </div>
 </footer>
 <button id="to-top" aria-label="Back to top">↑</button>
-<script src="/assets/js/main.js?v=14" defer></script>
+<script src="/assets/js/main.js?v=13" defer></script>
 <script src="/assets/js/code-render.js?v=13" defer></script>
 <script src="/assets/js/launch.js?v=14" defer></script>
 </body>
 </html>
+`;
+
+module.exports = { ADMIN_UI_HTML };
