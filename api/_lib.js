@@ -8,6 +8,7 @@ const dns = require("dns").promises;
 const net = require("net");
 
 const SESSION_TTL_SEC = 60 * 60 * 24 * 30; // 30 days
+const EMAIL_VERIFY_TTL_SEC = 60 * 60 * 24; // 24 hours
 const MAX_QUEUE_SCAN = 250;
 const AUDIT_MAX = 500;
 const CONSENT_VERSION = "2026-12-29";
@@ -167,9 +168,19 @@ async function securityGuard(req, res, opts) {
           : ip;
         const ok = await rateLimit(o.rateKey + ":" + rlSubject, o.max, o.windowSec);
         if (!ok) {
-          res.setHeader("Retry-After", String(o.windowSec));
-          json(res, 429, { error: "Too many requests. Please slow down and try again shortly." });
-          return { ok: false, ip };
+          let bypass = false;
+          try {
+            const su = await sessionUser(req);
+            if (su) {
+              const sUser = safeParseJson(await kv(["GET", "lfi:user:" + su]), null);
+              if (isFounder(sUser)) bypass = true;
+            }
+          } catch (e) {}
+          if (!bypass) {
+            res.setHeader("Retry-After", String(o.windowSec));
+            json(res, 429, { error: "Too many requests. Please slow down and try again shortly." });
+            return { ok: false, ip };
+          }
         }
       }
     } catch (e) {
@@ -456,6 +467,8 @@ async function enrichPosts(posts, viewerUsername) {
     const viewerUpvoted = viewerUsername ? Boolean(Number(res[base + 3] || 0)) : false;
     return Object.assign({}, p, {
       authorName: (author && author.name) || p.authorName || p.username,
+      authorRole: (author && author.role) || "user",
+      authorIsFounder: isFounder(author),
       upvotes,
       commentCount,
       viewerUpvoted,
@@ -784,6 +797,10 @@ async function eraseUserData(username, email) {
     await kv(["SREM", "lfi:nl:pending", eh]);
     await kv(["SREM", "lfi:nl:unsubscribed", eh]);
   }
+  const prevVerifyHash = await kv(["GET", "lfi:everify_user:" + username]);
+  if (prevVerifyHash) await kv(["DEL", "lfi:everify:" + prevVerifyHash]);
+  await kv(["DEL", "lfi:everify_user:" + username]);
+  await kv(["SREM", "lfi:users", username]);
   await kv(["DEL", "lfi:user:" + username]);
   return {
     deletedPosts: posts.length,
@@ -962,14 +979,147 @@ async function readRawBody(req, maxBytes) {
   return Buffer.concat(chunks).toString("utf8");
 }
 
+/* ---------------- Founder Role & Email Verification ---------------- */
+function isFounder(u) {
+  return Boolean(u && u.role === "founder");
+}
+
+function isEmailVerified(u) {
+  // Existing pre-rollout accounts (missing emailVerified field) are grandfathered as verified.
+  // Founder accounts are always exempt from verification restrictions.
+  return Boolean(u && (isFounder(u) || u.emailVerified !== false));
+}
+
+async function getUserByUsername(username) {
+  if (!kvConfig() || !username) return null;
+  return safeParseJson(await kv(["GET", "lfi:user:" + username]), null);
+}
+
+async function requireVerifiedUser(req, res) {
+  const u = await sessionUser(req);
+  if (!u) {
+    json(res, 401, { error: "Sign in first." });
+    return { ok: false };
+  }
+  const user = await getUserByUsername(u);
+  if (!user) {
+    json(res, 401, { error: "Sign in first." });
+    return { ok: false };
+  }
+  if (!isEmailVerified(user)) {
+    json(res, 403, {
+      error: "Verify your email to unlock submissions, posts, comments, upvotes, and upgrades.",
+      emailVerificationRequired: true,
+    });
+    return { ok: false };
+  }
+  return { ok: true, username: u, user, isFounder: isFounder(user) };
+}
+
+async function founderMapForUsernames(usernames) {
+  const map = {};
+  if (!kvConfig() || !Array.isArray(usernames) || !usernames.length) return map;
+  const uniq = Array.from(new Set(usernames.filter((u) => typeof u === "string" && u.length > 0)));
+  if (!uniq.length) return map;
+  const raws = (await kv(["MGET"].concat(uniq.map((u) => "lfi:user:" + u)))) || [];
+  for (let i = 0; i < uniq.length; i++) {
+    const rec = safeParseJson(raws[i], null);
+    map[uniq[i]] = isFounder(rec);
+  }
+  return map;
+}
+
+function verifyTokenSecret() {
+  return String(
+    process.env.EMAIL_VERIFY_SECRET ||
+    process.env.ADMIN_PASSWORD ||
+    process.env.UPSTASH_REDIS_REST_TOKEN ||
+    "lfi-verify-v1"
+  );
+}
+
+function signVerifyRaw(raw) {
+  return crypto.createHmac("sha256", verifyTokenSecret()).update("lfi:everify:" + raw, "utf8").digest("hex");
+}
+
+function hashVerifyToken(token) {
+  return crypto.createHash("sha256").update(String(token || ""), "utf8").digest("hex");
+}
+
+async function createEmailVerifyToken(username, email, purpose) {
+  if (!kvConfig() || !username || !email) return null;
+  const raw = crypto.randomBytes(32).toString("hex");
+  const sig = signVerifyRaw(raw);
+  const token = raw + "." + sig;
+  const hash = hashVerifyToken(token);
+  const cleanEmail = String(email).trim().toLowerCase();
+  const cleanPurpose = purpose === "email_change" ? "email_change" : "signup";
+
+  // Invalidate any previous unused verification token for this user
+  const prevHash = await kv(["GET", "lfi:everify_user:" + username]);
+  if (prevHash) {
+    await kv(["DEL", "lfi:everify:" + prevHash]);
+  }
+
+  const now = Date.now();
+  const rec = {
+    username,
+    email: cleanEmail,
+    purpose: cleanPurpose,
+    createdAt: new Date(now).toISOString(),
+    expiresAt: new Date(now + EMAIL_VERIFY_TTL_SEC * 1000).toISOString(),
+  };
+  await kv(["SET", "lfi:everify:" + hash, JSON.stringify(rec), "EX", EMAIL_VERIFY_TTL_SEC]);
+  await kv(["SET", "lfi:everify_user:" + username, hash, "EX", EMAIL_VERIFY_TTL_SEC]);
+  return token;
+}
+
+async function consumeEmailVerifyToken(token) {
+  const s = String(token || "").trim();
+  const m = s.match(/^([a-f0-9]{64})\.([a-f0-9]{64})$/);
+  if (!m) {
+    return { ok: false, error: "Invalid verification link. Please request a new one below." };
+  }
+  const expectedSig = signVerifyRaw(m[1]);
+  if (!isSafeEqual(m[2], expectedSig)) {
+    return { ok: false, error: "Invalid verification link. Please request a new one below." };
+  }
+  const hash = hashVerifyToken(s);
+  const rawRec = await kv(["GET", "lfi:everify:" + hash]);
+  if (!rawRec) {
+    return { ok: false, error: "This verification link is invalid, already used, or has expired." };
+  }
+  // Atomic single-use consumption: only one concurrent caller can win DEL === 1
+  const deleted = Number(await kv(["DEL", "lfi:everify:" + hash]));
+  if (deleted !== 1) {
+    return { ok: false, error: "This verification link has already been used." };
+  }
+  const rec = safeParseJson(rawRec, null);
+  if (!rec || !rec.username || !rec.email) {
+    return { ok: false, error: "Verification token data is invalid." };
+  }
+  const currentPtr = await kv(["GET", "lfi:everify_user:" + rec.username]);
+  if (currentPtr === hash) {
+    await kv(["DEL", "lfi:everify_user:" + rec.username]);
+  }
+  const expMs = Date.parse(rec.expiresAt || "");
+  if (!Number.isFinite(expMs) || Date.now() > expMs) {
+    return { ok: false, expired: true, error: "This verification link has expired (24-hour limit). Request a new one below." };
+  }
+  return { ok: true, rec };
+}
+
 function stripPrivateUser(u) {
   if (!u) return null;
   const { passHash, passSalt, ...pub } = u;
+  pub.role = pub.role || "user";
+  pub.isFounder = isFounder(u);
+  pub.emailVerified = isEmailVerified(u);
   return pub;
 }
 
 module.exports = {
-  CONSENT_VERSION, kvConfig, kv, kvPipeline, safeParseJson, isSafeEqual, safeUrl,
+  CONSENT_VERSION, EMAIL_VERIFY_TTL_SEC, kvConfig, kv, kvPipeline, safeParseJson, isSafeEqual, safeUrl,
   clientIp, isBotHoneypot, hasDisallowedMedia,
   isBotUserAgent, todayUtc, lastNDaysUtc, statKey,
   checkCsrf, securityGuard,
@@ -982,6 +1132,8 @@ module.exports = {
   toggleFollowMaker, getFollowCounts, notifyFollowersOfLaunch,
   saveQuestion, getQuestion, listToolQuestions, listUserQuestions, listAllQuestions, deleteQuestion,
   exportUserData, eraseUserData,
+  isFounder, isEmailVerified, getUserByUsername, requireVerifiedUser, founderMapForUsernames,
+  hashVerifyToken, createEmailVerifyToken, consumeEmailVerifyToken,
   hashPassword, verifyPassword, getSessionToken, createSession,
   sessionUser, destroySession, destroyAllUserSessions,
   setSessionCookie, clearSessionCookie, rateLimit,

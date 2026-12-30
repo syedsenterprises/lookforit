@@ -1,5 +1,5 @@
 const {
-  kv, kvConfig, sessionUser, securityGuard, rateLimit,
+  kv, kvConfig, sessionUser, getUserByUsername, isFounder, securityGuard, rateLimit,
   toggleFollowMaker, getFollowCounts, pushNotification,
   safeParseJson, json, readJson
 } = require("../_lib");
@@ -25,7 +25,8 @@ module.exports = async (req, res) => {
 
     if (req.method !== "POST") return json(res, 405, { error: "Method not allowed." });
     if (!u) return json(res, 401, { error: "Sign in to follow makers." });
-    if (!(await rateLimit("follow-user:" + u, 30, 3600))) {
+    const me = await getUserByUsername(u);
+    if (!isFounder(me) && !(await rateLimit("follow-user:" + u, 30, 3600))) {
       return json(res, 429, { error: "Too many follow actions. Please try again later." });
     }
 

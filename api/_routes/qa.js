@@ -1,6 +1,7 @@
 const crypto = require("crypto");
 const {
-  kv, kvConfig, sessionUser, listSubmissions, securityGuard, rateLimit,
+  kv, kvConfig, sessionUser, requireVerifiedUser, founderMapForUsernames,
+  listSubmissions, securityGuard, rateLimit,
   isBotHoneypot, hasDisallowedMedia, saveQuestion, listToolQuestions,
   getQuestion, pushNotification, safeParseJson, json, readJson
 } = require("../_lib");
@@ -24,6 +25,15 @@ module.exports = async (req, res) => {
 
       const isMaker = Boolean(viewer && product.username && product.username === viewer);
       const raw = await listToolQuestions(slug, 100);
+      const uNames = [];
+      if (product.username) uNames.push(product.username);
+      for (const q of raw) {
+        if (!q) continue;
+        if (q.askedBy) uNames.push(q.askedBy);
+        if (q.answeredBy) uNames.push(q.answeredBy);
+      }
+      const fMap = await founderMapForUsernames(uNames);
+
       const visible = [];
       for (const q of raw) {
         if (!q) continue;
@@ -35,6 +45,7 @@ module.exports = async (req, res) => {
             question: q.question,
             askedBy: q.askedBy,
             askedByName: q.askedByName || q.askedBy,
+            askedByIsFounder: Boolean(fMap[q.askedBy]),
             status: q.status,
             createdAt: q.createdAt,
             approvedAt: q.approvedAt || null,
@@ -42,6 +53,7 @@ module.exports = async (req, res) => {
             answer: q.answerStatus === "approved" ? q.answer : (isMaker ? (q.answer || "") : ""),
             answerStatus: q.answerStatus === "approved" ? "approved" : (isMaker ? (q.answerStatus || "unanswered") : "unanswered"),
             answeredBy: q.answerStatus === "approved" ? q.answeredBy : (isMaker ? (q.answeredBy || "") : ""),
+            answeredByIsFounder: Boolean(q.answeredBy && fMap[q.answeredBy]),
             answeredAt: q.answerStatus === "approved" ? q.answeredAt : (isMaker ? (q.answeredAt || null) : null),
             answerModerationNote: isMaker ? (q.answerModerationNote || "") : "",
           };
@@ -53,6 +65,7 @@ module.exports = async (req, res) => {
             question: q.question,
             askedBy: q.askedBy,
             askedByName: q.askedByName || q.askedBy,
+            askedByIsFounder: Boolean(fMap[q.askedBy]),
             status: q.status,
             moderationNote: q.moderationNote || "",
             createdAt: q.createdAt,
@@ -64,13 +77,15 @@ module.exports = async (req, res) => {
       return json(res, 200, {
         slug,
         makerUsername: product.username || "",
+        makerIsFounder: Boolean(product.username && fMap[product.username]),
         isMaker,
         questions: visible,
       });
     }
 
     if (req.method !== "POST") return json(res, 405, { error: "Method not allowed." });
-    if (!viewer) return json(res, 401, { error: "Sign in to participate in Ask the Maker." });
+    const auth = await requireVerifiedUser(req, res);
+    if (!auth.ok) return;
 
     let b;
     try { b = await readJson(req); } catch (e) { return json(res, 400, { error: "Invalid JSON." }); }
@@ -79,7 +94,7 @@ module.exports = async (req, res) => {
     const reqAction = action || String(b.action || "").toLowerCase();
 
     if (reqAction === "ask") {
-      if (!(await rateLimit("qa-ask:" + viewer, 10, 3600))) {
+      if (!auth.isFounder && !(await rateLimit("qa-ask:" + viewer, 10, 3600))) {
         return json(res, 429, { error: "Too many questions submitted. Please try again later." });
       }
       const slug = String(b.slug || url.searchParams.get("slug") || "").toLowerCase().replace(/[^a-z0-9-]/g, "");
@@ -96,7 +111,7 @@ module.exports = async (req, res) => {
         return json(res, 400, { error: "Questions support text and code only — no images, videos, or HTML embeds." });
       }
 
-      const user = safeParseJson(await kv(["GET", "lfi:user:" + viewer]), null);
+      const user = auth.user;
       const q = {
         id: "q_" + crypto.randomBytes(6).toString("hex"),
         slug,
@@ -124,7 +139,7 @@ module.exports = async (req, res) => {
     }
 
     if (reqAction === "answer") {
-      if (!(await rateLimit("qa-answer:" + viewer, 20, 3600))) {
+      if (!auth.isFounder && !(await rateLimit("qa-answer:" + viewer, 20, 3600))) {
         return json(res, 429, { error: "Too many answers submitted. Please try again later." });
       }
       const id = String(b.id || "").trim();

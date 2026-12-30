@@ -3112,3 +3112,76 @@ html[data-theme="dark"] .dash-status-pill.is-err { background: rgba(239, 68, 68,
   font-size: 0.88rem;
   line-height: 1.55;
 }
+
+/* Honest Founder role badge & email verification banner */
+.badge-founder {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.1rem 0.45rem;
+  margin-left: 0.35rem;
+  border-radius: 999px;
+  font-family: var(--sans, system-ui, sans-serif);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  line-height: 1.35;
+  vertical-align: middle;
+  color: #7c2d12;
+  background: #ffedd5;
+  border: 1px solid #fdba74;
+  white-space: nowrap;
+}
+[data-theme="dark"] .badge-founder {
+  color: #fed7aa;
+  background: rgba(194, 65, 12, 0.22);
+  border-color: rgba(251, 146, 60, 0.45);
+}
+
+.dash-verify-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+  padding: 0.95rem 1.15rem;
+  border-radius: var(--radius-sm, 10px);
+  border: 1px solid #fdba74;
+  background: #fff7ed;
+  color: #7c2d12;
+}
+[data-theme="dark"] .dash-verify-banner {
+  border-color: rgba(251, 146, 60, 0.45);
+  background: rgba(194, 65, 12, 0.16);
+  color: #ffedd5;
+}
+.dash-verify-banner-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  flex: 1;
+  min-width: 220px;
+}
+.dash-verify-banner-text strong {
+  font-size: 0.95rem;
+}
+.dash-verify-banner-text span {
+  font-size: 0.84rem;
+  line-height: 1.45;
+  opacity: 0.92;
+}
+.dash-verify-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+.dash-verify-banner .form-note {
+  width: 100%;
+  margin: 0.2rem 0 0;
+  color: inherit;
+  font-weight: 600;
+}
+

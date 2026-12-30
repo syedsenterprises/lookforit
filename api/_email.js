@@ -264,6 +264,48 @@ function renderEmailWrap(title, bodyInner, unsubscribeUrl) {
 </body></html>`;
 }
 
+async function sendVerificationEmail(req, opts) {
+  const cfg = emailConfig();
+  if (!cfg) return { ok: false, configured: false, error: "Email provider not configured." };
+  const to = String((opts && opts.to) || "").trim().toLowerCase();
+  const name = String((opts && opts.name) || "Maker").trim().slice(0, 60);
+  const token = String((opts && opts.token) || "");
+  const purpose = (opts && opts.purpose) === "email_change" ? "email_change" : "signup";
+  if (!to || !token) return { ok: false, configured: true, error: "Missing recipient or token." };
+
+  const base = publicBaseUrl(req);
+  const verifyUrl = `${base}/verify/?token=${encodeURIComponent(token)}`;
+  const isChange = purpose === "email_change";
+  const subject = isChange
+    ? "Confirm your new email address — LookForIt.xyz"
+    : "Verify your LookForIt.xyz maker account";
+  const title = isChange ? "Confirm your new email" : "Verify your email address";
+  const lead = isChange
+    ? `Hi ${escHtml(name)}, you requested to change the email address on your LookForIt.xyz maker account to this address. Confirm below to complete the switch — your previous email stays active until verified.`
+    : `Hi ${escHtml(name)}, thanks for joining LookForIt.xyz. Please verify your email address to unlock tool submissions, community posts, comments, upvotes, and upgrades.`;
+
+  const bodyHtml =
+    `<p style="margin:0 0 14px;font-size:15px;line-height:1.6;color:#2c2b28;">${lead}</p>` +
+    `<p style="margin:20px 0;"><a href="${escHtml(verifyUrl)}" style="display:inline-block;background:#c2410c;color:#ffffff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px;font-size:15px;">${isChange ? "Confirm new email" : "Verify email address"}</a></p>` +
+    `<p style="margin:0 0 10px;font-size:13px;line-height:1.55;color:#57534e;">This single-use link expires in <strong>24 hours</strong>. If you did not request this, you can safely ignore this email.</p>` +
+    `<p style="margin:0;font-size:12px;line-height:1.5;color:#78716c;word-break:break-all;">Or open this link in your browser:<br />${escHtml(verifyUrl)}</p>`;
+
+  const text =
+    `${title}\n\n` +
+    (isChange
+      ? `Hi ${name}, confirm your new email address for LookForIt.xyz (your previous email stays active until verified):`
+      : `Hi ${name}, verify your LookForIt.xyz maker account email to unlock submissions, posts, comments, upvotes, and upgrades:`) +
+    `\n\n${verifyUrl}\n\nThis single-use link expires in 24 hours. If you did not request this, ignore this email.\n\nSyeds Enterprises · LookForIt.xyz`;
+
+  const res = await sendEmail(cfg, {
+    to,
+    subject,
+    html: renderEmailWrap(title, bodyHtml),
+    text,
+  });
+  return Object.assign({ configured: true }, res);
+}
+
 module.exports = {
   emailConfig,
   emailHash,
@@ -272,6 +314,7 @@ module.exports = {
   currentIsoWeekId,
   postalAddress,
   sendEmail,
+  sendVerificationEmail,
   getSubscriberByHash,
   saveSubscriber,
   isUnsubscribed,

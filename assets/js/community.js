@@ -34,6 +34,10 @@
     viewer: null,
   };
 
+  function founderBadge(isFounder) {
+    return isFounder ? ' <span class="badge-founder" title="LookForIt.xyz platform founder">Founder</span>' : "";
+  }
+
   function formatDate(iso) {
     if (!iso) return "";
     return String(iso).slice(0, 10);
@@ -45,7 +49,7 @@
       ? list.map(function (c) {
           return (
             '<div class="comm-comment-item">' +
-              '<div class="comm-comment-meta"><strong><a href="/u/' + encodeURIComponent(c.user) + '/" style="color:inherit;text-decoration:none">' + esc(c.authorName || c.user) + "</a></strong> &middot; @" + esc(c.user) + " &middot; " + esc(formatDate(c.at)) + "</div>" +
+              '<div class="comm-comment-meta"><strong><a href="/u/' + encodeURIComponent(c.user) + '/" style="color:inherit;text-decoration:none">' + esc(c.authorName || c.user) + "</a></strong>" + founderBadge(c.authorIsFounder) + " &middot; @" + esc(c.user) + " &middot; " + esc(formatDate(c.at)) + "</div>" +
               '<div class="comm-body">' + L.renderBody(c.text) + "</div>" +
             "</div>"
           );
@@ -75,7 +79,7 @@
           '<a class="comm-author" href="/u/' + encodeURIComponent(p.username) + '/">' +
             '<span class="comm-avatar" aria-hidden="true">' + esc(initials(p.authorName, p.username)) + "</span>" +
             "<span>" +
-              '<span class="comm-author-name">' + esc(p.authorName || p.username) + "</span>" +
+              '<span class="comm-author-name">' + esc(p.authorName || p.username) + founderBadge(p.authorIsFounder) + "</span>" +
               '<span class="comm-author-meta">@' + esc(p.username) + " &middot; " + esc(date) + "</span>" +
             "</span>" +
           "</a>" +

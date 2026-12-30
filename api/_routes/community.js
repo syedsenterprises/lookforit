@@ -1,8 +1,17 @@
 const {
-  kv, kvConfig, sessionUser, listApprovedPosts, getPost, enrichPosts,
+  kv, kvConfig, sessionUser, requireVerifiedUser, founderMapForUsernames,
+  listApprovedPosts, getPost, enrichPosts,
   togglePostUpvote, listPostComments, addPostComment, hasDisallowedMedia,
   securityGuard, isBotHoneypot, rateLimit, pushNotification, safeParseJson, json, readJson
 } = require("../_lib");
+
+async function enrichComments(comments) {
+  if (!comments.length) return [];
+  const fMap = await founderMapForUsernames(comments.map((c) => c.user));
+  return comments.map((c) => Object.assign({}, c, {
+    authorIsFounder: Boolean(fMap[c.user]),
+  }));
+}
 
 module.exports = async (req, res) => {
   const guard = await securityGuard(req, res, {
@@ -23,7 +32,7 @@ module.exports = async (req, res) => {
         const post = await getPost(id);
         if (!post || post.status !== "approved") return json(res, 404, { error: "Post not found." });
         const [enriched] = await enrichPosts([post], u);
-        const comments = await listPostComments(id, 100);
+        const comments = await enrichComments(await listPostComments(id, 100));
         return json(res, 200, { configured: true, post: enriched, comments });
       }
 
@@ -49,8 +58,9 @@ module.exports = async (req, res) => {
     }
 
     if (req.method === "POST") {
-      if (!u) return json(res, 401, { error: "Sign in to upvote or comment." });
-      if (!(await rateLimit("comm-user:" + u, 60, 3600))) {
+      const auth = await requireVerifiedUser(req, res);
+      if (!auth.ok) return;
+      if (!auth.isFounder && !(await rateLimit("comm-user:" + u, 60, 3600))) {
         return json(res, 429, { error: "Too many actions. Please wait a bit." });
       }
       let b;
@@ -69,7 +79,7 @@ module.exports = async (req, res) => {
       }
 
       if (b.action === "comment") {
-        if (!(await rateLimit("comm-comment:" + u, 30, 3600))) {
+        if (!auth.isFounder && !(await rateLimit("comm-comment:" + u, 30, 3600))) {
           return json(res, 429, { error: "Comment limit reached (30/hour). Please try again later." });
         }
         const text = String(b.text || "").trim().slice(0, 2000);
@@ -77,7 +87,7 @@ module.exports = async (req, res) => {
         if (hasDisallowedMedia(text)) {
           return json(res, 400, { error: "Comments support text and code blocks only — no image, video, script, or iframe embeds." });
         }
-        const userObj = safeParseJson(await kv(["GET", "lfi:user:" + u]), null);
+        const userObj = auth.user;
         const comment = await addPostComment(postId, {
           user: u,
           authorName: (userObj && userObj.name) || u,
@@ -91,8 +101,13 @@ module.exports = async (req, res) => {
             link: "/community/#post-" + postId,
           });
         }
-        const comments = await listPostComments(postId, 100);
-        return json(res, 200, { ok: true, comment, comments, commentCount: comments.length });
+        const comments = await enrichComments(await listPostComments(postId, 100));
+        return json(res, 200, {
+          ok: true,
+          comment: Object.assign({}, comment, { authorIsFounder: auth.isFounder }),
+          comments,
+          commentCount: comments.length,
+        });
       }
 
       return json(res, 400, { error: "Unknown action." });

@@ -39,6 +39,101 @@
     } catch (e) {}
   }
 
+  function founderBadge(flag) {
+    return flag ? ' <span class="badge-founder" title="LookForIt.xyz platform founder">Founder</span>' : "";
+  }
+
+  /* ------------------------------------------------------------------
+     0. Email Verification Landing Page (/verify/)
+     ------------------------------------------------------------------ */
+  var verifyApp = document.getElementById("verify-email-app");
+  if (verifyApp) {
+    function renderResendForm(defaultMsg) {
+      return (
+        '<form id="verify-resend-form" style="margin-top:1.1rem;padding-top:1rem;border-top:1px solid var(--line)">' +
+          '<p class="form-note" style="margin:0 0 0.6rem">' + esc(defaultMsg || "Need a fresh verification link? Enter your account email below (max 3/hour).") + "</p>" +
+          '<div class="row">' +
+            '<label>Account email<input type="email" name="email" required autocomplete="email" placeholder="you@company.com" /></label>' +
+            '<div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true">' +
+              '<label>Leave empty<input type="text" name="company_website_hp" tabindex="-1" autocomplete="off" /></label>' +
+            "</div>" +
+          "</div>" +
+          '<p style="margin:0.85rem 0 0"><button type="submit" class="button primary">Resend verification email</button></p>' +
+          '<p id="verify-resend-status" class="form-note" role="status" style="margin:0.55rem 0 0"></p>' +
+        "</form>"
+      );
+    }
+
+    function bindResendForm() {
+      var rf = document.getElementById("verify-resend-form");
+      if (!rf) return;
+      rf.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var btn = rf.querySelector('button[type="submit"]');
+        var st = document.getElementById("verify-resend-status");
+        if (btn) btn.disabled = true;
+        if (st) st.textContent = "Sending verification link…";
+        api("/api/auth/?action=resend_verification", {
+          method: "POST",
+          body: JSON.stringify({
+            email: rf.elements.email.value.trim(),
+            hp: rf.elements.company_website_hp ? rf.elements.company_website_hp.value : "",
+          }),
+        }).then(function (r) {
+          if (btn) btn.disabled = false;
+          if (st) st.textContent = (r.j && (r.j.message || r.j.error)) || (r.ok ? "Verification email sent." : "Could not resend email.");
+        }).catch(function () {
+          if (btn) btn.disabled = false;
+          if (st) st.textContent = "Verification API unavailable right now.";
+        });
+      });
+    }
+
+    var tokenParam = "";
+    try { tokenParam = new URLSearchParams(location.search).get("token") || ""; } catch (e) {}
+    if (!tokenParam) {
+      verifyApp.innerHTML =
+        '<p class="eyebrow">Email Verification</p>' +
+        "<h1>No verification token found</h1>" +
+        '<p class="form-note">Open the link directly from your LookForIt.xyz verification email, or request a fresh link below.</p>' +
+        renderResendForm() +
+        '<p class="form-note" style="margin:0.9rem 0 0"><a href="/dashboard/">Go to dashboard &rarr;</a></p>';
+      bindResendForm();
+    } else {
+      // Clear token from address bar immediately while verifying via POST (prevents referrer leaks & link-prefetch burn)
+      try { history.replaceState(null, "", location.pathname); } catch (e) {}
+      api("/api/auth/?action=verify_email", {
+        method: "POST",
+        body: JSON.stringify({ token: tokenParam }),
+      }).then(function (r) {
+        if (r.ok && r.j && r.j.emailVerified) {
+          verifyApp.innerHTML =
+            '<p class="eyebrow">Email Verification</p>' +
+            "<h1>Email verified &#10003;</h1>" +
+            '<p style="margin:0.4rem 0 1rem">' + esc(r.j.message || "Your email address is verified. Submissions and community actions are now unlocked.") + "</p>" +
+            '<p class="form-note" style="margin:0 0 0.85rem">Redirecting to your dashboard in a moment…</p>' +
+            '<a class="button primary" href="/dashboard/">Open dashboard now &rarr;</a>';
+          setTimeout(function () { location.href = "/dashboard/"; }, 2000);
+        } else {
+          verifyApp.innerHTML =
+            '<p class="eyebrow">Email Verification</p>' +
+            "<h1>Verification link failed</h1>" +
+            '<p class="key-box" style="margin:0.5rem 0 0.85rem">' + esc((r.j && r.j.error) || "This verification link is invalid or has expired.") + "</p>" +
+            renderResendForm("Enter your email to receive a new 24-hour single-use verification link (max 3/hour).") +
+            '<p class="form-note" style="margin:0.9rem 0 0"><a href="/dashboard/">Back to dashboard</a> &middot; <a href="/login/">Sign in</a></p>';
+          bindResendForm();
+        }
+      }).catch(function () {
+        verifyApp.innerHTML =
+          '<p class="eyebrow">Email Verification</p>' +
+          "<h1>Could not verify right now</h1>" +
+          '<p class="form-note">The verification service is temporarily unreachable. Please try again in a moment.</p>' +
+          renderResendForm();
+        bindResendForm();
+      });
+    }
+  }
+
   /* ------------------------------------------------------------------
      1. Sign up & Sign in Forms
      ------------------------------------------------------------------ */
@@ -216,7 +311,7 @@
           '<div class="dash-profile-card">' +
             '<div class="dash-avatar" aria-hidden="true">' + esc(initials(u.name, u.username)) + "</div>" +
             '<div class="dash-profile-meta">' +
-              '<span class="dash-profile-name">' + esc(u.name) + "</span>" +
+              '<span class="dash-profile-name">' + esc(u.name) + founderBadge(u.isFounder) + "</span>" +
               '<span class="dash-profile-handle">@' + esc(u.username) + " &middot; " + fCount + (fCount === 1 ? " follower" : " followers") + "</span>" +
               '<a class="dash-profile-link" href="/u/' + encodeURIComponent(u.username) + '/">View public profile &rarr;</a>' +
             "</div>" +
@@ -242,6 +337,33 @@
           '<button type="button" id="dash-logout" class="dash-signout">Sign out</button>' +
         "</aside>";
 
+      var verifyBanner = "";
+      if (u.emailVerified === false && !u.isFounder) {
+        verifyBanner =
+          '<div class="dash-verify-banner" role="alert">' +
+            '<div class="dash-verify-banner-text">' +
+              "<strong>Verify your email to unlock submissions</strong>" +
+              "<span>Check " + esc(u.email || "your inbox") + " for a 24-hour verification link. Unverified accounts cannot submit tools, post, comment, upvote, or buy Featured/Verified upgrades.</span>" +
+            "</div>" +
+            '<div class="dash-verify-banner-actions">' +
+              '<button type="button" id="dash-resend-verify" class="button primary" style="padding:0.42rem 0.95rem;font-size:0.82rem">Resend email</button>' +
+            "</div>" +
+            '<p id="dash-resend-verify-status" class="form-note" role="status"></p>' +
+          "</div>";
+      } else if (u.pendingEmail) {
+        verifyBanner =
+          '<div class="dash-verify-banner" role="status">' +
+            '<div class="dash-verify-banner-text">' +
+              "<strong>Pending email change verification</strong>" +
+              "<span>Confirm the 24-hour link sent to " + esc(u.pendingEmail) + ". Your current email (" + esc(u.email || "") + ") remains active until verified.</span>" +
+            "</div>" +
+            '<div class="dash-verify-banner-actions">' +
+              '<button type="button" id="dash-resend-verify" class="button ghost" style="padding:0.42rem 0.95rem;font-size:0.82rem">Resend confirmation</button>' +
+            "</div>" +
+            '<p id="dash-resend-verify-status" class="form-note" role="status"></p>' +
+          "</div>";
+      }
+
       var mainHtml = "";
       if (dState.section === "dashboard") mainHtml = renderOverviewPanel();
       else if (dState.section === "tools") mainHtml = renderToolsPanel();
@@ -253,7 +375,7 @@
       else if (dState.section === "data") mainHtml = renderDataPanel();
       else if (dState.section === "settings") mainHtml = renderSettingsPanel();
 
-      dash.innerHTML = '<div class="dash-shell">' + sidebarHtml + '<section class="dash-main">' + mainHtml + "</section></div>";
+      dash.innerHTML = '<div class="dash-shell">' + sidebarHtml + '<section class="dash-main">' + verifyBanner + mainHtml + "</section></div>";
       bindDashboardEvents();
     }
 
@@ -806,6 +928,12 @@
           "<h3>Maker Profile</h3>" +
           '<div class="row">' +
             '<label>Display name<input type="text" name="name" maxlength="60" value="' + esc(u.name) + '" /></label>' +
+            '<label>Email address<input type="email" name="email" maxlength="200" value="' + esc(u.email || "") + '" /></label>' +
+            '<p class="form-note" style="margin:-0.35rem 0 0.2rem">' +
+              (u.pendingEmail
+                ? "Pending change to <strong>" + esc(u.pendingEmail) + "</strong> — click the link sent to the new address. Your current email stays active until verified."
+                : "Changing your email requires verifying the new address before it replaces the current one.") +
+            "</p>" +
             '<label>Bio<textarea name="bio" rows="3" maxlength="500">' + esc(u.bio || "") + "</textarea></label>" +
             '<label>Website<input type="url" name="website" placeholder="https://" value="' + esc(u.website || "") + '" /></label>' +
             '<label>X handle<input type="text" name="x" placeholder="@handle" value="' + esc((u.socials || {}).x || "") + '" /></label>' +
@@ -845,6 +973,29 @@
         });
       });
 
+      var resendBtn = document.getElementById("dash-resend-verify");
+      if (resendBtn) {
+        resendBtn.addEventListener("click", function () {
+          var stEl = document.getElementById("dash-resend-verify-status");
+          resendBtn.disabled = true;
+          if (stEl) stEl.textContent = "Sending verification link…";
+          api("/api/auth/?action=resend_verification", {
+            method: "POST",
+            body: JSON.stringify({}),
+          }).then(function (x) {
+            resendBtn.disabled = false;
+            if (stEl) stEl.textContent = (x.j && (x.j.message || x.j.error)) || (x.ok ? "Verification email sent." : "Could not resend email.");
+            if (x.ok && x.j && x.j.alreadyVerified) {
+              dState.user.emailVerified = true;
+              setTimeout(renderDashboard, 500);
+            }
+          }).catch(function () {
+            resendBtn.disabled = false;
+            if (stEl) stEl.textContent = "Verification API unavailable right now.";
+          });
+        });
+      }
+
       var lo = document.getElementById("dash-logout");
       if (lo) {
         lo.addEventListener("click", function () {
@@ -866,6 +1017,7 @@
             method: "POST",
             body: JSON.stringify({
               name: f.name.value,
+              email: f.email ? f.email.value : undefined,
               bio: f.bio.value,
               website: f.website.value,
               emailUpdates: f.emailUpdates.checked,
@@ -874,8 +1026,14 @@
           }).then(function (x) {
             if (x.ok && x.j.user) {
               dState.user = x.j.user;
-              out.textContent = "Profile saved ✓";
-              setTimeout(renderDashboard, 350);
+              if (x.j.emailChangeRequested) {
+                out.textContent = x.j.pendingEmailSent
+                  ? "Profile saved ✓ Check your new email inbox to confirm the switch (old email stays active until verified)."
+                  : "Profile saved ✓ Email change is pending verification — use Resend in the banner once email sending is configured.";
+              } else {
+                out.textContent = "Profile saved ✓";
+              }
+              setTimeout(renderDashboard, 600);
             } else {
               out.textContent = x.j.error || "Save failed.";
             }
@@ -1270,7 +1428,7 @@
           prof.innerHTML =
             '<div class="dash-card" style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap">' +
               '<div class="dash-avatar" style="width:60px;height:60px;font-size:1.3rem">' + esc(initials(p.name, p.username)) + "</div>" +
-              '<div style="flex:1;min-width:200px"><h1 style="margin:0">' + esc(p.name) + '</h1><p class="form-note" style="margin:0.15rem 0 0">@' + esc(p.username) + " &middot; Maker since " + esc((p.createdAt || "").slice(0, 10)) + ' &middot; <strong id="maker-follower-count">' + fCount + "</strong> " + (fCount === 1 ? "follower" : "followers") + " &middot; " + gCount + " following</p>" +
+              '<div style="flex:1;min-width:200px"><h1 style="margin:0">' + esc(p.name) + founderBadge(p.isFounder) + '</h1><p class="form-note" style="margin:0.15rem 0 0">@' + esc(p.username) + " &middot; Maker since " + esc((p.createdAt || "").slice(0, 10)) + ' &middot; <strong id="maker-follower-count">' + fCount + "</strong> " + (fCount === 1 ? "follower" : "followers") + " &middot; " + gCount + " following</p>" +
               (p.bio ? '<p style="margin:0.5rem 0 0">' + esc(p.bio) + "</p>" : "") +
               '<p class="form-note" style="margin:0.4rem 0 0">' +
                 (p.website ? '<a href="' + esc(p.website) + '" rel="noopener" target="_blank">' + esc(p.website) + "</a> " : "") +
@@ -1293,7 +1451,7 @@
                   return '<article class="comm-post-card">' +
                     '<div class="comm-post-head">' +
                       '<div class="comm-author"><span class="comm-avatar" aria-hidden="true">' + esc(initials(p.name, p.username)) + "</span>" +
-                      '<span><span class="comm-author-name">' + esc(p.name) + '</span><span class="comm-author-meta">@' + esc(p.username) + " &middot; " + esc((cp.approvedAt || cp.createdAt || "").slice(0, 10)) + "</span></span></div>" +
+                      '<span><span class="comm-author-name">' + esc(p.name) + founderBadge(cp.authorIsFounder || p.isFounder) + '</span><span class="comm-author-meta">@' + esc(p.username) + " &middot; " + esc((cp.approvedAt || cp.createdAt || "").slice(0, 10)) + "</span></span></div>" +
                       '<span class="comm-tag">Community</span>' +
                     "</div>" +
                     '<h3 class="comm-post-title"><a href="/community/#post-' + esc(cp.id) + '">' + esc(cp.title) + "</a></h3>" +
@@ -1383,7 +1541,7 @@
                       aBlock =
                         '<div class="qa-answer">' +
                           '<div class="rail-card-head" style="margin:0 0 0.35rem">' +
-                            '<span class="form-note" style="margin:0"><strong>@' + esc(q.answeredBy || s.username) + "</strong> &middot; " + esc((q.answeredAt || "").slice(0, 10)) + "</span>" +
+                            '<span class="form-note" style="margin:0"><strong>@' + esc(q.answeredBy || s.username) + "</strong>" + founderBadge(q.answeredByIsFounder) + " &middot; " + esc((q.answeredAt || "").slice(0, 10)) + "</span>" +
                             aPill +
                           "</div>" +
                           '<div class="comm-body">' + (L ? L.renderBody(q.answer) : esc(q.answer)) + "</div>" +
@@ -1400,7 +1558,7 @@
                       : "";
                     return '<article class="qa-card">' +
                       '<div class="rail-card-head" style="margin:0 0 0.35rem">' +
-                        '<span class="form-note" style="margin:0"><strong>' + esc(q.askedByName || q.askedBy) + "</strong> (@" + esc(q.askedBy) + ") &middot; " + esc((q.createdAt || "").slice(0, 10)) + "</span>" +
+                        '<span class="form-note" style="margin:0"><strong>' + esc(q.askedByName || q.askedBy) + "</strong>" + founderBadge(q.askedByIsFounder) + " (@" + esc(q.askedBy) + ") &middot; " + esc((q.createdAt || "").slice(0, 10)) + "</span>" +
                         qPill +
                       "</div>" +
                       '<div class="comm-body">' + (L ? L.renderBody(q.question) : esc(q.question)) + "</div>" +
@@ -1425,7 +1583,7 @@
             "<h1>" + esc(s.name) + upBadges + '</h1><p class="lede">' + esc(s.tagline) + "</p><p>" + esc(s.description) + "</p>" +
             '<p class="form-note">' + esc(s.category) + " &middot; " + esc(s.pricing) + " &middot; Launch " + esc(s.launchDate) + " &middot; " + esc(s.status) +
             (/whitelist|badge verified/i.test(s.status) ? " &middot; &#10003; Badge verified" : "") +
-            (s.username ? ' &middot; Maker: <a href="/u/' + encodeURIComponent(s.username) + '/">@' + esc(s.username) + "</a>" : "") + "</p>" +
+            (s.username ? ' &middot; Maker: <a href="/u/' + encodeURIComponent(s.username) + '/">@' + esc(s.username) + "</a>" + founderBadge(s.makerIsFounder) : "") + "</p>" +
             '<p style="display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center"><a class="button primary" href="' + esc(s.url) + '" rel="noopener" target="_blank">Visit product &#8599;</a> ' +
             '<button type="button" class="vote-btn' + (isUp ? " is-upvoted" : "") + '" id="upvote" aria-pressed="' + (isUp ? "true" : "false") + '">&#9650; ' + (isUp ? "Upvoted" : "Upvote") + " (" + x.j.upvotes + ")</button>" +
             (isUpcoming ? ' <button type="button" class="button ghost" id="p-notify-toggle">Notify me on launch</button>' : "") + "</p>" +
@@ -1445,7 +1603,7 @@
             '<h2 style="margin-top:2.2rem">Comments</h2><div>' +
             (x.j.comments.length
               ? x.j.comments.map(function (c) {
-                  return '<div class="search-result"><p><strong>@' + esc(c.user) + "</strong> &middot; " + esc((c.at || "").slice(0, 10)) + "</p><p>" + esc(c.text) + "</p></div>";
+                  return '<div class="search-result"><p><strong><a href="/u/' + encodeURIComponent(c.user) + '/" style="color:inherit;text-decoration:none">@' + esc(c.user) + "</a></strong>" + founderBadge(c.authorIsFounder) + " &middot; " + esc((c.at || "").slice(0, 10)) + "</p><p>" + esc(c.text) + "</p></div>";
                 }).join("")
               : '<p class="form-note">No comments yet.</p>') +
             '</div><form id="comment-form" class="tool-panel"><div class="row"><label>Comment (sign-in required; moderated before publishing)<textarea name="text" rows="3" maxlength="1000"></textarea></label><input type="text" name="company_website_hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;" aria-hidden="true" /></div><p><button class="button primary" type="submit">Post comment</button></p><p id="comment-status" class="form-note" role="status"></p></form>';

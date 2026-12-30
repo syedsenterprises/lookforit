@@ -207,6 +207,7 @@
             var nl = x.j.newsletter || { emailConfigured: false, confirmedCount: 0, pendingCount: 0, unsubscribedCount: 0, suppressedCount: 0, reminderCount: 0, reminderSlugs: [], recentDigests: [] };
             var audit = x.j.audit || [];
             var blocked = x.j.blockedIps || [];
+            var users = x.j.users || [];
             var pendingN = Number(x.j.pendingPostCount || 0);
             var pendingQaN = Number(x.j.pendingQaCount || 0);
             var pendingPcN = Number(x.j.pendingProductCommentCount || pComments.length || 0);
@@ -217,6 +218,7 @@
                 '<button type="button" class="admin-tab" data-admin-tab="qa" aria-pressed="' + (activeTab === "qa" ? "true" : "false") + '">Q&amp;A' + (pendingQaN ? " (" + pendingQaN + " pending)" : " (" + questions.length + ")") + "</button>" +
                 '<button type="button" class="admin-tab" data-admin-tab="comments" aria-pressed="' + (activeTab === "comments" ? "true" : "false") + '">Product Comments' + (pendingPcN ? " (" + pendingPcN + " pending)" : " (0)") + "</button>" +
                 '<button type="button" class="admin-tab" data-admin-tab="subs" aria-pressed="' + (activeTab === "subs" ? "true" : "false") + '">Tool Submissions (' + Number(subsPag.total || subs.length) + ")</button>" +
+                '<button type="button" class="admin-tab" data-admin-tab="users" aria-pressed="' + (activeTab === "users" ? "true" : "false") + '">Users (' + users.length + ")</button>" +
                 '<button type="button" class="admin-tab" data-admin-tab="payments" aria-pressed="' + (activeTab === "payments" ? "true" : "false") + '">Payments (' + payments.length + ")</button>" +
                 '<button type="button" class="admin-tab" data-admin-tab="newsletter" aria-pressed="' + (activeTab === "newsletter" ? "true" : "false") + '">Newsletter (' + Number(nl.confirmedCount || 0) + ")</button>" +
                 '<button type="button" class="admin-tab" data-admin-tab="ips" aria-pressed="' + (activeTab === "ips" ? "true" : "false") + '">Blocked IPs (' + blocked.length + ")</button>" +
@@ -315,6 +317,30 @@
                       "</div></div>";
                   }).join("")
                 : '<p class="form-note">No tool submissions in Redis queue yet.</p>');
+            } else if (activeTab === "users") {
+              bodyHtml = users.length
+                ? '<div class="dash-card" style="margin-bottom:0.85rem"><h3>Maker Accounts (' + users.length + ')</h3><p class="form-note" style="margin:0 0 0.7rem">Assign the honest <strong>Founder</strong> badge (and exemption from verification / rate limits) only via admin. Existing pre-rollout accounts are grandfathered as verified.</p><div style="overflow-x:auto"><table class="pay-table"><thead><tr><th>User</th><th>Email</th><th>Status</th><th>Role</th><th>Actions</th></tr></thead><tbody>' +
+                    users.map(function (u) {
+                      var vBadge = u.emailVerified
+                        ? '<span class="dash-status-pill is-ok">' + (u.grandfathered ? "Verified (legacy)" : "Verified") + "</span>"
+                        : '<span class="dash-status-pill is-warn">Unverified</span>';
+                      var rBadge = u.isFounder
+                        ? '<span class="badge-founder">Founder</span>'
+                        : '<span class="feed-count">user</span>';
+                      var nextRole = u.isFounder ? "user" : "founder";
+                      return "<tr>" +
+                        "<td><strong>" + esc(u.name || u.username) + '</strong><br><span class="form-note">@' + esc(u.username) + "</span></td>" +
+                        "<td>" + esc(u.email) + (u.pendingEmail ? '<br><span class="form-note">Pending: ' + esc(u.pendingEmail) + "</span>" : "") + "</td>" +
+                        "<td>" + vBadge + "</td>" +
+                        "<td>" + rBadge + "</td>" +
+                        '<td style="white-space:nowrap">' +
+                          '<button type="button" class="button ghost" style="padding:0.25rem 0.65rem;font-size:0.75rem" data-user-role="' + esc(u.username) + '" data-next-role="' + nextRole + '">' + (u.isFounder ? "Remove Founder" : "Make Founder") + "</button> " +
+                          (!u.emailVerified ? '<button type="button" class="button primary" style="padding:0.25rem 0.65rem;font-size:0.75rem" data-user-verify="' + esc(u.username) + '">Mark Verified</button>' : "") +
+                        "</td>" +
+                      "</tr>";
+                    }).join("") +
+                  "</tbody></table></div></div>"
+                : '<p class="form-note">No user accounts found yet.</p>';
             } else if (activeTab === "payments") {
               var slotSummary =
                 '<div class="dash-card" style="margin-bottom:0.85rem">' +
@@ -484,6 +510,29 @@
                   method: "POST",
                   headers: { "Content-Type": "application/json", "x-admin-password": pass },
                   body: JSON.stringify({ type: "ip", action: "unblock", ip: btn.getAttribute("data-unblock-ip") }),
+                }).then(loadAdmin);
+              });
+            });
+            out.querySelectorAll("[data-user-role]").forEach(function (btn) {
+              btn.addEventListener("click", function () {
+                var uname = btn.getAttribute("data-user-role");
+                var role = btn.getAttribute("data-next-role");
+                btn.disabled = true;
+                fetch("/api/admin/", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json", "x-admin-password": pass },
+                  body: JSON.stringify({ type: "user", action: "set_role", username: uname, role: role }),
+                }).then(loadAdmin);
+              });
+            });
+            out.querySelectorAll("[data-user-verify]").forEach(function (btn) {
+              btn.addEventListener("click", function () {
+                var uname = btn.getAttribute("data-user-verify");
+                btn.disabled = true;
+                fetch("/api/admin/", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json", "x-admin-password": pass },
+                  body: JSON.stringify({ type: "user", action: "set_verified", username: uname, verified: true }),
                 }).then(loadAdmin);
               });
             });

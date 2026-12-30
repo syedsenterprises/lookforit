@@ -1,6 +1,6 @@
 const crypto = require("crypto");
 const {
-  kv, kvConfig, sessionUser, savePost, getPost, listUserPosts, deletePost,
+  kv, kvConfig, sessionUser, requireVerifiedUser, savePost, getPost, listUserPosts, deletePost,
   enrichPosts, hasDisallowedMedia, securityGuard, isBotHoneypot,
   safeUrl, rateLimit, pushNotification, safeParseJson, json, readJson
 } = require("../_lib");
@@ -21,7 +21,9 @@ module.exports = async (req, res) => {
     }
 
     if (req.method === "POST") {
-      if (!(await rateLimit("post:" + u, 10, 3600))) {
+      const auth = await requireVerifiedUser(req, res);
+      if (!auth.ok) return;
+      if (!auth.isFounder && !(await rateLimit("post:" + u, 10, 3600))) {
         return json(res, 429, { error: "Post limit reached (10/hour). Please try again later." });
       }
       let b;
