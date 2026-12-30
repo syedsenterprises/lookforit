@@ -135,7 +135,7 @@ const ADMIN_UI_HTML = `<!DOCTYPE html>
 <button id="to-top" aria-label="Back to top">↑</button>
 <script src="/assets/js/main.js?v=13" defer></script>
 <script src="/assets/js/code-render.js?v=13" defer></script>
-<script src="/assets/js/launch.js?v=14" defer></script>
+<script src="/assets/js/launch.js?v=15" defer></script>
 </body>
 </html>
 `;
