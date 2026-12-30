@@ -401,11 +401,14 @@
                 : '<p class="form-note">No tool submissions in Redis queue yet.</p>');
             } else if (activeTab === "users") {
               bodyHtml = users.length
-                ? '<div class="dash-card" style="margin-bottom:0.85rem"><h3>Maker Accounts (' + users.length + ')</h3><p class="form-note" style="margin:0 0 0.7rem">Assign the honest <strong>Founder</strong> badge (and exemption from verification / rate limits) only via admin. Existing pre-rollout accounts are grandfathered as verified.</p><div style="overflow-x:auto"><table class="pay-table"><thead><tr><th>User</th><th>Email</th><th>Status</th><th>Role</th><th>Actions</th></tr></thead><tbody>' +
+                ? '<div class="dash-card" style="margin-bottom:0.85rem"><h3>Maker Accounts (' + users.length + ')</h3><p class="form-note" style="margin:0 0 0.7rem">Assign the honest <strong>Founder</strong> badge (and exemption from verification / rate limits) only via admin. Reset 2FA only after confirming a lost-phone recovery request — the user receives an email notice.</p><div style="overflow-x:auto"><table class="pay-table"><thead><tr><th>User</th><th>Email</th><th>Status</th><th>2FA</th><th>Role</th><th>Actions</th></tr></thead><tbody>' +
                     users.map(function (u) {
                       var vBadge = u.emailVerified
                         ? '<span class="dash-status-pill is-ok">' + (u.grandfathered ? "Verified (legacy)" : "Verified") + "</span>"
                         : '<span class="dash-status-pill is-warn">Unverified</span>';
+                      var tfBadge = u.twoFactorEnabled
+                        ? '<span class="dash-status-pill is-ok">Enabled</span>'
+                        : '<span class="feed-count">Off</span>';
                       var rBadge = u.isFounder
                         ? '<span class="badge-founder">Founder</span>'
                         : '<span class="feed-count">user</span>';
@@ -414,10 +417,12 @@
                         "<td><strong>" + esc(u.name || u.username) + '</strong><br><span class="form-note">@' + esc(u.username) + "</span></td>" +
                         "<td>" + esc(u.email) + (u.pendingEmail ? '<br><span class="form-note">Pending: ' + esc(u.pendingEmail) + "</span>" : "") + "</td>" +
                         "<td>" + vBadge + "</td>" +
+                        "<td>" + tfBadge + "</td>" +
                         "<td>" + rBadge + "</td>" +
                         '<td style="white-space:nowrap">' +
                           '<button type="button" class="button ghost" style="padding:0.25rem 0.65rem;font-size:0.75rem" data-user-role="' + esc(u.username) + '" data-next-role="' + nextRole + '">' + (u.isFounder ? "Remove Founder" : "Make Founder") + "</button> " +
-                          (!u.emailVerified ? '<button type="button" class="button primary" style="padding:0.25rem 0.65rem;font-size:0.75rem" data-user-verify="' + esc(u.username) + '">Mark Verified</button>' : "") +
+                          (!u.emailVerified ? '<button type="button" class="button primary" style="padding:0.25rem 0.65rem;font-size:0.75rem" data-user-verify="' + esc(u.username) + '">Mark Verified</button> ' : "") +
+                          (u.twoFactorEnabled ? '<button type="button" class="button ghost" style="padding:0.25rem 0.65rem;font-size:0.75rem;border-color:#b91c1c;color:#b91c1c" data-user-reset2fa="' + esc(u.username) + '">Reset 2FA</button>' : "") +
                         "</td>" +
                       "</tr>";
                     }).join("") +
@@ -588,6 +593,14 @@
                 var uname = btn.getAttribute("data-user-verify");
                 btn.disabled = true;
                 adminPost({ type: "user", action: "set_verified", username: uname, verified: true }).then(handlePostResult);
+              });
+            });
+            out.querySelectorAll("[data-user-reset2fa]").forEach(function (btn) {
+              btn.addEventListener("click", function () {
+                var uname = btn.getAttribute("data-user-reset2fa");
+                if (!confirm("Reset authenticator 2FA and invalidate all backup codes for @" + uname + "? They will receive an email notification.")) return;
+                btn.disabled = true;
+                adminPost({ type: "user", action: "reset_2fa", username: uname }).then(handlePostResult);
               });
             });
             out.querySelectorAll("[data-admin-act]").forEach(function (btn) {
