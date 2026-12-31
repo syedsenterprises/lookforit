@@ -82,46 +82,5169 @@
       "destination": "/submit/",
       "statusCode": 301
     },
-    { "source": "/index.html", "destination": "/", "statusCode": 301 },
-    { "source": "/about.html", "destination": "/about/", "statusCode": 301 },
-    { "source": "/contact.html", "destination": "/contact/", "statusCode": 301 },
-    { "source": "/disclaimer.html", "destination": "/disclaimer/", "statusCode": 301 },
-    { "source": "/dmca.html", "destination": "/dmca/", "statusCode": 301 },
-    { "source": "/earn-online.html", "destination": "/earn-online/", "statusCode": 301 },
-    { "source": "/faq.html", "destination": "/faq/", "statusCode": 301 },
-    { "source": "/privacy-policy.html", "destination": "/privacy-policy/", "statusCode": 301 },
-    { "source": "/refund.html", "destination": "/refund/", "statusCode": 301 },
-    { "source": "/resources.html", "destination": "/resources/", "statusCode": 301 },
-    { "source": "/search.html", "destination": "/search/", "statusCode": 301 },
-    { "source": "/terms.html", "destination": "/terms/", "statusCode": 301 },
-    { "source": "/tools/category/:slug.html", "destination": "/tools/category/:slug/", "statusCode": 301 },
-    { "source": "/tools/:slug.html", "destination": "/tools/:slug/", "statusCode": 301 },
-    { "source": "/articles/:slug.html", "destination": "/articles/:slug/", "statusCode": 301 },
-    { "source": "/compare/:slug.html", "destination": "/compare/:slug/", "statusCode": 301 },
-    { "source": "/alternatives/:slug.html", "destination": "/alternatives/:slug/", "statusCode": 301 },
-    { "source": "/best/:slug.html", "destination": "/best/:slug/", "statusCode": 301 },
-    { "source": "/free-tools/:slug.html", "destination": "/free-tools/:slug/", "statusCode": 301 }
+    {
+      "source": "/listing-requests.html",
+      "destination": "/submit/",
+      "statusCode": 301
+    },
+    {
+      "source": "/listing-requests/index.html",
+      "destination": "/submit/",
+      "statusCode": 301
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/index.html",
+      "destination": "/tools/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog",
+      "destination": "/tools/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/",
+      "destination": "/tools/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/index.html",
+      "destination": "/tools/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/index/",
+      "destination": "/tools/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/category",
+      "destination": "/tools/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/category/",
+      "destination": "/tools/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/category/index.html",
+      "destination": "/tools/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/categories",
+      "destination": "/tools/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/categories/",
+      "destination": "/tools/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/categories/index.html",
+      "destination": "/tools/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/directory",
+      "destination": "/tools/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/directory/",
+      "destination": "/tools/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/directory/index.html",
+      "destination": "/tools/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/index.html",
+      "destination": "/articles/",
+      "statusCode": 301
+    },
+    {
+      "source": "/compare/index.html",
+      "destination": "/compare/",
+      "statusCode": 301
+    },
+    {
+      "source": "/alternatives/index.html",
+      "destination": "/alternatives/",
+      "statusCode": 301
+    },
+    {
+      "source": "/best/index.html",
+      "destination": "/best/",
+      "statusCode": 301
+    },
+    {
+      "source": "/free-tools/index.html",
+      "destination": "/free-tools/",
+      "statusCode": 301
+    },
+    {
+      "source": "/reports/index.html",
+      "destination": "/reports/ai-tool-pricing-log/",
+      "statusCode": 301
+    },
+    {
+      "source": "/author/index.html",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category",
+      "destination": "/tools/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/",
+      "destination": "/tools/",
+      "statusCode": 301
+    },
+    {
+      "source": "/categories",
+      "destination": "/tools/",
+      "statusCode": 301
+    },
+    {
+      "source": "/categories/",
+      "destination": "/tools/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog",
+      "destination": "/articles/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/",
+      "destination": "/articles/",
+      "statusCode": 301
+    },
+    {
+      "source": "/guides",
+      "destination": "/articles/",
+      "statusCode": 301
+    },
+    {
+      "source": "/guides/",
+      "destination": "/articles/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about.html",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/index.html",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/badge.html",
+      "destination": "/badge/",
+      "statusCode": 301
+    },
+    {
+      "source": "/badge/index.html",
+      "destination": "/badge/",
+      "statusCode": 301
+    },
+    {
+      "source": "/community.html",
+      "destination": "/community/",
+      "statusCode": 301
+    },
+    {
+      "source": "/community/index.html",
+      "destination": "/community/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact/index.html",
+      "destination": "/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/dashboard.html",
+      "destination": "/dashboard/",
+      "statusCode": 301
+    },
+    {
+      "source": "/dashboard/index.html",
+      "destination": "/dashboard/",
+      "statusCode": 301
+    },
+    {
+      "source": "/disclaimer.html",
+      "destination": "/disclaimer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/disclaimer/index.html",
+      "destination": "/disclaimer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/dmca.html",
+      "destination": "/dmca/",
+      "statusCode": 301
+    },
+    {
+      "source": "/dmca/index.html",
+      "destination": "/dmca/",
+      "statusCode": 301
+    },
+    {
+      "source": "/earn-online.html",
+      "destination": "/earn-online/",
+      "statusCode": 301
+    },
+    {
+      "source": "/earn-online/index.html",
+      "destination": "/earn-online/",
+      "statusCode": 301
+    },
+    {
+      "source": "/faq.html",
+      "destination": "/faq/",
+      "statusCode": 301
+    },
+    {
+      "source": "/faq/index.html",
+      "destination": "/faq/",
+      "statusCode": 301
+    },
+    {
+      "source": "/guest-post.html",
+      "destination": "/guest-post/",
+      "statusCode": 301
+    },
+    {
+      "source": "/guest-post/index.html",
+      "destination": "/guest-post/",
+      "statusCode": 301
+    },
+    {
+      "source": "/launches.html",
+      "destination": "/launches/",
+      "statusCode": 301
+    },
+    {
+      "source": "/launches/index.html",
+      "destination": "/launches/",
+      "statusCode": 301
+    },
+    {
+      "source": "/login.html",
+      "destination": "/login/",
+      "statusCode": 301
+    },
+    {
+      "source": "/login/index.html",
+      "destination": "/login/",
+      "statusCode": 301
+    },
+    {
+      "source": "/privacy-policy.html",
+      "destination": "/privacy-policy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/privacy-policy/index.html",
+      "destination": "/privacy-policy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/queue.html",
+      "destination": "/queue/",
+      "statusCode": 301
+    },
+    {
+      "source": "/queue/index.html",
+      "destination": "/queue/",
+      "statusCode": 301
+    },
+    {
+      "source": "/refund.html",
+      "destination": "/refund/",
+      "statusCode": 301
+    },
+    {
+      "source": "/refund/index.html",
+      "destination": "/refund/",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources.html",
+      "destination": "/resources/",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/index.html",
+      "destination": "/resources/",
+      "statusCode": 301
+    },
+    {
+      "source": "/search.html",
+      "destination": "/search/",
+      "statusCode": 301
+    },
+    {
+      "source": "/search/index.html",
+      "destination": "/search/",
+      "statusCode": 301
+    },
+    {
+      "source": "/signup.html",
+      "destination": "/signup/",
+      "statusCode": 301
+    },
+    {
+      "source": "/signup/index.html",
+      "destination": "/signup/",
+      "statusCode": 301
+    },
+    {
+      "source": "/submit.html",
+      "destination": "/submit/",
+      "statusCode": 301
+    },
+    {
+      "source": "/submit/index.html",
+      "destination": "/submit/",
+      "statusCode": 301
+    },
+    {
+      "source": "/terms.html",
+      "destination": "/terms/",
+      "statusCode": 301
+    },
+    {
+      "source": "/terms/index.html",
+      "destination": "/terms/",
+      "statusCode": 301
+    },
+    {
+      "source": "/verify.html",
+      "destination": "/verify/",
+      "statusCode": 301
+    },
+    {
+      "source": "/verify/index.html",
+      "destination": "/verify/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/best-ai-coding-tools.html",
+      "destination": "/articles/ai-coding-tools-guide-2026/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/best-ai-coding-tools/",
+      "destination": "/articles/ai-coding-tools-guide-2026/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/best-ai-image-generators.html",
+      "destination": "/tools/category/image-generation/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/best-ai-image-generators/",
+      "destination": "/tools/category/image-generation/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/best-ai-research-tools.html",
+      "destination": "/articles/best-ai-tools-researchers-2026/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/best-ai-research-tools/",
+      "destination": "/articles/best-ai-tools-researchers-2026/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/best-ai-video-generators.html",
+      "destination": "/articles/best-ai-video-generators-compared-2026/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/best-ai-video-generators/",
+      "destination": "/articles/best-ai-video-generators-compared-2026/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/best-ai-voice-tools.html",
+      "destination": "/articles/best-ai-voice-generators-2026/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/best-ai-voice-tools/",
+      "destination": "/articles/best-ai-voice-generators-2026/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/best-ai-writing-tools.html",
+      "destination": "/articles/best-ai-writing-tools-by-job-2026/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/best-ai-writing-tools/",
+      "destination": "/articles/best-ai-writing-tools-by-job-2026/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/free-ai-tools-worth-using.html",
+      "destination": "/articles/best-free-ai-tools-2026/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/free-ai-tools-worth-using/",
+      "destination": "/articles/best-free-ai-tools-2026/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/adobe-firefly.html",
+      "destination": "/tools/adobe-firefly/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/adobe-firefly/",
+      "destination": "/tools/adobe-firefly/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/adobe-firefly.html",
+      "destination": "/tools/adobe-firefly/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/ai21.html",
+      "destination": "/tools/ai21/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/ai21/",
+      "destination": "/tools/ai21/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/ai21.html",
+      "destination": "/tools/ai21/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/airtable-ai.html",
+      "destination": "/tools/airtable-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/airtable-ai/",
+      "destination": "/tools/airtable-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/airtable-ai.html",
+      "destination": "/tools/airtable-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/anthropic-api.html",
+      "destination": "/tools/anthropic-api/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/anthropic-api/",
+      "destination": "/tools/anthropic-api/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/anthropic-api.html",
+      "destination": "/tools/anthropic-api/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/anyscale.html",
+      "destination": "/tools/anyscale/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/anyscale/",
+      "destination": "/tools/anyscale/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/anyscale.html",
+      "destination": "/tools/anyscale/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/async.html",
+      "destination": "/tools/async/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/async/",
+      "destination": "/tools/async/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/async.html",
+      "destination": "/tools/async/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/aws-bedrock.html",
+      "destination": "/tools/aws-bedrock/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/aws-bedrock/",
+      "destination": "/tools/aws-bedrock/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/aws-bedrock.html",
+      "destination": "/tools/aws-bedrock/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/azure-openai.html",
+      "destination": "/tools/azure-openai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/azure-openai/",
+      "destination": "/tools/azure-openai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/azure-openai.html",
+      "destination": "/tools/azure-openai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/bardeen.html",
+      "destination": "/tools/bardeen/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/bardeen/",
+      "destination": "/tools/bardeen/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/bardeen.html",
+      "destination": "/tools/bardeen/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/beatoven-ai.html",
+      "destination": "/tools/beatoven-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/beatoven-ai/",
+      "destination": "/tools/beatoven-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/beatoven-ai.html",
+      "destination": "/tools/beatoven-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/beautiful-ai.html",
+      "destination": "/tools/beautiful-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/beautiful-ai/",
+      "destination": "/tools/beautiful-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/beautiful-ai.html",
+      "destination": "/tools/beautiful-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/black-forest-labs.html",
+      "destination": "/tools/black-forest-labs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/black-forest-labs/",
+      "destination": "/tools/black-forest-labs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/black-forest-labs.html",
+      "destination": "/tools/black-forest-labs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/blackbox-ai.html",
+      "destination": "/tools/blackbox-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/blackbox-ai/",
+      "destination": "/tools/blackbox-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/blackbox-ai.html",
+      "destination": "/tools/blackbox-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/bolt-new.html",
+      "destination": "/tools/bolt-new/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/bolt-new/",
+      "destination": "/tools/bolt-new/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/bolt-new.html",
+      "destination": "/tools/bolt-new/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/canva-ai.html",
+      "destination": "/tools/canva-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/canva-ai/",
+      "destination": "/tools/canva-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/canva-ai.html",
+      "destination": "/tools/canva-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/capcut-ai.html",
+      "destination": "/tools/capcut-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/capcut-ai/",
+      "destination": "/tools/capcut-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/capcut-ai.html",
+      "destination": "/tools/capcut-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/cerebras.html",
+      "destination": "/tools/cerebras/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/cerebras/",
+      "destination": "/tools/cerebras/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/cerebras.html",
+      "destination": "/tools/cerebras/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/character-ai.html",
+      "destination": "/tools/character-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/character-ai/",
+      "destination": "/tools/character-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/character-ai.html",
+      "destination": "/tools/character-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/chatbase.html",
+      "destination": "/tools/chatbase/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/chatbase/",
+      "destination": "/tools/chatbase/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/chatbase.html",
+      "destination": "/tools/chatbase/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/chatgpt.html",
+      "destination": "/tools/chatgpt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/chatgpt/",
+      "destination": "/tools/chatgpt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/chatgpt.html",
+      "destination": "/tools/chatgpt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/chatpdf.html",
+      "destination": "/tools/chatpdf/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/chatpdf/",
+      "destination": "/tools/chatpdf/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/chatpdf.html",
+      "destination": "/tools/chatpdf/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/chroma.html",
+      "destination": "/tools/chroma/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/chroma/",
+      "destination": "/tools/chroma/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/chroma.html",
+      "destination": "/tools/chroma/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/claude.html",
+      "destination": "/tools/claude/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/claude/",
+      "destination": "/tools/claude/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/claude.html",
+      "destination": "/tools/claude/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/cleanup-pictures.html",
+      "destination": "/tools/cleanup-pictures/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/cleanup-pictures/",
+      "destination": "/tools/cleanup-pictures/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/cleanup-pictures.html",
+      "destination": "/tools/cleanup-pictures/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/clearscope.html",
+      "destination": "/tools/clearscope/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/clearscope/",
+      "destination": "/tools/clearscope/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/clearscope.html",
+      "destination": "/tools/clearscope/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/clickup-ai.html",
+      "destination": "/tools/clickup-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/clickup-ai/",
+      "destination": "/tools/clickup-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/clickup-ai.html",
+      "destination": "/tools/clickup-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/coda-ai.html",
+      "destination": "/tools/coda-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/coda-ai/",
+      "destination": "/tools/coda-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/coda-ai.html",
+      "destination": "/tools/coda-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/codeium.html",
+      "destination": "/tools/codeium/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/codeium/",
+      "destination": "/tools/codeium/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/codeium.html",
+      "destination": "/tools/codeium/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/coderabbit.html",
+      "destination": "/tools/coderabbit/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/coderabbit/",
+      "destination": "/tools/coderabbit/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/coderabbit.html",
+      "destination": "/tools/coderabbit/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/cohere.html",
+      "destination": "/tools/cohere/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/cohere/",
+      "destination": "/tools/cohere/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/cohere.html",
+      "destination": "/tools/cohere/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/comet-ml.html",
+      "destination": "/tools/comet-ml/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/comet-ml/",
+      "destination": "/tools/comet-ml/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/comet-ml.html",
+      "destination": "/tools/comet-ml/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/consensus.html",
+      "destination": "/tools/consensus/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/consensus/",
+      "destination": "/tools/consensus/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/consensus.html",
+      "destination": "/tools/consensus/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/continue.html",
+      "destination": "/tools/continue/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/continue/",
+      "destination": "/tools/continue/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/continue.html",
+      "destination": "/tools/continue/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/copy-ai.html",
+      "destination": "/tools/copy-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/copy-ai/",
+      "destination": "/tools/copy-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/copy-ai.html",
+      "destination": "/tools/copy-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/cursor.html",
+      "destination": "/tools/cursor/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/cursor/",
+      "destination": "/tools/cursor/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/cursor.html",
+      "destination": "/tools/cursor/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/dall-e.html",
+      "destination": "/tools/dall-e/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/dall-e/",
+      "destination": "/tools/dall-e/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/dall-e.html",
+      "destination": "/tools/dall-e/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/deepl.html",
+      "destination": "/tools/deepl/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/deepl/",
+      "destination": "/tools/deepl/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/deepl.html",
+      "destination": "/tools/deepl/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/deepseek.html",
+      "destination": "/tools/deepseek/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/deepseek/",
+      "destination": "/tools/deepseek/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/deepseek.html",
+      "destination": "/tools/deepseek/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/descript.html",
+      "destination": "/tools/descript/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/descript/",
+      "destination": "/tools/descript/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/descript.html",
+      "destination": "/tools/descript/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/durable.html",
+      "destination": "/tools/durable/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/durable/",
+      "destination": "/tools/durable/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/durable.html",
+      "destination": "/tools/durable/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/elevenlabs.html",
+      "destination": "/tools/elevenlabs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/elevenlabs/",
+      "destination": "/tools/elevenlabs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/elevenlabs.html",
+      "destination": "/tools/elevenlabs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/elicit.html",
+      "destination": "/tools/elicit/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/elicit/",
+      "destination": "/tools/elicit/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/elicit.html",
+      "destination": "/tools/elicit/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/figma-ai.html",
+      "destination": "/tools/figma-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/figma-ai/",
+      "destination": "/tools/figma-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/figma-ai.html",
+      "destination": "/tools/figma-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/fireflies-ai.html",
+      "destination": "/tools/fireflies-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/fireflies-ai/",
+      "destination": "/tools/fireflies-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/fireflies-ai.html",
+      "destination": "/tools/fireflies-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/fliki.html",
+      "destination": "/tools/fliki/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/fliki/",
+      "destination": "/tools/fliki/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/fliki.html",
+      "destination": "/tools/fliki/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/framer-ai.html",
+      "destination": "/tools/framer-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/framer-ai/",
+      "destination": "/tools/framer-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/framer-ai.html",
+      "destination": "/tools/framer-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/frase.html",
+      "destination": "/tools/frase/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/frase/",
+      "destination": "/tools/frase/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/frase.html",
+      "destination": "/tools/frase/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/freeai-go.html",
+      "destination": "/tools/freeai-go/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/freeai-go/",
+      "destination": "/tools/freeai-go/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/freeai-go.html",
+      "destination": "/tools/freeai-go/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/gamma.html",
+      "destination": "/tools/gamma/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/gamma/",
+      "destination": "/tools/gamma/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/gamma.html",
+      "destination": "/tools/gamma/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/genspark.html",
+      "destination": "/tools/genspark/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/genspark/",
+      "destination": "/tools/genspark/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/genspark.html",
+      "destination": "/tools/genspark/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/github-copilot.html",
+      "destination": "/tools/github-copilot/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/github-copilot/",
+      "destination": "/tools/github-copilot/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/github-copilot.html",
+      "destination": "/tools/github-copilot/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/google-gemini.html",
+      "destination": "/tools/google-gemini/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/google-gemini/",
+      "destination": "/tools/google-gemini/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/google-gemini.html",
+      "destination": "/tools/google-gemini/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/google-notebooklm.html",
+      "destination": "/tools/google-notebooklm/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/google-notebooklm/",
+      "destination": "/tools/google-notebooklm/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/google-notebooklm.html",
+      "destination": "/tools/google-notebooklm/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/gpt-neox.html",
+      "destination": "/tools/gpt-neox/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/gpt-neox/",
+      "destination": "/tools/gpt-neox/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/gpt-neox.html",
+      "destination": "/tools/gpt-neox/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/gptzero.html",
+      "destination": "/tools/gptzero/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/gptzero/",
+      "destination": "/tools/gptzero/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/gptzero.html",
+      "destination": "/tools/gptzero/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/grammarly.html",
+      "destination": "/tools/grammarly/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/grammarly/",
+      "destination": "/tools/grammarly/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/grammarly.html",
+      "destination": "/tools/grammarly/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/grok.html",
+      "destination": "/tools/grok/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/grok/",
+      "destination": "/tools/grok/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/grok.html",
+      "destination": "/tools/grok/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/helm.html",
+      "destination": "/tools/helm/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/helm/",
+      "destination": "/tools/helm/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/helm.html",
+      "destination": "/tools/helm/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/heygen.html",
+      "destination": "/tools/heygen/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/heygen/",
+      "destination": "/tools/heygen/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/heygen.html",
+      "destination": "/tools/heygen/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/hugging-face.html",
+      "destination": "/tools/hugging-face/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/hugging-face/",
+      "destination": "/tools/hugging-face/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/hugging-face.html",
+      "destination": "/tools/hugging-face/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/humanloop.html",
+      "destination": "/tools/humanloop/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/humanloop/",
+      "destination": "/tools/humanloop/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/humanloop.html",
+      "destination": "/tools/humanloop/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/ideogram.html",
+      "destination": "/tools/ideogram/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/ideogram/",
+      "destination": "/tools/ideogram/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/ideogram.html",
+      "destination": "/tools/ideogram/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/innercanvas.html",
+      "destination": "/tools/innercanvas/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/innercanvas/",
+      "destination": "/tools/innercanvas/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/innercanvas.html",
+      "destination": "/tools/innercanvas/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/invideo-ai.html",
+      "destination": "/tools/invideo-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/invideo-ai/",
+      "destination": "/tools/invideo-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/invideo-ai.html",
+      "destination": "/tools/invideo-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/jasper.html",
+      "destination": "/tools/jasper/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/jasper/",
+      "destination": "/tools/jasper/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/jasper.html",
+      "destination": "/tools/jasper/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/kapwing.html",
+      "destination": "/tools/kapwing/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/kapwing/",
+      "destination": "/tools/kapwing/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/kapwing.html",
+      "destination": "/tools/kapwing/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/kimi.html",
+      "destination": "/tools/kimi/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/kimi/",
+      "destination": "/tools/kimi/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/kimi.html",
+      "destination": "/tools/kimi/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/kling.html",
+      "destination": "/tools/kling/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/kling/",
+      "destination": "/tools/kling/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/kling.html",
+      "destination": "/tools/kling/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/krisp.html",
+      "destination": "/tools/krisp/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/krisp/",
+      "destination": "/tools/krisp/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/krisp.html",
+      "destination": "/tools/krisp/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/label-studio.html",
+      "destination": "/tools/label-studio/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/label-studio/",
+      "destination": "/tools/label-studio/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/label-studio.html",
+      "destination": "/tools/label-studio/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/langchain.html",
+      "destination": "/tools/langchain/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/langchain/",
+      "destination": "/tools/langchain/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/langchain.html",
+      "destination": "/tools/langchain/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/langsmith.html",
+      "destination": "/tools/langsmith/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/langsmith/",
+      "destination": "/tools/langsmith/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/langsmith.html",
+      "destination": "/tools/langsmith/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/leonardo-ai.html",
+      "destination": "/tools/leonardo-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/leonardo-ai/",
+      "destination": "/tools/leonardo-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/leonardo-ai.html",
+      "destination": "/tools/leonardo-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/lindy.html",
+      "destination": "/tools/lindy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/lindy/",
+      "destination": "/tools/lindy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/lindy.html",
+      "destination": "/tools/lindy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/llama-3.html",
+      "destination": "/tools/llama-3/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/llama-3/",
+      "destination": "/tools/llama-3/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/llama-3.html",
+      "destination": "/tools/llama-3/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/lmsys-arena.html",
+      "destination": "/tools/lmsys-arena/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/lmsys-arena/",
+      "destination": "/tools/lmsys-arena/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/lmsys-arena.html",
+      "destination": "/tools/lmsys-arena/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/lobbyclip.html",
+      "destination": "/tools/lobbyclip/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/lobbyclip/",
+      "destination": "/tools/lobbyclip/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/lobbyclip.html",
+      "destination": "/tools/lobbyclip/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/looka.html",
+      "destination": "/tools/looka/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/looka/",
+      "destination": "/tools/looka/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/looka.html",
+      "destination": "/tools/looka/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/lovable.html",
+      "destination": "/tools/lovable/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/lovable/",
+      "destination": "/tools/lovable/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/lovable.html",
+      "destination": "/tools/lovable/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/luma.html",
+      "destination": "/tools/luma/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/luma/",
+      "destination": "/tools/luma/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/luma.html",
+      "destination": "/tools/luma/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/lumen5.html",
+      "destination": "/tools/lumen5/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/lumen5/",
+      "destination": "/tools/lumen5/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/lumen5.html",
+      "destination": "/tools/lumen5/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/make-com.html",
+      "destination": "/tools/make-com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/make-com/",
+      "destination": "/tools/make-com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/make-com.html",
+      "destination": "/tools/make-com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/manus.html",
+      "destination": "/tools/manus/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/manus/",
+      "destination": "/tools/manus/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/manus.html",
+      "destination": "/tools/manus/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/mem-ai.html",
+      "destination": "/tools/mem-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/mem-ai/",
+      "destination": "/tools/mem-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/mem-ai.html",
+      "destination": "/tools/mem-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/microsoft-copilot.html",
+      "destination": "/tools/microsoft-copilot/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/microsoft-copilot/",
+      "destination": "/tools/microsoft-copilot/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/microsoft-copilot.html",
+      "destination": "/tools/microsoft-copilot/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/midjourney.html",
+      "destination": "/tools/midjourney/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/midjourney/",
+      "destination": "/tools/midjourney/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/midjourney.html",
+      "destination": "/tools/midjourney/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/milvus.html",
+      "destination": "/tools/milvus/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/milvus/",
+      "destination": "/tools/milvus/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/milvus.html",
+      "destination": "/tools/milvus/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/mistral-ai.html",
+      "destination": "/tools/mistral-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/mistral-ai/",
+      "destination": "/tools/mistral-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/mistral-ai.html",
+      "destination": "/tools/mistral-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/mlflow.html",
+      "destination": "/tools/mlflow/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/mlflow/",
+      "destination": "/tools/mlflow/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/mlflow.html",
+      "destination": "/tools/mlflow/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/modal.html",
+      "destination": "/tools/modal/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/modal/",
+      "destination": "/tools/modal/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/modal.html",
+      "destination": "/tools/modal/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/murf-ai.html",
+      "destination": "/tools/murf-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/murf-ai/",
+      "destination": "/tools/murf-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/murf-ai.html",
+      "destination": "/tools/murf-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/n8n.html",
+      "destination": "/tools/n8n/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/n8n/",
+      "destination": "/tools/n8n/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/n8n.html",
+      "destination": "/tools/n8n/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/napkin-ai.html",
+      "destination": "/tools/napkin-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/napkin-ai/",
+      "destination": "/tools/napkin-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/napkin-ai.html",
+      "destination": "/tools/napkin-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/narakeet.html",
+      "destination": "/tools/narakeet/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/narakeet/",
+      "destination": "/tools/narakeet/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/narakeet.html",
+      "destination": "/tools/narakeet/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/neon.html",
+      "destination": "/tools/neon/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/neon/",
+      "destination": "/tools/neon/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/neon.html",
+      "destination": "/tools/neon/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/neptune-ai.html",
+      "destination": "/tools/neptune-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/neptune-ai/",
+      "destination": "/tools/neptune-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/neptune-ai.html",
+      "destination": "/tools/neptune-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/nightcafe.html",
+      "destination": "/tools/nightcafe/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/nightcafe/",
+      "destination": "/tools/nightcafe/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/nightcafe.html",
+      "destination": "/tools/nightcafe/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/notion-ai.html",
+      "destination": "/tools/notion-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/notion-ai/",
+      "destination": "/tools/notion-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/notion-ai.html",
+      "destination": "/tools/notion-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/octoai.html",
+      "destination": "/tools/octoai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/octoai/",
+      "destination": "/tools/octoai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/octoai.html",
+      "destination": "/tools/octoai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/openai-api.html",
+      "destination": "/tools/openai-api/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/openai-api/",
+      "destination": "/tools/openai-api/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/openai-api.html",
+      "destination": "/tools/openai-api/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/opus-clip.html",
+      "destination": "/tools/opus-clip/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/opus-clip/",
+      "destination": "/tools/opus-clip/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/opus-clip.html",
+      "destination": "/tools/opus-clip/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/otter-ai.html",
+      "destination": "/tools/otter-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/otter-ai/",
+      "destination": "/tools/otter-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/otter-ai.html",
+      "destination": "/tools/otter-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/perplexity.html",
+      "destination": "/tools/perplexity/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/perplexity/",
+      "destination": "/tools/perplexity/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/perplexity.html",
+      "destination": "/tools/perplexity/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/phind.html",
+      "destination": "/tools/phind/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/phind/",
+      "destination": "/tools/phind/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/phind.html",
+      "destination": "/tools/phind/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/photoroom.html",
+      "destination": "/tools/photoroom/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/photoroom/",
+      "destination": "/tools/photoroom/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/photoroom.html",
+      "destination": "/tools/photoroom/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/pictory.html",
+      "destination": "/tools/pictory/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/pictory/",
+      "destination": "/tools/pictory/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/pictory.html",
+      "destination": "/tools/pictory/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/pika-labs.html",
+      "destination": "/tools/pika-labs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/pika-labs/",
+      "destination": "/tools/pika-labs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/pika-labs.html",
+      "destination": "/tools/pika-labs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/pinecone.html",
+      "destination": "/tools/pinecone/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/pinecone/",
+      "destination": "/tools/pinecone/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/pinecone.html",
+      "destination": "/tools/pinecone/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/poe.html",
+      "destination": "/tools/poe/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/poe/",
+      "destination": "/tools/poe/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/poe.html",
+      "destination": "/tools/poe/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/predis-ai.html",
+      "destination": "/tools/predis-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/predis-ai/",
+      "destination": "/tools/predis-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/predis-ai.html",
+      "destination": "/tools/predis-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/promptlayer.html",
+      "destination": "/tools/promptlayer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/promptlayer/",
+      "destination": "/tools/promptlayer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/promptlayer.html",
+      "destination": "/tools/promptlayer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/qdrant.html",
+      "destination": "/tools/qdrant/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/qdrant/",
+      "destination": "/tools/qdrant/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/qdrant.html",
+      "destination": "/tools/qdrant/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/quillbot.html",
+      "destination": "/tools/quillbot/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/quillbot/",
+      "destination": "/tools/quillbot/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/quillbot.html",
+      "destination": "/tools/quillbot/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/qwen.html",
+      "destination": "/tools/qwen/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/qwen/",
+      "destination": "/tools/qwen/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/qwen.html",
+      "destination": "/tools/qwen/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/raycast.html",
+      "destination": "/tools/raycast/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/raycast/",
+      "destination": "/tools/raycast/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/raycast.html",
+      "destination": "/tools/raycast/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/recraft.html",
+      "destination": "/tools/recraft/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/recraft/",
+      "destination": "/tools/recraft/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/recraft.html",
+      "destination": "/tools/recraft/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/remove-bg.html",
+      "destination": "/tools/remove-bg/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/remove-bg/",
+      "destination": "/tools/remove-bg/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/remove-bg.html",
+      "destination": "/tools/remove-bg/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/replicate.html",
+      "destination": "/tools/replicate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/replicate/",
+      "destination": "/tools/replicate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/replicate.html",
+      "destination": "/tools/replicate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/replika.html",
+      "destination": "/tools/replika/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/replika/",
+      "destination": "/tools/replika/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/replika.html",
+      "destination": "/tools/replika/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/replit-ghostwriter.html",
+      "destination": "/tools/replit-ghostwriter/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/replit-ghostwriter/",
+      "destination": "/tools/replit-ghostwriter/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/replit-ghostwriter.html",
+      "destination": "/tools/replit-ghostwriter/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/resemble-ai.html",
+      "destination": "/tools/resemble-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/resemble-ai/",
+      "destination": "/tools/resemble-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/resemble-ai.html",
+      "destination": "/tools/resemble-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/rewind-ai.html",
+      "destination": "/tools/rewind-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/rewind-ai/",
+      "destination": "/tools/rewind-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/rewind-ai.html",
+      "destination": "/tools/rewind-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/riverside.html",
+      "destination": "/tools/riverside/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/riverside/",
+      "destination": "/tools/riverside/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/riverside.html",
+      "destination": "/tools/riverside/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/runpod.html",
+      "destination": "/tools/runpod/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/runpod/",
+      "destination": "/tools/runpod/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/runpod.html",
+      "destination": "/tools/runpod/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/runway.html",
+      "destination": "/tools/runway/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/runway/",
+      "destination": "/tools/runway/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/runway.html",
+      "destination": "/tools/runway/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/scale-ai.html",
+      "destination": "/tools/scale-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/scale-ai/",
+      "destination": "/tools/scale-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/scale-ai.html",
+      "destination": "/tools/scale-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/scalenut.html",
+      "destination": "/tools/scalenut/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/scalenut/",
+      "destination": "/tools/scalenut/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/scalenut.html",
+      "destination": "/tools/scalenut/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/seoforge.html",
+      "destination": "/tools/seoforge/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/seoforge/",
+      "destination": "/tools/seoforge/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/seoforge.html",
+      "destination": "/tools/seoforge/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/slidesai.html",
+      "destination": "/tools/slidesai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/slidesai/",
+      "destination": "/tools/slidesai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/slidesai.html",
+      "destination": "/tools/slidesai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/snorkel.html",
+      "destination": "/tools/snorkel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/snorkel/",
+      "destination": "/tools/snorkel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/snorkel.html",
+      "destination": "/tools/snorkel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/soundraw.html",
+      "destination": "/tools/soundraw/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/soundraw/",
+      "destination": "/tools/soundraw/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/soundraw.html",
+      "destination": "/tools/soundraw/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/speechify.html",
+      "destination": "/tools/speechify/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/speechify/",
+      "destination": "/tools/speechify/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/speechify.html",
+      "destination": "/tools/speechify/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/stable-diffusion.html",
+      "destination": "/tools/stable-diffusion/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/stable-diffusion/",
+      "destination": "/tools/stable-diffusion/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/stable-diffusion.html",
+      "destination": "/tools/stable-diffusion/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/suno.html",
+      "destination": "/tools/suno/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/suno/",
+      "destination": "/tools/suno/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/suno.html",
+      "destination": "/tools/suno/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/supabase-vector.html",
+      "destination": "/tools/supabase-vector/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/supabase-vector/",
+      "destination": "/tools/supabase-vector/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/supabase-vector.html",
+      "destination": "/tools/supabase-vector/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/surfer-seo.html",
+      "destination": "/tools/surfer-seo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/surfer-seo/",
+      "destination": "/tools/surfer-seo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/surfer-seo.html",
+      "destination": "/tools/surfer-seo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/synthesia.html",
+      "destination": "/tools/synthesia/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/synthesia/",
+      "destination": "/tools/synthesia/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/synthesia.html",
+      "destination": "/tools/synthesia/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/tabnine.html",
+      "destination": "/tools/tabnine/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/tabnine/",
+      "destination": "/tools/tabnine/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/tabnine.html",
+      "destination": "/tools/tabnine/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/together-ai.html",
+      "destination": "/tools/together-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/together-ai/",
+      "destination": "/tools/together-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/together-ai.html",
+      "destination": "/tools/together-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/topaz-labs.html",
+      "destination": "/tools/topaz-labs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/topaz-labs/",
+      "destination": "/tools/topaz-labs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/topaz-labs.html",
+      "destination": "/tools/topaz-labs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/tubebuddy.html",
+      "destination": "/tools/tubebuddy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/tubebuddy/",
+      "destination": "/tools/tubebuddy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/tubebuddy.html",
+      "destination": "/tools/tubebuddy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/udio.html",
+      "destination": "/tools/udio/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/udio/",
+      "destination": "/tools/udio/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/udio.html",
+      "destination": "/tools/udio/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/uizard.html",
+      "destination": "/tools/uizard/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/uizard/",
+      "destination": "/tools/uizard/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/uizard.html",
+      "destination": "/tools/uizard/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/upstage-solar.html",
+      "destination": "/tools/upstage-solar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/upstage-solar/",
+      "destination": "/tools/upstage-solar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/upstage-solar.html",
+      "destination": "/tools/upstage-solar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/v0.html",
+      "destination": "/tools/v0/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/v0/",
+      "destination": "/tools/v0/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/v0.html",
+      "destination": "/tools/v0/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/veed-ai.html",
+      "destination": "/tools/veed-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/veed-ai/",
+      "destination": "/tools/veed-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/veed-ai.html",
+      "destination": "/tools/veed-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/vertex-ai.html",
+      "destination": "/tools/vertex-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/vertex-ai/",
+      "destination": "/tools/vertex-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/vertex-ai.html",
+      "destination": "/tools/vertex-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/weaviate.html",
+      "destination": "/tools/weaviate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/weaviate/",
+      "destination": "/tools/weaviate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/weaviate.html",
+      "destination": "/tools/weaviate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/weights-and-biases.html",
+      "destination": "/tools/weights-and-biases/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/weights-and-biases/",
+      "destination": "/tools/weights-and-biases/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/weights-and-biases.html",
+      "destination": "/tools/weights-and-biases/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/windsurf.html",
+      "destination": "/tools/windsurf/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/windsurf/",
+      "destination": "/tools/windsurf/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/windsurf.html",
+      "destination": "/tools/windsurf/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/wordtune.html",
+      "destination": "/tools/wordtune/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/wordtune/",
+      "destination": "/tools/wordtune/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/wordtune.html",
+      "destination": "/tools/wordtune/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/writer.html",
+      "destination": "/tools/writer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/writer/",
+      "destination": "/tools/writer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/writer.html",
+      "destination": "/tools/writer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/writesonic.html",
+      "destination": "/tools/writesonic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/writesonic/",
+      "destination": "/tools/writesonic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/writesonic.html",
+      "destination": "/tools/writesonic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/you-com.html",
+      "destination": "/tools/you-com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/you-com/",
+      "destination": "/tools/you-com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/you-com.html",
+      "destination": "/tools/you-com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/zapier-ai.html",
+      "destination": "/tools/zapier-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/zapier-ai/",
+      "destination": "/tools/zapier-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/zapier-ai.html",
+      "destination": "/tools/zapier-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/zilliz.html",
+      "destination": "/tools/zilliz/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/zilliz/",
+      "destination": "/tools/zilliz/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/zilliz.html",
+      "destination": "/tools/zilliz/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/ai21-labs.html",
+      "destination": "/tools/ai21/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/ai21-labs/",
+      "destination": "/tools/ai21/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/ai21-labs.html",
+      "destination": "/tools/ai21/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/ai21-labs/",
+      "destination": "/tools/ai21/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/airtable.html",
+      "destination": "/tools/airtable-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/airtable/",
+      "destination": "/tools/airtable-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/airtable.html",
+      "destination": "/tools/airtable-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/airtable/",
+      "destination": "/tools/airtable-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/anthropic.html",
+      "destination": "/tools/anthropic-api/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/anthropic/",
+      "destination": "/tools/anthropic-api/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/anthropic.html",
+      "destination": "/tools/anthropic-api/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/anthropic/",
+      "destination": "/tools/anthropic-api/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/azure-openai-service.html",
+      "destination": "/tools/azure-openai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/azure-openai-service/",
+      "destination": "/tools/azure-openai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/azure-openai-service.html",
+      "destination": "/tools/azure-openai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/azure-openai-service/",
+      "destination": "/tools/azure-openai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/bardeen-ai.html",
+      "destination": "/tools/bardeen/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/bardeen-ai/",
+      "destination": "/tools/bardeen/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/bardeen-ai.html",
+      "destination": "/tools/bardeen/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/bardeen-ai/",
+      "destination": "/tools/bardeen/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/beatoven.html",
+      "destination": "/tools/beatoven-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/beatoven/",
+      "destination": "/tools/beatoven-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/beatoven.html",
+      "destination": "/tools/beatoven-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/beatoven/",
+      "destination": "/tools/beatoven-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/beautiful.html",
+      "destination": "/tools/beautiful-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/beautiful/",
+      "destination": "/tools/beautiful-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/beautiful.html",
+      "destination": "/tools/beautiful-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/beautiful/",
+      "destination": "/tools/beautiful-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/bedrock.html",
+      "destination": "/tools/aws-bedrock/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/bedrock/",
+      "destination": "/tools/aws-bedrock/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/bedrock.html",
+      "destination": "/tools/aws-bedrock/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/bedrock/",
+      "destination": "/tools/aws-bedrock/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/blackbox.html",
+      "destination": "/tools/blackbox-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/blackbox/",
+      "destination": "/tools/blackbox-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/blackbox.html",
+      "destination": "/tools/blackbox-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/blackbox/",
+      "destination": "/tools/blackbox-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/bolt.html",
+      "destination": "/tools/bolt-new/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/bolt/",
+      "destination": "/tools/bolt-new/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/bolt.html",
+      "destination": "/tools/bolt-new/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/bolt/",
+      "destination": "/tools/bolt-new/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/canva.html",
+      "destination": "/tools/canva-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/canva/",
+      "destination": "/tools/canva-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/canva.html",
+      "destination": "/tools/canva-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/canva/",
+      "destination": "/tools/canva-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/capcut.html",
+      "destination": "/tools/capcut-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/capcut/",
+      "destination": "/tools/capcut-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/capcut.html",
+      "destination": "/tools/capcut-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/capcut/",
+      "destination": "/tools/capcut-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/cerebras-ai.html",
+      "destination": "/tools/cerebras/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/cerebras-ai/",
+      "destination": "/tools/cerebras/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/cerebras-ai.html",
+      "destination": "/tools/cerebras/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/cerebras-ai/",
+      "destination": "/tools/cerebras/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/character.html",
+      "destination": "/tools/character-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/character/",
+      "destination": "/tools/character-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/character.html",
+      "destination": "/tools/character-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/character/",
+      "destination": "/tools/character-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/chat-pdf.html",
+      "destination": "/tools/chatpdf/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/chat-pdf/",
+      "destination": "/tools/chatpdf/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/chat-pdf.html",
+      "destination": "/tools/chatpdf/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/chat-pdf/",
+      "destination": "/tools/chatpdf/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/chatbot-arena.html",
+      "destination": "/tools/lmsys-arena/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/chatbot-arena/",
+      "destination": "/tools/lmsys-arena/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/chatbot-arena.html",
+      "destination": "/tools/lmsys-arena/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/chatbot-arena/",
+      "destination": "/tools/lmsys-arena/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/chromadb.html",
+      "destination": "/tools/chroma/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/chromadb/",
+      "destination": "/tools/chroma/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/chromadb.html",
+      "destination": "/tools/chroma/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/chromadb/",
+      "destination": "/tools/chroma/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/cleanup.html",
+      "destination": "/tools/cleanup-pictures/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/cleanup/",
+      "destination": "/tools/cleanup-pictures/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/cleanup.html",
+      "destination": "/tools/cleanup-pictures/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/cleanup/",
+      "destination": "/tools/cleanup-pictures/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/clickup.html",
+      "destination": "/tools/clickup-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/clickup/",
+      "destination": "/tools/clickup-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/clickup.html",
+      "destination": "/tools/clickup-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/clickup/",
+      "destination": "/tools/clickup-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/coda.html",
+      "destination": "/tools/coda-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/coda/",
+      "destination": "/tools/coda-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/coda.html",
+      "destination": "/tools/coda-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/coda/",
+      "destination": "/tools/coda-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/cohere-ai.html",
+      "destination": "/tools/cohere/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/cohere-ai/",
+      "destination": "/tools/cohere/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/cohere-ai.html",
+      "destination": "/tools/cohere/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/cohere-ai/",
+      "destination": "/tools/cohere/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/comet.html",
+      "destination": "/tools/comet-ml/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/comet/",
+      "destination": "/tools/comet-ml/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/comet.html",
+      "destination": "/tools/comet-ml/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/comet/",
+      "destination": "/tools/comet-ml/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/continue-dev.html",
+      "destination": "/tools/continue/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/continue-dev/",
+      "destination": "/tools/continue/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/continue-dev.html",
+      "destination": "/tools/continue/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/continue-dev/",
+      "destination": "/tools/continue/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/copilot.html",
+      "destination": "/tools/microsoft-copilot/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/copilot/",
+      "destination": "/tools/microsoft-copilot/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/copilot.html",
+      "destination": "/tools/microsoft-copilot/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/copilot/",
+      "destination": "/tools/microsoft-copilot/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/copyai.html",
+      "destination": "/tools/copy-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/copyai/",
+      "destination": "/tools/copy-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/copyai.html",
+      "destination": "/tools/copy-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/copyai/",
+      "destination": "/tools/copy-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/cursor-ai.html",
+      "destination": "/tools/cursor/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/cursor-ai/",
+      "destination": "/tools/cursor/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/cursor-ai.html",
+      "destination": "/tools/cursor/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/cursor-ai/",
+      "destination": "/tools/cursor/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/dall-e-3.html",
+      "destination": "/tools/dall-e/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/dall-e-3/",
+      "destination": "/tools/dall-e/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/dall-e-3.html",
+      "destination": "/tools/dall-e/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/dall-e-3/",
+      "destination": "/tools/dall-e/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/dalle.html",
+      "destination": "/tools/dall-e/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/dalle/",
+      "destination": "/tools/dall-e/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/dalle.html",
+      "destination": "/tools/dall-e/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/dalle/",
+      "destination": "/tools/dall-e/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/eleven-labs.html",
+      "destination": "/tools/elevenlabs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/eleven-labs/",
+      "destination": "/tools/elevenlabs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/eleven-labs.html",
+      "destination": "/tools/elevenlabs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/eleven-labs/",
+      "destination": "/tools/elevenlabs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/figma.html",
+      "destination": "/tools/figma-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/figma/",
+      "destination": "/tools/figma-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/figma.html",
+      "destination": "/tools/figma-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/figma/",
+      "destination": "/tools/figma-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/fireflies.html",
+      "destination": "/tools/fireflies-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/fireflies/",
+      "destination": "/tools/fireflies-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/fireflies.html",
+      "destination": "/tools/fireflies-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/fireflies/",
+      "destination": "/tools/fireflies-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/firefly.html",
+      "destination": "/tools/adobe-firefly/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/firefly/",
+      "destination": "/tools/adobe-firefly/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/firefly.html",
+      "destination": "/tools/adobe-firefly/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/firefly/",
+      "destination": "/tools/adobe-firefly/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/flux.html",
+      "destination": "/tools/black-forest-labs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/flux/",
+      "destination": "/tools/black-forest-labs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/flux.html",
+      "destination": "/tools/black-forest-labs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/flux/",
+      "destination": "/tools/black-forest-labs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/framer.html",
+      "destination": "/tools/framer-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/framer/",
+      "destination": "/tools/framer-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/framer.html",
+      "destination": "/tools/framer-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/framer/",
+      "destination": "/tools/framer-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/freeaigo.html",
+      "destination": "/tools/freeai-go/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/freeaigo/",
+      "destination": "/tools/freeai-go/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/freeaigo.html",
+      "destination": "/tools/freeai-go/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/freeaigo/",
+      "destination": "/tools/freeai-go/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/gamma-app.html",
+      "destination": "/tools/gamma/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/gamma-app/",
+      "destination": "/tools/gamma/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/gamma-app.html",
+      "destination": "/tools/gamma/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/gamma-app/",
+      "destination": "/tools/gamma/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/gemini.html",
+      "destination": "/tools/google-gemini/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/gemini/",
+      "destination": "/tools/google-gemini/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/gemini.html",
+      "destination": "/tools/google-gemini/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/gemini/",
+      "destination": "/tools/google-gemini/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/gemini-notebook.html",
+      "destination": "/tools/google-notebooklm/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/gemini-notebook/",
+      "destination": "/tools/google-notebooklm/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/gemini-notebook.html",
+      "destination": "/tools/google-notebooklm/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/gemini-notebook/",
+      "destination": "/tools/google-notebooklm/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/google-vertex-ai.html",
+      "destination": "/tools/vertex-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/google-vertex-ai/",
+      "destination": "/tools/vertex-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/google-vertex-ai.html",
+      "destination": "/tools/vertex-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/google-vertex-ai/",
+      "destination": "/tools/vertex-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/gpt-zero.html",
+      "destination": "/tools/gptzero/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/gpt-zero/",
+      "destination": "/tools/gptzero/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/gpt-zero.html",
+      "destination": "/tools/gptzero/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/gpt-zero/",
+      "destination": "/tools/gptzero/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/gptneox.html",
+      "destination": "/tools/gpt-neox/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/gptneox/",
+      "destination": "/tools/gpt-neox/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/gptneox.html",
+      "destination": "/tools/gpt-neox/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/gptneox/",
+      "destination": "/tools/gpt-neox/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/grammarly-ai.html",
+      "destination": "/tools/grammarly/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/grammarly-ai/",
+      "destination": "/tools/grammarly/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/grammarly-ai.html",
+      "destination": "/tools/grammarly/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/grammarly-ai/",
+      "destination": "/tools/grammarly/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/huggingface.html",
+      "destination": "/tools/hugging-face/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/huggingface/",
+      "destination": "/tools/hugging-face/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/huggingface.html",
+      "destination": "/tools/hugging-face/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/huggingface/",
+      "destination": "/tools/hugging-face/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/inner-canvas.html",
+      "destination": "/tools/innercanvas/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/inner-canvas/",
+      "destination": "/tools/innercanvas/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/inner-canvas.html",
+      "destination": "/tools/innercanvas/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/inner-canvas/",
+      "destination": "/tools/innercanvas/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/invideo.html",
+      "destination": "/tools/invideo-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/invideo/",
+      "destination": "/tools/invideo-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/invideo.html",
+      "destination": "/tools/invideo-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/invideo/",
+      "destination": "/tools/invideo-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/jasper-ai.html",
+      "destination": "/tools/jasper/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/jasper-ai/",
+      "destination": "/tools/jasper/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/jasper-ai.html",
+      "destination": "/tools/jasper/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/jasper-ai/",
+      "destination": "/tools/jasper/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/kling-ai.html",
+      "destination": "/tools/kling/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/kling-ai/",
+      "destination": "/tools/kling/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/kling-ai.html",
+      "destination": "/tools/kling/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/kling-ai/",
+      "destination": "/tools/kling/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/labelstudio.html",
+      "destination": "/tools/label-studio/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/labelstudio/",
+      "destination": "/tools/label-studio/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/labelstudio.html",
+      "destination": "/tools/label-studio/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/labelstudio/",
+      "destination": "/tools/label-studio/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/leonardo.html",
+      "destination": "/tools/leonardo-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/leonardo/",
+      "destination": "/tools/leonardo-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/leonardo.html",
+      "destination": "/tools/leonardo-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/leonardo/",
+      "destination": "/tools/leonardo-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/lindy-ai.html",
+      "destination": "/tools/lindy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/lindy-ai/",
+      "destination": "/tools/lindy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/lindy-ai.html",
+      "destination": "/tools/lindy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/lindy-ai/",
+      "destination": "/tools/lindy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/llama.html",
+      "destination": "/tools/llama-3/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/llama/",
+      "destination": "/tools/llama-3/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/llama.html",
+      "destination": "/tools/llama-3/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/llama/",
+      "destination": "/tools/llama-3/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/llama3.html",
+      "destination": "/tools/llama-3/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/llama3/",
+      "destination": "/tools/llama-3/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/llama3.html",
+      "destination": "/tools/llama-3/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/llama3/",
+      "destination": "/tools/llama-3/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/lmarena.html",
+      "destination": "/tools/lmsys-arena/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/lmarena/",
+      "destination": "/tools/lmsys-arena/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/lmarena.html",
+      "destination": "/tools/lmsys-arena/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/lmarena/",
+      "destination": "/tools/lmsys-arena/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/lobby-clip.html",
+      "destination": "/tools/lobbyclip/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/lobby-clip/",
+      "destination": "/tools/lobbyclip/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/lobby-clip.html",
+      "destination": "/tools/lobbyclip/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/lobby-clip/",
+      "destination": "/tools/lobbyclip/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/lovable-dev.html",
+      "destination": "/tools/lovable/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/lovable-dev/",
+      "destination": "/tools/lovable/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/lovable-dev.html",
+      "destination": "/tools/lovable/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/lovable-dev/",
+      "destination": "/tools/lovable/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/luma-ai.html",
+      "destination": "/tools/luma/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/luma-ai/",
+      "destination": "/tools/luma/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/luma-ai.html",
+      "destination": "/tools/luma/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/luma-ai/",
+      "destination": "/tools/luma/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/luma-dream-machine.html",
+      "destination": "/tools/luma/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/luma-dream-machine/",
+      "destination": "/tools/luma/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/luma-dream-machine.html",
+      "destination": "/tools/luma/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/luma-dream-machine/",
+      "destination": "/tools/luma/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/make.html",
+      "destination": "/tools/make-com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/make/",
+      "destination": "/tools/make-com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/make.html",
+      "destination": "/tools/make-com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/make/",
+      "destination": "/tools/make-com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/manus-ai.html",
+      "destination": "/tools/manus/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/manus-ai/",
+      "destination": "/tools/manus/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/manus-ai.html",
+      "destination": "/tools/manus/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/manus-ai/",
+      "destination": "/tools/manus/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/mem.html",
+      "destination": "/tools/mem-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/mem/",
+      "destination": "/tools/mem-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/mem.html",
+      "destination": "/tools/mem-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/mem/",
+      "destination": "/tools/mem-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/mistral.html",
+      "destination": "/tools/mistral-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/mistral/",
+      "destination": "/tools/mistral-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/mistral.html",
+      "destination": "/tools/mistral-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/mistral/",
+      "destination": "/tools/mistral-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/murf.html",
+      "destination": "/tools/murf-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/murf/",
+      "destination": "/tools/murf-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/murf.html",
+      "destination": "/tools/murf-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/murf/",
+      "destination": "/tools/murf-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/n8n-io.html",
+      "destination": "/tools/n8n/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/n8n-io/",
+      "destination": "/tools/n8n/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/n8n-io.html",
+      "destination": "/tools/n8n/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/n8n-io/",
+      "destination": "/tools/n8n/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/napkin.html",
+      "destination": "/tools/napkin-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/napkin/",
+      "destination": "/tools/napkin-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/napkin.html",
+      "destination": "/tools/napkin-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/napkin/",
+      "destination": "/tools/napkin-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/neon-tech.html",
+      "destination": "/tools/neon/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/neon-tech/",
+      "destination": "/tools/neon/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/neon-tech.html",
+      "destination": "/tools/neon/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/neon-tech/",
+      "destination": "/tools/neon/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/neptune.html",
+      "destination": "/tools/neptune-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/neptune/",
+      "destination": "/tools/neptune-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/neptune.html",
+      "destination": "/tools/neptune-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/neptune/",
+      "destination": "/tools/neptune-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/notebooklm.html",
+      "destination": "/tools/google-notebooklm/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/notebooklm/",
+      "destination": "/tools/google-notebooklm/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/notebooklm.html",
+      "destination": "/tools/google-notebooklm/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/notebooklm/",
+      "destination": "/tools/google-notebooklm/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/notion.html",
+      "destination": "/tools/notion-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/notion/",
+      "destination": "/tools/notion-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/notion.html",
+      "destination": "/tools/notion-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/notion/",
+      "destination": "/tools/notion-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/octo-ai.html",
+      "destination": "/tools/octoai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/octo-ai/",
+      "destination": "/tools/octoai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/octo-ai.html",
+      "destination": "/tools/octoai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/octo-ai/",
+      "destination": "/tools/octoai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/openai.html",
+      "destination": "/tools/openai-api/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/openai/",
+      "destination": "/tools/openai-api/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/openai.html",
+      "destination": "/tools/openai-api/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/openai/",
+      "destination": "/tools/openai-api/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/opusclip.html",
+      "destination": "/tools/opus-clip/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/opusclip/",
+      "destination": "/tools/opus-clip/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/opusclip.html",
+      "destination": "/tools/opus-clip/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/opusclip/",
+      "destination": "/tools/opus-clip/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/otter.html",
+      "destination": "/tools/otter-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/otter/",
+      "destination": "/tools/otter-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/otter.html",
+      "destination": "/tools/otter-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/otter/",
+      "destination": "/tools/otter-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/perplexity-ai.html",
+      "destination": "/tools/perplexity/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/perplexity-ai/",
+      "destination": "/tools/perplexity/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/perplexity-ai.html",
+      "destination": "/tools/perplexity/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/perplexity-ai/",
+      "destination": "/tools/perplexity/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/phind-ai.html",
+      "destination": "/tools/phind/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/phind-ai/",
+      "destination": "/tools/phind/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/phind-ai.html",
+      "destination": "/tools/phind/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/phind-ai/",
+      "destination": "/tools/phind/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/pika.html",
+      "destination": "/tools/pika-labs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/pika/",
+      "destination": "/tools/pika-labs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/pika.html",
+      "destination": "/tools/pika-labs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/pika/",
+      "destination": "/tools/pika-labs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/predis.html",
+      "destination": "/tools/predis-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/predis/",
+      "destination": "/tools/predis-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/predis.html",
+      "destination": "/tools/predis-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/predis/",
+      "destination": "/tools/predis-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/removebg.html",
+      "destination": "/tools/remove-bg/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/removebg/",
+      "destination": "/tools/remove-bg/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/removebg.html",
+      "destination": "/tools/remove-bg/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/removebg/",
+      "destination": "/tools/remove-bg/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/replit.html",
+      "destination": "/tools/replit-ghostwriter/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/replit/",
+      "destination": "/tools/replit-ghostwriter/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/replit.html",
+      "destination": "/tools/replit-ghostwriter/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/replit/",
+      "destination": "/tools/replit-ghostwriter/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/replit-ai.html",
+      "destination": "/tools/replit-ghostwriter/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/replit-ai/",
+      "destination": "/tools/replit-ghostwriter/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/replit-ai.html",
+      "destination": "/tools/replit-ghostwriter/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/replit-ai/",
+      "destination": "/tools/replit-ghostwriter/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/resemble.html",
+      "destination": "/tools/resemble-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/resemble/",
+      "destination": "/tools/resemble-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/resemble.html",
+      "destination": "/tools/resemble-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/resemble/",
+      "destination": "/tools/resemble-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/rewind.html",
+      "destination": "/tools/rewind-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/rewind/",
+      "destination": "/tools/rewind-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/rewind.html",
+      "destination": "/tools/rewind-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/rewind/",
+      "destination": "/tools/rewind-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/riverside-fm.html",
+      "destination": "/tools/riverside/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/riverside-fm/",
+      "destination": "/tools/riverside/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/riverside-fm.html",
+      "destination": "/tools/riverside/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/riverside-fm/",
+      "destination": "/tools/riverside/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/runwayml.html",
+      "destination": "/tools/runway/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/runwayml/",
+      "destination": "/tools/runway/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/runwayml.html",
+      "destination": "/tools/runway/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/runwayml/",
+      "destination": "/tools/runway/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/scale.html",
+      "destination": "/tools/scale-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/scale/",
+      "destination": "/tools/scale-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/scale.html",
+      "destination": "/tools/scale-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/scale/",
+      "destination": "/tools/scale-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/seo-forge.html",
+      "destination": "/tools/seoforge/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/seo-forge/",
+      "destination": "/tools/seoforge/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/seo-forge.html",
+      "destination": "/tools/seoforge/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/seo-forge/",
+      "destination": "/tools/seoforge/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/slides-ai.html",
+      "destination": "/tools/slidesai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/slides-ai/",
+      "destination": "/tools/slidesai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/slides-ai.html",
+      "destination": "/tools/slidesai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/slides-ai/",
+      "destination": "/tools/slidesai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/snorkel-ai.html",
+      "destination": "/tools/snorkel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/snorkel-ai/",
+      "destination": "/tools/snorkel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/snorkel-ai.html",
+      "destination": "/tools/snorkel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/snorkel-ai/",
+      "destination": "/tools/snorkel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/solar.html",
+      "destination": "/tools/upstage-solar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/solar/",
+      "destination": "/tools/upstage-solar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/solar.html",
+      "destination": "/tools/upstage-solar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/solar/",
+      "destination": "/tools/upstage-solar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/stablediffusion.html",
+      "destination": "/tools/stable-diffusion/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/stablediffusion/",
+      "destination": "/tools/stable-diffusion/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/stablediffusion.html",
+      "destination": "/tools/stable-diffusion/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/stablediffusion/",
+      "destination": "/tools/stable-diffusion/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/suno-ai.html",
+      "destination": "/tools/suno/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/suno-ai/",
+      "destination": "/tools/suno/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/suno-ai.html",
+      "destination": "/tools/suno/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/suno-ai/",
+      "destination": "/tools/suno/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/supabase.html",
+      "destination": "/tools/supabase-vector/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/supabase/",
+      "destination": "/tools/supabase-vector/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/supabase.html",
+      "destination": "/tools/supabase-vector/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/supabase/",
+      "destination": "/tools/supabase-vector/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/surfer.html",
+      "destination": "/tools/surfer-seo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/surfer/",
+      "destination": "/tools/surfer-seo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/surfer.html",
+      "destination": "/tools/surfer-seo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/surfer/",
+      "destination": "/tools/surfer-seo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/surferseo.html",
+      "destination": "/tools/surfer-seo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/surferseo/",
+      "destination": "/tools/surfer-seo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/surferseo.html",
+      "destination": "/tools/surfer-seo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/surferseo/",
+      "destination": "/tools/surfer-seo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/together.html",
+      "destination": "/tools/together-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/together/",
+      "destination": "/tools/together-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/together.html",
+      "destination": "/tools/together-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/together/",
+      "destination": "/tools/together-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/topaz.html",
+      "destination": "/tools/topaz-labs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/topaz/",
+      "destination": "/tools/topaz-labs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/topaz.html",
+      "destination": "/tools/topaz-labs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/topaz/",
+      "destination": "/tools/topaz-labs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/udio-ai.html",
+      "destination": "/tools/udio/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/udio-ai/",
+      "destination": "/tools/udio/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/udio-ai.html",
+      "destination": "/tools/udio/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/udio-ai/",
+      "destination": "/tools/udio/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/upstage.html",
+      "destination": "/tools/upstage-solar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/upstage/",
+      "destination": "/tools/upstage-solar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/upstage.html",
+      "destination": "/tools/upstage-solar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/upstage/",
+      "destination": "/tools/upstage-solar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/v0-dev.html",
+      "destination": "/tools/v0/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/v0-dev/",
+      "destination": "/tools/v0/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/v0-dev.html",
+      "destination": "/tools/v0/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/v0-dev/",
+      "destination": "/tools/v0/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/veed.html",
+      "destination": "/tools/veed-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/veed/",
+      "destination": "/tools/veed-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/veed.html",
+      "destination": "/tools/veed-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/veed/",
+      "destination": "/tools/veed-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/wandb.html",
+      "destination": "/tools/weights-and-biases/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/wandb/",
+      "destination": "/tools/weights-and-biases/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/wandb.html",
+      "destination": "/tools/weights-and-biases/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/wandb/",
+      "destination": "/tools/weights-and-biases/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/you.html",
+      "destination": "/tools/you-com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/you/",
+      "destination": "/tools/you-com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/you.html",
+      "destination": "/tools/you-com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/you/",
+      "destination": "/tools/you-com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/zapier.html",
+      "destination": "/tools/zapier-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/zapier/",
+      "destination": "/tools/zapier-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/zapier.html",
+      "destination": "/tools/zapier-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/zapier/",
+      "destination": "/tools/zapier-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/:slug.html",
+      "destination": "/tools/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/:slug/",
+      "destination": "/tools/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/catalog/:slug*",
+      "destination": "/tools/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/directory/:slug.html",
+      "destination": "/tools/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/directory/:slug*",
+      "destination": "/tools/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/:slug.html",
+      "destination": "/tools/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/category/ai-assistant.html",
+      "destination": "/tools/category/ai-assistant/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/category/ai-chatbot.html",
+      "destination": "/tools/category/ai-chatbot/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/category/ai-search.html",
+      "destination": "/tools/category/ai-search/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/category/audio-video.html",
+      "destination": "/tools/category/audio-video/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/category/automation.html",
+      "destination": "/tools/category/automation/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/category/content.html",
+      "destination": "/tools/category/content/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/category/data-labeling.html",
+      "destination": "/tools/category/data-labeling/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/category/databases.html",
+      "destination": "/tools/category/databases/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/category/design.html",
+      "destination": "/tools/category/design/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/category/developer-tools.html",
+      "destination": "/tools/category/developer-tools/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/category/evaluation.html",
+      "destination": "/tools/category/evaluation/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/category/image-editing.html",
+      "destination": "/tools/category/image-editing/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/category/image-generation.html",
+      "destination": "/tools/category/image-generation/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/category/infrastructure.html",
+      "destination": "/tools/category/infrastructure/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/category/llm.html",
+      "destination": "/tools/category/llm/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/category/mlops.html",
+      "destination": "/tools/category/mlops/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/category/platform.html",
+      "destination": "/tools/category/platform/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/category/productivity.html",
+      "destination": "/tools/category/productivity/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/category/video.html",
+      "destination": "/tools/category/video/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/category/voice.html",
+      "destination": "/tools/category/voice/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/category/:slug.html",
+      "destination": "/tools/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/category/:slug/index.html",
+      "destination": "/tools/category/:slug/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/categories/:slug.html",
+      "destination": "/tools/category/:slug/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/categories/:slug/",
+      "destination": "/tools/category/:slug/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/:slug.html",
+      "destination": "/tools/category/:slug/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/:slug/",
+      "destination": "/tools/category/:slug/",
+      "statusCode": 301
+    },
+    {
+      "source": "/categories/:slug.html",
+      "destination": "/tools/category/:slug/",
+      "statusCode": 301
+    },
+    {
+      "source": "/categories/:slug/",
+      "destination": "/tools/category/:slug/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/:slug.html",
+      "destination": "/articles/:slug/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/:slug/index.html",
+      "destination": "/articles/:slug/",
+      "statusCode": 301
+    },
+    {
+      "source": "/compare/:slug.html",
+      "destination": "/compare/:slug/",
+      "statusCode": 301
+    },
+    {
+      "source": "/compare/:slug/index.html",
+      "destination": "/compare/:slug/",
+      "statusCode": 301
+    },
+    {
+      "source": "/alternatives/:slug.html",
+      "destination": "/alternatives/:slug/",
+      "statusCode": 301
+    },
+    {
+      "source": "/alternatives/:slug/index.html",
+      "destination": "/alternatives/:slug/",
+      "statusCode": 301
+    },
+    {
+      "source": "/best/:slug.html",
+      "destination": "/best/:slug/",
+      "statusCode": 301
+    },
+    {
+      "source": "/best/:slug/index.html",
+      "destination": "/best/:slug/",
+      "statusCode": 301
+    },
+    {
+      "source": "/free-tools/:slug.html",
+      "destination": "/free-tools/:slug/",
+      "statusCode": 301
+    },
+    {
+      "source": "/free-tools/:slug/index.html",
+      "destination": "/free-tools/:slug/",
+      "statusCode": 301
+    },
+    {
+      "source": "/author/:slug.html",
+      "destination": "/author/:slug/",
+      "statusCode": 301
+    },
+    {
+      "source": "/author/:slug/index.html",
+      "destination": "/author/:slug/",
+      "statusCode": 301
+    },
+    {
+      "source": "/reports/:slug.html",
+      "destination": "/reports/:slug/",
+      "statusCode": 301
+    },
+    {
+      "source": "/reports/:slug/index.html",
+      "destination": "/reports/:slug/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/:slug/index.html",
+      "destination": "/tools/:slug/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/:slug.html",
+      "destination": "/articles/:slug/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/:slug/",
+      "destination": "/articles/:slug/",
+      "statusCode": 301
+    },
+    {
+      "source": "/guides/:slug.html",
+      "destination": "/articles/:slug/",
+      "statusCode": 301
+    },
+    {
+      "source": "/guides/:slug/",
+      "destination": "/articles/:slug/",
+      "statusCode": 301
+    }
   ],
   "rewrites": [
-    { "source": "/api/:route(profile|my|notifications|follow)", "destination": "/api/account?route=:route" },
-    { "source": "/api/:route(profile|my|notifications|follow)/", "destination": "/api/account?route=:route" },
-    { "source": "/api/:route(community|posts)", "destination": "/api/community-hub?route=:route" },
-    { "source": "/api/:route(community|posts)/", "destination": "/api/community-hub?route=:route" },
-    { "source": "/api/:route(board|product|qa)", "destination": "/api/launches?route=:route" },
-    { "source": "/api/:route(board|product|qa)/", "destination": "/api/launches?route=:route" },
-    { "source": "/api/:route(submit|status|verify-badge)", "destination": "/api/submissions?route=:route" },
-    { "source": "/api/:route(submit|status|verify-badge)/", "destination": "/api/submissions?route=:route" },
-    { "source": "/api/:route(analytics|track)", "destination": "/api/metrics?route=:route" },
-    { "source": "/api/:route(analytics|track)/", "destination": "/api/metrics?route=:route" },
-    { "source": "/admin", "destination": "/api/admin?__denied=1" },
-    { "source": "/admin/", "destination": "/api/admin?__denied=1" },
-    { "source": "/admin/:rest*", "destination": "/api/admin?__denied=1" },
-    { "source": "/control-:tok([A-Za-z0-9_-]+)", "destination": "/api/admin?__ui=control-:tok" },
-    { "source": "/control-:tok([A-Za-z0-9_-]+)/", "destination": "/api/admin?__ui=control-:tok" },
-    { "source": "/ops-:tok([A-Za-z0-9_-]+)", "destination": "/api/admin?__ui=ops-:tok" },
-    { "source": "/ops-:tok([A-Za-z0-9_-]+)/", "destination": "/api/admin?__ui=ops-:tok" },
-    { "source": "/manage-:tok([A-Za-z0-9_-]+)", "destination": "/api/admin?__ui=manage-:tok" },
-    { "source": "/manage-:tok([A-Za-z0-9_-]+)/", "destination": "/api/admin?__ui=manage-:tok" },
+    {
+      "source": "/api/:route(profile|my|notifications|follow)",
+      "destination": "/api/account?route=:route"
+    },
+    {
+      "source": "/api/:route(profile|my|notifications|follow)/",
+      "destination": "/api/account?route=:route"
+    },
+    {
+      "source": "/api/:route(community|posts)",
+      "destination": "/api/community-hub?route=:route"
+    },
+    {
+      "source": "/api/:route(community|posts)/",
+      "destination": "/api/community-hub?route=:route"
+    },
+    {
+      "source": "/api/:route(board|product|qa)",
+      "destination": "/api/launches?route=:route"
+    },
+    {
+      "source": "/api/:route(board|product|qa)/",
+      "destination": "/api/launches?route=:route"
+    },
+    {
+      "source": "/api/:route(submit|status|verify-badge)",
+      "destination": "/api/submissions?route=:route"
+    },
+    {
+      "source": "/api/:route(submit|status|verify-badge)/",
+      "destination": "/api/submissions?route=:route"
+    },
+    {
+      "source": "/api/:route(analytics|track)",
+      "destination": "/api/metrics?route=:route"
+    },
+    {
+      "source": "/api/:route(analytics|track)/",
+      "destination": "/api/metrics?route=:route"
+    },
+    {
+      "source": "/admin",
+      "destination": "/api/admin?__denied=1"
+    },
+    {
+      "source": "/admin/",
+      "destination": "/api/admin?__denied=1"
+    },
+    {
+      "source": "/admin/:rest*",
+      "destination": "/api/admin?__denied=1"
+    },
+    {
+      "source": "/control-:tok([A-Za-z0-9_-]+)",
+      "destination": "/api/admin?__ui=control-:tok"
+    },
+    {
+      "source": "/control-:tok([A-Za-z0-9_-]+)/",
+      "destination": "/api/admin?__ui=control-:tok"
+    },
+    {
+      "source": "/ops-:tok([A-Za-z0-9_-]+)",
+      "destination": "/api/admin?__ui=ops-:tok"
+    },
+    {
+      "source": "/ops-:tok([A-Za-z0-9_-]+)/",
+      "destination": "/api/admin?__ui=ops-:tok"
+    },
+    {
+      "source": "/manage-:tok([A-Za-z0-9_-]+)",
+      "destination": "/api/admin?__ui=manage-:tok"
+    },
+    {
+      "source": "/manage-:tok([A-Za-z0-9_-]+)/",
+      "destination": "/api/admin?__ui=manage-:tok"
+    },
     {
       "source": "/u/:username",
       "destination": "/u/index.html"
