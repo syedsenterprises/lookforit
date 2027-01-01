@@ -31,8 +31,11 @@ function escapeRx(s) {
 
 function matchVercelPathPattern(pattern, target) {
   // Supports /:path((?!a|b).*), :param*, :param, and literal paths.
-  if (pattern === "/:path((?!sitemap\\.xml$|robots\\.txt$).*)") {
-    return target !== "/sitemap.xml" && target !== "/robots.txt";
+  if (
+    pattern === "/:path((?!sitemap\\.xml$|robots\\.txt$).*)" ||
+    pattern === "/:path((?!sitemap\\.xml$|feed\\.xml$|robots\\.txt$).*)"
+  ) {
+    return target !== "/sitemap.xml" && target !== "/feed.xml" && target !== "/robots.txt";
   }
   const parts = pattern.split(/(:[a-zA-Z0-9_]+\*?)/);
   let rx = "^";
