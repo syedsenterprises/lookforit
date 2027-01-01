@@ -5,7 +5,7 @@
  *  2. Exact namespaces: sitemaps.org/schemas/sitemap/0.9 and google.com/schemas/sitemap-image/1.1
  *     (explicitly rejects invalid sitemaps.org/schemas/sitemap-image/1.1).
  *  3. Well-formed XML with zero control chars, zero bare/HTML entities, zero deprecated image tags.
- *  4. 237 unique canonical https://lookforit.xyz/.../ URLs, valid non-future W3C lastmod,
+ *  4. 239 unique canonical https://lookforit.xyz/.../ URLs, valid non-future W3C lastmod,
  *     live non-noindex files on disk, zero redirects; LobbyClip & FreeAI Go excluded.
  *  5. All <image:loc> URLs absolute https://lookforit.xyz/... and exist on disk.
  *  6. robots.txt has exact `Sitemap: https://lookforit.xyz/sitemap.xml`.
@@ -77,9 +77,9 @@ function main() {
 
   // Parse <url> blocks strictly (tag balance + children)
   const urlBlocks = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
-  assert.strictEqual(urlBlocks.length, 238, `Expected 238 <url> entries (incl. /mcp/), got ${urlBlocks.length}`);
-  assert.strictEqual((xml.match(/<url>/g) || []).length, 238, "Unbalanced <url> open tags");
-  assert.strictEqual((xml.match(/<\/url>/g) || []).length, 238, "Unbalanced </url> close tags");
+  assert.strictEqual(urlBlocks.length, 239, `Expected 239 <url> entries (incl. /mcp/ and /launch/), got ${urlBlocks.length}`);
+  assert.strictEqual((xml.match(/<url>/g) || []).length, 239, "Unbalanced <url> open tags");
+  assert.strictEqual((xml.match(/<\/url>/g) || []).length, 239, "Unbalanced </url> close tags");
   assert.strictEqual((xml.match(/<image:image>/g) || []).length, (xml.match(/<\/image:image>/g) || []).length, "Unbalanced <image:image> tags");
 
   const vercel = JSON.parse(fs.readFileSync(path.join(ROOT, "vercel.json"), "utf8"));
@@ -132,7 +132,7 @@ function main() {
   assert.ok(!locs.has("https://lookforit.xyz/tools/lobbyclip/"), "LobbyClip must stay out of sitemap");
   assert.ok(!locs.has("https://lookforit.xyz/tools/freeai-go/"), "FreeAI Go must stay out of sitemap");
   assert.strictEqual(imgLocs.length, 56, `Expected 56 image:loc entries, got ${imgLocs.length}`);
-  ok(`All 238 canonical URLs + ${imgLocs.length} image:loc entries verified (valid W3C lastmod, live on disk, non-noindex, zero redirects)`);
+  ok(`All 239 canonical URLs + ${imgLocs.length} image:loc entries verified (valid W3C lastmod, live on disk, non-noindex, zero redirects)`);
 
   // robots.txt check
   const robots = fs.readFileSync(path.join(ROOT, "robots.txt"), "utf8");

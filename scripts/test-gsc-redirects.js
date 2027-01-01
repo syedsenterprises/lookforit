@@ -8,7 +8,7 @@
  *  5. Hub index.html paths (/tools/index.html, /articles/index.html, etc.) redirect 301 -> clean hub (never /index/ 404).
  *  6. Old article slugs and category paths redirect 301 -> live canonical routes.
  *  7. Untouched files (/ads/banner.html, /404.html, /p/index.html, /u/index.html) never redirect.
- *  8. sitemap.xml contains 237 unique canonical 200 URLs, zero redirects, zero noindex (LobbyClip/FreeAI Go excluded).
+ *  8. sitemap.xml contains 239 unique canonical 200 URLs, zero redirects, zero noindex (LobbyClip/FreeAI Go excluded).
  *  9. Deployable api/ function count = 9, pricing invariants intact, Adsterra consent-gated.
  */
 const assert = require("assert");
@@ -138,8 +138,8 @@ function main() {
 
   const sm = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
   const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.strictEqual(locs.length, 238, `Expected 238 sitemap URLs (incl. /mcp/), got ${locs.length}`);
-  assert.strictEqual(new Set(locs).size, 238, "Duplicate URLs in sitemap.xml");
+  assert.strictEqual(locs.length, 239, `Expected 239 sitemap URLs (incl. /mcp/ and /launch/), got ${locs.length}`);
+  assert.strictEqual(new Set(locs).size, 239, "Duplicate URLs in sitemap.xml");
   assert.ok(!locs.includes("https://lookforit.xyz/tools/lobbyclip/"), "LobbyClip must stay out of sitemap");
   assert.ok(!locs.includes("https://lookforit.xyz/tools/freeai-go/"), "FreeAI Go must stay out of sitemap");
   for (const loc of locs) {
@@ -152,7 +152,7 @@ function main() {
     assert.ok(fs.existsSync(fp), `Sitemap URL missing file: ${loc}`);
     assert.ok(!/<meta[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(fs.readFileSync(fp, "utf8")), `Noindex in sitemap: ${loc}`);
   }
-  ok("sitemap.xml has 237 unique canonical 200 URLs, zero redirects, zero noindex");
+  ok("sitemap.xml has 239 unique canonical 200 URLs, zero redirects, zero noindex");
 
   const apiFns = fs.readdirSync(path.join(ROOT, "api")).filter((f) => f.endsWith(".js") && !f.startsWith("_"));
   assert.strictEqual(apiFns.length, 10, `Expected 10 deployable API functions (9 core + /api/mcp), got ${apiFns.length}`);
