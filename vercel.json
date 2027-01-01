@@ -409,6 +409,16 @@
       "statusCode": 301
     },
     {
+      "source": "/mcp.html",
+      "destination": "/mcp/",
+      "statusCode": 301
+    },
+    {
+      "source": "/mcp/index.html",
+      "destination": "/mcp/",
+      "statusCode": 301
+    },
+    {
       "source": "/privacy-policy.html",
       "destination": "/privacy-policy/",
       "statusCode": 301
@@ -5215,6 +5225,10 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/api/mcp/",
+      "destination": "/api/mcp"
+    },
     {
       "source": "/api/:route(profile|my|notifications|follow)",
       "destination": "/api/account?route=:route"

@@ -1,0 +1,3047 @@
+{
+  "version": "1.0.0",
+  "generatedFrom": "search-index.json + tools/<slug>/index.html + free-tools/index.html",
+  "toolCount": 91,
+  "freeUtilityCount": 20,
+  "categories": [
+    "AI Assistant",
+    "AI Chatbot",
+    "AI Search",
+    "Audio & Video",
+    "Audio/Video",
+    "Automation",
+    "Content",
+    "Design",
+    "Developer Tools",
+    "Image Editing",
+    "Image Generation",
+    "LLM",
+    "Platform",
+    "Productivity",
+    "Video",
+    "Voice"
+  ],
+  "protectedNoindexSlugs": [
+    "ai21",
+    "anyscale",
+    "async",
+    "bardeen",
+    "beatoven-ai",
+    "beautiful-ai",
+    "black-forest-labs",
+    "cerebras",
+    "character-ai",
+    "chatbase",
+    "chroma",
+    "cohere",
+    "comet-ml",
+    "continue",
+    "freeai-go",
+    "gpt-neox",
+    "gptzero",
+    "helm",
+    "humanloop",
+    "innercanvas",
+    "kimi",
+    "label-studio",
+    "langsmith",
+    "lmsys-arena",
+    "lobbyclip",
+    "looka",
+    "mem-ai",
+    "milvus",
+    "mlflow",
+    "modal",
+    "napkin-ai",
+    "neon",
+    "neptune-ai",
+    "nightcafe",
+    "octoai",
+    "phind",
+    "pinecone",
+    "poe",
+    "predis-ai",
+    "promptlayer",
+    "qdrant",
+    "qwen",
+    "raycast",
+    "recraft",
+    "remove-bg",
+    "replicate",
+    "replika",
+    "replit-ghostwriter",
+    "rewind-ai",
+    "runpod",
+    "scale-ai",
+    "scalenut",
+    "snorkel",
+    "soundraw",
+    "supabase-vector",
+    "tabnine",
+    "together-ai",
+    "topaz-labs",
+    "tubebuddy",
+    "udio",
+    "uizard",
+    "upstage-solar",
+    "weaviate",
+    "weights-and-biases",
+    "zilliz"
+  ],
+  "tools": [
+    {
+      "slug": "adobe-firefly",
+      "name": "Adobe Firefly",
+      "tagline": "Adobe's multi-model image, video, audio, and Boards creative suite with partner models and Photoshop web/mobile on Pro.",
+      "description": "Adobe Firefly has broadened far past text-to-image into a full browser, mobile, and Creative Cloud-connected generation suite covering images, video, audio translation, sound effects, music, Firefly Boards, Firefly Design, Firefly Graph (beta), and Firefly Builder. Alongside Adobe's own models, Firefly surfaces partner models including GPT Image, Gemini (Nano Banana / Nano Banana 2), FLUX.2 Pro, Runway, Kling AI, Luma AI, Topaz Astra, and ElevenLabs.",
+      "category": "Image Generation",
+      "categoryUrl": "https://lookforit.xyz/tools/category/image-generation/",
+      "officialUrl": "https://firefly.adobe.com/",
+      "pricing": "Individual tab: Free $0 (limited daily); Standard US$9.99/mo (2,000 credits); Pro US$19.99/mo (4,000 credits + Photoshop web/mobile); Pro Plus US$49.99/mo (10,000 credits). Business/Student tabs omitted (partial).",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/adobe-firefly/",
+      "alternatives": [
+        {
+          "name": "Midjourney",
+          "slug": "midjourney",
+          "url": "https://lookforit.xyz/tools/midjourney/"
+        },
+        {
+          "name": "Ideogram",
+          "slug": "ideogram",
+          "url": "https://lookforit.xyz/tools/ideogram/"
+        },
+        {
+          "name": "Leonardo AI",
+          "slug": "leonardo-ai",
+          "url": "https://lookforit.xyz/tools/leonardo-ai/"
+        }
+      ],
+      "compareLinks": [
+        {
+          "title": "Midjourney vs Adobe Firefly",
+          "url": "https://lookforit.xyz/compare/midjourney-vs-adobe-firefly/"
+        },
+        {
+          "title": "Midjourney Alternatives",
+          "url": "https://lookforit.xyz/alternatives/midjourney-alternatives/"
+        }
+      ],
+      "keywords": [
+        "adobe",
+        "firefly",
+        "image",
+        "generation"
+      ]
+    },
+    {
+      "slug": "airtable-ai",
+      "name": "Airtable AI",
+      "tagline": "No-code relational database and business app platform with built-in Omni AI, Field Agents, Airtable Canvas, and pooled monthly AI credits.",
+      "description": "Unlike document-first note apps, Airtable starts with a relational database—linking products, campaigns, customers, contracts, and assets across structured tables, custom Interfaces, and automations. Since June 2025, Airtable eliminated its old separate per-seat AI add-on and bundled Airtable AI directly into every tier using a pooled monthly credit model.",
+      "category": "Productivity",
+      "categoryUrl": "https://lookforit.xyz/tools/category/productivity/",
+      "officialUrl": "https://www.airtable.com",
+      "pricing": "Free $0 (500 AI credits/editor); Team $20/user/mo annual ($24 mo, 15k credits); Business $45/user/mo annual ($54 mo, 20k credits); Enterprise custom (25k credits).",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/airtable-ai/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "airtable",
+        "productivity"
+      ]
+    },
+    {
+      "slug": "anthropic-api",
+      "name": "Anthropic API",
+      "tagline": "Developer platform providing the Messages API and Claude Managed Agents across Fable 5.2, Opus 5.6, Sonnet 5.6, and Haiku 5.5 with 1M-token context.",
+      "description": "Anthropic's Claude Platform powers developers through two main surfaces: the stateless Messages API for direct access to Claude models, and Claude Managed Agents (beta) for running long-lived, stateful agents with memory stores, vaults, MCP tunnels, and session tracing. You can build directly via Anthropic or deploy through Amazon Bedrock, Google Cloud, and Microsoft Foundry.",
+      "category": "Platform",
+      "categoryUrl": "https://lookforit.xyz/tools/category/platform/",
+      "officialUrl": "https://www.anthropic.com",
+      "pricing": "Pay-per-token (USD / MTok): Haiku 5.5 from $0.10/$0.50; Sonnet 5.6 $2/$10; Opus 5.6 $4/$20; Fable 5.2 $8/$40. Batch API 50% off; Managed Agents +$0.08/running hr.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/anthropic-api/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "anthropic",
+        "api",
+        "platform"
+      ]
+    },
+    {
+      "slug": "aws-bedrock",
+      "name": "AWS Bedrock",
+      "tagline": "Fully managed AWS foundation-model and agent platform uniting 18+ model providers, Guardrails, Knowledge Bases, and AgentCore inside your existing AWS account.",
+      "description": "Amazon Bedrock eliminates the vendor-procurement sprawl of wiring separate contracts and API keys for every LLM release. Inside a single AWS IAM boundary, teams can invoke foundation models from AI21 Labs, Amazon (Ergo, Nova, Titan), Anthropic, Cohere, DeepSeek, Google (Gemma 3 and 4), Luma AI, Meta (Llama 2–4), MiniMax, Mistral AI, Moonshot AI, NVIDIA, OpenAI, Qwen, Stability AI, TwelveLabs, Writer, xAI, and Z AI—plus import custom weights.",
+      "category": "Platform",
+      "categoryUrl": "https://lookforit.xyz/tools/category/platform/",
+      "officialUrl": "https://aws.amazon.com/bedrock",
+      "pricing": "Pay-per-token by model & AWS region (no flat plan). Batch 50% off; Flex -50%; Priority +75%. Sample US on-demand: Gemma 4 E2B $0.04/$0.08, DeepSeek v3.2 $0.62/$1.85 per 1M tokens.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/aws-bedrock/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "aws",
+        "bedrock",
+        "platform"
+      ]
+    },
+    {
+      "slug": "azure-openai",
+      "name": "Azure OpenAI Service",
+      "tagline": "Enterprise-hosted OpenAI models inside Microsoft Foundry / Azure featuring regional data residency, Private Endpoints, PTU capacity, and Microsoft billing.",
+      "description": "Azure OpenAI Service—now integrated into Microsoft Foundry —gives enterprises access to OpenAI's latest model families alongside Microsoft Fabric, Cosmos DB, and Azure AI Search. Instead of routing sensitive prompts to a consumer API key, IT teams manage deployment regions, virtual networks, content filters, and existing Microsoft Enterprise Agreements from one portal.",
+      "category": "Platform",
+      "categoryUrl": "https://lookforit.xyz/tools/category/platform/",
+      "officialUrl": "https://azure.microsoft.com/en-us/products/ai-services/openai-service",
+      "pricing": "Pay-per-token USD estimates (vary by region/agreement): GPT-5-nano $0.05/$0.40, GPT-6 Luna $0.10/$0.50, GPT-6.2 Sol $2/$10, GPT-6.3 Astra $8/$40 per 1M tokens. Data Zone +10%.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/azure-openai/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "azure",
+        "openai",
+        "service",
+        "platform"
+      ]
+    },
+    {
+      "slug": "blackbox-ai",
+      "name": "Blackbox AI",
+      "tagline": "Originally popular as a coding assistant, Blackbox AI now positions itself as secure enterprise AI infrastructure covering 300+ models, PII filtering, and remote agent runners.",
+      "description": "If you remember Blackbox AI purely as a browser-side code helper, its current website tells a very different story. By late 2026, the company leads with the pitch \"Secure AI infrastructure, training to inference\"—bundling one API endpoint for more than 300 open and closed models, encryption in transit and at rest, automated PII removal before prompts reach third-party providers, and single-tenant Enterprise Inference.",
+      "category": "Developer Tools",
+      "categoryUrl": "https://lookforit.xyz/tools/category/developer-tools/",
+      "officialUrl": "https://www.blackbox.ai",
+      "pricing": "Enterprise custom annual PO burn-down commit billed per token, not per seat (no platform or credit fee). No public self-serve dollar table on /pricing.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/blackbox-ai/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "blackbox",
+        "developer"
+      ]
+    },
+    {
+      "slug": "bolt-new",
+      "name": "Bolt.new",
+      "tagline": "Prompt-driven browser builder that generates, hosts, and manages full-stack web apps with databases and custom domains.",
+      "description": "Bolt.new lets founders, designers, and developers prompt full-stack web applications and websites directly in the browser—complete with unlimited databases, built-in hosting, collaborator sharing, and file uploads—without assembling a local dev toolchain first. Projects stay editable inside public or private workspaces.",
+      "category": "Developer Tools",
+      "categoryUrl": "https://lookforit.xyz/tools/category/developer-tools/",
+      "officialUrl": "https://bolt.new",
+      "pricing": "Free $0/mo (1M tokens/mo, 300K/day); Pro $25/mo (10M/mo rollover, custom domains); Teams $30/mo/seat (10M/mo, SSO, private npm); Enterprise custom. Toggle notes up to 28% off yearly.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/bolt-new/",
+      "alternatives": [
+        {
+          "name": "v0",
+          "slug": "v0",
+          "url": "https://lookforit.xyz/tools/v0/"
+        },
+        {
+          "name": "Lovable",
+          "slug": "lovable",
+          "url": "https://lookforit.xyz/tools/lovable/"
+        },
+        {
+          "name": "Cursor",
+          "slug": "cursor",
+          "url": "https://lookforit.xyz/tools/cursor/"
+        }
+      ],
+      "compareLinks": [
+        {
+          "title": "Cursor Alternatives",
+          "url": "https://lookforit.xyz/alternatives/cursor-alternatives/"
+        },
+        {
+          "title": "Best AI Tools for Developers",
+          "url": "https://lookforit.xyz/best/ai-tools-for-developers/"
+        }
+      ],
+      "keywords": [
+        "bolt",
+        "new",
+        "developer"
+      ]
+    },
+    {
+      "slug": "canva-ai",
+      "name": "Canva AI",
+      "tagline": "AI-powered design tools including Magic Design and text-to-image.",
+      "description": "Canva AI embeds generative text, photo editing, resizing, video, presentation, and layout tools directly inside Canva's Visual Suite—covering social graphics, decks, docs, sheets, whiteboards, resumes, websites, and print products. Instead of bouncing between a separate image generator, background remover, and slide editor, teams run the whole asset workflow on one canvas.",
+      "category": "Design",
+      "categoryUrl": "https://lookforit.xyz/tools/category/design/",
+      "officialUrl": "https://www.canva.com",
+      "pricing": "Partial — Free $0 (limited AI allowance, 1 Brand Kit, 5 GB). Paid Pro, Business, and Enterprise dollar prices are rendered regionally/dynamically on canva.com/pricing/ and omitted here rather than guessed.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/canva-ai/",
+      "alternatives": [
+        {
+          "name": "Figma AI",
+          "slug": "figma-ai",
+          "url": "https://lookforit.xyz/tools/figma-ai/"
+        },
+        {
+          "name": "Framer AI",
+          "slug": "framer-ai",
+          "url": "https://lookforit.xyz/tools/framer-ai/"
+        },
+        {
+          "name": "Adobe Firefly",
+          "slug": "adobe-firefly",
+          "url": "https://lookforit.xyz/tools/adobe-firefly/"
+        }
+      ],
+      "compareLinks": [
+        {
+          "title": "Midjourney Alternatives",
+          "url": "https://lookforit.xyz/alternatives/midjourney-alternatives/"
+        },
+        {
+          "title": "Best AI Tools for Content Creators",
+          "url": "https://lookforit.xyz/best/ai-tools-for-content-creators/"
+        },
+        {
+          "title": "Best AI Tools for Marketing",
+          "url": "https://lookforit.xyz/best/ai-tools-for-marketing/"
+        },
+        {
+          "title": "Best Free AI Tools",
+          "url": "https://lookforit.xyz/best/free-ai-tools/"
+        }
+      ],
+      "keywords": [
+        "canva",
+        "design"
+      ]
+    },
+    {
+      "slug": "capcut-ai",
+      "name": "CapCut AI",
+      "tagline": "ByteDance's cross-platform video editor pairing a beginner-friendly timeline with auto captions, AI background removal, templates, and generative video tools.",
+      "description": "Built by ByteDance, CapCut bridges quick mobile clip trimmers and full desktop editors. Start cutting on a phone, polish multi-layer tracks, keyframes, or chroma key on desktop, and export for Reels, Shorts, or TikTok fast. CapCut also integrates generative models—Dreamina Seedance video, Seedream images, and EditPilot—right next to the timeline.",
+      "category": "Video",
+      "categoryUrl": "https://lookforit.xyz/tools/category/video/",
+      "officialUrl": "https://www.capcut.com",
+      "pricing": "Free Standard plan; Pro listed in CapCut's Nov 2026 guide at $19.99/mo ($179.99/yr) and Teams ~$24.99/mo — varies by region/app; confirm in-app.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/capcut-ai/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "capcut",
+        "video"
+      ]
+    },
+    {
+      "slug": "chatgpt",
+      "name": "ChatGPT",
+      "tagline": "Conversational AI for drafting, Q&A, coding help, and more.",
+      "description": "ChatGPT is OpenAI's flagship conversational and agentic platform across web, desktop, and mobile. On current paid tiers, ChatGPT blends everyday text Q&A with multi-step Work workflows and Codex coding sessions—allowing a single conversation to move from summarizing a report to generating slides, analyzing spreadsheets, editing files, browsing the web, or producing images.",
+      "category": "AI Chatbot",
+      "categoryUrl": "https://lookforit.xyz/tools/category/ai-chatbot/",
+      "officialUrl": "https://chatgpt.com",
+      "pricing": "Free $0/mo; Go $8/mo (monthly only); Plus $20/mo (monthly only); Pro $100, $200, or $500/mo; Business $20/user/mo annual ($25 monthly, 2+ users); Enterprise & Edu custom. API billed separately.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/chatgpt/",
+      "alternatives": [
+        {
+          "name": "Claude",
+          "slug": "claude",
+          "url": "https://lookforit.xyz/tools/claude/"
+        },
+        {
+          "name": "Google Gemini",
+          "slug": "google-gemini",
+          "url": "https://lookforit.xyz/tools/google-gemini/"
+        },
+        {
+          "name": "Perplexity",
+          "slug": "perplexity",
+          "url": "https://lookforit.xyz/tools/perplexity/"
+        }
+      ],
+      "compareLinks": [
+        {
+          "title": "ChatGPT vs Claude",
+          "url": "https://lookforit.xyz/compare/chatgpt-vs-claude/"
+        },
+        {
+          "title": "ChatGPT vs Perplexity",
+          "url": "https://lookforit.xyz/compare/chatgpt-vs-perplexity/"
+        },
+        {
+          "title": "ChatGPT Alternatives",
+          "url": "https://lookforit.xyz/alternatives/chatgpt-alternatives/"
+        },
+        {
+          "title": "Best Free AI Tools",
+          "url": "https://lookforit.xyz/best/free-ai-tools/"
+        }
+      ],
+      "keywords": [
+        "chatgpt",
+        "chatbot"
+      ]
+    },
+    {
+      "slug": "chatpdf",
+      "name": "ChatPDF",
+      "tagline": "Zero-friction document Q&A tool that displays your file beside clickable, cited answers in any language—no account needed to try.",
+      "description": "Sometimes you don't want to build a multi-source notebook, tag a library, or create an account just to ask five questions about a 60-page contract or journal article. ChatPDF keeps the workflow dead simple: drop a file onto the homepage, read it on one side of the screen, and ask questions on the other with clickable citations that jump straight to the matching passage.",
+      "category": "Productivity",
+      "categoryUrl": "https://lookforit.xyz/tools/category/productivity/",
+      "officialUrl": "https://www.chatpdf.com/",
+      "pricing": "Free plan (2 documents/day, no sign-up); ChatPDF Plus pricing is not published on the public homepage — check inside app after login.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/chatpdf/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "chatpdf",
+        "productivity"
+      ]
+    },
+    {
+      "slug": "claude",
+      "name": "Claude",
+      "tagline": "AI assistant for analysis, writing, reasoning, and coding help.",
+      "description": "Claude is Anthropic's AI assistant across web, iOS, Android, desktop, and terminal—built around careful reasoning, long-context document analysis (up to 1M tokens depending on model), and structured drafting. Rather than cramming every output into chat bubbles, Artifacts open editable side panels for Docs, Sheets, Slides, Whiteboards, Design, code, and interactive previews.",
+      "category": "AI Assistant",
+      "categoryUrl": "https://lookforit.xyz/tools/category/ai-assistant/",
+      "officialUrl": "https://claude.ai",
+      "pricing": "Free $0; Pro $20/mo ($17/mo annual, $200 upfront); Max $100/mo (5x Pro); Ultra $200/mo (10x weekly, no 5-hr cap); Team Standard $20/seat/mo annual ($25 monthly), Premium $100/seat/mo annual ($125 monthly); Enterprise from $20/seat/mo + API usage.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/claude/",
+      "alternatives": [
+        {
+          "name": "ChatGPT",
+          "slug": "chatgpt",
+          "url": "https://lookforit.xyz/tools/chatgpt/"
+        },
+        {
+          "name": "Google Gemini",
+          "slug": "google-gemini",
+          "url": "https://lookforit.xyz/tools/google-gemini/"
+        },
+        {
+          "name": "Perplexity",
+          "slug": "perplexity",
+          "url": "https://lookforit.xyz/tools/perplexity/"
+        }
+      ],
+      "compareLinks": [
+        {
+          "title": "ChatGPT vs Claude",
+          "url": "https://lookforit.xyz/compare/chatgpt-vs-claude/"
+        },
+        {
+          "title": "Claude vs Google Gemini",
+          "url": "https://lookforit.xyz/compare/claude-vs-google-gemini/"
+        },
+        {
+          "title": "Claude Alternatives",
+          "url": "https://lookforit.xyz/alternatives/claude-alternatives/"
+        },
+        {
+          "title": "Best Free AI Tools",
+          "url": "https://lookforit.xyz/best/free-ai-tools/"
+        }
+      ],
+      "keywords": [
+        "claude",
+        "assistant"
+      ]
+    },
+    {
+      "slug": "cleanup-pictures",
+      "name": "Cleanup.pictures",
+      "tagline": "Single-purpose AI inpainting tool from the Clipdrop team that erases unwanted objects, people, text, or defects from photos right in the browser.",
+      "description": "Built by the team behind Clipdrop (InitML), Cleanup.pictures strips photo retouching down to one gesture: drop in a picture, paint across a tourist, stray power line, date stamp, or blemish (plus its shadow), and the AI reconstructs whatever belongs behind it in seconds. Unlike old clone stamps that smear nearby textures, its inpainting model guesses plausible background detail even without a clean reference patch.",
+      "category": "Image Editing",
+      "categoryUrl": "https://lookforit.xyz/tools/category/image-editing/",
+      "officialUrl": "https://cleanup.pictures",
+      "pricing": "Free $0 (unlimited images, 720p export cap); Pro $5/mo or $36/yr ($3/mo, unlimited resolution); Clipdrop Pro from $11/mo; usage-based API.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/cleanup-pictures/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "cleanup",
+        "pictures",
+        "image",
+        "editing"
+      ]
+    },
+    {
+      "slug": "clearscope",
+      "name": "Clearscope",
+      "tagline": "SEO and AI-search content platform combining Google Search Console insights, content decay monitoring, and ChatGPT/Gemini visibility tracking—with unlimited seats.",
+      "description": "Clearscope, operated by Mushi Labs, built its reputation on clean, distraction-free content optimization briefs that editors actually enjoy opening inside Google Docs or a web browser. In late 2026, it stretches beyond classic keyword checklists into a four-part workflow— Discover, Track, Write, and Monitor —that watches both Google Search Console rankings and brand visibility inside ChatGPT and Gemini.",
+      "category": "Content",
+      "categoryUrl": "https://lookforit.xyz/tools/category/content/",
+      "officialUrl": "https://clearscope.io",
+      "pricing": "No permanent free plan (14-day free trial). Essentials $129/mo; Business $399/mo; Enterprise custom. Unlimited users & projects; no contracts.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/clearscope/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "clearscope",
+        "content"
+      ]
+    },
+    {
+      "slug": "clickup-ai",
+      "name": "ClickUp AI",
+      "tagline": "Work-management platform merging tasks, docs, chat, and whiteboards with ClickUp Brain² contextual AI, Talk-to-Text, and pooled AI credits.",
+      "description": "Most teams pay separately for task tracking, team chat, docs, whiteboards, and an AI assistant that still has zero context on who owns what. ClickUp folds all of them into one workspace powered by ClickUp Brain² —answering questions across tasks, docs, and connected apps like Google Drive, Slack, Gmail, and OneDrive, automating status updates, and running AI Notetaker on SyncUps.",
+      "category": "Productivity",
+      "categoryUrl": "https://lookforit.xyz/tools/category/productivity/",
+      "officialUrl": "https://clickup.com/ai",
+      "pricing": "Free Forever $0; Core $9/user/mo annual (reg. $12); Business $17/user/mo annual (reg. $25); Enterprise custom; Max $100/user/mo annual (reg. $120).",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/clickup-ai/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "clickup",
+        "productivity"
+      ]
+    },
+    {
+      "slug": "coda-ai",
+      "name": "Coda AI",
+      "tagline": "Interactive docs, tables, automations, and AI assistant (now rebranded Superhuman Docs) where teams pay only for Doc Makers.",
+      "description": "If you visit coda.io today, you'll notice the rebrand: Coda is now Superhuman Docs , part of the Superhuman suite alongside Superhuman Mail, Grammarly, Go, and Databases. We keep the existing coda-ai.html URL unchanged on LookForIt so old links keep resolving.",
+      "category": "Productivity",
+      "categoryUrl": "https://lookforit.xyz/tools/category/productivity/",
+      "officialUrl": "https://coda.io",
+      "pricing": "Free $0; Pro $12/Doc Maker/mo annual ($15 monthly); Business (formerly Team) $33/Doc Maker/mo annual ($40 monthly); Enterprise custom. Editors/Viewers free.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/coda-ai/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "coda",
+        "productivity"
+      ]
+    },
+    {
+      "slug": "codeium",
+      "name": "Codeium",
+      "tagline": "Originally launched as Codeium, rebranded to Windsurf, and now unified inside Cognition's Devin platform.",
+      "description": "Important product transition: Codeium previously rebranded to Windsurf, and visiting windsurf.com/pricing as of 29 December 2026 now resolves to 'Plans and Pricing | Devin'—unifying Devin Desktop, Devin Cloud, and Devin CLI under Cognition's platform. LookForIt keeps this URL at /tools/codeium/ to preserve existing links and comparisons while reflecting the live pricing page honestly.",
+      "category": "Developer Tools",
+      "categoryUrl": "https://lookforit.xyz/tools/category/developer-tools/",
+      "officialUrl": "https://codeium.com",
+      "pricing": "Devin/Windsurf unified plans: Free $0 (unlimited Tab & inline edits); Pro $20/mo; Max $200/mo; Teams $80/mo flat (up to 100 members, shared credits); Enterprise custom.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/codeium/",
+      "alternatives": [
+        {
+          "name": "Cursor",
+          "slug": "cursor",
+          "url": "https://lookforit.xyz/tools/cursor/"
+        },
+        {
+          "name": "GitHub Copilot",
+          "slug": "github-copilot",
+          "url": "https://lookforit.xyz/tools/github-copilot/"
+        },
+        {
+          "name": "Windsurf",
+          "slug": "windsurf",
+          "url": "https://lookforit.xyz/tools/windsurf/"
+        }
+      ],
+      "compareLinks": [
+        {
+          "title": "Cursor Alternatives",
+          "url": "https://lookforit.xyz/alternatives/cursor-alternatives/"
+        },
+        {
+          "title": "Best AI Tools for Developers",
+          "url": "https://lookforit.xyz/best/ai-tools-for-developers/"
+        },
+        {
+          "title": "Best Free AI Tools",
+          "url": "https://lookforit.xyz/best/free-ai-tools/"
+        }
+      ],
+      "keywords": [
+        "codeium",
+        "developer"
+      ]
+    },
+    {
+      "slug": "coderabbit",
+      "name": "CodeRabbit",
+      "tagline": "Agentic pull-request reviewer, security scanner, and pre-PR CLI/IDE assistant that replaced seat fees for new teams with pay-per-review 'Carrot' credits.",
+      "description": "CodeRabbit sits directly inside pull requests to summarize semantic diffs, highlight blast radius, flag logic flaws, check security posture, and run custom pre-merge rules before a teammate burns 20 minutes reading boilerplate. It has grown well past inline comments into Deep Scan, Agentic QA (Verify), CodeRabbit Secure, a Coding Agent, and pre-PR reviews right inside your CLI or IDE.",
+      "category": "Developer Tools",
+      "categoryUrl": "https://lookforit.xyz/tools/category/developer-tools/",
+      "officialUrl": "https://coderabbit.ai",
+      "pricing": "OSS free; Free CLI; Individual Dev: 50 free Carrots ($50)/mo; Team/Org PAYG (1 Carrot = $1): Essentials 1/25 files, Advanced 3/50 files; Enterprise annual commit. Legacy seat plans grandfathered.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/coderabbit/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "coderabbit",
+        "developer"
+      ]
+    },
+    {
+      "slug": "consensus",
+      "name": "Consensus",
+      "tagline": "AI search engine built specifically for peer-reviewed scientific literature, with paper summaries, data extraction, and API/MCP connectors.",
+      "description": "Type a research question into a general chatbot and you get a fluent guess that may mix blogs, marketing copy, and hallucinated citations. Consensus narrows its search strictly to peer-reviewed literature—finding relevant papers, summarizing findings with study context, extracting data points, and letting you inspect the actual publications behind every answer.",
+      "category": "AI Search",
+      "categoryUrl": "https://lookforit.xyz/tools/category/ai-search/",
+      "officialUrl": "https://consensus.app/",
+      "pricing": "Free ($0); Pro $20/mo ($144/yr = $12/mo); Deep $65/mo ($540/yr = $45/mo); Teams (2–200 users) & Enterprise custom. Student/faculty/HCP discount up to 40%.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/consensus/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "consensus",
+        "search"
+      ]
+    },
+    {
+      "slug": "copy-ai",
+      "name": "Copy.ai",
+      "tagline": "Go-to-market AI platform pairing multi-model team Chat with automated Workflows, Tables, Brand Voice, and Copy Agents.",
+      "description": "Copy.ai has repositioned from a simple marketing copy generator into a full go-to-market (GTM) AI platform uniting sales, marketing, and operations. Beyond its multi-model Chat workspace (supporting OpenAI, Anthropic, and Gemini models), the platform centers on Workflows, Actions, Tables, Copy Agents, Brand Voice, and an Intelligence Layer for CRM enrichment, lead processing, ABM, and localization.",
+      "category": "Content",
+      "categoryUrl": "https://lookforit.xyz/tools/category/content/",
+      "officialUrl": "https://www.copy.ai",
+      "pricing": "No permanent free plan quoted: Chat $29/mo ($24/mo annual = $288/yr, 5 seats); Growth $1,000/mo ($12K/yr, 75 seats); Expansion $2,000/mo; Scale $3,000/mo; Enterprise custom.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/copy-ai/",
+      "alternatives": [
+        {
+          "name": "Jasper",
+          "slug": "jasper",
+          "url": "https://lookforit.xyz/tools/jasper/"
+        },
+        {
+          "name": "Writesonic",
+          "slug": "writesonic",
+          "url": "https://lookforit.xyz/tools/writesonic/"
+        },
+        {
+          "name": "WRITER",
+          "slug": "writer",
+          "url": "https://lookforit.xyz/tools/writer/"
+        }
+      ],
+      "compareLinks": [
+        {
+          "title": "Best AI Tools for Marketing",
+          "url": "https://lookforit.xyz/best/ai-tools-for-marketing/"
+        }
+      ],
+      "keywords": [
+        "copy",
+        "content"
+      ]
+    },
+    {
+      "slug": "cursor",
+      "name": "Cursor",
+      "tagline": "Originally launched by Anysphere as the Cursor AI IDE; acquired by SpaceX in August 2026 and renamed Grok Build in November 2026.",
+      "description": "Important 2026 product change: SpaceX completed its $60B acquisition of Cursor (Anysphere) in August 2026 and renamed the desktop app Grok Build on 30 November 2026. Visiting cursor.com/pricing now routes to unified Grok pricing operated by SpaceX Super Intelligence LLC. LookForIt keeps this listing at /tools/cursor/ so existing bookmarks and comparisons remain intact while documenting the new product name and billing model plainly.",
+      "category": "Developer Tools",
+      "categoryUrl": "https://lookforit.xyz/tools/category/developer-tools/",
+      "officialUrl": "https://cursor.com",
+      "pricing": "Unified Grok/X/Grok Build plans (excl. tax): Free $0; Plus $8/mo; Premium $30/mo (4x); Super $100/mo (15x); Ultra $200/mo (50x); Enterprise custom. Third-party models billed separately.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/cursor/",
+      "alternatives": [
+        {
+          "name": "GitHub Copilot",
+          "slug": "github-copilot",
+          "url": "https://lookforit.xyz/tools/github-copilot/"
+        },
+        {
+          "name": "Windsurf",
+          "slug": "windsurf",
+          "url": "https://lookforit.xyz/tools/windsurf/"
+        },
+        {
+          "name": "Codeium",
+          "slug": "codeium",
+          "url": "https://lookforit.xyz/tools/codeium/"
+        }
+      ],
+      "compareLinks": [
+        {
+          "title": "Cursor vs GitHub Copilot",
+          "url": "https://lookforit.xyz/compare/cursor-vs-github-copilot/"
+        },
+        {
+          "title": "Cursor vs Windsurf",
+          "url": "https://lookforit.xyz/compare/cursor-vs-windsurf/"
+        },
+        {
+          "title": "Cursor Alternatives",
+          "url": "https://lookforit.xyz/alternatives/cursor-alternatives/"
+        },
+        {
+          "title": "Best AI Tools for Developers",
+          "url": "https://lookforit.xyz/best/ai-tools-for-developers/"
+        }
+      ],
+      "keywords": [
+        "cursor",
+        "developer"
+      ]
+    },
+    {
+      "slug": "dall-e",
+      "name": "DALL-E",
+      "tagline": "Retired standalone OpenAI image-generation model family (DALL·E 2 & DALL·E 3 shut down 12 May 2026; replaced by ChatGPT Images & GPT Image API).",
+      "description": "Important status notice: OpenAI retired both dall-e-2 and dall-e-3 from its standard API on 12 May 2026 (per developers.openai.com/api/docs/deprecations), and the official DALL·E 3 page (openai.com/index/dall-e-3/) now describes itself as archival and directs users to ChatGPT Images 2.5. LookForIt keeps /tools/dall-e/ live to preserve existing comparisons while reporting the shutdown plainly.",
+      "category": "Image Generation",
+      "categoryUrl": "https://lookforit.xyz/tools/category/image-generation/",
+      "officialUrl": "https://openai.com/index/dall-e-3/",
+      "pricing": "No official standalone paid plan — DALL·E 2 and DALL·E 3 APIs retired 12 May 2026. Current OpenAI route: ChatGPT Images / GPT Image API (gpt-image-2.6-sunburst / flare).",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/dall-e/",
+      "alternatives": [
+        {
+          "name": "Midjourney",
+          "slug": "midjourney",
+          "url": "https://lookforit.xyz/tools/midjourney/"
+        },
+        {
+          "name": "Ideogram",
+          "slug": "ideogram",
+          "url": "https://lookforit.xyz/tools/ideogram/"
+        },
+        {
+          "name": "Adobe Firefly",
+          "slug": "adobe-firefly",
+          "url": "https://lookforit.xyz/tools/adobe-firefly/"
+        }
+      ],
+      "compareLinks": [
+        {
+          "title": "Midjourney Alternatives",
+          "url": "https://lookforit.xyz/alternatives/midjourney-alternatives/"
+        }
+      ],
+      "keywords": [
+        "dall",
+        "image",
+        "generation"
+      ]
+    },
+    {
+      "slug": "deepl",
+      "name": "DeepL",
+      "tagline": "Language AI platform focused on accurate text and document translation, terminology glossaries, writing refinement, real-time voice, and a developer API.",
+      "description": "Chatbots translate paragraphs on the fly, yet teams handling contracts, manuals, and support tickets need controlled workflows: preserving document layouts, enforcing brand terms via glossaries, toggling formal or informal tone, and keeping paid text out of model training.",
+      "category": "Content",
+      "categoryUrl": "https://lookforit.xyz/tools/category/content/",
+      "officialUrl": "https://www.deepl.com",
+      "pricing": "Free version (50,000 chars/mo); Individual €7.49/mo; Team €24.99/user/mo; Business €49.99/user/mo (annual, VAT included); Enterprise custom.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/deepl/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "deepl",
+        "content"
+      ]
+    },
+    {
+      "slug": "deepseek",
+      "name": "DeepSeek",
+      "tagline": "1M-context reasoning and coding LLMs (DeepSeek-V4.1-Flash and DeepSeek-V4-Pro) with aggressive peak/off-peak API pricing.",
+      "description": "DeepSeek's API platform centers on two 1M-context models (up to 384K maximum output tokens) supporting both thinking (default) and non-thinking modes, JSON output, tool calls, OpenAI-format and Anthropic-format base URLs, and Responses API compatibility. Developers call deepseek-flash (served by DeepSeek-V4.1-Flash-1214, with Vision support) or deepseek-v4-pro (served by DeepSeek-V4-Pro-0813, text-only).",
+      "category": "LLM",
+      "categoryUrl": "https://lookforit.xyz/tools/category/llm/",
+      "officialUrl": "https://www.deepseek.com",
+      "pricing": "API PAYG (per 1M tokens, off-peak / peak): deepseek-flash $0.15/$0.30 input, $0.60/$1.20 output; deepseek-v4-pro $0.66/$1.32 input, $1.98/$3.96 output. Search/Fetch $0.75/1K; OCR $0.225/1K pages.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/deepseek/",
+      "alternatives": [
+        {
+          "name": "ChatGPT",
+          "slug": "chatgpt",
+          "url": "https://lookforit.xyz/tools/chatgpt/"
+        },
+        {
+          "name": "Claude",
+          "slug": "claude",
+          "url": "https://lookforit.xyz/tools/claude/"
+        },
+        {
+          "name": "Mistral AI",
+          "slug": "mistral-ai",
+          "url": "https://lookforit.xyz/tools/mistral-ai/"
+        }
+      ],
+      "compareLinks": [
+        {
+          "title": "ChatGPT Alternatives",
+          "url": "https://lookforit.xyz/alternatives/chatgpt-alternatives/"
+        },
+        {
+          "title": "Claude Alternatives",
+          "url": "https://lookforit.xyz/alternatives/claude-alternatives/"
+        },
+        {
+          "title": "Best Free AI Tools",
+          "url": "https://lookforit.xyz/best/free-ai-tools/"
+        }
+      ],
+      "keywords": [
+        "deepseek",
+        "llm"
+      ]
+    },
+    {
+      "slug": "descript",
+      "name": "Descript",
+      "tagline": "Audio/video editing with AI transcription, overdub, and cleanup.",
+      "description": "Descript turns podcasts, interviews, screen recordings, and video demos into editable transcripts: delete a sentence from the text and Descript cuts the matching audio and video automatically. Combined with built-in Rooms remote recording (up to 10 participants), dynamic captions, multitrack editing, and an API/MCP integration, it replaces clunky timeline edits for dialogue-heavy shows.",
+      "category": "Audio/Video",
+      "categoryUrl": "https://lookforit.xyz/tools/category/audio-video/",
+      "officialUrl": "https://www.descript.com",
+      "pricing": "Free $0 (1 media hr/mo, 100 one-time credits); Hobbyist $16/mo annual ($24 monthly); Creator $24/mo annual ($35 monthly); Business $50/mo annual ($65 monthly); Enterprise custom.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/descript/",
+      "alternatives": [
+        {
+          "name": "Riverside",
+          "slug": "riverside",
+          "url": "https://lookforit.xyz/tools/riverside/"
+        },
+        {
+          "name": "CapCut AI",
+          "slug": "capcut-ai",
+          "url": "https://lookforit.xyz/tools/capcut-ai/"
+        },
+        {
+          "name": "OpusClip",
+          "slug": "opus-clip",
+          "url": "https://lookforit.xyz/tools/opus-clip/"
+        }
+      ],
+      "compareLinks": [
+        {
+          "title": "Best AI Tools for Content Creators",
+          "url": "https://lookforit.xyz/best/ai-tools-for-content-creators/"
+        },
+        {
+          "title": "Best AI Tools for Video Editing",
+          "url": "https://lookforit.xyz/best/ai-tools-for-video-editing/"
+        }
+      ],
+      "keywords": [
+        "descript",
+        "audio",
+        "video"
+      ]
+    },
+    {
+      "slug": "durable",
+      "name": "Durable",
+      "tagline": "No-code AI website builder tailored to local service businesses, bundling Cloudflare hosting, CRM, online booking, SEO/GEO tools, and background AI agents.",
+      "description": "Durable (operated by Durable Technologies Inc. at durable.com , redirected from the older durable.co domain) targets solo service operators who just want to get found, booked, and paid online without fiddling with design grids. Alongside AI-generated sites hosted on Cloudflare with SSL and DDoS protection, it bundles a built-in CRM, calendar-synced online booking, SEO/GEO optimization (structured JSON-LD, sitemaps, llms.txt ), and autopilot AI agents for blog posts, review requests, and lead replies.",
+      "category": "Design",
+      "categoryUrl": "https://lookforit.xyz/tools/category/design/",
+      "officialUrl": "https://durable.com/",
+      "pricing": "Free $0 (preview on *.durable.site, 300 credits total); Launch $22/mo annual; Grow $41/mo annual. Note: monthly toggle animates on page (15% annual discount noted).",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/durable/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "durable",
+        "design"
+      ]
+    },
+    {
+      "slug": "elevenlabs",
+      "name": "ElevenLabs",
+      "tagline": "High-quality AI voice synthesis and cloning.",
+      "description": "ElevenLabs has expanded from neural text-to-speech into a broad creative audio and agent platform spanning ElevenCreative (TTS, speech-to-text, voice cloning, Voice Design, Music, Sound Effects, Dubbing Studio, Voice Isolator, Image & Video), ElevenAgents (real-time conversational voice agents), and ElevenAPI.",
+      "category": "Voice",
+      "categoryUrl": "https://lookforit.xyz/tools/category/voice/",
+      "officialUrl": "https://elevenlabs.io",
+      "pricing": "Free $0 (10k credits/mo); Starter $6/mo ($5 annual); Creator $22/mo ($18.33 annual); Pro $99/mo ($82.50 annual); Scale $299/mo ($249.17 annual); Business $990/mo ($825 annual); Enterprise custom. Excludes tax; UPI (INR) supported in India.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/elevenlabs/",
+      "alternatives": [
+        {
+          "name": "Murf AI",
+          "slug": "murf-ai",
+          "url": "https://lookforit.xyz/tools/murf-ai/"
+        },
+        {
+          "name": "Narakeet",
+          "slug": "narakeet",
+          "url": "https://lookforit.xyz/tools/narakeet/"
+        },
+        {
+          "name": "Resemble AI",
+          "slug": "resemble-ai",
+          "url": "https://lookforit.xyz/tools/resemble-ai/"
+        }
+      ],
+      "compareLinks": [
+        {
+          "title": "ElevenLabs vs Murf AI",
+          "url": "https://lookforit.xyz/compare/elevenlabs-vs-murf-ai/"
+        },
+        {
+          "title": "ElevenLabs Alternatives",
+          "url": "https://lookforit.xyz/alternatives/elevenlabs-alternatives/"
+        },
+        {
+          "title": "Best AI Tools for Content Creators",
+          "url": "https://lookforit.xyz/best/ai-tools-for-content-creators/"
+        },
+        {
+          "title": "Best Free AI Tools",
+          "url": "https://lookforit.xyz/best/free-ai-tools/"
+        }
+      ],
+      "keywords": [
+        "elevenlabs",
+        "voice"
+      ]
+    },
+    {
+      "slug": "elicit",
+      "name": "Elicit",
+      "tagline": "Research assistant built for structured literature reviews, multi-paper extraction tables, and full systematic review screening workflows.",
+      "description": "Where basic AI search engines return a single paragraph summary, Elicit organizes scientific literature into structured tables you can screen, compare, and export. It searches an internal corpus of more than 138 million papers alongside PubMed and ClinicalTrials.gov—plus PDFs you upload or pull straight from Zotero.",
+      "category": "AI Search",
+      "categoryUrl": "https://lookforit.xyz/tools/category/ai-search/",
+      "officialUrl": "https://elicit.com/",
+      "pricing": "Basic Free; Pro $49/user/mo ($588/yr annual); Scale $229/user/mo ($2,748/yr annual); Enterprise custom.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/elicit/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "elicit",
+        "search"
+      ]
+    },
+    {
+      "slug": "figma-ai",
+      "name": "Figma AI",
+      "tagline": "Native AI features—Figma Make, Figma agent, image edits, and Weave tools—metered by monthly AI credits tied to each Figma seat.",
+      "description": "Figma integrates AI directly across Figma Design, Figma Make (prompt-to-code interactive apps), Dev Mode, FigJam, Figma Slides, Figma Specs, Code Layers (open beta launched 15 October 2026), and first-party Weave tools—avoiding separate exports into disconnected AI design apps. Simple organization tasks like AI search, renaming layers, and summarizing/clustering FigJam stickies cost 0 credits.",
+      "category": "Design",
+      "categoryUrl": "https://lookforit.xyz/tools/category/design/",
+      "officialUrl": "https://www.figma.com",
+      "pricing": "Official AI credit allocations verified (Nov 25, 2026 rates): Starter 500/mo (150/day cap); Full seats 3,000 Pro / 3,500 Org / 4,250 Ent; Dev/Collab/View 500/mo. Seat USD prices omitted (partial — figma.com/pricing blocked).",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/figma-ai/",
+      "alternatives": [
+        {
+          "name": "Canva AI",
+          "slug": "canva-ai",
+          "url": "https://lookforit.xyz/tools/canva-ai/"
+        },
+        {
+          "name": "Framer AI",
+          "slug": "framer-ai",
+          "url": "https://lookforit.xyz/tools/framer-ai/"
+        },
+        {
+          "name": "v0",
+          "slug": "v0",
+          "url": "https://lookforit.xyz/tools/v0/"
+        }
+      ],
+      "compareLinks": [],
+      "keywords": [
+        "figma",
+        "design"
+      ]
+    },
+    {
+      "slug": "fireflies-ai",
+      "name": "Fireflies.ai",
+      "tagline": "Meeting recorder, transcriber, and AskFred assistant supporting Zoom, Google Meet, Teams, bot-free Chrome capture, 100+ languages, and 240+ integrations.",
+      "description": "Fireflies.ai sits across Zoom, Google Meet, Microsoft Teams, and more than 10 conferencing platforms to record calls, transcribe conversations in 100+ languages (English primary, others marked beta), and surface action items through its AskFred assistant. If teammates dislike a meeting bot joining Google Meet, a Chrome extension handles bot-free recording alongside dedicated desktop and mobile apps.",
+      "category": "Productivity",
+      "categoryUrl": "https://lookforit.xyz/tools/category/productivity/",
+      "officialUrl": "https://fireflies.ai",
+      "pricing": "Free $0 forever (400 min storage/team); Pro $18/seat/mo ($10 annual); Business $29/seat/mo ($19 annual); Enterprise $39/seat/mo annual only.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/fireflies-ai/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "fireflies",
+        "productivity"
+      ]
+    },
+    {
+      "slug": "fliki",
+      "name": "Fliki",
+      "tagline": "Web-based script-to-video platform pairing 2,000+ AI voices in 80+ languages with stock media, AI video models, avatars, and voice cloning.",
+      "description": "Traditional video editors assume you already filmed footage and recorded a voiceover. Fliki skips the camera and microphone: paste a blog URL, script, idea, or PowerPoint deck into your browser, pick a voice from over 2,000 options across 80+ languages and 100+ dialects, and Fliki assembles scenes using stock assets, AI images, AI video clips, or talking avatars.",
+      "category": "Video",
+      "categoryUrl": "https://lookforit.xyz/tools/category/video/",
+      "officialUrl": "https://fliki.ai/",
+      "pricing": "Free $0 (3 credits/mo, 720p, watermark); Standard $28/mo (180 credits, 1080p); Premium $88/mo (600 credits, 40-min, API); Enterprise custom (40% off annual promo).",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/fliki/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "fliki",
+        "video"
+      ]
+    },
+    {
+      "slug": "framer-ai",
+      "name": "Framer AI",
+      "tagline": "Visual website builder with editable canvas AI agents, built-in CMS, branching/staging, global CDN hosting, and an MCP server for Claude Code, Cursor, and Codex.",
+      "description": "Most AI website generators hand you a rigid, locked template you have to fight whenever you tweak spacing. Framer takes a designer-first route: Framer Agents create responsive sections, populate CMS collections, build custom code components, and audit contrast, typos, alt text, and SEO right inside the editable visual canvas. Every change lands as normal layers, styles, and breakpoints you can undo, branch, or refine by hand.",
+      "category": "Design",
+      "categoryUrl": "https://lookforit.xyz/tools/category/design/",
+      "officialUrl": "https://www.framer.com/ai/",
+      "pricing": "Free $0 (Framer domain, 500 trial credits); Basic $10/mo yearly (€10); Pro $30/mo yearly; extra editors $20/mo; Enterprise custom. Locales add-on $20/locale.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/framer-ai/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "framer",
+        "design"
+      ]
+    },
+    {
+      "slug": "frase",
+      "name": "Frase",
+      "tagline": "End-to-end SEO and AI-search (GEO) workbench combining AI-researched articles, daily visibility tracking, Content Guard decay alerts, and an agentic CMS.",
+      "description": "Frase began as a nimble SERP-brief builder, and by December 2026 it operates as a full search-and-AI-visibility (GEO) suite. Beyond drafting AI-researched articles and auditing pages, it runs daily AI Visibility tracking across major answer engines, flags slipping URLs with Content Guard, and ships a hosted Agentic CMS (FraseCMS) that outputs JSON-LD, llms.txt , and WebMCP automatically.",
+      "category": "Content",
+      "categoryUrl": "https://lookforit.xyz/tools/category/content/",
+      "officialUrl": "https://www.frase.io/",
+      "pricing": "7-day free trial (no card). Starter $55/mo annual ($69 monthly); Pro $127/mo annual ($159 monthly); Scale $359/mo annual ($449 monthly); Enterprise custom.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/frase/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "frase",
+        "content"
+      ]
+    },
+    {
+      "slug": "gamma",
+      "name": "Gamma",
+      "tagline": "AI docs and slides with modern layouts.",
+      "description": "Gamma builds presentations, documents, simple websites, social carousels, and images from a single prompt or imported PDF/PPTX file—handling layout, visual hierarchy, cards, and styling automatically. Instead of nudging text boxes inside PowerPoint, users iterate with text prompts and export cleanly to PDF, PPTX, PNG, or Google Slides.",
+      "category": "Productivity",
+      "categoryUrl": "https://lookforit.xyz/tools/category/productivity/",
+      "officialUrl": "https://gamma.app",
+      "pricing": "Free $0 (400 signup credits); Plus $9/mo ($108/yr annual); Pro $18/mo ($216/yr annual); Ultra $90/mo ($1,080/yr annual); Business 10,000 credits/seat/mo (exact $/seat omitted — check Business toggle).",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/gamma/",
+      "alternatives": [
+        {
+          "name": "SlidesAI",
+          "slug": "slidesai",
+          "url": "https://lookforit.xyz/tools/slidesai/"
+        },
+        {
+          "name": "Canva AI",
+          "slug": "canva-ai",
+          "url": "https://lookforit.xyz/tools/canva-ai/"
+        },
+        {
+          "name": "Notion AI",
+          "slug": "notion-ai",
+          "url": "https://lookforit.xyz/tools/notion-ai/"
+        }
+      ],
+      "compareLinks": [
+        {
+          "title": "Notion AI Alternatives",
+          "url": "https://lookforit.xyz/alternatives/notion-ai-alternatives/"
+        },
+        {
+          "title": "Best AI Tools for Content Creators",
+          "url": "https://lookforit.xyz/best/ai-tools-for-content-creators/"
+        },
+        {
+          "title": "Best AI Tools for Students",
+          "url": "https://lookforit.xyz/best/ai-tools-for-students/"
+        }
+      ],
+      "keywords": [
+        "gamma",
+        "productivity"
+      ]
+    },
+    {
+      "slug": "genspark",
+      "name": "Genspark",
+      "tagline": "Multi-agent AI workspace combining Super Agent, AI Slides/Sheets/Docs, GenMail, Meeting Notes, Speakly dictation, Genspark Code, and Media Studio under one credit balance.",
+      "description": "Operated by MainFunc PTE. LTD., Genspark has evolved well past AI search into an expansive all-in-one workspace. Under one login, subscribers get Super Agent, GenTeam, AI Slides, AI Sheets, AI Docs, GenMail, Genspark Code, AI Meeting Notes, Speakly voice dictation, AI Drive storage, Call For Me, and Media Studio for image, video, audio, and music generation.",
+      "category": "Platform",
+      "categoryUrl": "https://lookforit.xyz/tools/category/platform/",
+      "officialUrl": "https://genspark.ai",
+      "pricing": "Free $0 (100 daily credits up to lifetime cap); Plus $24.99/mo ($19.99 annual); Pro $249.99/mo ($199.99 annual); Team $40/seat/mo ($35 annual); Enterprise custom.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/genspark/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "genspark",
+        "platform"
+      ]
+    },
+    {
+      "slug": "github-copilot",
+      "name": "GitHub Copilot",
+      "tagline": "Multi-model AI coding assistant built across GitHub, VS Code, JetBrains, Xcode, Neovim, CLI, and Mobile.",
+      "description": "GitHub Copilot embeds AI code completion, chat, CLI workflows, and agentic pull-request reviews directly inside GitHub and a wide set of editors: VS Code, Visual Studio, JetBrains IDEs, Xcode, Neovim, Eclipse, Zed, Raycast, and GitHub Mobile. Rather than locking teams into a single IDE fork or one model family, Copilot lets developers work inside the editor they already configure.",
+      "category": "Developer Tools",
+      "categoryUrl": "https://lookforit.xyz/tools/category/developer-tools/",
+      "officialUrl": "https://github.com/features/copilot",
+      "pricing": "Individual plans (GitHub AI Credits): Free $0; Pro $10/user/mo ($15 total credits); Pro+ $39/user/mo ($70 credits); Max $100/user/mo ($200 credits). Org plans sit on a separate tab (partial).",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/github-copilot/",
+      "alternatives": [
+        {
+          "name": "Cursor",
+          "slug": "cursor",
+          "url": "https://lookforit.xyz/tools/cursor/"
+        },
+        {
+          "name": "Windsurf",
+          "slug": "windsurf",
+          "url": "https://lookforit.xyz/tools/windsurf/"
+        },
+        {
+          "name": "Codeium",
+          "slug": "codeium",
+          "url": "https://lookforit.xyz/tools/codeium/"
+        }
+      ],
+      "compareLinks": [
+        {
+          "title": "Cursor vs GitHub Copilot",
+          "url": "https://lookforit.xyz/compare/cursor-vs-github-copilot/"
+        },
+        {
+          "title": "Cursor Alternatives",
+          "url": "https://lookforit.xyz/alternatives/cursor-alternatives/"
+        },
+        {
+          "title": "Best AI Tools for Developers",
+          "url": "https://lookforit.xyz/best/ai-tools-for-developers/"
+        }
+      ],
+      "keywords": [
+        "github",
+        "copilot",
+        "developer"
+      ]
+    },
+    {
+      "slug": "google-gemini",
+      "name": "Google Gemini",
+      "tagline": "Google's flagship multimodal AI integrated with Search and Workspace.",
+      "description": "Google Gemini combines conversational reasoning, Live voice interaction, image/video/music generation (Nano Banana 3, Omni Flash, Lyria 3.5/4), Deep Research, and coding assistance inside one Google Account. Its biggest advantage over standalone chatbots is deep native wiring into Gmail, Docs, Sheets, Slides, Meet, Drive, Chrome auto browse, Android Studio, and Google Colab.",
+      "category": "AI Assistant",
+      "categoryUrl": "https://lookforit.xyz/tools/category/ai-assistant/",
+      "officialUrl": "https://gemini.google.com",
+      "pricing": "US individual: Free $0/mo (15 GB); AI Plus $4.99/mo (400 GB); AI Pro $19.99/mo (5 TB); AI Ultra 5x $99.99/mo (20 TB) & Ultra 20x $199.99/mo (30 TB). Team Std $20 / Prem $100 per seat/mo annual; Enterprise from $30/seat/mo annual.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/google-gemini/",
+      "alternatives": [
+        {
+          "name": "Claude",
+          "slug": "claude",
+          "url": "https://lookforit.xyz/tools/claude/"
+        },
+        {
+          "name": "ChatGPT",
+          "slug": "chatgpt",
+          "url": "https://lookforit.xyz/tools/chatgpt/"
+        },
+        {
+          "name": "Google NotebookLM",
+          "slug": "google-notebooklm",
+          "url": "https://lookforit.xyz/tools/google-notebooklm/"
+        }
+      ],
+      "compareLinks": [
+        {
+          "title": "Claude vs Google Gemini",
+          "url": "https://lookforit.xyz/compare/claude-vs-google-gemini/"
+        },
+        {
+          "title": "Claude Alternatives",
+          "url": "https://lookforit.xyz/alternatives/claude-alternatives/"
+        },
+        {
+          "title": "Best AI Tools for Students",
+          "url": "https://lookforit.xyz/best/ai-tools-for-students/"
+        },
+        {
+          "title": "Best Free AI Tools",
+          "url": "https://lookforit.xyz/best/free-ai-tools/"
+        }
+      ],
+      "keywords": [
+        "google",
+        "gemini",
+        "assistant"
+      ]
+    },
+    {
+      "slug": "google-notebooklm",
+      "name": "Google NotebookLM",
+      "tagline": "Google's source-grounded AI research notebook (rebranded Gemini Notebook in July 2026) for studying, synthesizing documents, and generating Audio Overviews.",
+      "description": "If you searched for Google NotebookLM and landed on Gemini Notebook , nothing broke: Google officially confirms in its plans FAQ that NotebookLM became Gemini Notebook in July 2026 , keeping every existing notebook intact while expanding it beyond a standalone app. We keep the google-notebooklm listing URL unchanged on LookForIt so existing links keep working.",
+      "category": "Productivity",
+      "categoryUrl": "https://lookforit.xyz/tools/category/productivity/",
+      "officialUrl": "https://notebooklm.google.com/",
+      "pricing": "Free standard tier (50 sources/notebook); higher limits bundled in Google AI Plus ($4.99/mo), Pro ($19.99/mo), and Ultra ($99.99–$199.99/mo).",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/google-notebooklm/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "google",
+        "notebooklm",
+        "productivity"
+      ]
+    },
+    {
+      "slug": "grammarly",
+      "name": "Grammarly",
+      "tagline": "Writing assistant for grammar, tone, and clarity.",
+      "description": "Grammarly is a cross-platform writing assistant operating across browsers (Chrome, Safari, Firefox, Edge), desktop apps (Windows, Mac), mobile keyboards, Google Docs, and Microsoft Office. Its core strength is frictionless proofreading wherever you already type—emails, reports, essays, Slack threads, and client proposals—without pasting text into a separate chatbot window.",
+      "category": "Content",
+      "categoryUrl": "https://lookforit.xyz/tools/category/content/",
+      "officialUrl": "https://www.grammarly.com",
+      "pricing": "Free $0/mo (100 AI prompts); Pro $12 USD (14-day free trial, 2,000 AI prompts — confirm billing cycle on checkout); Enterprise custom (via Superhuman Go).",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/grammarly/",
+      "alternatives": [
+        {
+          "name": "QuillBot",
+          "slug": "quillbot",
+          "url": "https://lookforit.xyz/tools/quillbot/"
+        },
+        {
+          "name": "Wordtune",
+          "slug": "wordtune",
+          "url": "https://lookforit.xyz/tools/wordtune/"
+        },
+        {
+          "name": "DeepL",
+          "slug": "deepl",
+          "url": "https://lookforit.xyz/tools/deepl/"
+        }
+      ],
+      "compareLinks": [
+        {
+          "title": "Best AI Tools for Students",
+          "url": "https://lookforit.xyz/best/ai-tools-for-students/"
+        }
+      ],
+      "keywords": [
+        "grammarly",
+        "content"
+      ]
+    },
+    {
+      "slug": "grok",
+      "name": "Grok",
+      "tagline": "SpaceX Super Intelligence's unified AI suite combining Grok Chat, Grok Build, Grok Bot, API access, and X benefits.",
+      "description": "Available on web, iOS, Android, and inside X, Grok is operated by SpaceX Super Intelligence LLC (per x.ai/pricing, © 2026 SpaceX Super Intelligence LLC). Rather than selling chat, coding agents, API access, and social subscriptions separately, its Personal ladder bundles Grok Chat, Grok Build (the renamed Cursor desktop coding IDE), Grok Bot, image/video creation, Origin code/app hosting, and X platform perks under a single shared usage pool.",
+      "category": "AI Chatbot",
+      "categoryUrl": "https://lookforit.xyz/tools/category/ai-chatbot/",
+      "officialUrl": "https://x.ai",
+      "pricing": "Personal plans (excl. tax): Free $0; Plus $8/mo; Premium $30/mo (4x Plus); Super $100/mo (15x Plus); Ultra $200/mo (50x Plus); Enterprise custom. 3rd-party models in Grok Build billed separately.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/grok/",
+      "alternatives": [
+        {
+          "name": "ChatGPT",
+          "slug": "chatgpt",
+          "url": "https://lookforit.xyz/tools/chatgpt/"
+        },
+        {
+          "name": "Claude",
+          "slug": "claude",
+          "url": "https://lookforit.xyz/tools/claude/"
+        },
+        {
+          "name": "Perplexity",
+          "slug": "perplexity",
+          "url": "https://lookforit.xyz/tools/perplexity/"
+        }
+      ],
+      "compareLinks": [
+        {
+          "title": "ChatGPT Alternatives",
+          "url": "https://lookforit.xyz/alternatives/chatgpt-alternatives/"
+        }
+      ],
+      "keywords": [
+        "grok",
+        "chatbot"
+      ]
+    },
+    {
+      "slug": "heygen",
+      "name": "HeyGen",
+      "tagline": "AI presenter, Avatar 6, lipsync, Video Agent, and voice-cloned explainer video generator.",
+      "description": "HeyGen is an AI video generation platform specialized in talking-head presenter videos, product walkthroughs, training clips, and localized marketing spots without booking a studio shoot. Instead of relying purely on abstract text-to-video scenes, HeyGen centers on Avatar 6 (including Turbo and Pro variants), Cinematic Avatars, Lipsync, Video Agent, and HeyGen Voice across 175+ languages on paid plans.",
+      "category": "Video",
+      "categoryUrl": "https://lookforit.xyz/tools/category/video/",
+      "officialUrl": "https://www.heygen.com",
+      "pricing": "Free $0/mo (3 watermarked videos, 1 min); Creator $29/mo (600 credits, 1080p); Pro $49/mo (1,000 credits, 4K, 30 min). Monthly Individual view checked; Team/Enterprise pricing on site (partial).",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/heygen/",
+      "alternatives": [
+        {
+          "name": "Runway",
+          "slug": "runway",
+          "url": "https://lookforit.xyz/tools/runway/"
+        },
+        {
+          "name": "Synthesia",
+          "slug": "synthesia",
+          "url": "https://lookforit.xyz/tools/synthesia/"
+        },
+        {
+          "name": "Luma",
+          "slug": "luma",
+          "url": "https://lookforit.xyz/tools/luma/"
+        }
+      ],
+      "compareLinks": [
+        {
+          "title": "Runway vs HeyGen",
+          "url": "https://lookforit.xyz/compare/runway-vs-heygen/"
+        },
+        {
+          "title": "Best AI Tools for Content Creators",
+          "url": "https://lookforit.xyz/best/ai-tools-for-content-creators/"
+        },
+        {
+          "title": "Best AI Tools for Marketing",
+          "url": "https://lookforit.xyz/best/ai-tools-for-marketing/"
+        },
+        {
+          "title": "Best AI Tools for Video Editing",
+          "url": "https://lookforit.xyz/best/ai-tools-for-video-editing/"
+        }
+      ],
+      "keywords": [
+        "heygen",
+        "video"
+      ]
+    },
+    {
+      "slug": "hugging-face",
+      "name": "Hugging Face",
+      "tagline": "Open-source collaboration hub for hosting machine learning models, datasets, Spaces demos, and pay-as-you-go inference.",
+      "description": "If GitHub coordinates source code, Hugging Face coordinates model weights, datasets, and runnable ML demos. Every repository uses Git, so branches and pull requests work as engineers expect—tuned for large files across text, image, video, audio, and 3D tasks.",
+      "category": "Platform",
+      "categoryUrl": "https://lookforit.xyz/tools/category/platform/",
+      "officialUrl": "https://huggingface.co",
+      "pricing": "Free Hub account; PRO $9/month; Team $20/user/month; Enterprise $500/user/month; compute and storage billed separately by usage.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/hugging-face/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "hugging",
+        "face",
+        "platform"
+      ]
+    },
+    {
+      "slug": "ideogram",
+      "name": "Ideogram",
+      "tagline": "Multi-model image, vector SVG, and video platform known for readable typography in generated graphics.",
+      "description": "Ideogram built its reputation on solving one of the hardest problems in generative design: rendering clean, legible typography inside posters, book covers, apparel graphics, thumbnails, and social ads. By December 2026 it has expanded into a broader multi-model platform spanning Ideogram 4.6, 4.5, 3.0, and Vector alongside partner models including Seedance, Kling, GPT Image, Topaz, and Nano Banana.",
+      "category": "Image Generation",
+      "categoryUrl": "https://lookforit.xyz/tools/category/image-generation/",
+      "officialUrl": "https://ideogram.ai",
+      "pricing": "No free tier in current lineup; Pay-as-you-go packs $10–$1,000 (1¢/credit); Plus $20/mo ($16 annual); Pro $60/mo ($48 annual); Max $125/mo ($99 annual); Team $30/user/mo ($24 annual); Enterprise custom.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/ideogram/",
+      "alternatives": [
+        {
+          "name": "Midjourney",
+          "slug": "midjourney",
+          "url": "https://lookforit.xyz/tools/midjourney/"
+        },
+        {
+          "name": "Adobe Firefly",
+          "slug": "adobe-firefly",
+          "url": "https://lookforit.xyz/tools/adobe-firefly/"
+        },
+        {
+          "name": "Leonardo AI",
+          "slug": "leonardo-ai",
+          "url": "https://lookforit.xyz/tools/leonardo-ai/"
+        }
+      ],
+      "compareLinks": [
+        {
+          "title": "Midjourney vs Ideogram",
+          "url": "https://lookforit.xyz/compare/midjourney-vs-ideogram/"
+        },
+        {
+          "title": "Midjourney Alternatives",
+          "url": "https://lookforit.xyz/alternatives/midjourney-alternatives/"
+        },
+        {
+          "title": "Best AI Tools for Content Creators",
+          "url": "https://lookforit.xyz/best/ai-tools-for-content-creators/"
+        }
+      ],
+      "keywords": [
+        "ideogram",
+        "image",
+        "generation"
+      ]
+    },
+    {
+      "slug": "invideo-ai",
+      "name": "InVideo AI",
+      "tagline": "Multiplayer AI video editor and Agent Two studio uniting 400+ video, image, audio, and upscaling models.",
+      "description": "InVideo AI has expanded beyond stock-footage script-to-video templates into a browser-based production suite combining a multiplayer timeline editor (color grading, audio editing, 3D tools), Agent Two, CLI, MCP connectivity, and a catalog advertising 400+ generative models across video (Seedance 2.6, Kling 4.5, Google Veo 3.1, Runway Gen 4.5, MAGI-2), image (Nano Banana 3, GPT Image 2.6, Flux 2), and audio (ElevenLabs).",
+      "category": "Video",
+      "categoryUrl": "https://lookforit.xyz/tools/category/video/",
+      "officialUrl": "https://invideo.io",
+      "pricing": "Annual Christmas sale shown (partial — Team/Business/Enterprise on separate tab): Starter $10/seat/mo promo (was $20, $120/yr); Plus $30/seat/mo promo (was $60, $360/yr); Max $37/seat/mo promo (was $150, $450 yr 1 then $1,800/yr).",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/invideo-ai/",
+      "alternatives": [
+        {
+          "name": "Runway",
+          "slug": "runway",
+          "url": "https://lookforit.xyz/tools/runway/"
+        },
+        {
+          "name": "HeyGen",
+          "slug": "heygen",
+          "url": "https://lookforit.xyz/tools/heygen/"
+        },
+        {
+          "name": "Kling",
+          "slug": "kling",
+          "url": "https://lookforit.xyz/tools/kling/"
+        }
+      ],
+      "compareLinks": [
+        {
+          "title": "Best AI Tools for Video Editing",
+          "url": "https://lookforit.xyz/best/ai-tools-for-video-editing/"
+        }
+      ],
+      "keywords": [
+        "invideo",
+        "video"
+      ]
+    },
+    {
+      "slug": "jasper",
+      "name": "Jasper",
+      "tagline": "Marketing AI workspace built around Canvas, Agents, Jasper IQ brand context, and Image Suite.",
+      "description": "Jasper is a marketing-focused AI platform designed for teams that want campaigns, copy, and visual assets grounded in brand guidelines rather than generic chat prompts. Its workspace combines Canvas (a collaborative document and campaign surface), Studio, Image Suite, and Marketing Agents with Jasper IQ—a shared context layer that stores Brand Voices, Audiences, Knowledge assets, and Style Guides.",
+      "category": "Content",
+      "categoryUrl": "https://lookforit.xyz/tools/category/content/",
+      "officialUrl": "https://www.jasper.ai",
+      "pricing": "No permanent free plan (7-day free trial); Pro $59/seat/mo annual ($69/seat/mo monthly); Business custom (12-month commitment). 20% nonprofit discount available via hey@jasper.ai.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/jasper/",
+      "alternatives": [
+        {
+          "name": "Copy.ai",
+          "slug": "copy-ai",
+          "url": "https://lookforit.xyz/tools/copy-ai/"
+        },
+        {
+          "name": "Writesonic",
+          "slug": "writesonic",
+          "url": "https://lookforit.xyz/tools/writesonic/"
+        },
+        {
+          "name": "WRITER",
+          "slug": "writer",
+          "url": "https://lookforit.xyz/tools/writer/"
+        }
+      ],
+      "compareLinks": [
+        {
+          "title": "Best AI Tools for Marketing",
+          "url": "https://lookforit.xyz/best/ai-tools-for-marketing/"
+        }
+      ],
+      "keywords": [
+        "jasper",
+        "content"
+      ]
+    },
+    {
+      "slug": "kapwing",
+      "name": "Kapwing",
+      "tagline": "Real-time collaborative browser video editor combining transcript trimming, auto-subtitles, 40+ language dubbing, Clip Maker, Brand Kits, and MCP integration.",
+      "description": "Kapwing brings multi-track video editing straight into a shared browser tab—complete with simultaneous real-time editing, timestamped commenting, Brand Kits, and link-based review. On top of a classic timeline, it layers AI helpers built for fast social turnaround: Trim with Transcript, Smart Cut silence removal, Speaker Focus auto-reframing, Clip Maker, auto-subtitles, subtitle translation in 60+ languages, dubbing in 40+ languages, Clean Audio, and an MCP server connecting ChatGPT, Claude, and other agents.",
+      "category": "Video",
+      "categoryUrl": "https://lookforit.xyz/tools/category/video/",
+      "officialUrl": "https://kapwing.com",
+      "pricing": "Free $0 (10 credits, watermarked 720p/4-min); Pro $16/mo & Business $50/mo (annual toggle view, 'Save 33%'; monthly higher); Enterprise custom. No paid trial.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/kapwing/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "kapwing",
+        "video"
+      ]
+    },
+    {
+      "slug": "kling",
+      "name": "Kling",
+      "tagline": "Generative video and image studio offering Kling 4.0 native 30-second clips, multi-asset Omni Reference, keyframes, motion control, and lip sync.",
+      "description": "Kling AI turns stills or text prompts into realistic, physically coherent video—handling complex camera moves and action choreography where simpler generators warp faces. With Kling 4.0 and 4.5 Preview , it spans quick drafts through cinematic 4K HDR output.",
+      "category": "Video",
+      "categoryUrl": "https://lookforit.xyz/tools/category/video/",
+      "officialUrl": "https://www.klingai.com",
+      "pricing": "Free tier with limited credits; consumer subscription USD rates vary regionally/in-app (not published on a global web table). API uses prepaid Units/sec.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/kling/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "kling",
+        "video"
+      ]
+    },
+    {
+      "slug": "krisp",
+      "name": "Krisp",
+      "tagline": "Bot-free AI meeting assistant combining two-way noise cancellation, transcription, summaries, real-time accent conversion, and contact-center/API voice models.",
+      "description": "Most AI meeting notetakers dial into your call as a visible extra participant—which can make clients hesitate on sensitive sales or HR calls. Krisp started with real-time, two-way background noise cancellation on your own device and expanded that same silent layer into a bot-free AI Note Taker that records, transcribes, and summarizes Zoom, Teams, Meet, Webex, and in-person conversations.",
+      "category": "Voice",
+      "categoryUrl": "https://lookforit.xyz/tools/category/voice/",
+      "officialUrl": "https://krisp.ai",
+      "pricing": "7-day free trial ($0, no card); Krisp Work Core $8/user/mo annual; Advanced $15/user/mo annual; Enterprise custom. CX from $10/agent/mo; API pay-as-you-go.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/krisp/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "krisp",
+        "voice"
+      ]
+    },
+    {
+      "slug": "langchain",
+      "name": "LangChain",
+      "tagline": "Open-source agent frameworks paired with LangSmith for tracing, evaluations, sandboxes, LLM gateway governance, and managed agent hosting.",
+      "description": "LangChain started as a library for chaining prompt templates and retrieval calls. Today it separates cleanly into two halves: three free open-source frameworks— langchain (quick-start model-agnostic agents), langgraph (deterministic stateful orchestration), and deepagents (long-running autonomous workflows)—and the commercial LangSmith platform for running, evaluating, and governing agents in production.",
+      "category": "Developer Tools",
+      "categoryUrl": "https://lookforit.xyz/tools/category/developer-tools/",
+      "officialUrl": "https://www.langchain.com",
+      "pricing": "Open-source frameworks free; LangSmith Developer $0/seat/mo (5k traces); Plus $39/seat/mo (10k traces) + LSU usage ($1/LSU); Enterprise custom.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/langchain/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "langchain",
+        "developer"
+      ]
+    },
+    {
+      "slug": "leonardo-ai",
+      "name": "Leonardo AI",
+      "tagline": "Multi-model image, video, and canvas platform with 80+ models, Token Bank rollover, custom model training, and relaxed queues.",
+      "description": "Leonardo.Ai combines image generation, AI video, Realtime Canvas, Blueprints, Flow State, Leo Agent, and custom model training (10–20 reference images) inside one subscription covering 80+ first-party and third-party models (including Phoenix, Lucid, FLUX, GPT Image, Nano Banana, Veo 3.1, Kling, and Wan 2.6).",
+      "category": "Image Generation",
+      "categoryUrl": "https://lookforit.xyz/tools/category/image-generation/",
+      "officialUrl": "https://leonardo.ai",
+      "pricing": "Solo (excl. tax, up to 20% off yearly): Free $0 (150/day, public); Essential $12/mo (8.5K/mo); Premium $30/mo (25K/mo + relaxed images); Ultimate $60/mo (60K/mo + relaxed image/video). Team $24/$48 per seat/mo.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/leonardo-ai/",
+      "alternatives": [
+        {
+          "name": "Midjourney",
+          "slug": "midjourney",
+          "url": "https://lookforit.xyz/tools/midjourney/"
+        },
+        {
+          "name": "Ideogram",
+          "slug": "ideogram",
+          "url": "https://lookforit.xyz/tools/ideogram/"
+        },
+        {
+          "name": "Adobe Firefly",
+          "slug": "adobe-firefly",
+          "url": "https://lookforit.xyz/tools/adobe-firefly/"
+        }
+      ],
+      "compareLinks": [
+        {
+          "title": "Midjourney Alternatives",
+          "url": "https://lookforit.xyz/alternatives/midjourney-alternatives/"
+        }
+      ],
+      "keywords": [
+        "leonardo",
+        "image",
+        "generation"
+      ]
+    },
+    {
+      "slug": "lindy",
+      "name": "Lindy",
+      "tagline": "Model-agnostic AI teammate that works inside Slack, Teams, and iMessage across 3,000+ integrations, handling inbox triage, meetings, routines, and computer use.",
+      "description": "Traditional automation platforms make you draw brittle trigger-action flowcharts and debug webhook payloads every time a field changes. Lindy reframes automation as an AI teammate you message directly in Slack, Microsoft Teams, or iMessage. It connects to over 3,000 apps, pulls from 40+ built-in skills and MCP servers, runs scheduled routines, records meetings, and asks for your approval before sending sensitive external messages.",
+      "category": "Automation",
+      "categoryUrl": "https://lookforit.xyz/tools/category/automation/",
+      "officialUrl": "https://lindy.ai",
+      "pricing": "Free $0 ($50 credits, 7 days); Team from $49.99/mo per active user (5,000 pooled credits/mo, scales up to 1.75M); Top-ups $10/1,000 (never expire); Enterprise custom.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/lindy/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "lindy",
+        "automation"
+      ]
+    },
+    {
+      "slug": "llama-3",
+      "name": "Llama 3",
+      "tagline": "Meta's April 2024 open-weight LLM family — free to download under the Llama 3 Community License; llama.com now showcases Meta's Muse platform.",
+      "description": "Llama 3 is Meta's open-weight language model family originally released on 18 April 2024 under the Meta Llama 3 Community License Agreement. Because it ships as downloadable weights rather than a consumer SaaS product, Meta does not sell an official standalone Llama 3 subscription—teams self-host it on their own GPUs or consume it through third-party cloud hosts and inference APIs.",
+      "category": "LLM",
+      "categoryUrl": "https://lookforit.xyz/tools/category/llm/",
+      "officialUrl": "https://www.llama.com/",
+      "pricing": "No official paid plan for Llama 3 — open weights free under Meta Llama 3 Community License (Apr 2024). Third-party inference APIs bill separately; Meta's llama.com hub now promotes Muse models.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/llama-3/",
+      "alternatives": [
+        {
+          "name": "DeepSeek",
+          "slug": "deepseek",
+          "url": "https://lookforit.xyz/tools/deepseek/"
+        },
+        {
+          "name": "Mistral AI",
+          "slug": "mistral-ai",
+          "url": "https://lookforit.xyz/tools/mistral-ai/"
+        },
+        {
+          "name": "Claude",
+          "slug": "claude",
+          "url": "https://lookforit.xyz/tools/claude/"
+        }
+      ],
+      "compareLinks": [],
+      "keywords": [
+        "llama",
+        "llm"
+      ]
+    },
+    {
+      "slug": "lovable",
+      "name": "Lovable",
+      "tagline": "Prompt-to-app web builder combining chat-driven full-stack generation, built-in Cloud hosting, custom domains, and workspace credit pooling with unlimited users.",
+      "description": "Lovable turns natural-language prompts into full websites and web applications—handling UI styling, authentication, routes, image generation, Cloud hosting, and connector integrations inside one browser workspace. Unlike platforms that charge per editor, every Lovable plan supports unlimited workspace members sharing one credit balance, and you retain ownership of the code and customer data you build (subject to third-party rights in underlying AI models).",
+      "category": "Developer Tools",
+      "categoryUrl": "https://lookforit.xyz/tools/category/developer-tools/",
+      "officialUrl": "https://lovable.dev",
+      "pricing": "Free $0 (daily/monthly grants); Pro $25/mo (100 credits); Business $50/mo (100 credits); Enterprise custom. Unlimited users/collaborators on all plans; up to 50% off for students.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/lovable/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "lovable",
+        "developer"
+      ]
+    },
+    {
+      "slug": "luma",
+      "name": "Luma",
+      "tagline": "Multi-model video, image, and audio studio combining Luma's own Ray 3.2 and Ray 3.14 models with Veo 3.1, Kling, Seedance, Flux 3, GPT Image, and ElevenLabs.",
+      "description": "Luma has evolved far beyond its original Ray dream-machine generator into a multi-model production hub. Alongside proprietary Ray 3.2 and Ray 3.14 (with SDR, HDR, and HDR+EXR options), Luma's credit pool lets teams run Veo 3.1, Gemini Omni 1.2 Flash, Kling 3.0–4.5, Seedance 2.0–2.6, MiniMax H3, Flux 3, GPT Image 2/2.6, Ideogram 4.6, ElevenLabs v4, and Topaz/Flux upscalers—plus Brand Kit, Character Library, and Claude/ChatGPT integrations.",
+      "category": "Video",
+      "categoryUrl": "https://lookforit.xyz/tools/category/video/",
+      "officialUrl": "https://lumalabs.ai",
+      "pricing": "No free tier shown on /pricing. Plus $30/mo ($300/yr, 10k credits); Pro $90/mo ($900/yr, 40k); Ultra $300/mo ($3,000/yr, 150k); Team & Enterprise custom.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/luma/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "luma",
+        "video"
+      ]
+    },
+    {
+      "slug": "lumen5",
+      "name": "Lumen5",
+      "tagline": "Business-oriented blog-to-video and script-to-video builder bundling stock libraries, AI voiceovers, captions, brand kits, and reusable video blueprints.",
+      "description": "Lumen5 is built for marketers, L&D specialists, and internal comms teams who do not want to touch timeline keyframes. Drop in a blog URL, script, or document, and its AI drafts scenes paired with commercially licensed stock media, automated captions, talking-head overlays, and AI narration—then lets you swap fonts, colors, logos, and reusable Blueprints across a drag-and-drop interface.",
+      "category": "Video",
+      "categoryUrl": "https://lookforit.xyz/tools/category/video/",
+      "officialUrl": "https://lumen5.com",
+      "pricing": "Free $0 (5 vids/mo, 720p, branded outro); Basic $19/mo, Starter $59/mo, Pro $149/mo (annual toggle, 'save 25%'; monthly higher); Team custom.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/lumen5/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "lumen5",
+        "video"
+      ]
+    },
+    {
+      "slug": "make-com",
+      "name": "Make.com",
+      "tagline": "Visual drag-and-drop workflow automation platform with 3,500+ app integrations, AI agents, Make MCP server, and credit-based pricing.",
+      "description": "Make puts automations on an interactive canvas rather than linear forms. Drag apps in, branch with routers and filters, iterate arrays, inspect payloads live, and catch failures with rollback or resume handlers. It also adds AI-native tools: Maia by Make (conversational builder), Make AI Agents , AI Content Extractor , AI Web Search , and the Make MCP Server so Claude, ChatGPT, or Cursor can run scenarios.",
+      "category": "Automation",
+      "categoryUrl": "https://lookforit.xyz/tools/category/automation/",
+      "officialUrl": "https://www.make.com",
+      "pricing": "Free (1,000 credits/mo); Core $12/mo; Pro $21/mo; Teams $38/mo at 10,000 credits/mo (monthly billing; annual saves 25%); Enterprise custom.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/make-com/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "make",
+        "com",
+        "automation"
+      ]
+    },
+    {
+      "slug": "manus",
+      "name": "Manus",
+      "tagline": "Autonomous AI agent platform (Manus 2.0) handling Wide Research, deployed websites, slide decks, scheduled automations, media generation, and Manus Flex BYO-key runs.",
+      "description": "Manus positions itself as a general-purpose autonomous agent—now on Manus 2.0 —that plans and executes deliverables end to end: cited Wide Research across hundreds of sources, deployed websites with custom domains, slide decks, short brand videos, images, music, and scheduled background automations. Paid users can also activate Manus Flex to bring their own model keys.",
+      "category": "AI Assistant",
+      "categoryUrl": "https://lookforit.xyz/tools/category/ai-assistant/",
+      "officialUrl": "https://manus.im",
+      "pricing": "Free $0 (300 daily credits); Pro from $20/mo (4k credits) & $40/mo (8k credits); Team from $20/seat/mo (17% annual discount). Max tier (40k credits) on /pricing; dollar figure animated.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/manus/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "manus",
+        "assistant"
+      ]
+    },
+    {
+      "slug": "microsoft-copilot",
+      "name": "Microsoft Copilot",
+      "tagline": "Microsoft's AI assistant built into Word, Excel, PowerPoint, Outlook, Teams, Edge, and standalone web/mobile chat.",
+      "description": "Rather than pulling documents out of Office and pasting them into a separate browser tab, Microsoft Copilot puts AI right inside Word, Excel, PowerPoint, Outlook, OneNote, Teams, and Edge—plus a standalone Copilot chat app on web, Windows, and mobile. For businesses, it grounds responses directly in work emails, files, and chats under Enterprise Data Protection and Microsoft Purview governance.",
+      "category": "AI Assistant",
+      "categoryUrl": "https://lookforit.xyz/tools/category/ai-assistant/",
+      "officialUrl": "https://copilot.com/",
+      "pricing": "Free chat; M365 Personal $9.99/mo, Family $12.99/mo, Premium $19.99/mo, Pro $99.99/mo; Business Copilot add-on $21/user/mo annual (promo $18).",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/microsoft-copilot/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "microsoft",
+        "copilot",
+        "assistant"
+      ]
+    },
+    {
+      "slug": "midjourney",
+      "name": "Midjourney",
+      "tagline": "Artistic text-to-image and SD/HD AI video generation billed by Fast GPU hours, with Stealth Mode on Pro and Mega.",
+      "description": "Midjourney focuses on expressive, cinematic imagery and now bundles SD and HD AI video generation across its paid subscription tiers. Instead of opaque credit tokens that vary per feature, Midjourney meters compute primarily in monthly Fast GPU hours, paired with unlimited Relax-mode queuing starting on Standard.",
+      "category": "Image Generation",
+      "categoryUrl": "https://lookforit.xyz/tools/category/image-generation/",
+      "officialUrl": "https://www.midjourney.com",
+      "pricing": "No free tier (Stripe subscriptions): Basic $10/mo ($8 annual); Standard $30/mo ($24 annual); Pro $60/mo ($48 annual); Mega $120/mo ($96 annual). Extra Fast GPU $4/hr. Orgs >$1M/yr revenue must use Pro/Mega.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/midjourney/",
+      "alternatives": [
+        {
+          "name": "Ideogram",
+          "slug": "ideogram",
+          "url": "https://lookforit.xyz/tools/ideogram/"
+        },
+        {
+          "name": "Adobe Firefly",
+          "slug": "adobe-firefly",
+          "url": "https://lookforit.xyz/tools/adobe-firefly/"
+        },
+        {
+          "name": "Leonardo AI",
+          "slug": "leonardo-ai",
+          "url": "https://lookforit.xyz/tools/leonardo-ai/"
+        }
+      ],
+      "compareLinks": [
+        {
+          "title": "Midjourney vs Adobe Firefly",
+          "url": "https://lookforit.xyz/compare/midjourney-vs-adobe-firefly/"
+        },
+        {
+          "title": "Midjourney vs Ideogram",
+          "url": "https://lookforit.xyz/compare/midjourney-vs-ideogram/"
+        },
+        {
+          "title": "Midjourney Alternatives",
+          "url": "https://lookforit.xyz/alternatives/midjourney-alternatives/"
+        }
+      ],
+      "keywords": [
+        "midjourney",
+        "image",
+        "generation"
+      ]
+    },
+    {
+      "slug": "mistral-ai",
+      "name": "Mistral AI",
+      "tagline": "European sovereign AI platform featuring Vibe (web, mobile, CLI, IDE), Mistral 5 Flash/Nano, Devstral, and Studio APIs.",
+      "description": "Mistral AI organizes its flagship user product around Vibe—an AI work and coding agent running across web, iOS/Android, Vibe CLI (terminal coding powered by Devstral), and Vibe for IDE (VS Code and JetBrains plugin)—backed by Mistral 5 Flash and Nano models. Beyond chat, Vibe includes Canvas, spreadsheets, slides, task scheduling, voice mode, verified news, custom MCP connectors, remote coding sandboxes, and Teleport session handoff.",
+      "category": "LLM",
+      "categoryUrl": "https://lookforit.xyz/tools/category/llm/",
+      "officialUrl": "https://mistral.ai",
+      "pricing": "Vibe plans (USD/EUR toggle, fair usage): Free $0; Pro $14.99/mo; Max $74.99/mo (5x Pro); Team $24.99/user/mo. API PAYG & Enterprise custom on separate page (partial).",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/mistral-ai/",
+      "alternatives": [
+        {
+          "name": "DeepSeek",
+          "slug": "deepseek",
+          "url": "https://lookforit.xyz/tools/deepseek/"
+        },
+        {
+          "name": "ChatGPT",
+          "slug": "chatgpt",
+          "url": "https://lookforit.xyz/tools/chatgpt/"
+        },
+        {
+          "name": "Claude",
+          "slug": "claude",
+          "url": "https://lookforit.xyz/tools/claude/"
+        }
+      ],
+      "compareLinks": [
+        {
+          "title": "ChatGPT Alternatives",
+          "url": "https://lookforit.xyz/alternatives/chatgpt-alternatives/"
+        },
+        {
+          "title": "Claude Alternatives",
+          "url": "https://lookforit.xyz/alternatives/claude-alternatives/"
+        }
+      ],
+      "keywords": [
+        "mistral",
+        "llm"
+      ]
+    },
+    {
+      "slug": "murf-ai",
+      "name": "Murf AI",
+      "tagline": "Studio voiceover suite, multilingual AI dubbing, and ultra-low-latency TTS/STT APIs (Falcon 2.1, Gen3, Finch).",
+      "description": "Murf AI splits its platform into three separately priced lines: Murf Studio for creators and L&D teams recording narrated slides and explainers, Murf Dub for translating video/audio into 40+ languages, and Murf API for real-time voice agents and app integrations (powered by Falcon 2.1 TTS, Gen3 TTS, and Finch STT).",
+      "category": "Voice",
+      "categoryUrl": "https://lookforit.xyz/tools/category/voice/",
+      "officialUrl": "https://murf.ai",
+      "pricing": "Studio (annual view, save 33%): Free $0 (10 mins, no downloads); Creator $19/mo ($228/yr); Business $66/mo ($792/yr); Enterprise custom. Dub PAYG $0.25/credit. API: $10 free, Falcon 2.1 TTS $0.01/1K chars.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/murf-ai/",
+      "alternatives": [
+        {
+          "name": "ElevenLabs",
+          "slug": "elevenlabs",
+          "url": "https://lookforit.xyz/tools/elevenlabs/"
+        },
+        {
+          "name": "Resemble AI",
+          "slug": "resemble-ai",
+          "url": "https://lookforit.xyz/tools/resemble-ai/"
+        },
+        {
+          "name": "Speechify",
+          "slug": "speechify",
+          "url": "https://lookforit.xyz/tools/speechify/"
+        }
+      ],
+      "compareLinks": [
+        {
+          "title": "ElevenLabs vs Murf AI",
+          "url": "https://lookforit.xyz/compare/elevenlabs-vs-murf-ai/"
+        },
+        {
+          "title": "ElevenLabs Alternatives",
+          "url": "https://lookforit.xyz/alternatives/elevenlabs-alternatives/"
+        }
+      ],
+      "keywords": [
+        "murf",
+        "voice"
+      ]
+    },
+    {
+      "slug": "n8n",
+      "name": "n8n",
+      "tagline": "Workflow automation platform for AI agents and integrations, with self-hosting and visual workflow building.",
+      "description": "n8n is a visual workflow automation platform built for technical builders and operations teams who outgrow rigid per-task pricing. Every plan includes unlimited users, unlimited active workflows, and every integration node—charging only for completed workflow executions regardless of how many steps, loops, or branches run inside.",
+      "category": "Automation",
+      "categoryUrl": "https://lookforit.xyz/tools/category/automation/",
+      "officialUrl": "https://n8n.io",
+      "pricing": "Community Edition free (self-hosted on GitHub). Cloud annual EUR: Starter €20/mo (2.5k executions); Pro €50/mo (10k executions); Business €667/mo (self-hosted only, 40k executions); Enterprise custom. Unlimited users & steps.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/n8n/",
+      "alternatives": [
+        {
+          "name": "Make.com",
+          "slug": "make-com",
+          "url": "https://lookforit.xyz/tools/make-com/"
+        },
+        {
+          "name": "Zapier AI",
+          "slug": "zapier-ai",
+          "url": "https://lookforit.xyz/tools/zapier-ai/"
+        },
+        {
+          "name": "Lindy",
+          "slug": "lindy",
+          "url": "https://lookforit.xyz/tools/lindy/"
+        }
+      ],
+      "compareLinks": [
+        {
+          "title": "n8n vs Zapier AI",
+          "url": "https://lookforit.xyz/compare/n8n-vs-zapier-ai/"
+        },
+        {
+          "title": "Zapier AI Alternatives",
+          "url": "https://lookforit.xyz/alternatives/zapier-ai-alternatives/"
+        },
+        {
+          "title": "Best AI Tools for Developers",
+          "url": "https://lookforit.xyz/best/ai-tools-for-developers/"
+        },
+        {
+          "title": "Best Free AI Tools",
+          "url": "https://lookforit.xyz/best/free-ai-tools/"
+        }
+      ],
+      "keywords": [
+        "n8n",
+        "automation"
+      ]
+    },
+    {
+      "slug": "narakeet",
+      "name": "Narakeet",
+      "tagline": "Text-to-speech and presentation-to-video generator built around one-time, non-expiring minute packs instead of recurring monthly subscriptions.",
+      "description": "Most AI voice platforms lock unused characters behind monthly resets: skip a month of video production and your allowance vanishes. Narakeet, operated by Video Puppet Limited, takes the opposite approach. You turn scripts, markdown files, or slide decks into narrated audio and video using prepaid minute packs that never expire, metered down to single-second increments.",
+      "category": "Voice",
+      "categoryUrl": "https://lookforit.xyz/tools/category/voice/",
+      "officialUrl": "https://narakeet.com",
+      "pricing": "Partial — Free account (20 conversions, non-commercial); entry 30-min commercial top-up pack confirmed at 6 USD ($0.20/min) in official FAQ; larger pack totals hidden behind checkout.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/narakeet/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "narakeet",
+        "voice"
+      ]
+    },
+    {
+      "slug": "notion-ai",
+      "name": "Notion AI",
+      "tagline": "Embedded workspace AI—Agent, Custom Agents, Notetaker, and Enterprise Search—bundled into Notion Business and Enterprise.",
+      "description": "Notion AI is not a disconnected sidecar app—it lives directly inside your Notion docs, wikis, projects, and databases so answers and edits draw from team context you already maintain. Rather than charging a separate add-on fee across every tier, Notion now includes its full AI suite—Notion Agent, Custom Agents, Notion Notetaker, and Enterprise Search (beta)—starting on the Business plan, while Free and Plus offer a limited trial.",
+      "category": "Productivity",
+      "categoryUrl": "https://lookforit.xyz/tools/category/productivity/",
+      "officialUrl": "https://www.notion.so/product/ai",
+      "pricing": "Free $0/seat/mo (trial AI); Plus $10/seat/mo (trial AI); Business $20/seat/mo (includes 1,500 Std + 500 Select AI credits, Agents, Notetaker); Enterprise custom. Toggle notes up to 20% off yearly.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/notion-ai/",
+      "alternatives": [
+        {
+          "name": "Coda AI",
+          "slug": "coda-ai",
+          "url": "https://lookforit.xyz/tools/coda-ai/"
+        },
+        {
+          "name": "ClickUp AI",
+          "slug": "clickup-ai",
+          "url": "https://lookforit.xyz/tools/clickup-ai/"
+        },
+        {
+          "name": "Airtable AI",
+          "slug": "airtable-ai",
+          "url": "https://lookforit.xyz/tools/airtable-ai/"
+        }
+      ],
+      "compareLinks": [
+        {
+          "title": "Notion AI Alternatives",
+          "url": "https://lookforit.xyz/alternatives/notion-ai-alternatives/"
+        }
+      ],
+      "keywords": [
+        "notion",
+        "productivity"
+      ]
+    },
+    {
+      "slug": "openai-api",
+      "name": "OpenAI API",
+      "tagline": "Pay-as-you-go developer platform providing programmatic access to OpenAI's GPT-6 model family, Responses API, Agents SDK, voice, embeddings, and safety tooling.",
+      "description": "Unlike a flat ChatGPT subscription, the OpenAI API charges strictly per token, compute, or tool call. The late-2026 lineup centers on the 1.05M-context GPT-6 series—plus the Responses API, Agents API, Agents SDK, and real-time voice via GPT-Live-1.2.",
+      "category": "Platform",
+      "categoryUrl": "https://lookforit.xyz/tools/category/platform/",
+      "officialUrl": "https://platform.openai.com",
+      "pricing": "Pay-as-you-go per 1M tokens (short context Standard): GPT-6 Luna $0.10/$0.50 up to GPT-6.3 Astra $8.00/$40.00 (input/output). No free monthly tier.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/openai-api/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "openai",
+        "api",
+        "platform"
+      ]
+    },
+    {
+      "slug": "opus-clip",
+      "name": "OpusClip",
+      "tagline": "Short-form video repurposing tool (OpusClip 4.0) converting long podcasts, webinars, and streams into captioned vertical clips with Virality Score, Premiere/Resolve XML, and MCP.",
+      "description": "OpusClip (now on version 4.0) specializes in one high-volume workflow: feed it a YouTube link or up to 10 GB upload of a podcast, webinar, or livestream, and it identifies highlight segments, assigns a Virality Score, reframes speakers to 9:16, adds animated captions in 20+ languages, and strips silences and filler words. Pro goes further for serious studios with Adobe Premiere Pro and DaVinci Resolve XML exports, AI B-Roll, social scheduling, and API + MCP server access.",
+      "category": "Video",
+      "categoryUrl": "https://lookforit.xyz/tools/category/video/",
+      "officialUrl": "https://www.opus.pro/",
+      "pricing": "Free $0 forever (60 credits/mo, watermarked, 3-day export cap); Starter $15/mo (monthly only, 150 credits); Pro $29/mo ($14.50/mo annual = $174/yr); Business custom.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/opus-clip/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "opusclip",
+        "video",
+        "opus",
+        "clip"
+      ]
+    },
+    {
+      "slug": "otter-ai",
+      "name": "Otter.ai",
+      "tagline": "Real-time AI meeting transcription and note-taking assistant for Zoom, Microsoft Teams, and Google Meet with searchable summaries and AI Chat.",
+      "description": "Otter joins your scheduled Zoom, Microsoft Teams, or Google Meet calls automatically, streams a live transcript while people speak, tags speakers by name, captures shared presentation slides, and wraps up with an automated outline and action items. Afterward, you can drop highlights, comments, or follow-up questions directly against the transcript—or ask Otter AI Chat across past meetings to pull up decisions you'd otherwise hunt through recordings to find.",
+      "category": "Productivity",
+      "categoryUrl": "https://lookforit.xyz/tools/category/productivity/",
+      "officialUrl": "https://otter.ai",
+      "pricing": "Basic Free (300 min/mo); Pro $16.99/user/mo ($8.33 annual); Business $30/user/mo ($19.99 annual); Enterprise custom.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/otter-ai/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "otter",
+        "productivity"
+      ]
+    },
+    {
+      "slug": "perplexity",
+      "name": "Perplexity",
+      "tagline": "Answer-focused AI search engine with cited sources.",
+      "description": "Perplexity replaces traditional ten-blue-links searching with synthesized answers grounded in inline clickable citations. Rather than locking users into a single vendor's LLM, Perplexity orchestrates top frontier models—including ChatGPT, Google Gemini, Anthropic Claude, and NVIDIA Nemotron—and lets paid subscribers pick a preferred model per query.",
+      "category": "AI Search",
+      "categoryUrl": "https://lookforit.xyz/tools/category/ai-search/",
+      "officialUrl": "https://www.perplexity.ai",
+      "pricing": "Free $0/mo; Pro $17/mo billed annually; Max $167/mo billed annually (monthly rates not displayed on annual toggle view); Enterprise Pro/Max custom.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/perplexity/",
+      "alternatives": [
+        {
+          "name": "Consensus",
+          "slug": "consensus",
+          "url": "https://lookforit.xyz/tools/consensus/"
+        },
+        {
+          "name": "Elicit",
+          "slug": "elicit",
+          "url": "https://lookforit.xyz/tools/elicit/"
+        },
+        {
+          "name": "You.com",
+          "slug": "you-com",
+          "url": "https://lookforit.xyz/tools/you-com/"
+        }
+      ],
+      "compareLinks": [
+        {
+          "title": "ChatGPT vs Perplexity",
+          "url": "https://lookforit.xyz/compare/chatgpt-vs-perplexity/"
+        },
+        {
+          "title": "Perplexity Alternatives",
+          "url": "https://lookforit.xyz/alternatives/perplexity-alternatives/"
+        },
+        {
+          "title": "Best AI Tools for Students",
+          "url": "https://lookforit.xyz/best/ai-tools-for-students/"
+        },
+        {
+          "title": "Best Free AI Tools",
+          "url": "https://lookforit.xyz/best/free-ai-tools/"
+        }
+      ],
+      "keywords": [
+        "perplexity",
+        "search"
+      ]
+    },
+    {
+      "slug": "photoroom",
+      "name": "Photoroom",
+      "tagline": "Product-visual studio for e-commerce sellers combining unlimited core cutout/retouch tools with AI backgrounds, virtual fashion models, Shopify sync, and video ads.",
+      "description": "Rather than mimicking Photoshop's endless brush menus, Photoroom concentrates on the exact pipeline online sellers repeat every week: strip messy backgrounds, drop products onto studio lighting scenes, generate virtual fashion model shots, batch-process listings, sync to Shopify, and—on Max and Ultra—spin product photos straight into short video ads for Meta, TikTok, and YouTube.",
+      "category": "Image Editing",
+      "categoryUrl": "https://lookforit.xyz/tools/category/image-editing/",
+      "officialUrl": "https://photoroom.com",
+      "pricing": "Pro $12.99/mo ($7.50/mo annual); Max $34.99/mo ($20.99/mo annual); Ultra $99/mo ($82.50/mo annual); Enterprise custom. VAT/GST included; API billed separately.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/photoroom/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "photoroom",
+        "image",
+        "editing"
+      ]
+    },
+    {
+      "slug": "pictory",
+      "name": "Pictory",
+      "tagline": "Agentic video platform turning scripts, blog URLs, PDFs, audio, and PowerPoint decks into captioned 1080p videos backed by Veo 3.1, ElevenLabs, Getty/Storyblocks, and MCP.",
+      "description": "Pictory started as a blog-to-video repurposer and now ships a full AI video agent plus every major creative model on every paid plan: Veo 3.1, Veo 3.1 Fast, Pixverse, Omni Flash, Flux Schnell, Google Nano Banana (Lite/Standard/Pro), Seedream, Amazon Nova Canvas, and ElevenLabs multilingual voices (170+ voices, 29+ languages). It also includes Storyblocks and Getty media libraries and an MCP server that plugs straight into Claude, ChatGPT, Perplexity, Cursor, and VS Code.",
+      "category": "Video",
+      "categoryUrl": "https://lookforit.xyz/tools/category/video/",
+      "officialUrl": "https://pictory.ai/",
+      "pricing": "14-day free trial (300 credits, 720p, watermark). Starter $25/mo yr ($29 mo); Pro $35/mo yr ($59 mo); Teams $119/mo yr ($199 mo); Enterprise custom. API separate.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/pictory/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "pictory",
+        "video"
+      ]
+    },
+    {
+      "slug": "pika-labs",
+      "name": "Pika Labs",
+      "tagline": "Multi-model video, image, and audio studio running Pika H3 Flex and Pika 2.5 alongside Kling 4.0, Seedance 2.5, Veo 3.1, and Wan 3.0.",
+      "description": "Pika (pika.art) has evolved beyond a single video model into a unified creative workspace hosting its own Pika H3 Flex (open weights) and Pika 2.5 alongside third-party models including Seedance 2.5/2.6, Kling 4.0, Veo 3.1, Wan 3.0, MiniMax H3, Gemini Omni 1.1 Flash, Nano Banana 3, Ideogram 4.5, GPT Image 2.6, and ElevenLabs v4.",
+      "category": "Video",
+      "categoryUrl": "https://lookforit.xyz/tools/category/video/",
+      "officialUrl": "https://pika.art",
+      "pricing": "Free $0 (packs only, no watermark, no commercial); Starter $10/mo ($8 annual, 600 credits); Creator $35/mo ($28 annual, 2,600 credits); Fancy $95–$880/mo ($76–$704 annual, 8,550+ credits). Packs: 60 credits/$1.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/pika-labs/",
+      "alternatives": [
+        {
+          "name": "Runway",
+          "slug": "runway",
+          "url": "https://lookforit.xyz/tools/runway/"
+        },
+        {
+          "name": "Luma",
+          "slug": "luma",
+          "url": "https://lookforit.xyz/tools/luma/"
+        },
+        {
+          "name": "Kling",
+          "slug": "kling",
+          "url": "https://lookforit.xyz/tools/kling/"
+        }
+      ],
+      "compareLinks": [
+        {
+          "title": "Best AI Tools for Video Editing",
+          "url": "https://lookforit.xyz/best/ai-tools-for-video-editing/"
+        }
+      ],
+      "keywords": [
+        "pika",
+        "labs",
+        "video"
+      ]
+    },
+    {
+      "slug": "quillbot",
+      "name": "QuillBot",
+      "tagline": "Focused rewriting and editing toolkit offering paraphrasing modes, synonym controls, summarization, grammar checks, and plagiarism scanning.",
+      "description": "While general chatbots encourage generating whole drafts from scratch, QuillBot stays focused on tightening, clarifying, and rewording text you already wrote. Its signature Paraphraser puts a Synonym Slider, Freeze Words (to lock technical terms or brand names), and selectable tone modes directly beside your paragraph so edits stay transparent instead of rewriting your meaning behind the scenes.",
+      "category": "Content",
+      "categoryUrl": "https://lookforit.xyz/tools/category/content/",
+      "officialUrl": "https://quillbot.com",
+      "pricing": "Free $0 (125-word Paraphraser, 1,200-word Summarizer); Premium $19.95/mo, $39.95/quarter ($13.31/mo), or $99.95/yr ($8.33/mo).",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/quillbot/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "quillbot",
+        "content"
+      ]
+    },
+    {
+      "slug": "resemble-ai",
+      "name": "Resemble AI",
+      "tagline": "Originally known for voice cloning, Resemble AI now centers its platform and pricing on deepfake detection, multimodal watermarking, and meeting identity protection.",
+      "description": "Older directories still file Resemble AI strictly under voice cloning—and our own URL stays in the Voice category—but visiting the official site in December 2026 shows a decisive pivot. Resemble AI now leads with Deepfake Detection & AI Security : authenticating audio, video, and images, flagging synthetic agents, watermarking generated media, and protecting live business meetings.",
+      "category": "Voice",
+      "categoryUrl": "https://lookforit.xyz/tools/category/voice/",
+      "officialUrl": "https://resemble.ai",
+      "pricing": "Flex $0/mo (PAYG credits); Team $350/mo ($280/mo annual, 5 seats); Business $1,000/mo ($800/mo annual, 20 seats); Enterprise custom. Metered detection rates published.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/resemble-ai/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "resemble",
+        "voice"
+      ]
+    },
+    {
+      "slug": "riverside",
+      "name": "Riverside",
+      "tagline": "End-to-end remote recording, text-based editing, podcast hosting, live streaming, and webinar platform capturing separate 4K video and 48 kHz audio tracks.",
+      "description": "Riverside records each participant at up to 4K video and 48 kHz audio in separate tracks so shaky guest Wi-Fi never ruins an interview. Around that core recorder, it bundles unlimited text-based editing, Magic Clips, Magic Audio, AI show notes, filler/silence removal, podcast hosting, 1080p multistreaming, newsletters, lead-gen webinars, and the Riverside MCP (connecting Claude, ChatGPT, or Cursor straight to your transcripts and clips).",
+      "category": "Audio & Video",
+      "categoryUrl": "https://lookforit.xyz/tools/category/audio-video/",
+      "officialUrl": "https://riverside.com/",
+      "pricing": "14-day free trial. Pro $35/mo ($24/mo yr = $288/yr); Grow $45/mo ($34/mo yr = $408/yr); Webinar $99/mo ($79/mo yr = $948/yr); Business custom.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/riverside/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "riverside",
+        "audio",
+        "video"
+      ]
+    },
+    {
+      "slug": "runway",
+      "name": "Runway",
+      "tagline": "Multi-model AI video, image, and audio studio featuring Gen-4.5, Aleph 2.0, Ruby, Act-Two, and partner models.",
+      "description": "Runway has grown from a browser video editor into a multi-model generative studio spanning video, image, audio, and ad production. On runwayml.com/pricing, the platform lists first-party models including Gen-4.5, Aleph 2.0, Ruby, and Act-Two alongside integrated third-party models such as Seedance 2.6, Kling 4.5 Preview, Nano Banana Pro, GPT Image 2.6, and Eleven v4.",
+      "category": "Video",
+      "categoryUrl": "https://lookforit.xyz/tools/category/video/",
+      "officialUrl": "https://runwayml.com",
+      "pricing": "Free $0 (125 one-time credits); Standard $12/mo annual ($15 monthly); Pro $28/mo annual ($35 monthly); Max $76/mo annual ($95 monthly). Team/Enterprise tab not surfaced (partial).",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/runway/",
+      "alternatives": [
+        {
+          "name": "HeyGen",
+          "slug": "heygen",
+          "url": "https://lookforit.xyz/tools/heygen/"
+        },
+        {
+          "name": "Luma",
+          "slug": "luma",
+          "url": "https://lookforit.xyz/tools/luma/"
+        },
+        {
+          "name": "Kling",
+          "slug": "kling",
+          "url": "https://lookforit.xyz/tools/kling/"
+        }
+      ],
+      "compareLinks": [
+        {
+          "title": "Runway vs HeyGen",
+          "url": "https://lookforit.xyz/compare/runway-vs-heygen/"
+        },
+        {
+          "title": "Best AI Tools for Content Creators",
+          "url": "https://lookforit.xyz/best/ai-tools-for-content-creators/"
+        },
+        {
+          "title": "Best AI Tools for Video Editing",
+          "url": "https://lookforit.xyz/best/ai-tools-for-video-editing/"
+        }
+      ],
+      "keywords": [
+        "runway",
+        "video"
+      ]
+    },
+    {
+      "slug": "seoforge",
+      "name": "SEOForge",
+      "tagline": "First-party Syeds Enterprises product: 19 lightweight SEO, audit, link-verification, and ad-revenue tools — Pro $9/mo, Agency $29/mo.",
+      "description": "Ownership disclosure: SEOForge is built and operated by Syeds Enterprises—the same company that publishes LookForIt. This listing states only verified plan details and explicit product limitations from seoforge.syedsenterprises.org, with no promotional superlatives, star ratings, or customer counts.",
+      "category": "Content",
+      "categoryUrl": "https://lookforit.xyz/tools/category/content/",
+      "officialUrl": "https://seoforge.syedsenterprises.org/",
+      "pricing": "Free $0 (no card; 5 audits, 10 keywords, 1 site); Pro $9/mo ($90/yr, unlimited, 3 sites); Agency $29/mo ($290/yr, 10 sites, featured listing); Business custom (up to 50 sites). PayPal billing.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/seoforge/",
+      "alternatives": [
+        {
+          "name": "Surfer SEO",
+          "slug": "surfer-seo",
+          "url": "https://lookforit.xyz/tools/surfer-seo/"
+        },
+        {
+          "name": "Clearscope",
+          "slug": "clearscope",
+          "url": "https://lookforit.xyz/tools/clearscope/"
+        },
+        {
+          "name": "Frase",
+          "slug": "frase",
+          "url": "https://lookforit.xyz/tools/frase/"
+        }
+      ],
+      "compareLinks": [
+        {
+          "title": "Best AI Tools for Marketing",
+          "url": "https://lookforit.xyz/best/ai-tools-for-marketing/"
+        }
+      ],
+      "keywords": [
+        "seoforge",
+        "content"
+      ]
+    },
+    {
+      "slug": "slidesai",
+      "name": "SlidesAI",
+      "tagline": "Presentation builder working inside Google Slides, PowerPoint, and the web that turns topics, scripts, PDFs, or Word files into branded slide decks.",
+      "description": "Instead of forcing teams to learn a brand-new web canvas and pray an export survives PowerPoint, SlidesAI plugs directly into the Google Slides add-on and PowerPoint add-in (alongside its web editor). Paste rough notes, upload a PDF, Word ( .docx ), text, or Markdown file, or import your company's branded .pptx template as a Brand Kit—and SlidesAI builds structured slides using your colors, fonts, and approved layouts.",
+      "category": "Productivity",
+      "categoryUrl": "https://lookforit.xyz/tools/category/productivity/",
+      "officialUrl": "https://www.slidesai.io",
+      "pricing": "Basic Free ($0, 200 credits/mo); Pro $10/user/mo ($120/yr); Premium $20.83/user/mo ($250/yr); Teams Pro & Premium. Excludes checkout taxes (Dodo Payments MoR).",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/slidesai/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "slidesai",
+        "productivity"
+      ]
+    },
+    {
+      "slug": "speechify",
+      "name": "Speechify",
+      "tagline": "Cross-device text-to-speech reader and dictation app that turns PDFs, Google Docs, web pages, and scanned pages into natural-sounding audio.",
+      "description": "Most AI voice products optimize for creators exporting studio voiceovers for YouTube or ads. Speechify's flagship consumer app flips that focus: it is built to help individuals consume written material faster by reading PDFs, articles, emails, Google Docs, and photographed textbook pages aloud with synchronized word highlighting across phone, desktop, and browser.",
+      "category": "Voice",
+      "categoryUrl": "https://lookforit.xyz/tools/category/voice/",
+      "officialUrl": "https://speechify.com",
+      "pricing": "Free plan ($0); Premium $139/year (~$11.58/month billed annually). Separate Simba 3.5 Speech API from $10–$15 per 1M characters.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/speechify/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "speechify",
+        "voice"
+      ]
+    },
+    {
+      "slug": "stable-diffusion",
+      "name": "Stable Diffusion",
+      "tagline": "Open-weight image-generation suite (Stable Diffusion 3.5, SDXL Turbo) licensed free under $1M annual revenue.",
+      "description": "Stable Diffusion is Stability AI's family of open-weight image-generation models—spanning Stable Diffusion 3.5 Suite and SDXL Turbo alongside sibling Stability AI releases such as Stable Audio 3.0 and Stable Fast 3D. Instead of forcing every creator onto a cloud subscription, Stability AI publishes self-hosted model weights you can run locally on your own GPU or deploy on private infrastructure.",
+      "category": "Image Generation",
+      "categoryUrl": "https://lookforit.xyz/tools/category/image-generation/",
+      "officialUrl": "https://stability.ai",
+      "pricing": "No standalone consumer subscription on license page: Community License $0 (research, personal & commercial if <$1M USD annual revenue); Enterprise License custom (>$1M USD annual revenue).",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/stable-diffusion/",
+      "alternatives": [
+        {
+          "name": "Midjourney",
+          "slug": "midjourney",
+          "url": "https://lookforit.xyz/tools/midjourney/"
+        },
+        {
+          "name": "Leonardo AI",
+          "slug": "leonardo-ai",
+          "url": "https://lookforit.xyz/tools/leonardo-ai/"
+        },
+        {
+          "name": "Ideogram",
+          "slug": "ideogram",
+          "url": "https://lookforit.xyz/tools/ideogram/"
+        }
+      ],
+      "compareLinks": [
+        {
+          "title": "Midjourney Alternatives",
+          "url": "https://lookforit.xyz/alternatives/midjourney-alternatives/"
+        }
+      ],
+      "keywords": [
+        "stable",
+        "diffusion",
+        "image",
+        "generation"
+      ]
+    },
+    {
+      "slug": "suno",
+      "name": "Suno",
+      "tagline": "AI song and music generator with v6/v6.1 models, stem separation, custom voice tuning, and Suno Studio.",
+      "description": "Suno generates complete songs—vocals, lyrics, and instrumentation—from text prompts or uploaded audio across web and app workflows. Its model lineup spans v6-mini on the Free tier through advanced v6, v6.1, v6-wild, and v6.1-wild models on paid plans, plus remixing, extending, lyric co-writing, vocal/instrumental layering, Voices, and custom models tuned on your own audio.",
+      "category": "Audio/Video",
+      "categoryUrl": "https://lookforit.xyz/tools/category/audio-video/",
+      "officialUrl": "https://suno.com",
+      "pricing": "Free $0 (50 credits/day, v6-mini, no downloads/commercial); Pro $10/mo ($8/mo annual = $96/yr); Premier $30/mo ($24/mo annual = $288/yr); Platinum $120/mo ($100/mo annual = $1,200/yr).",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/suno/",
+      "alternatives": [
+        {
+          "name": "ElevenLabs",
+          "slug": "elevenlabs",
+          "url": "https://lookforit.xyz/tools/elevenlabs/"
+        },
+        {
+          "name": "Murf AI",
+          "slug": "murf-ai",
+          "url": "https://lookforit.xyz/tools/murf-ai/"
+        },
+        {
+          "name": "Resemble AI",
+          "slug": "resemble-ai",
+          "url": "https://lookforit.xyz/tools/resemble-ai/"
+        }
+      ],
+      "compareLinks": [
+        {
+          "title": "ElevenLabs Alternatives",
+          "url": "https://lookforit.xyz/alternatives/elevenlabs-alternatives/"
+        },
+        {
+          "title": "Best AI Tools for Content Creators",
+          "url": "https://lookforit.xyz/best/ai-tools-for-content-creators/"
+        }
+      ],
+      "keywords": [
+        "suno",
+        "audio",
+        "video"
+      ]
+    },
+    {
+      "slug": "surfer-seo",
+      "name": "Surfer SEO",
+      "tagline": "SEO content optimization and AI Search Visibility tracking across ChatGPT, Gemini, Perplexity, AI Overviews, and Google.",
+      "description": "Surfer SEO combines classic NLP-based content optimization (Content Editor, Content Score, Content Audit, Topical Map, Cannibalization Report, SERP Analyzer, internal linking) with AI Search Visibility tracking across ChatGPT, Gemini, Perplexity, Google AI Mode, and AI Overviews—monitoring mention gaps, brand sentiment, and daily or weekly prompt refreshes.",
+      "category": "Content",
+      "categoryUrl": "https://lookforit.xyz/tools/category/content/",
+      "officialUrl": "https://surferseo.com/",
+      "pricing": "Annual billing view (Cyber Week yr-1 promo / regular): Discovery $49/mo; AI Search Analytics $66.42/$95/mo; Standard $83.16/$119/mo; Pro $152.88/$219/mo; Peace of Mind $251.16/$359/mo; Enterprise custom.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/surfer-seo/",
+      "alternatives": [
+        {
+          "name": "Clearscope",
+          "slug": "clearscope",
+          "url": "https://lookforit.xyz/tools/clearscope/"
+        },
+        {
+          "name": "Frase",
+          "slug": "frase",
+          "url": "https://lookforit.xyz/tools/frase/"
+        },
+        {
+          "name": "SEOForge",
+          "slug": "seoforge",
+          "url": "https://lookforit.xyz/tools/seoforge/"
+        }
+      ],
+      "compareLinks": [
+        {
+          "title": "Best AI Tools for Marketing",
+          "url": "https://lookforit.xyz/best/ai-tools-for-marketing/"
+        }
+      ],
+      "keywords": [
+        "surfer",
+        "seo",
+        "content"
+      ]
+    },
+    {
+      "slug": "synthesia",
+      "name": "Synthesia",
+      "tagline": "Enterprise-grade AI avatar video, dubbing, interactive roleplays, surveys, and Syren video agent platform.",
+      "description": "Synthesia is a comprehensive AI video platform built heavily for L&D, HR, sales enablement, and corporate communications. Alongside Studio presenter videos (125+ to 180+ avatars, Personal Avatars, 140+ languages and voices), the platform includes AI Dubbing (70+ languages with optional lip-sync at 2× credits), interactive Roleplay and Survey Sessions, MCP integration for ChatGPT/Claude, and Syren—Synthesia's code-rendered AI video agent.",
+      "category": "Video",
+      "categoryUrl": "https://lookforit.xyz/tools/category/video/",
+      "officialUrl": "https://www.synthesia.io",
+      "pricing": "Individual tab (standard / New Year promo thru 11 Jan 2027): Basic $0 (500 credits/mo); Starter $19/mo ($9 1st mo, $14/mo yr); Pro $89/mo ($19 1st mo, $44/mo yr). Team/Enterprise on separate tab (partial).",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/synthesia/",
+      "alternatives": [
+        {
+          "name": "HeyGen",
+          "slug": "heygen",
+          "url": "https://lookforit.xyz/tools/heygen/"
+        },
+        {
+          "name": "Runway",
+          "slug": "runway",
+          "url": "https://lookforit.xyz/tools/runway/"
+        },
+        {
+          "name": "InVideo AI",
+          "slug": "invideo-ai",
+          "url": "https://lookforit.xyz/tools/invideo-ai/"
+        }
+      ],
+      "compareLinks": [
+        {
+          "title": "Best AI Tools for Video Editing",
+          "url": "https://lookforit.xyz/best/ai-tools-for-video-editing/"
+        }
+      ],
+      "keywords": [
+        "synthesia",
+        "video"
+      ]
+    },
+    {
+      "slug": "v0",
+      "name": "v0",
+      "tagline": "Vercel's prompt-to-full-stack web app builder with Design Mode, GitHub sync, Vercel deploy, and published token pricing.",
+      "description": "Built by Vercel, v0 turns natural-language prompts and visual edits (via Design Mode) into full-stack web applications that sync directly with GitHub and deploy straight to Vercel. Unlike opaque black-box builders, v0 publishes exact per-token pricing across four model tiers: v0 Mini, v0 Pro, v0 Max, and v0 Max Fast.",
+      "category": "Developer Tools",
+      "categoryUrl": "https://lookforit.xyz/tools/category/developer-tools/",
+      "officialUrl": "https://v0.app",
+      "pricing": "Free $0/mo ($5 one-time credits, 7 msg/day); Plus $30/user/mo (shown next to $90 strikethrough); Business $100/user/mo (training opt-out); Enterprise custom. Excl. VAT/GST.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/v0/",
+      "alternatives": [
+        {
+          "name": "Bolt.new",
+          "slug": "bolt-new",
+          "url": "https://lookforit.xyz/tools/bolt-new/"
+        },
+        {
+          "name": "Lovable",
+          "slug": "lovable",
+          "url": "https://lookforit.xyz/tools/lovable/"
+        },
+        {
+          "name": "Cursor",
+          "slug": "cursor",
+          "url": "https://lookforit.xyz/tools/cursor/"
+        }
+      ],
+      "compareLinks": [
+        {
+          "title": "Best AI Tools for Developers",
+          "url": "https://lookforit.xyz/best/ai-tools-for-developers/"
+        }
+      ],
+      "keywords": [
+        "developer"
+      ]
+    },
+    {
+      "slug": "veed-ai",
+      "name": "VEED AI",
+      "tagline": "Browser-based video editor and generative media suite pairing auto-subtitles, dubbing, eye-contact correction, and AI avatars with a pay-per-use developer API.",
+      "description": "VEED packs a timeline editor, screen/webcam recorder, teleprompter, auto-subtitles, translation, AI avatars, voice cloning, eye-contact correction, and clean-audio tools inside a single browser tab—plus separate iOS and Android apps. For developers, api.veed.io exposes its Fabric video models, dubbing, lipsync, reframing, background removal, and clean audio on direct usage-based billing.",
+      "category": "Video",
+      "categoryUrl": "https://lookforit.xyz/tools/category/video/",
+      "officialUrl": "https://www.veed.io",
+      "pricing": "Partial — Web plan prices NOT verified live (veed.io/pricing plan-card widget returned an error on check). VEED API verified: Clean Audio $0.0125/min, Lipsync 2.0 $0.07/s, Fabric 2.0 $0.10–$0.25/s.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/veed-ai/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "veed",
+        "video"
+      ]
+    },
+    {
+      "slug": "vertex-ai",
+      "name": "Vertex AI",
+      "tagline": "Google Cloud's enterprise AI and Model Garden platform—now branded Gemini platform / Agent Platform on pricing docs—hosting Gemini 4, Gemini 3, and partner models.",
+      "description": "Our directory URL stays at /tools/vertex-ai.html , though Google Cloud's live pricing docs now title the service Gemini platform pricing (also referred to as Gemini Enterprise Agent Platform). Inside Google Cloud's IAM, VPC, and billing perimeter, teams access first-party Gemini 4 and Gemini 3 multimodal models, Live API, Model Garden partner/open models, Grounding with Google Search and Maps, Computer Use, and spend-based Flexible Savings Plans (FSPs).",
+      "category": "Platform",
+      "categoryUrl": "https://lookforit.xyz/tools/category/platform/",
+      "officialUrl": "https://cloud.google.com/vertex-ai",
+      "pricing": "Pay-per-token USD (200-OK requests only; non-global +10%). Gemini 3.1 Flash-Lite $0.25/$1.50; Gemini 4 Hydrogen $1.50/$7.50, Neon $3/$15, Carbon/Argon $4/$20 per 1M tokens.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/vertex-ai/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "vertex",
+        "platform"
+      ]
+    },
+    {
+      "slug": "windsurf",
+      "name": "Windsurf",
+      "tagline": "Agentic coding workspace (formerly Codeium, then Windsurf) now unified under Cognition's Devin Desktop, Cloud, and CLI plans.",
+      "description": "Important product transition: visiting windsurf.com/pricing on 29 December 2026 resolves directly to 'Plans and Pricing | Devin' under Cognition. Windsurf—itself the evolution of Codeium—now sits inside a unified suite covering Devin Desktop, Devin Cloud, Devin CLI, Mobile, and @Devin, alongside features like DeepWiki, Review Bots, Security, and Outposts. LookForIt keeps /tools/windsurf/ intact so existing comparisons remain reachable.",
+      "category": "Developer Tools",
+      "categoryUrl": "https://lookforit.xyz/tools/category/developer-tools/",
+      "officialUrl": "https://windsurf.com/pricing",
+      "pricing": "Devin unified plans: Free $0 (unlimited Tab & inline edits); Pro $20/mo; Max $200/mo; Teams $80/mo flat (up to 100 members, shared credits); Enterprise custom.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/windsurf/",
+      "alternatives": [
+        {
+          "name": "Cursor",
+          "slug": "cursor",
+          "url": "https://lookforit.xyz/tools/cursor/"
+        },
+        {
+          "name": "GitHub Copilot",
+          "slug": "github-copilot",
+          "url": "https://lookforit.xyz/tools/github-copilot/"
+        },
+        {
+          "name": "Bolt.new",
+          "slug": "bolt-new",
+          "url": "https://lookforit.xyz/tools/bolt-new/"
+        }
+      ],
+      "compareLinks": [
+        {
+          "title": "Cursor vs Windsurf",
+          "url": "https://lookforit.xyz/compare/cursor-vs-windsurf/"
+        },
+        {
+          "title": "Cursor Alternatives",
+          "url": "https://lookforit.xyz/alternatives/cursor-alternatives/"
+        },
+        {
+          "title": "Best AI Tools for Developers",
+          "url": "https://lookforit.xyz/best/ai-tools-for-developers/"
+        }
+      ],
+      "keywords": [
+        "windsurf",
+        "developer"
+      ]
+    },
+    {
+      "slug": "wordtune",
+      "name": "Wordtune",
+      "tagline": "Everyday AI rewriting, paraphrasing, grammar checking, and summarization assistant by AI21 Labs available on the web, Chrome, Edge, and iOS.",
+      "description": "Built by AI21 Labs, Wordtune focuses on tightening drafts you have already written—offering alternative phrasings, clarity and fluency tweaks, spelling/grammar fixes, tone adjustments, humanizing rewrites, and quick text or video summaries right inside Chrome, Microsoft Edge, iOS, or its web editor. Rather than replacing your whole writing stack with an SEO content factory, it acts as a fast second pair of eyes for daily emails, essays, and messages.",
+      "category": "Content",
+      "categoryUrl": "https://lookforit.xyz/tools/category/content/",
+      "officialUrl": "https://www.wordtune.com",
+      "pricing": "Basic $0 (10 rewrites/day, 3 summaries/mo); Advanced $4.89/mo annual (vs. $6.99); Unlimited $6.99/mo annual (vs. $9.99). 3-day trial w/ card; no refunds.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/wordtune/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "wordtune",
+        "content"
+      ]
+    },
+    {
+      "slug": "writer",
+      "name": "WRITER",
+      "tagline": "Full-stack enterprise agentic AI platform pairing WRITER Agent, multi-step Playbooks, Knowledge Graph grounding, and zero-data-retention compliance controls.",
+      "description": "WRITER has moved far beyond an AI copywriting helper into an end-to-end enterprise agentic AI platform . Teams deploy WRITER Agent and multi-step Playbooks grounded in an Enterprise Brain (brand voice, style guides, policies, and Knowledge Graphs), with code execution, browser automation, presentations, image/data analysis, and web search—under a zero-data-retention privacy posture where customer data is never used to train models by default.",
+      "category": "Content",
+      "categoryUrl": "https://lookforit.xyz/tools/category/content/",
+      "officialUrl": "https://writer.com",
+      "pricing": "Partial — 14-day no-card Starter trial (up to 5 users, monthly/annual per-seat w/ fixed credits); Enterprise custom. Exact Starter dollar price not displayed on writer.com/pricing/.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/writer/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "writer",
+        "content"
+      ]
+    },
+    {
+      "slug": "writesonic",
+      "name": "Writesonic",
+      "tagline": "Originally an AI blog writer, Writesonic now centers its pricing on an AI Search Visibility (GEO) platform tracking brand citations, sentiment, and ranked fixes across AI engines.",
+      "description": "If you last checked Writesonic when it was competing on $19 blog-post generators, its December 2026 pricing page looks completely different. Writesonic now positions itself as an AI Search Visibility Platform —monitoring daily how AI engines cite, rank, and describe your brand versus competitors, then turning gaps into prioritized fixes inside its Action Center.",
+      "category": "Content",
+      "categoryUrl": "https://lookforit.xyz/tools/category/content/",
+      "officialUrl": "https://writesonic.com",
+      "pricing": "7-day free trial. Annual billing (saves 20%): Essentials $79/mo; Pro $199/mo; Scale $399/mo; Enterprise custom. Unlimited team members on all plans.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/writesonic/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "writesonic",
+        "content"
+      ]
+    },
+    {
+      "slug": "you-com",
+      "name": "You.com",
+      "tagline": "Developer-focused web search, URL extraction, cited answer, and deep research APIs—plus a free MCP server—built to ground AI agents in live web data.",
+      "description": "You.com started out as a consumer AI search engine, and its late-2026 pricing footprint highlights where its momentum now lives: programmatic Search & Inference APIs for AI . Instead of scraping fragile HTML yourself or paying for bloated agent wrappers, developers plug directly into dedicated endpoints for web search, clean URL/PDF extraction, synthesized answers, multi-step research, and finance-specific research.",
+      "category": "AI Search",
+      "categoryUrl": "https://lookforit.xyz/tools/category/ai-search/",
+      "officialUrl": "https://you.com",
+      "pricing": "Free MCP (100 Web Search queries/day); $10 signup + $90 verification credits (60 days); PAYG APIs from $0.90/1k URLs (Extract Lite) and $5/1k calls (Web Search / Answer). No consumer chat pricing table on API pricing page.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/you-com/",
+      "alternatives": [],
+      "compareLinks": [],
+      "keywords": [
+        "com",
+        "search"
+      ]
+    },
+    {
+      "slug": "zapier-ai",
+      "name": "Zapier AI",
+      "tagline": "No-code workflow automation across 10,000+ apps with built-in AI steps, Agents, Tables, and MCP.",
+      "description": "Zapier is a cloud workflow automation platform that links more than 10,000 software apps so repetitive work happens automatically without custom glue code. Instead of a standalone app called Zapier AI, AI capabilities live across the core suite: Zaps (plus Next Gen Zaps in beta), Zapier Agents, Tables, Zapier MCP, and the Zapier SDK (beta). Triggers fire when an event occurs in one tool, and downstream steps transform data, branch logic, or update other tools.",
+      "category": "Automation",
+      "categoryUrl": "https://lookforit.xyz/tools/category/automation/",
+      "officialUrl": "https://zapier.com/ai",
+      "pricing": "Free $0/mo (100 tasks, two-step Zaps); Professional from $19.99/mo annual (750 tasks); Team from $69/mo annual (2,000 tasks, 25 users); Enterprise custom. Annual billing view checked; monthly rates are higher.",
+      "pricingVerified": true,
+      "lastVerified": "29 December 2026",
+      "url": "https://lookforit.xyz/tools/zapier-ai/",
+      "alternatives": [
+        {
+          "name": "n8n",
+          "slug": "n8n",
+          "url": "https://lookforit.xyz/tools/n8n/"
+        },
+        {
+          "name": "Make.com",
+          "slug": "make-com",
+          "url": "https://lookforit.xyz/tools/make-com/"
+        },
+        {
+          "name": "Lindy",
+          "slug": "lindy",
+          "url": "https://lookforit.xyz/tools/lindy/"
+        }
+      ],
+      "compareLinks": [
+        {
+          "title": "n8n vs Zapier AI",
+          "url": "https://lookforit.xyz/compare/n8n-vs-zapier-ai/"
+        },
+        {
+          "title": "Zapier AI Alternatives",
+          "url": "https://lookforit.xyz/alternatives/zapier-ai-alternatives/"
+        },
+        {
+          "title": "Best AI Tools for Marketing",
+          "url": "https://lookforit.xyz/best/ai-tools-for-marketing/"
+        }
+      ],
+      "keywords": [
+        "zapier",
+        "automation"
+      ]
+    }
+  ],
+  "freeUtilities": [
+    {
+      "slug": "ai-cost-calculator",
+      "name": "AI Cost Calculator",
+      "description": "Estimate AI API costs from token counts, with editable rates.",
+      "url": "https://lookforit.xyz/free-tools/ai-cost-calculator/",
+      "runsOffline": true,
+      "noSignUp": true
+    },
+    {
+      "slug": "prompt-builder",
+      "name": "Prompt Builder",
+      "description": "Build clean, structured prompts from goal, audience, tone and format.",
+      "url": "https://lookforit.xyz/free-tools/prompt-builder/",
+      "runsOffline": true,
+      "noSignUp": true
+    },
+    {
+      "slug": "word-counter",
+      "name": "Word Counter & Readability",
+      "description": "Words, characters, reading time, and an approximate Flesch score.",
+      "url": "https://lookforit.xyz/free-tools/word-counter/",
+      "runsOffline": true,
+      "noSignUp": true
+    },
+    {
+      "slug": "json-formatter",
+      "name": "JSON Formatter & Validator",
+      "description": "Pretty-print, minify, and validate JSON with clear errors.",
+      "url": "https://lookforit.xyz/free-tools/json-formatter/",
+      "runsOffline": true,
+      "noSignUp": true
+    },
+    {
+      "slug": "password-generator",
+      "name": "Password Generator",
+      "description": "Strong random passwords with a strength meter and copy button.",
+      "url": "https://lookforit.xyz/free-tools/password-generator/",
+      "runsOffline": true,
+      "noSignUp": true
+    },
+    {
+      "slug": "color-palette",
+      "name": "Color Palette & Gradient",
+      "description": "Harmony palettes from one color, plus copyable gradient CSS.",
+      "url": "https://lookforit.xyz/free-tools/color-palette/",
+      "runsOffline": true,
+      "noSignUp": true
+    },
+    {
+      "slug": "meta-tag-generator",
+      "name": "Meta Tag Generator",
+      "description": "SEO and Open Graph meta tags from your title and description.",
+      "url": "https://lookforit.xyz/free-tools/meta-tag-generator/",
+      "runsOffline": true,
+      "noSignUp": true
+    },
+    {
+      "slug": "text-toolkit",
+      "name": "Text Toolkit",
+      "description": "Case conversion, space cleanup, line sorting, duplicate removal.",
+      "url": "https://lookforit.xyz/free-tools/text-toolkit/",
+      "runsOffline": true,
+      "noSignUp": true
+    },
+    {
+      "slug": "unit-converter",
+      "name": "Unit Converter",
+      "description": "Length, weight, temperature, and data size — fixed factors only.",
+      "url": "https://lookforit.xyz/free-tools/unit-converter/",
+      "runsOffline": true,
+      "noSignUp": true
+    },
+    {
+      "slug": "markdown-preview",
+      "name": "Markdown Preview",
+      "description": "Safe Markdown preview — raw HTML is escaped, never run.",
+      "url": "https://lookforit.xyz/free-tools/markdown-preview/",
+      "runsOffline": true,
+      "noSignUp": true
+    },
+    {
+      "slug": "focus-timer",
+      "name": "Focus Timer",
+      "description": "A simple Pomodoro-style timer that runs locally in your browser.",
+      "url": "https://lookforit.xyz/free-tools/focus-timer/",
+      "runsOffline": true,
+      "noSignUp": true
+    },
+    {
+      "slug": "base64-encoder",
+      "name": "Base64 Encoder & Decoder",
+      "description": "Encode and decode Base64 with full Unicode support.",
+      "url": "https://lookforit.xyz/free-tools/base64-encoder/",
+      "runsOffline": true,
+      "noSignUp": true
+    },
+    {
+      "slug": "uuid-generator",
+      "name": "UUID Generator",
+      "description": "Random version 4 UUIDs, one or many.",
+      "url": "https://lookforit.xyz/free-tools/uuid-generator/",
+      "runsOffline": true,
+      "noSignUp": true
+    },
+    {
+      "slug": "regex-tester",
+      "name": "Regex Tester",
+      "description": "Test patterns with live match highlighting, safely capped.",
+      "url": "https://lookforit.xyz/free-tools/regex-tester/",
+      "runsOffline": true,
+      "noSignUp": true
+    },
+    {
+      "slug": "contrast-checker",
+      "name": "Color Contrast Checker",
+      "description": "WCAG ratios with AA and AAA pass/fail verdicts.",
+      "url": "https://lookforit.xyz/free-tools/contrast-checker/",
+      "runsOffline": true,
+      "noSignUp": true
+    },
+    {
+      "slug": "lorem-ipsum",
+      "name": "Lorem Ipsum Generator",
+      "description": "Placeholder paragraphs, sentences, and words for mockups.",
+      "url": "https://lookforit.xyz/free-tools/lorem-ipsum/",
+      "runsOffline": true,
+      "noSignUp": true
+    },
+    {
+      "slug": "csv-to-json",
+      "name": "CSV to JSON Converter",
+      "description": "CSV to JSON and back, with quoted fields handled.",
+      "url": "https://lookforit.xyz/free-tools/csv-to-json/",
+      "runsOffline": true,
+      "noSignUp": true
+    },
+    {
+      "slug": "text-diff",
+      "name": "Text Diff",
+      "description": "Line-by-line comparison showing added, removed, kept lines.",
+      "url": "https://lookforit.xyz/free-tools/text-diff/",
+      "runsOffline": true,
+      "noSignUp": true
+    },
+    {
+      "slug": "stopwatch",
+      "name": "Stopwatch & Countdown",
+      "description": "A stopwatch with laps, plus a countdown timer.",
+      "url": "https://lookforit.xyz/free-tools/stopwatch/",
+      "runsOffline": true,
+      "noSignUp": true
+    },
+    {
+      "slug": "random-picker",
+      "name": "Random Picker",
+      "description": "Random winners from a list, or a random number in a range.",
+      "url": "https://lookforit.xyz/free-tools/random-picker/",
+      "runsOffline": true,
+      "noSignUp": true
+    }
+  ]
+}

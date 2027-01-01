@@ -138,8 +138,8 @@ function main() {
 
   const sm = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
   const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.strictEqual(locs.length, 237, `Expected 237 sitemap URLs, got ${locs.length}`);
-  assert.strictEqual(new Set(locs).size, 237, "Duplicate URLs in sitemap.xml");
+  assert.strictEqual(locs.length, 238, `Expected 238 sitemap URLs (incl. /mcp/), got ${locs.length}`);
+  assert.strictEqual(new Set(locs).size, 238, "Duplicate URLs in sitemap.xml");
   assert.ok(!locs.includes("https://lookforit.xyz/tools/lobbyclip/"), "LobbyClip must stay out of sitemap");
   assert.ok(!locs.includes("https://lookforit.xyz/tools/freeai-go/"), "FreeAI Go must stay out of sitemap");
   for (const loc of locs) {
@@ -155,7 +155,7 @@ function main() {
   ok("sitemap.xml has 237 unique canonical 200 URLs, zero redirects, zero noindex");
 
   const apiFns = fs.readdirSync(path.join(ROOT, "api")).filter((f) => f.endsWith(".js") && !f.startsWith("_"));
-  assert.strictEqual(apiFns.length, 9, `Expected 9 deployable API functions, got ${apiFns.length}`);
+  assert.strictEqual(apiFns.length, 10, `Expected 10 deployable API functions (9 core + /api/mcp), got ${apiFns.length}`);
   const payTxt = fs.readFileSync(path.join(ROOT, "api/_payments.js"), "utf8");
   for (const tok of ['"49.00"', '"9.00"', '"19.00"', '"29.00"', "30-day one-time", "addDaysIso(30)"]) {
     assert.ok(payTxt.includes(tok), `Missing pricing invariant: ${tok}`);

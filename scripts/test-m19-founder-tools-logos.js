@@ -295,7 +295,7 @@ async function main() {
 
     // 9. Function count stays 9
     const apiFns = fs.readdirSync(path.join(ROOT, "api")).filter((f) => f.endsWith(".js") && !f.startsWith("_"));
-    assert.strictEqual(apiFns.length, 9, `Expected 9 deployable API functions, got ${apiFns.length}`);
+    assert.strictEqual(apiFns.length, 10, `Expected 10 deployable API functions (9 core + /api/mcp), got ${apiFns.length}`);
     ok(`Deployable api/ function count = ${apiFns.length}`);
 
     console.log(`\nALL ${passed} MILESTONE 19 TESTS PASSED.`);

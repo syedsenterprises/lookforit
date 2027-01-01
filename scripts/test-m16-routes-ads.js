@@ -158,9 +158,9 @@ function main() {
   }
   const sitemapXml = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
   const locs = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.strictEqual(locs.length, 237, `Expected 237 sitemap URLs, got ${locs.length}`);
+  assert.strictEqual(locs.length, 238, `Expected 238 sitemap URLs (incl. /mcp/), got ${locs.length}`);
   assert.strictEqual(locs.filter((u) => u.includes(".html")).length, 0);
-  ok("sitemap.xml (237 URLs), llms.txt, and search-index.json contain zero .html URLs");
+  ok("sitemap.xml (238 URLs), llms.txt, and search-index.json contain zero .html URLs");
 
   // 5. Adsterra iframe file untouched & present
   assert.ok(fs.existsSync(path.join(ROOT, "ads/banner.html")), "ads/banner.html must stay in place");
@@ -168,7 +168,7 @@ function main() {
 
   // 6. Serverless function count stays 9
   const apiFns = fs.readdirSync(path.join(ROOT, "api")).filter((f) => f.endsWith(".js") && !f.startsWith("_"));
-  assert.strictEqual(apiFns.length, 9, `Expected 9 deployable API functions, got ${apiFns.length}`);
+  assert.strictEqual(apiFns.length, 10, `Expected 10 deployable API functions (9 core + /api/mcp), got ${apiFns.length}`);
   ok(`Deployable api/ function count = ${apiFns.length}`);
 
   console.log(`\nALL ${passed} MILESTONE 16 TESTS PASSED.`);
