@@ -1,14 +1,15 @@
 # LookForIt
 
-> LookForIt (lookforit.xyz) is a Monday launch platform for AI tools (free badge launches, community, honest analytics) with a verified directory, operated by **Syeds Enterprises, Hyderabad, India** (founded by Syed Shahed). Every listing is manually reviewed with no invented ratings, reviews, user counts, or prices. As of 29 December 2026, LookForIt indexes **91 AI tool pages** (all 91 enriched and verified against official docs), **20 categories**, **20 private browser utilities**, **57 articles**, **10 comparisons**, **8 alternatives guides**, and **6 best-of lists** (237 sitemap URLs total; 65 archived/upcoming/pending tool pages are intentionally kept noindex and excluded from the sitemap). Most listed tools are independent third-party products; **SEOForge** is built by Syeds Enterprises and explicitly disclosed as our own product on its listing page.
+> LookForIt (lookforit.xyz) is a Monday launch platform for AI tools (free badge launches, community, honest analytics) with a verified directory, operated by **Syeds Enterprises, Hyderabad, India** (founded by Syed Shahed). Every listing is manually reviewed with no invented ratings, reviews, user counts, or prices. As of 1 January 2027, LookForIt indexes **91 AI tool pages** (all 91 enriched and verified against official docs), **20 categories**, **20 private browser utilities**, **57 articles**, **10 comparisons**, **8 alternatives guides**, and **6 best-of lists** (238 sitemap URLs total; 65 archived/upcoming/pending tool pages are intentionally kept noindex and excluded from the sitemap). Most listed tools are independent third-party products; **SEOForge** is built by Syeds Enterprises and explicitly disclosed as our own product on its listing page.
 
 - Site: https://lookforit.xyz/
 - Sitemap: https://lookforit.xyz/sitemap.xml
+- MCP Server (read-only, Streamable HTTP): https://lookforit.xyz/api/mcp/ (docs: https://lookforit.xyz/mcp/)
 - Operator: Syeds Enterprises, Hyderabad, India
 - About & editorial standards: https://lookforit.xyz/about/
 - Contact: founder@syedsenterprises.org (https://lookforit.xyz/contact/)
 - Trustpilot: https://www.trustpilot.com/review/syedsenterprises.org (Syeds Enterprises profile; 0 reviews yet)
-- Last updated: 29 December 2026
+- Last updated: 1 January 2027
 
 ## Main pages
 
@@ -24,6 +25,7 @@
 - [Launch Queue](https://lookforit.xyz/queue/)
 - [Earn Online](https://lookforit.xyz/earn-online/)
 - [Resources](https://lookforit.xyz/resources/)
+- [MCP Server](https://lookforit.xyz/mcp/)
 - [About](https://lookforit.xyz/about/)
 - [FAQ](https://lookforit.xyz/faq/)
 - [Contact](https://lookforit.xyz/contact/)

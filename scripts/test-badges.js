@@ -365,7 +365,7 @@ async function main() {
     // --- 7. Invariants ---
     console.log("7. Function count & UI asset invariants");
     const apiFiles = fs.readdirSync(path.join(ROOT, "api")).filter((f) => f.endsWith(".js") && !f.startsWith("_"));
-    assert.strictEqual(apiFiles.length, 9, "deployable api/ function count must stay 9");
+    assert.strictEqual(apiFiles.length, 10, "deployable api/ function count must stay 10 (9 core + /api/mcp, within Hobby limit of 12)");
     const css = fs.readFileSync(path.join(ROOT, "assets/css/style.css"), "utf8");
     const mainJs = fs.readFileSync(path.join(ROOT, "assets/js/main.js"), "utf8");
     for (const cls of [".badge-founder", ".is-featured", ".is-verified", ".is-winner", ".is-early", ".is-contributor", ".profile-badges-section"]) {

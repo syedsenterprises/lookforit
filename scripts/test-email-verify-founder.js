@@ -627,7 +627,7 @@ async function main() {
     // --- 8. Invariants ---
     console.log("8. Repo invariants");
     const apiFiles = fs.readdirSync(path.join(ROOT, "api")).filter((f) => f.endsWith(".js") && !f.startsWith("_"));
-    assert.strictEqual(apiFiles.length, 9, "deployable api/ function count must stay 9");
+    assert.strictEqual(apiFiles.length, 10, "deployable api/ function count must stay 10 (9 core + /api/mcp, within Hobby limit of 12)");
     const verifyHtml = fs.readFileSync(path.join(ROOT, "verify/index.html"), "utf8");
     assert.ok(verifyHtml.includes('noindex, nofollow'), "verify page must have noindex");
     assert.ok(verifyHtml.includes("Syeds Enterprises"));
