@@ -4,6 +4,7 @@
 
 - Site: https://lookforit.xyz/
 - Sitemap: https://lookforit.xyz/sitemap.xml
+- RSS Feed: https://lookforit.xyz/feed.xml
 - MCP Server (read-only, Streamable HTTP): https://lookforit.xyz/api/mcp/ (docs: https://lookforit.xyz/mcp/)
 - Operator: Syeds Enterprises, Hyderabad, India
 - About & editorial standards: https://lookforit.xyz/about/
