@@ -158,9 +158,9 @@ function main() {
   }
   const sitemapXml = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
   const locs = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.strictEqual(locs.length, 238, `Expected 238 sitemap URLs (incl. /mcp/), got ${locs.length}`);
+  assert.strictEqual(locs.length, 239, `Expected 239 sitemap URLs (incl. /mcp/ and /launch/), got ${locs.length}`);
   assert.strictEqual(locs.filter((u) => u.includes(".html")).length, 0);
-  ok("sitemap.xml (238 URLs), llms.txt, and search-index.json contain zero .html URLs");
+  ok("sitemap.xml (239 URLs), llms.txt, and search-index.json contain zero .html URLs");
 
   // 5. Adsterra iframe file untouched & present
   assert.ok(fs.existsSync(path.join(ROOT, "ads/banner.html")), "ads/banner.html must stay in place");
